@@ -75,6 +75,7 @@ function formatValue(f: PhField, props: Record<string, unknown>, locale: string)
   const s = f.stripCodePrefix ? stripCodePrefix(caText(raw)) : caText(raw);
   if (!s) return "";
   if (f.map?.[s]) return pickL3(f.map[s]!, locale);
+  if (f.list && locale === "en") return s.split("、").join(", ");
   return s;
 }
 

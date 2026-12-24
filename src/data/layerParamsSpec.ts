@@ -1,5 +1,5 @@
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
-import { US_ADMIN_LEVELS, US_DATA_SPECS, US_HOUSING_METRICS, US_LEGIS_LEVELS, US_NIBRS_METRICS, US_POP_LEVELS, US_SOCIO_METRICS } from "./usDataLayers";
+import { US_ADMIN_LEVELS, US_DATA_SPECS, US_HOUSING_METRICS, US_LEGIS_LEVELS, US_NIBRS_METRICS, US_POP_LEVELS, US_RISK_METRICS, US_SOCIO_METRICS, US_BUSINESS_METRICS, US_LIVESTOCK_METRICS } from "./usDataLayers";
 import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
 import { layerIndexRow } from "./layerIndex";
 import type { PackLayerKey } from "../countries/packKeys";
@@ -1246,6 +1246,30 @@ const STATIC_LAYER_PARAMS_SPEC = {
       out: "usCountySocioeconomicMetricIdx", encode: US_SOCIO_METRICS.map((m) => m.value),
     },
     opacitySlider("usCountySocioeconomicOpacity", 0.7),
+  ],
+  usCountyRisk: [
+    {
+      kind: "select", category: "data", name: "usCountyRiskMetric", label: "指標", default: "rating",
+      options: US_RISK_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usCountyRiskMetricIdx", encode: US_RISK_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usCountyRiskOpacity", 0.7),
+  ],
+  usCountyBusiness: [
+    {
+      kind: "select", category: "data", name: "usCountyBusinessMetric", label: "指標", default: "establishments",
+      options: US_BUSINESS_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usCountyBusinessMetricIdx", encode: US_BUSINESS_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usCountyBusinessOpacity", 0.7),
+  ],
+  usCountyLivestock: [
+    {
+      kind: "select", category: "data", name: "usCountyLivestockMetric", label: "指標", default: "cattle",
+      options: US_LIVESTOCK_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usCountyLivestockMetricIdx", encode: US_LIVESTOCK_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usCountyLivestockOpacity", 0.7),
   ],
   usNibrsCounty: [
     {

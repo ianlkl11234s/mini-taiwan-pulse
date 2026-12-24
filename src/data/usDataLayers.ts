@@ -1224,7 +1224,1052 @@ export const US_HOUSING_NOTES: readonly L3[] = [
   US_SCOPE_NOTE,
 ];
 
-export const US_DATA_SPECS: readonly UsLayerSpec[] = [...US_BASE_SPECS, ...US_WAVE2_SPECS];
+// ═════════════════════════ 第 3、4 波（2026-12-24 接線；資料 2026-12-22） ═════════════════════════
+
+export const US_WAVE34_FETCHED_AT = "2026-12-22";
+
+const STATE_ONLY: PhField = { prop: "state_abbr", label: l3("州", "State", "州") };
+const code = (prop: string, zh: string, en: string, ja: string): PhField => ({ prop, label: l3(zh, en, ja), kind: "code" });
+const year = (prop: string, zh: string, en: string, ja: string): PhField => ({ prop, label: l3(zh, en, ja), kind: "year", showMissing: true });
+const UNSTATED_LICENSE = l3("授權未明示", "Licence not stated", "ライセンス未明示");
+
+const BIKE_TYPE_MAP = vmap([["classic", "Classic", "クラシック型", "一般型"], ["lightweight", "Lightweight", "軽量型", "輕量型"]]);
+const UAS_CATS: readonly PhCat[] = [
+  cat("c0", ["0"], "#ef4444", "0 英尺：需另行申請（1,733）", "0 ft: separate authorisation required (1,733)", "0 ft：別途申請が必要（1,733）"),
+  cat("c100", ["50", "100"], "#f97316", "50–100 英尺（1,110）", "50–100 ft (1,110)", "50–100 ft（1,110）"),
+  cat("c200", ["150", "200"], "#facc15", "150–200 英尺（1,086）", "150–200 ft (1,086)", "150–200 ft（1,086）"),
+  cat("c300", ["250", "300"], "#4ade80", "250–300 英尺（627）", "250–300 ft (627)", "250–300 ft（627）"),
+  cat("c400", ["350", "400"], "#38bdf8", "350–400 英尺（936）", "350–400 ft (936)", "350–400 ft（936）"),
+];
+const LAANC_MAP = vmap([["可用 LAANC 申請", "Available through LAANC", "LAANC で申請可"], ["不支援 LAANC", "LAANC not supported", "LAANC 非対応"]]);
+const PSR_CATS: readonly PhCat[] = [
+  cat("primary", ["主要道路（州際等）"], "#f472b6", "主要道路，州際公路等（17,438）", "Primary roads, mostly Interstates (17,438)", "主要道路（州間高速道路など、17,438）"),
+  cat("secondary", ["次要道路（國道、州道、郡道）"], "#fbbf24", "次要道路，國道、州道、郡道（245,544）", "Secondary roads: US, state and county routes (245,544)", "二次道路（国道・州道・郡道、245,544）"),
+];
+const PSR_CAT_MAP = vmap([["主要道路（州際等）", "Primary road", "主要道路"], ["次要道路（國道、州道、郡道）", "Secondary road", "二次道路"]]);
+const ROUTE_TYPE_MAP = vmap([["一般命名道路", "Named road", "名称のある一般道"], ["州道", "State route", "州道"], ["美國國道", "U.S. route", "US ルート"], ["州際", "Interstate", "州間高速道路"], ["郡道", "County road", "郡道"], ["其他", "Other", "その他"], ["未分類", "Unclassified", "未分類"]]);
+const CROSSING_CATS: readonly PhCat[] = [
+  cat("at_grade", ["平面"], "#fbbf24", "平面交叉（202,325）", "At grade (202,325)", "平面交差（202,325）"),
+  cat("rail_under", ["鐵路下穿"], "#38bdf8", "立體：鐵路在下方通過（21,286）", "Grade-separated, railroad under (21,286)", "立体：鉄道が下を通る（21,286）"),
+  cat("rail_over", ["鐵路上跨"], "#c084fc", "立體：鐵路在上方通過（18,176）", "Grade-separated, railroad over (18,176)", "立体：鉄道が上を通る（18,176）"),
+];
+const POSITION_MAP = vmap([["平面", "At grade", "平面交差"], ["鐵路下穿", "Railroad passes under", "鉄道が下を通る"], ["鐵路上跨", "Railroad passes over", "鉄道が上を通る"]]);
+const CROSSING_TYPE_MAP = vmap([["公共", "Public", "公道"], ["私設", "Private", "私道"], ["不明", "Unknown", "不明"]]);
+const PURPOSE_MAP = vmap([["道路", "Highway", "道路"], ["人行", "Pedestrian pathway", "歩行者路"], ["車站行人", "Station pedestrian", "駅構内の歩行者路"]]);
+const CRASH_CATS: readonly PhCat[] = [
+  cat("ped", ["ped"], "#f472b6", "涉及行人（8,729）", "Involving pedestrians (8,729)", "歩行者が関係（8,729）"),
+  cat("no_ped", ["no_ped"], "#fb923c", "未涉及行人（28,911）", "No pedestrians involved (28,911)", "歩行者の関係なし（28,911）"),
+];
+const crashGetter: PhCatGetter = {
+  expr: ["case", [">", ["to-number", ["get", "pedestrians_involved"], 0], 0], "ped", "no_ped"],
+  js: (p) => Number(p.pedestrians_involved) > 0 ? "ped" : "no_ped",
+};
+const ROAD_FUNC_MAP = vmap([
+  ["Interstate", "Interstate", "州間高速道路", "州際公路"], ["Other Freeways and Expressways", "Other freeway / expressway", "その他の高速道路", "其他高速、快速道路"],
+  ["Other Principal Arterial", "Other principal arterial", "その他の主要幹線", "其他主要幹道"], ["Minor Arterial", "Minor arterial", "補助幹線", "次要幹道"],
+  ["Major Collector", "Major collector", "主要集散道路", "主要集散道路"], ["Minor Collector", "Minor collector", "補助集散道路", "次要集散道路"], ["Local", "Local road", "地区道路", "地方道路"],
+  ["Trafficway Not in State Inventory", "Not in state road inventory", "州の道路台帳外", "州道路清冊以外"], ["Not Reported", "Not reported", "未報告", "未回報"], ["Unknown", "Unknown", "不明", "不明"],
+]);
+const RURAL_MAP = vmap([["都市", "Urban", "都市部"], ["鄉村", "Rural", "地方部"], ["不明", "Unknown", "不明"]]);
+const BRIDGE_CATS: readonly PhCat[] = [
+  cat("poor", ["不良"], "#ef4444", "不良（41,321）", "Poor (41,321)", "不良（41,321）"),
+  cat("fair", ["尚可"], "#fbbf24", "尚可（307,844）", "Fair (307,844)", "普通（307,844）"),
+  cat("good", ["良好"], "#4ade80", "良好（272,162）", "Good (272,162)", "良好（272,162）"),
+];
+const BRIDGE_COND_MAP = vmap([["不良", "Poor", "不良"], ["尚可", "Fair", "普通"], ["良好", "Good", "良好"]]);
+const BRIDGE_OPEN_MAP = vmap([["開放", "Open", "通行可"], ["限重", "Weight restricted", "重量制限"], ["封閉", "Closed", "通行止め"], ["其他限制", "Other restriction", "その他の制限"], ["臨時支撐後開放", "Open with temporary shoring", "仮支保で供用"], ["建議限重（未立牌）", "Weight limit recommended (not posted)", "重量制限を推奨（未掲示）"], ["臨時便橋", "Temporary structure", "仮橋"], ["新建未開放", "New, not yet open", "新設・未供用"], ["未填", "Not filled in", "未記入"]]);
+const FAULT_CATS: readonly PhCat[] = [
+  cat("historic", ["歷史時期"], "#ef4444", "歷史時期有活動（14,260 段）", "Historic (14,260 segments)", "歴史時代に活動（14,260 区間）"),
+  cat("latest", ["最晚第四紀（<1.5 萬年）"], "#f97316", "1.5 萬年內（38,893 段）", "Within 15,000 years (38,893)", "1.5 万年以内（38,893）"),
+  cat("late", ["晚第四紀（<13 萬年）"], "#facc15", "13 萬年內（18,913 段）", "Within 130,000 years (18,913)", "13 万年以内（18,913）"),
+  cat("mid_late", ["中晚第四紀（<75 萬年）"], "#4ade80", "75 萬年內（6,155 段）", "Within 750,000 years (6,155)", "75 万年以内（6,155）"),
+  cat("quaternary", ["第四紀未分（<160 萬年）"], "#38bdf8", "160 萬年內，未細分（30,125 段）", "Within 1.6 million years, undivided (30,125)", "160 万年以内・細分なし（30,125）"),
+  cat("other_age", ["其他或未定（含 class B）"], "#94a3b8", "其他或未定（4,463 段）", "Other or undetermined (4,463)", "その他・未定（4,463）"),
+];
+const FAULT_AGE_MAP = vmap([["歷史時期", "Historic", "歴史時代"], ["最晚第四紀（<1.5 萬年）", "Within 15,000 years", "1.5 万年以内"], ["晚第四紀（<13 萬年）", "Within 130,000 years", "13 万年以内"], ["中晚第四紀（<75 萬年）", "Within 750,000 years", "75 万年以内"], ["第四紀未分（<160 萬年）", "Within 1.6 million years", "160 万年以内"], ["其他或未定（含 class B）", "Other or undetermined", "その他・未定"]]);
+const SLIP_RATE_MAP = vmap([
+  ["Less than 0.2 mm/yr", "Less than 0.2 mm/yr", "0.2 mm/年未満", "每年 0.2 公釐以下"], ["Between 0.2 and 1.0 mm/yr", "0.2–1.0 mm/yr", "0.2–1.0 mm/年", "每年 0.2–1.0 公釐"],
+  ["Between 1.0 and 5.0 mm/yr", "1.0–5.0 mm/yr", "1.0–5.0 mm/年", "每年 1.0–5.0 公釐"], ["Greater than 5.0 mm/yr", "Greater than 5.0 mm/yr", "5.0 mm/年超", "每年 5.0 公釐以上"],
+  ["0.2 +/- 0.1 mm/yr", "0.2 ± 0.1 mm/yr", "0.2 ± 0.1 mm/年", "每年 0.2 ± 0.1 公釐"], ["Unspecified", "Unspecified", "未指定", "未指定"], ["Insufficient data", "Insufficient data", "データ不足", "資料不足"],
+]);
+const SLIP_SENSE_MAP = vmap([
+  ["Normal", "Normal", "正断層", "正斷層"], ["Reverse", "Reverse", "逆断層", "逆斷層"], ["Thrust", "Thrust", "衝上断層", "逆衝斷層"], ["Right lateral", "Right lateral", "右横ずれ", "右移"], ["Left lateral", "Left lateral", "左横ずれ", "左移"], ["Strike slip", "Strike slip", "横ずれ", "走向滑移"],
+  ["Anticline", "Anticline", "背斜", "背斜"], ["Syncline", "Syncline", "向斜", "向斜"], ["Monocline", "Monocline", "単斜", "單斜"], ["Homocline", "Homocline", "同斜", "同斜"], ["Unspecified", "Unspecified", "未指定", "未指定"], ["No data", "No data", "データなし", "無資料"],
+  ["Left lateral; Normal", "Left lateral; normal", "左横ずれ・正断層", "左移、正斷層"], ["Unspecified; Normal", "Unspecified; normal", "未指定・正断層", "未指定、正斷層"], ["Reverse; Left lateral", "Reverse; left lateral", "逆断層・左横ずれ", "逆斷層、左移"], ["Thrust; Strike slip", "Thrust; strike slip", "衝上・横ずれ", "逆衝、走向滑移"],
+]);
+const CERTAINTY_MAP = vmap([["Well Constrained", "Well constrained", "確度が高い", "位置明確"], ["Moderately Constrained", "Moderately constrained", "確度は中程度", "位置大致明確"], ["Inferred", "Inferred", "推定", "位置為推定"]]);
+const TORNADO_CATS: readonly PhCat[] = [
+  cat("violent", ["劇烈（4–5）"], "#f472b6", "劇烈，F／EF 4–5（656）", "Violent, F/EF 4–5 (656)", "猛烈、F／EF 4–5（656）"),
+  cat("strong", ["強（2–3）"], "#ef4444", "強，F／EF 2–3（12,748）", "Strong, F/EF 2–3 (12,748)", "強い、F／EF 2–3（12,748）"),
+  cat("weak", ["弱（0–1）"], "#38bdf8", "弱，F／EF 0–1（58,474）", "Weak, F/EF 0–1 (58,474)", "弱い、F／EF 0–1（58,474）"),
+  cat("unknown", ["強度不明"], "#94a3b8", "強度不明（1,546）", "Intensity unknown (1,546)", "強度不明（1,546）"),
+];
+const SCALE_MAP = vmap([["強度不明", "Unknown", "不明"]]);
+const FIRE_CATS: readonly PhCat[] = [
+  cat("human", ["人為"], "#f97316", "野火：人為（19,960）", "Wildfire, human-caused (19,960)", "山火事：人為（19,960）"),
+  cat("natural", ["自然"], "#facc15", "野火：自然（8,043）", "Wildfire, natural (8,043)", "山火事：自然（8,043）"),
+  cat("undetermined", ["不明", "未填", ""], "#94a3b8", "野火：原因不明或未填（5,225）", "Wildfire, cause unknown or blank (5,225)", "山火事：原因不明・未記入（5,225）"),
+  cat("prescribed", ["rx"], "#a78bfa", "計畫燒除（1,375）", "Prescribed burn (1,375)", "計画的な火入れ（1,375）"),
+];
+const fireGetter: PhCatGetter = {
+  expr: ["case", ["==", ["get", "fire_type"], "計畫燒除"], "rx", ["to-string", ["coalesce", ["get", "cause"], ""]]],
+  js: (p) => str(p.fire_type) === "計畫燒除" ? "rx" : str(p.cause),
+};
+const CAUSE_MAP = vmap([["人為", "Human", "人為"], ["自然", "Natural", "自然"], ["不明", "Unknown", "不明"], ["未填", "Not filled in", "未記入"]]);
+const FIRE_TYPE_MAP = vmap([["野火", "Wildfire", "山火事"], ["計畫燒除", "Prescribed burn", "計画的な火入れ"]]);
+const WASTE_CATS: readonly PhCat[] = [
+  cat("wwtp_major", ["大型"], "#38bdf8", "污水處理廠：大型（4,391）", "Treatment plant, major (4,391)", "下水処理施設：大規模（4,391）", { parts: ["us-wastewater-wwtp-circle"], radius: 4 }),
+  cat("wwtp_minor", ["小型"], "#4ade80", "污水處理廠：小型（11,462）", "Treatment plant, minor (11,462)", "下水処理施設：小規模（11,462）", { parts: ["us-wastewater-wwtp-circle"], radius: 2.8 }),
+  cat("cso", ["cso"], "#f472b6", "合流制溢流排放口許可設施（684）", "Combined sewer overflow permit (684)", "合流式下水道の越流許可施設（684）", { parts: ["us-wastewater-cso-circle"], radius: 4 }),
+];
+const WASTE_KIND_MAP = vmap([["污水處理廠", "Wastewater treatment plant", "下水処理施設"], ["合流制溢流排放口許可設施", "Combined sewer overflow permit", "合流式下水道の越流許可施設"]]);
+const PERMIT_STATUS_MAP = vmap([["有效", "Effective", "有効"], ["到期後行政展延", "Expired, administratively continued", "期限後の行政上の継続"], ["已過期", "Expired", "期限切れ"]]);
+const SIZE_MAP = vmap([["大型", "Major", "大規模"], ["小型", "Minor", "小規模"]]);
+const PERMIT_TYPE_MAP = vmap([["NPDES 個別許可", "Individual NPDES permit", "NPDES 個別許可"], ["一般許可涵蓋", "Covered by a general permit", "一般許可の対象"], ["州自訂許可", "State-specific permit", "州独自の許可"]]);
+const VIOLATION_MAP = vmap([
+  ["Effluent - Monthly Average Limit", "Effluent: monthly average limit", "放流水：月平均の基準超過", "放流水：超過月平均限值"], ["Effluent - Non-monthly Average Limit", "Effluent: non-monthly limit", "放流水：月平均以外の基準超過", "放流水：超過其他限值"],
+  ["Failure to Report DMR - Not Received", "Monitoring report not received", "排出監視報告の未提出", "未收到排放監測報告"], ["Compliance/Permit Schedule - Violations", "Permit schedule violation", "許可の履行期限違反", "未依許可時程履行"], ["Compliance/Permit Schedule - Reporting", "Permit schedule reporting violation", "履行期限の報告違反", "許可時程未依規定回報"],
+]);
+const WATER_SITE_CATS: readonly PhCat[] = [
+  cat("river", ["河川"], "#38bdf8", "河川（11,490）", "River / stream (11,490)", "河川（11,490）"),
+  cat("groundwater", ["地下水井", "地下（非井）"], "#a78bfa", "地下水（3,076）", "Groundwater (3,076)", "地下水（3,076）"),
+  cat("weather", ["氣象（雨量等）"], "#facc15", "雨量等氣象站（899）", "Atmospheric, rain gauges etc. (899)", "雨量などの気象観測（899）"),
+  cat("lake", ["湖泊水庫"], "#2dd4bf", "湖泊、水庫（830）", "Lake / reservoir (830)", "湖沼・貯水池（830）"),
+  cat("other_site", ["河口", "設施", "湧泉", "濕地", "其他", "海洋"], "#94a3b8", "河口、湧泉、濕地、設施等（392）", "Estuary, spring, wetland, facility and other (392)", "河口・湧水・湿地・施設など（392）"),
+];
+const WATER_SITE_MAP = vmap([["河川", "River / stream", "河川"], ["地下水井", "Groundwater well", "観測井"], ["地下（非井）", "Subsurface (not a well)", "地下（井戸以外）"], ["氣象（雨量等）", "Atmospheric (rain etc.)", "気象（雨量など）"], ["湖泊水庫", "Lake / reservoir", "湖沼・貯水池"], ["河口", "Estuary", "河口"], ["設施", "Facility", "施設"], ["湧泉", "Spring", "湧水"], ["濕地", "Wetland", "湿地"], ["其他", "Other", "その他"], ["海洋", "Ocean", "海洋"]]);
+const DAM_CATS: readonly PhCat[] = [
+  cat("high", ["高"], "#ef4444", "潰壩後果：高（16,919）", "Hazard potential: high (16,919)", "決壊時の影響：大（16,919）", { radius: 3.8 }),
+  cat("significant", ["中"], "#fbbf24", "潰壩後果：中（11,324）", "Hazard potential: significant (11,324)", "決壊時の影響：中（11,324）", { radius: 3.2 }),
+  cat("low", ["低"], "#38bdf8", "潰壩後果：低（60,182）", "Hazard potential: low (60,182)", "決壊時の影響：小（60,182）"),
+  cat("undetermined", ["未定"], "#94a3b8", "未定（4,047）", "Undetermined (4,047)", "未定（4,047）"),
+];
+const HAZARD_MAP = vmap([["高", "High", "大"], ["中", "Significant", "中"], ["低", "Low", "小"], ["未定", "Undetermined", "未定"]]);
+const DAM_COND_MAP = vmap([["良好", "Satisfactory", "良好"], ["尚可", "Fair", "普通"], ["不良", "Poor", "不良"], ["不合格", "Unsatisfactory", "不適格"], ["未評", "Not rated", "未評価"], ["未填", "Not filled in", "未記入"], ["未公開", "Not publicly released", "非公開"]]);
+const DAM_PURPOSE_MAP = vmap([
+  ["Recreation", "Recreation", "レクリエーション", "遊憩"], ["Flood Risk Reduction", "Flood risk reduction", "治水", "防洪"], ["Fire Protection, Stock, Or Small Fish Pond", "Fire protection, stock or small fish pond", "防火・家畜用・小規模養魚", "消防、牲畜用水或小型魚塭"], ["Irrigation", "Irrigation", "かんがい", "灌溉"], ["Water Supply", "Water supply", "水道用水", "供水"],
+  ["Fish and Wildlife Pond", "Fish and wildlife pond", "魚類・野生生物用の池", "魚類與野生動物水塘"], ["Hydroelectric", "Hydroelectric", "水力発電", "水力發電"], ["Tailings", "Tailings", "鉱滓堆積", "尾礦"], ["Grade Stabilization", "Grade stabilization", "河床安定", "穩定河床坡度"], ["Debris Control", "Debris control", "土砂・流木の捕捉", "攔阻土石"], ["Navigation", "Navigation", "舟運", "航運"], ["Other", "Other", "その他", "其他"], ["未填", "Not filled in", "未記入"],
+]);
+const DAM_TYPE_MAP = vmap([
+  ["Earth", "Earth", "アースダム", "土壩"], ["Concrete", "Concrete", "コンクリート", "混凝土壩"], ["Gravity", "Gravity", "重力式", "重力壩"], ["Rockfill", "Rockfill", "ロックフィル", "堆石壩"], ["Masonry", "Masonry", "石積み（練積）", "砌石壩"], ["Stone", "Stone", "石造", "石壩"], ["Buttress", "Buttress", "バットレス", "扶壁壩"], ["Timber Crib", "Timber crib", "木枠", "木籠壩"], ["Arch", "Arch", "アーチ", "拱壩"], ["Multi-Arch", "Multi-arch", "マルチアーチ", "多拱壩"], ["Roller-Compacted Concrete", "Roller-compacted concrete", "RCD／RCC", "滾壓混凝土壩"], ["Other", "Other", "その他", "其他"], ["未填", "Not filled in", "未記入"],
+]);
+const OWNER_MAP = vmap([["私人", "Private", "民間"], ["地方政府", "Local government", "地方自治体"], ["州", "State", "州"], ["聯邦", "Federal", "連邦"], ["公用事業", "Public utility", "公益事業者"], ["未填", "Not filled in", "未記入"]]);
+const NRCS_MAP = vmap([["NRCS 協建", "Built with NRCS assistance", "NRCS の支援で建設"], ["非 NRCS 或未填", "Not NRCS, or not filled in", "NRCS 以外または未記入"]]);
+const NRCS_PROGRAM_MAP = vmap([["PL-566 集水區保護與防洪法", "PL-566 Watershed Protection and Flood Prevention Act", "PL-566 流域保護・洪水防止法"], ["PL-534 1944 防洪法", "PL-534 Flood Control Act of 1944", "PL-534 1944 年洪水調節法"], ["PL-156 示範集水區計畫", "PL-156 pilot watershed program", "PL-156 モデル流域事業"], ["PL-703 資源保育與發展", "PL-703 Resource Conservation and Development", "PL-703 資源保全開発"]]);
+const SPORT_GROUPS = [
+  { id: "gym", values: ["健身房"], color: "#f472b6", label: l3("健身房（118,573）", "Gyms (118,573)", "フィットネスジム（118,573）") },
+  { id: "golf", values: ["高爾夫球場", "飛盤高爾夫"], color: "#4ade80", label: l3("高爾夫、飛盤高爾夫（20,254）", "Golf and disc golf (20,254)", "ゴルフ・ディスクゴルフ（20,254）") },
+  { id: "court", values: ["棒壘球場", "足球場", "網球場", "籃球場", "排球場", "匹克球場"], color: "#fbbf24", label: l3("球場（21,648）", "Ball fields and courts (21,648)", "球技場・コート（21,648）") },
+  { id: "pool", values: ["游泳池"], color: "#38bdf8", label: l3("游泳池（15,341）", "Swimming pools (15,341)", "プール（15,341）") },
+  { id: "venue", values: ["體育場館", "綜合運動園區"], color: "#c084fc", label: l3("體育場館、運動園區（14,335）", "Stadiums, arenas and complexes (14,335)", "競技場・総合運動施設（14,335）") },
+  { id: "outdoor", values: ["滑板場", "射擊場", "賽道", "滑雪場", "溜冰場", "馬術場", "攀岩館"], color: "#fb923c", label: l3("滑板、射擊、賽道、滑雪、溜冰、馬術、攀岩（30,068）", "Skate, shooting, race track, ski, rink, riding, climbing (30,068)", "スケートボード・射撃・走路・スキー・リンク・馬術・クライミング（30,068）") },
+  { id: "other_sport", values: ["其他運動健身場所", "保齡球館", "打擊練習場"], color: "#94a3b8", label: l3("保齡球、打擊練習與其他（32,095）", "Bowling, batting cages and other (32,095)", "ボウリング・打撃練習場ほか（32,095）") },
+] as const;
+const SPORT_CATS: readonly PhCat[] = SPORT_GROUPS.map((g) => ({ id: g.id, values: g.values, color: g.color, label: g.label }));
+const VENUE_MAP = vmap([
+  ["健身房", "Gym", "フィットネスジム"], ["其他運動健身場所", "Other sports or fitness venue", "その他の運動施設"], ["高爾夫球場", "Golf course", "ゴルフ場"], ["游泳池", "Swimming pool", "プール"], ["體育場館", "Stadium / arena", "競技場・アリーナ"],
+  ["棒壘球場", "Baseball / softball field", "野球・ソフトボール場"], ["滑板場", "Skate park", "スケートパーク"], ["射擊場", "Shooting range", "射撃場"], ["保齡球館", "Bowling alley", "ボウリング場"], ["賽道", "Race track", "レース場"],
+  ["足球場", "Soccer field", "サッカー場"], ["網球場", "Tennis court", "テニスコート"], ["飛盤高爾夫", "Disc golf", "ディスクゴルフ"], ["打擊練習場", "Batting cage", "バッティング場"], ["滑雪場", "Ski area", "スキー場"],
+  ["溜冰場", "Skating rink", "スケートリンク"], ["馬術場", "Equestrian facility", "馬術施設"], ["籃球場", "Basketball court", "バスケットコート"], ["綜合運動園區", "Sports complex", "総合運動施設"], ["排球場", "Volleyball court", "バレーボールコート"], ["攀岩館", "Climbing gym", "クライミングジム"], ["匹克球場", "Pickleball court", "ピックルボールコート"],
+]);
+const PARK_CATS: readonly PhCat[] = [
+  cat("national", ["國家公園"], "#f472b6", "國家公園（82 面）", "National parks (82 polygons)", "国立公園（82 面）"),
+  cat("state_park", ["州立公園"], "#2dd4bf", "州立公園（6,473）", "State parks (6,473)", "州立公園（6,473）"),
+  cat("state_rec", ["州立遊憩區"], "#38bdf8", "州立遊憩區（4,628）", "State recreation areas (4,628)", "州立レクリエーション地域（4,628）"),
+  cat("local_park", ["地方公園"], "#4ade80", "地方公園（118,385）", "Local parks (118,385)", "地方の公園（118,385）"),
+  cat("local_rec", ["地方遊憩區"], "#a3e635", "地方遊憩區（19,901）", "Local recreation areas (19,901)", "地方のレクリエーション地域（19,901）"),
+];
+const PARK_TYPE_MAP = vmap([["國家公園", "National park", "国立公園"], ["州立公園", "State park", "州立公園"], ["州立遊憩區", "State recreation area", "州立レクリエーション地域"], ["地方公園", "Local park", "地方の公園"], ["地方遊憩區", "Local recreation area", "地方のレクリエーション地域"]]);
+const ACCESS_MAP = vmap([["開放", "Open", "公開"], ["限制進入", "Restricted", "立入制限"], ["不開放", "Closed", "非公開"], ["未知", "Unknown", "不明"]]);
+const MANAGER_MAP = vmap([
+  ["CITY", "City", "市", "市政府"], ["CNTY", "County", "郡", "郡政府"], ["UNK", "Unknown", "不明", "未知"], ["UNKL", "Unspecified local agency", "地方機関（詳細不明）", "地方機關（未細分）"], ["REG", "Regional agency", "広域機関", "區域機關"],
+  ["SPR", "State parks agency", "州の公園機関", "州公園機關"], ["SDNR", "State natural resources department", "州の天然資源局", "州自然資源部門"], ["PVT", "Private", "民間", "私人"], ["SFW", "State fish and wildlife agency", "州の魚類・野生生物局", "州魚類與野生動物機關"], ["OTHS", "Other state agency", "その他の州機関", "其他州機關"],
+  ["NGO", "Non-governmental organisation", "非政府組織", "民間團體"], ["JNT", "Joint management", "共同管理", "共同管理"], ["SDOL", "State land department", "州の土地局", "州土地部門"], ["SDC", "State conservation department", "州の保全局", "州保育部門"], ["RWD", "Regional water district", "広域水道区", "區域水利單位"],
+  ["NPS", "National Park Service", "国立公園局", "國家公園管理局"], ["USACE", "U.S. Army Corps of Engineers", "米陸軍工兵隊", "陸軍工兵團"], ["OTHF", "Other federal agency", "その他の連邦機関", "其他聯邦機關"], ["TVA", "Tennessee Valley Authority", "テネシー川流域開発公社", "田納西河谷管理局"], ["SLB", "State land board", "州有地委員会", "州土地委員會"],
+  ["USBR", "Bureau of Reclamation", "開拓局", "墾務局"], ["TRIB", "Tribal government", "部族政府", "部落政府"], ["FWS", "Fish and Wildlife Service", "魚類野生生物局", "魚類及野生動物管理局"], ["USFS", "Forest Service", "森林局", "林務署"],
+]);
+const polygon = (id: string, sourceLayer: string, c: PhCatGetter, extra: Partial<PhPart>): PhPart => ({ id, sourceLayer, geom: "fill", minzoom: 3, cat: c, ...extra });
+const line = (id: string, sourceLayer: string, c: PhCatGetter, extra: Partial<PhPart> = {}): PhPart => ({ id, sourceLayer, geom: "line", minzoom: 3, cat: c, ...extra });
+
+/** 墓區面很小：此縮放以下畫代表點 */
+const CEMETERY_AREA_ZOOM = 11;
+
+export const US_WAVE34_SPECS: readonly UsLayerSpec[] = [
+  {
+    key: "usBikeshare", file: "us_bikeshare.pmtiles", sourceId: "us-bikeshare", srcMinzoom: 3, srcMaxzoom: 13, color: "#4ade80", count: 9_487, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-bikeshare-circle", "bikeshare", 3, constGetter("station"))],
+    cats: [cat("station", ["station"], "#4ade80", "共享單車站（9,487）", "Bike share stations (9,487)", "シェアサイクルポート（9,487）")],
+    title: { props: ["name"], fallback: l3("共享單車站", "Bike share station", "シェアサイクルポート") },
+    fields: [txt("system", "系統", "System", "システム"), txt("station_type", "車站型式", "Station type", "ポート種別", BIKE_TYPE_MAP), code("as_of", "資料月份（年月）", "Data month (YYYYMM)", "データ年月"), CITY, ...COUNTY_FIELDS],
+    legendNotes: [l3("只有固定站點的位置（2025 年仍營運），不含可借車數", "Station locations only (still operating in 2025); no live bike availability", "ポートの位置のみ（2025 年時点で稼働）。貸出可能台数は含まない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "Bureau of Transportation Statistics, NTAD Bikeshare (compiled 2025)", sourceUrl: "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Bikeshare/FeatureServer/0", license: US_LICENSE_PD, loading: loading("美國共享單車站載入中", "Loading U.S. bike share stations", "米国のシェアサイクルポートを読み込み中"),
+  },
+  {
+    key: "usUasFacilityMap", file: "us_uas_facility_map.pmtiles", sourceId: "us-uas-facility-map", srcMinzoom: 3, srcMaxzoom: 12, color: "#facc15", count: 5_492, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.85,
+    parts: [
+      polygon("us-uas-ceiling-fill", "uas_ceiling", propGetter("ceiling_ft_agl"), { fillOpacity: 0.4, lowZoomHalo: { maxzoom: 7, width: [2.5, 1], blur: [1.5, 0.5], opacity: 0.8 } }),
+      { id: "us-uas-ceiling-line", sourceLayer: "uas_ceiling", geom: "line", minzoom: 7, cat: propGetter("ceiling_ft_agl") },
+    ],
+    cats: UAS_CATS,
+    title: { props: ["airport"], fallback: l3("無人機高度上限格網", "UAS facility map area", "ドローン高度上限区画") },
+    fields: [
+      num("ceiling_ft_agl", "高度上限（離地）", "Ceiling (above ground)", "高度上限（対地）", l3("英尺", "ft", "ft")),
+      txt("laanc", "線上授權（LAANC）", "LAANC authorisation", "LAANC 申請", LAANC_MAP),
+      code("airport_icao", "機場代碼", "Airport code", "空港コード"), code("map_effective", "格網生效日（月/日/年）", "Map effective date (M/D/Y)", "区画の発効日（月/日/年）"), ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("不可用於飛行決策：這是公開快照，請以 FAA 現行版本為準", "Not for flight decisions: this is a public snapshot; check the current FAA version", "飛行の判断には使えません。公開スナップショットのため FAA の現行版を確認してください"),
+      l3("只涵蓋管制空域機場周邊；沒畫到的地方不代表可自由飛行。授權未明示", "Covers controlled-airspace airport surroundings only; blank areas are not automatically free to fly. Licence not stated", "管制空域の空港周辺のみ。空白は自由に飛行できるという意味ではない。ライセンス未明示"), US_SCOPE_NOTE,
+    ],
+    popupNotes: [
+      { text: l3("0＝需另行向 FAA 申請，不是缺資料", "0 = separate FAA authorisation required (not missing data)", "0＝FAA への別途申請が必要（欠損ではない）"), when: (p) => str(p.ceiling_ft_agl) === "0" },
+      { text: l3("不可用於飛行決策", "Not for flight decisions", "飛行の判断には使用不可"), when: () => true },
+    ],
+    sourceOrg: "Federal Aviation Administration, UAS Facility Maps", sourceUrl: "https://udds-faa.opendata.arcgis.com/", license: UNSTATED_LICENSE, loading: loading("美國無人機高度上限載入中", "Loading U.S. UAS facility maps", "米国のドローン高度上限を読み込み中"),
+  },
+  {
+    key: "usPrimarySecondaryRoads", file: "us_primary_secondary_roads.pmtiles", sourceId: "us-primary-secondary-roads", srcMinzoom: 3, srcMaxzoom: 11, color: "#fbbf24", count: 262_982, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [line("us-primary-secondary-roads-line", "roads", propGetter("category"), { lineWidth: { "主要道路（州際等）": [1.6, 3], "次要道路（國道、州道、郡道）": [0.8, 1.8] }, lowZoomLine: { zoom: 4, width: 0.35, opacity: 0.55 } })],
+    cats: PSR_CATS,
+    title: { props: ["name"], fallback: l3("道路", "Road", "道路") },
+    fields: [txt("category", "等級", "Class", "等級", PSR_CAT_MAP), txt("route_type", "路線類型", "Route type", "路線種別", ROUTE_TYPE_MAP), STATE_ONLY],
+    legendNotes: [
+      l3("人口普查局 TIGER/Line 2026 的主要與次要道路，不含地方道路，沒有車道數與速限", "Census TIGER/Line 2026 primary and secondary roads; no local roads, lane counts or speed limits", "国勢調査局 TIGER/Line 2026 の主要・二次道路。生活道路、車線数、制限速度は含まない"),
+      l3("和「國家公路系統」層口徑不同：那一層是聯邦指定的公路系統，這一層按道路等級收，州際與國道會重疊", "Different scope from the National Highway System layer, which is the federally designated network; this one is by road class. Interstates and US routes overlap", "「国道網」レイヤーとは基準が異なる（あちらは連邦指定の道路網、こちらは道路等級）。州間道路と国道は重複する"), US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "U.S. Census Bureau, TIGER/Line 2026 Primary and Secondary Roads", sourceUrl: "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html", license: US_LICENSE_PD, loading: loading("美國主次幹道載入中", "Loading U.S. primary and secondary roads", "米国の主要道路を読み込み中"),
+  },
+  {
+    key: "usGradeCrossings", file: "us_grade_crossings.pmtiles", sourceId: "us-grade-crossings", srcMinzoom: 3, srcMaxzoom: 12, color: "#fbbf24", count: 241_787, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-grade-crossings-circle", "grade_crossings", 3, propGetter("position"), DENSE)],
+    cats: CROSSING_CATS,
+    title: { props: ["name"], fallback: l3("鐵路交叉", "Rail crossing", "鉄道交差部") },
+    fields: [
+      num("day_trains", "日間列車數", "Daytime trains", "昼間の列車本数"), num("night_trains", "夜間列車數", "Night trains", "夜間の列車本数"),
+      num("aadt", "道路日交通量", "Road traffic per day", "道路の日交通量"), year("aadt_year", "交通量年份", "Traffic count year", "交通量の調査年"),
+      txt("position", "立體型式", "Grade", "交差形式", POSITION_MAP), txt("crossing_type", "公私別", "Public or private", "公道・私道", CROSSING_TYPE_MAP), txt("purpose", "用途", "Purpose", "用途", PURPOSE_MAP),
+      code("crossing_id", "清冊編號", "Inventory number", "台帳番号"), ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("鐵路公司與各州填報的清冊，更新時間不一，數值為填報值", "Inventory reported by railroads and states; update dates vary and figures are as reported", "鉄道会社と州の申告台帳。更新時期はまちまちで数値は申告値"), US_SCOPE_NOTE],
+    popupNotes: [{ text: l3("超過 30 萬的日交通量為清冊原值，可能有誤", "Daily traffic above 300,000 is the reported value and may be wrong", "30 万超の交通量は申告値のままで誤りの可能性あり"), when: (p) => Number(p.aadt) > 300_000 }],
+    sourceOrg: "Federal Railroad Administration, Grade Crossing Inventory (BTS NTAD)", sourceUrl: "https://railroads.dot.gov/safety-data/crossing-and-inventory-data", license: US_LICENSE_PD, loading: loading("美國鐵路平交道載入中", "Loading U.S. rail crossings", "米国の踏切を読み込み中"),
+  },
+  {
+    key: "usFatalCrashes", file: "us_fatal_crashes.pmtiles", sourceId: "us-fatal-crashes", srcMinzoom: 3, srcMaxzoom: 13, color: "#fb923c", count: 37_640, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-fatal-crashes-circle", "fatal_crashes", 3, crashGetter, MEDIUM_DENSE)],
+    cats: CRASH_CATS,
+    title: { props: ["road"], fallback: l3("死亡事故", "Fatal crash", "死亡事故") },
+    fields: [
+      num("fatalities", "死亡人數", "Fatalities", "死者数", PEOPLE), num("pedestrians_involved", "涉及行人", "Pedestrians involved", "関係した歩行者", PEOPLE), num("vehicles", "涉及車輛", "Vehicles involved", "関係車両数"),
+      year("year", "年份", "Year", "年"), num("month", "月份", "Month", "月"),
+      txt("road_class", "道路功能分類", "Road class", "道路の機能分類", ROAD_FUNC_MAP), txt("rural_urban", "城鄉", "Rural or urban", "都市・地方", RURAL_MAP), ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("只有 2023 年造成死亡的事故（NHTSA 定版），不是全部交通事故；座標不明的 129 件未列", "Only 2023 crashes with a death (NHTSA final file), not all crashes; 129 crashes without coordinates are omitted", "2023 年の死亡事故のみ（NHTSA 確定版）で全事故ではない。座標不明の 129 件は除外"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "NHTSA Fatality Analysis Reporting System 2023 Final (BTS NTAD)", sourceUrl: "https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars", license: US_LICENSE_PD, loading: loading("美國死亡事故載入中", "Loading U.S. fatal crashes", "米国の死亡事故を読み込み中"),
+  },
+  {
+    key: "usBridges", file: "us_bridges.pmtiles", sourceId: "us-bridges", srcMinzoom: 3, srcMaxzoom: 11, color: "#4ade80", count: 621_327, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-bridges-circle", "bridges", 3, propGetter("condition"), DENSE)],
+    cats: BRIDGE_CATS,
+    title: { props: ["facility", "features"], fallback: l3("橋梁", "Bridge", "橋") },
+    fields: [
+      num("daily_traffic", "日交通量", "Daily traffic", "日交通量"), num("length_m", "長度", "Length", "橋長", l3("公尺", "m", "m"), 1), year("year_built", "建造年", "Year built", "建設年"), num("min_condition", "最低結構評等（0–9）", "Lowest rating (0–9)", "最低の評価（0–9）"),
+      txt("condition", "橋況", "Condition", "健全度", BRIDGE_COND_MAP), txt("open_status", "通行狀態", "Open status", "供用状態", BRIDGE_OPEN_MAP), { prop: "features", label: l3("跨越", "Crosses", "交差対象") },
+      code("bridge_id", "橋梁編號", "Bridge number", "橋梁番号"), ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("跨距逾 6 公尺的公路橋與涵洞（清冊截至 2025-06）；橋況是定期檢查結果，不是即時安全狀態", "Highway bridges and culverts over 6 m (inventory as of 2025-06). Condition comes from periodic inspections, not a live safety status", "支間 6 m 超の道路橋とカルバート（2025-06 時点の台帳）。健全度は定期点検の結果で現在の安全状態ではない"),
+      l3("遠看時只畫部分橋梁，放大後增加", "Wide views show a sample of bridges; more appear as you zoom in", "広域では一部のみ表示し、拡大すると増える"), US_SCOPE_NOTE,
+    ],
+    popupNotes: [{ text: l3("日交通量疑似不合理（清冊原值）", "Daily traffic looks implausible (value as recorded)", "日交通量は不自然な可能性あり（台帳の原値）"), when: (p) => str(p.traffic_flag) !== "" }],
+    sourceOrg: "Federal Highway Administration, National Bridge Inventory (BTS NTAD, as of 2025-06)", sourceUrl: "https://www.fhwa.dot.gov/bridge/nbi.cfm", license: US_LICENSE_PD, loading: loading("美國橋梁載入中", "Loading U.S. bridges", "米国の橋梁を読み込み中"),
+  },
+  {
+    key: "usFaults", file: "us_faults.pmtiles", sourceId: "us-faults", srcMinzoom: 3, srcMaxzoom: 11, color: "#f97316", count: 112_809, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [line("us-faults-line", "faults", propGetter("age_group"), { lowZoomLine: { zoom: 4, width: 0.6, opacity: 0.8 } })],
+    cats: FAULT_CATS,
+    title: { props: ["name"], fallback: l3("斷層", "Fault", "断層") },
+    fields: [
+      txt("slip_rate", "滑移速率", "Slip rate", "すべり速度", SLIP_RATE_MAP), txt("age_group", "最近活動時代", "Most recent activity", "最新活動時期", FAULT_AGE_MAP), txt("slip_sense", "錯動方式", "Sense of movement", "ずれの向き", SLIP_SENSE_MAP),
+      txt("location_certainty", "線位確定度", "Location certainty", "位置の確度", CERTAINTY_MAP), code("fault_class", "USGS 分級", "USGS class", "USGS 区分"), { prop: "section", label: l3("分段", "Section", "区間") }, STATE_ONLY,
+      { prop: "url", label: l3("USGS 報告", "USGS report", "USGS 報告"), kind: "link" },
+    ],
+    legendNotes: [
+      l3("只涵蓋 16 州：AK、AZ、CA、CO、HI、ID、KS、MT、NM、NV、OK、OR、TX、UT、WA、WY", "Covers 16 states only: AK, AZ, CA, CO, HI, ID, KS, MT, NM, NV, OK, OR, TX, UT, WA, WY", "収録は 16 州のみ：AK・AZ・CA・CO・HI・ID・KS・MT・NM・NV・OK・OR・TX・UT・WA・WY"),
+      l3("其他州與華府是「未涵蓋」，不代表沒有斷層或沒有地震風險", "Other states and DC are not covered; this does not mean they have no faults or earthquake risk", "その他の州と DC は未収録。断層や地震リスクがないという意味ではない"),
+      l3("USGS 第四紀斷層資料庫（圖資 2020-10），線形經簡化，不可量測", "USGS Quaternary Fault and Fold Database (GIS files 2020-10); simplified, not for measurement", "USGS 第四紀断層データベース（2020-10）。簡略化しており計測には使えない"),
+    ],
+    popupNotes: [], sourceOrg: "U.S. Geological Survey, Quaternary Fault and Fold Database (GIS 2020-10)", sourceUrl: "https://www.usgs.gov/programs/earthquake-hazards/faults", license: US_LICENSE_PD, loading: loading("美國斷層載入中", "Loading U.S. faults", "米国の断層を読み込み中"),
+  },
+  {
+    key: "usTornadoTracks", file: "us_tornado_tracks.pmtiles", sourceId: "us-tornado-tracks", srcMinzoom: 3, srcMaxzoom: 11, color: "#38bdf8", count: 73_424, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [line("us-tornado-tracks-line", "tornado_tracks", propGetter("mag_group"), { lineWidth: { "劇烈（4–5）": [2, 3.2], "強（2–3）": [1.3, 2.2], "弱（0–1）": [0.8, 1.5], "強度不明": [0.8, 1.5] }, lowZoomLine: { zoom: 4, width: 0.5, opacity: 0.55 } })],
+    cats: TORNADO_CATS,
+    title: { props: [], fallback: l3("龍捲風路徑", "Tornado track", "竜巻の経路") },
+    fields: [
+      txt("scale", "強度", "Rating", "強さ", SCALE_MAP), num("fatalities", "死亡", "Fatalities", "死者", PEOPLE), num("injuries", "受傷", "Injuries", "負傷者", PEOPLE),
+      num("length_km", "路徑長", "Path length", "経路長", l3("公里", "km", "km"), 2), num("width_m", "路徑寬", "Path width", "経路幅", l3("公尺", "m", "m")), code("date", "日期", "Date", "日付"), STATE_ONLY,
+    ],
+    legendNotes: [
+      l3("1950–2025 年；線是起點到終點的直線，不是實際受災範圍。只含龍捲風", "1950–2025. Lines connect start and end points, not the damaged area. Tornadoes only", "1950–2025 年。線は始点と終点を結んだもので被害範囲ではない。竜巻のみ"),
+      l3("早年通報較少，不可直接比較年代多寡", "Early decades are under-reported; do not compare counts across eras", "初期の年代は報告が少なく、年代間の件数比較はできない"), US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "NOAA Storm Prediction Center, SVRGIS 1950–2025", sourceUrl: "https://www.spc.noaa.gov/gis/svrgis/", license: US_LICENSE_PD, loading: loading("美國龍捲風路徑載入中", "Loading U.S. tornado tracks", "米国の竜巻経路を読み込み中"),
+  },
+  {
+    key: "usWildfirePerimeters", file: "us_wildfire_perimeters.pmtiles", sourceId: "us-wildfire-perimeters", srcMinzoom: 3, srcMaxzoom: 11, color: "#f97316", count: 34_603, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.85,
+    parts: [polygon("us-wildfire-fill", "wildfire", fireGetter, { fillOpacity: 0.55, lowZoomHalo: { maxzoom: 8, width: [2.5, 1.5], blur: [1.5, 0.5], opacity: 0.9 } })],
+    cats: FIRE_CATS,
+    title: { props: ["name"], fallback: l3("野火周界", "Fire perimeter", "火災の範囲") },
+    fields: [
+      num("acres", "面積", "Area", "面積", l3("英畝", "acres", "エーカー"), 2), year("year", "起火年", "Year", "発生年"), code("discovery_date", "發現日期", "Discovery date", "発見日"),
+      txt("fire_type", "類型", "Type", "種別", FIRE_TYPE_MAP), txt("cause", "原因", "Cause", "原因", CAUSE_MAP), STATE_ONLY,
+    ],
+    legendNotes: [
+      l3("只收 2020–2025 年的周界，不是完整火災史，也不含 2026 年與進行中的火災", "Perimeters for 2020–2025 only: not a full fire history, and no 2026 or active fires", "2020–2025 年の範囲のみ。完全な火災史ではなく、2026 年と進行中の火災は含まない"),
+      l3("周界經簡化（約 20 公尺），不可量測", "Simplified boundaries (about 20 m); not for measurement", "境界は簡略化（約 20 m）。計測には使えない"), US_SCOPE_NOTE,
+    ],
+    popupNotes: [
+      { text: l3("面積小於 0.01 英畝", "Area under 0.01 acres", "面積は 0.01 エーカー未満"), when: (p) => str(p.acres) !== "" && Number(p.acres) < 0.01 },
+      { text: l3("同一事件編號有多筆周界", "Several perimeters share this incident number", "同じ事案番号に複数の範囲あり"), when: (p) => str(p.id_note) !== "" },
+    ],
+    sourceOrg: "National Interagency Fire Center, WFIGS Interagency Fire Perimeters", sourceUrl: "https://data-nifc.opendata.arcgis.com/", license: l3("NIFC 責任聲明（未列使用限制）", "NIFC disclaimer (no use restriction listed)", "NIFC の免責事項（利用制限の記載なし）"), loading: loading("美國野火周界載入中", "Loading U.S. wildfire perimeters", "米国の山火事の範囲を読み込み中"),
+  },
+  {
+    key: "usWastewater", file: "us_wastewater.pmtiles", sourceId: "us-wastewater", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 16_537, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [
+      point("us-wastewater-wwtp-circle", "wwtp", 3, propGetter("size_class"), MEDIUM_DENSE),
+      point("us-wastewater-cso-circle", "cso", 3, constGetter("cso")),
+    ],
+    cats: WASTE_CATS,
+    title: { props: ["name"], fallback: l3("污水許可設施", "Wastewater permit facility", "下水の許可施設") },
+    fields: [
+      txt("kind", "類型", "Type", "種別", WASTE_KIND_MAP), txt("permit_status", "許可狀態", "Permit status", "許可の状態", PERMIT_STATUS_MAP), txt("size_class", "規模", "Size", "規模", SIZE_MAP), txt("permit_type", "許可類型", "Permit type", "許可の種類", PERMIT_TYPE_MAP),
+      { prop: "current_violation", label: l3("目前重大違規", "Current significant violation", "現在の重大な違反"), map: VIOLATION_MAP }, { prop: "receiving_water", label: l3("放流水體", "Receiving water", "放流先") }, CITY, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [
+      l3("這是排放許可名冊，不是水質量測，也不是即時狀態；已終止的許可未列", "A discharge permit register, not water quality measurements or live status; terminated permits are omitted", "排水許可の名簿で、水質の測定値や現在の状況ではない。終了した許可は含まない"),
+      l3("一般許可涵蓋的項目可能是管線工程等非處理廠", "Entries under general permits may be pipeline works rather than treatment plants", "一般許可の対象には管路工事など処理施設以外も含まれ得る"), US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "U.S. EPA Facility Registry Service / ECHO", sourceUrl: "https://echo.epa.gov/", license: US_LICENSE_PD, loading: loading("美國污水許可設施載入中", "Loading U.S. wastewater permit facilities", "米国の下水許可施設を読み込み中"),
+  },
+  {
+    key: "usMonitoringStations", file: "us_monitoring_stations.pmtiles", sourceId: "us-monitoring-stations", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 16_687, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-monitoring-stations-circle", "monitoring_stations", 3, propGetter("site_type"), MEDIUM_DENSE)],
+    cats: WATER_SITE_CATS,
+    title: { props: ["name"], fallback: l3("水文監測站", "Monitoring station", "水文観測所") },
+    fields: [
+      num("drainage_km2", "集水面積", "Drainage area", "流域面積", l3("km²", "km²", "km²"), 2), txt("site_type", "站型", "Site type", "観測対象", WATER_SITE_MAP),
+      code("site_id", "站號", "Site number", "観測所番号"), code("huc", "流域代碼（HUC）", "Watershed code (HUC)", "流域コード（HUC）"), ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("只有站位，不含水位、流量或水質數值；只收近期有即時連續資料的現役站", "Station locations only, with no level, flow or quality readings; active stations with recent continuous data", "観測所の位置のみで水位・流量・水質の値は含まない。直近に連続データがある稼働中の観測所のみ"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "U.S. Geological Survey, National Water Information System", sourceUrl: "https://waterdata.usgs.gov/", license: US_LICENSE_PD, loading: loading("美國水文監測站載入中", "Loading U.S. monitoring stations", "米国の水文観測所を読み込み中"),
+  },
+  {
+    key: "usDams", file: "us_dams.pmtiles", sourceId: "us-dams", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 92_472, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-dams-circle", "dams", 3, propGetter("hazard"), DENSE)],
+    cats: DAM_CATS,
+    title: { props: ["name"], fallback: l3("水壩", "Dam", "ダム") },
+    fields: [
+      num("height_m", "壩高", "Height", "堤高", l3("公尺", "m", "m"), 1), num("storage_1000m3", "庫容", "Storage", "貯水容量", l3("千立方公尺", "thousand m³", "千 m³"), 1), year("year_completed", "完工年", "Year completed", "完成年"),
+      txt("hazard", "潰壩後果分級", "Hazard potential", "決壊時の影響度", HAZARD_MAP), txt("condition", "壩況評估", "Condition assessment", "状態評価", DAM_COND_MAP), txt("primary_purpose", "主要用途", "Primary purpose", "主な目的", DAM_PURPOSE_MAP), txt("dam_type", "壩型", "Dam type", "形式", DAM_TYPE_MAP), txt("owner_type", "擁有者類別", "Owner type", "所有者区分", OWNER_MAP),
+      txt("nrcs_assisted", "農業部水保協建", "USDA NRCS assistance", "農務省 NRCS の支援", NRCS_MAP), { prop: "nrcs_program", label: l3("協建依據", "Programme", "根拠制度"), map: NRCS_PROGRAM_MAP }, { prop: "river", label: l3("河川", "River", "河川") }, code("dam_id", "清冊編號", "Inventory number", "台帳番号"), ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("潰壩後果分級是「萬一潰壩的影響」，不是潰壩機率，也不代表目前壩況", "Hazard potential is the consequence if a dam failed, not the likelihood of failure or its current condition", "影響度は決壊した場合の被害の大きさで、決壊の確率や現在の状態ではない"), US_SCOPE_NOTE],
+    popupNotes: [{ text: l3("庫容超過全美最大水庫，可能含天然湖泊調節量（清冊原值）", "Storage exceeds the largest U.S. reservoir and may include a natural lake (value as recorded)", "貯水容量が全米最大の貯水池を超える。天然湖の調節分を含む可能性（台帳の原値）"), when: (p) => str(p.storage_flag) !== "" }],
+    sourceOrg: "U.S. Army Corps of Engineers, National Inventory of Dams", sourceUrl: "https://nid.sec.usace.army.mil/", license: US_LICENSE_PD, loading: loading("美國水壩載入中", "Loading U.S. dams", "米国のダムを読み込み中"),
+  },
+  {
+    key: "usSportsFacilities", file: "us_sports_facilities.pmtiles", sourceId: "us-sports-facilities", srcMinzoom: 3, srcMaxzoom: 12, color: "#f472b6", count: 252_314, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-sports-facilities-circle", "sports_facilities", 3, propGetter("venue_type"), DENSE)],
+    cats: SPORT_CATS,
+    title: { props: ["name"], fallback: l3("運動設施", "Sports facility", "スポーツ施設") },
+    fields: [
+      num("confidence", "存在可信度（0–1）", "Existence confidence (0–1)", "存在の信頼度（0–1）", undefined, 2), txt("venue_type", "類型", "Type", "種別", VENUE_MAP),
+      { prop: "source", label: l3("來源", "Source", "出典") }, { prop: "license", label: l3("授權", "Licence", "ライセンス") }, ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("商業與群眾來源彙整（含私人健身房，約占一半），不是官方場館名冊，有漏收與分類錯誤", "Compiled from commercial and community sources (about half are private gyms); not an official register, with gaps and misclassifications", "民間・コミュニティ情報の集約（約半数は民間ジム）。公式名簿ではなく、漏れや分類の誤りがある"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "Overture Maps Foundation and contributors (places, 2026-12-16)", sourceUrl: "https://docs.overturemaps.org/guides/places/", license: l3("逐筆授權：CDLA-Permissive-2.0、Apache-2.0、CC0-1.0", "Per record: CDLA-Permissive-2.0, Apache-2.0, CC0-1.0", "レコードごと：CDLA-Permissive-2.0、Apache-2.0、CC0-1.0"), loading: loading("美國運動設施載入中", "Loading U.S. sports facilities", "米国のスポーツ施設を読み込み中"),
+  },
+  {
+    key: "usParks", file: "us_parks.pmtiles", sourceId: "us-parks", srcMinzoom: 3, srcMaxzoom: 12, color: "#4ade80", count: 149_469, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.85,
+    parts: [polygon("us-parks-fill", "parks", propGetter("park_type"), { fillOpacity: 0.45, lowZoomHalo: { maxzoom: 8, width: [1.5, 1], blur: [1, 0.5], opacity: 0.7 } })],
+    cats: PARK_CATS,
+    title: { props: ["name"], fallback: l3("公園", "Park", "公園") },
+    fields: [num("area_ha", "面積", "Area", "面積", l3("公頃", "ha", "ha"), 2), txt("park_type", "類型", "Type", "種別", PARK_TYPE_MAP), txt("access", "公眾進入", "Public access", "一般の立ち入り", ACCESS_MAP), txt("manager", "管理單位", "Manager", "管理者", MANAGER_MAP), STATE_ONLY],
+    legendNotes: [
+      l3("地方公園依各地上報收錄，沒畫到不代表沒有公園；同一公園可能分成多塊，面與面會重疊", "Local parks depend on what each area reports, so blank does not mean no park. One park may be several overlapping polygons", "地方の公園は各地の報告次第で、空白でも公園がないとは限らない。1 つの公園が複数の面に分かれ、重なることもある"),
+      l3("USGS PAD-US 4.1，界線經簡化（約 10 公尺）", "USGS PAD-US 4.1; boundaries simplified (about 10 m)", "USGS PAD-US 4.1。境界は簡略化（約 10 m）"), US_SCOPE_NOTE,
+    ],
+    popupNotes: [], sourceOrg: "U.S. Geological Survey, Protected Areas Database of the United States (PAD-US) 4.1", sourceUrl: "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview", license: US_LICENSE_PD, loading: loading("美國公園載入中", "Loading U.S. parks", "米国の公園を読み込み中"),
+  },
+  {
+    key: "usCemeteries", file: "us_cemeteries.pmtiles", sourceId: "us-cemeteries", srcMinzoom: 3, srcMaxzoom: 12, color: "#c084fc", count: 65_755, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.85,
+    parts: [
+      point("us-cemeteries-circle", "cemetery_points", 3, constGetter("cemetery"), { maxzoom: CEMETERY_AREA_ZOOM, small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.5, opacity: 0.7, stroke: 0 } }),
+      polygon("us-cemeteries-fill", "cemeteries", constGetter("cemetery"), { fillOpacity: 0.6, minzoom: CEMETERY_AREA_ZOOM }),
+    ],
+    cats: [cat("cemetery", ["cemetery"], "#c084fc", "墓區範圍（65,755 面）", "Cemetery areas (65,755)", "墓地の範囲（65,755 面）")],
+    title: { props: ["name"], fallback: l3("墓區", "Cemetery", "墓地") },
+    fields: [num("area_ha", "面積", "Area", "面積", l3("公頃", "ha", "ha"), 3), STATE_ONLY],
+    legendNotes: [l3("多數墓區沒有名稱；依人口普查局地標資料收錄，不保證完整。拉遠時以代表點顯示，拉近才顯示範圍", "Most cemeteries have no name; coverage follows Census landmark records and is not complete. Zoomed out, each site shows as a representative point; areas appear when zoomed in", "多くの墓地は名称がない。国勢調査局の地物データによるため網羅的ではない。縮小時は代表点、拡大すると範囲を表示"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "U.S. Census Bureau, TIGER/Line 2025 Area Landmarks (K2582)", sourceUrl: "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html", license: US_LICENSE_PD, loading: loading("美國墓區載入中", "Loading U.S. cemeteries", "米国の墓地を読み込み中"),
+  },
+  {
+    key: "usBeachStations", file: "us_beach_stations.pmtiles", sourceId: "us-beach-stations", srcMinzoom: 3, srcMaxzoom: 13, color: "#2dd4bf", count: 6_843, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-beach-stations-circle", "beach_stations", 3, constGetter("station"), MEDIUM_DENSE)],
+    cats: [cat("station", ["station"], "#2dd4bf", "海灘水質監測站（6,843）", "Beach monitoring stations (6,843)", "海水浴場の水質監視地点（6,843）")],
+    title: { props: ["name"], fallback: l3("海灘水質監測站", "Beach monitoring station", "海水浴場の水質監視地点") },
+    fields: [{ prop: "agency", label: l3("監測單位", "Agency", "実施機関") }, code("station_id", "站號", "Station number", "地点番号"), ...COUNTY_FIELDS],
+    legendNotes: [l3("是水質取樣站的位置，不是開放游泳的海灘清單，也沒有水質結果或關閉公告", "Water sampling locations, not a list of open swimming beaches; no results or closure notices", "水質の採水地点の位置で、遊泳できる海水浴場の一覧ではない。測定結果や閉鎖情報はない"), l3("範圍：有監測的 27 州", "Scope: the 27 states with monitoring stations", "範囲：監視地点のある 27 州")],
+    popupNotes: [], sourceOrg: "U.S. EPA BEACH Program", sourceUrl: "https://www.epa.gov/beaches", license: "EPA Data License", loading: loading("美國海灘監測站載入中", "Loading U.S. beach monitoring stations", "米国の海水浴場監視地点を読み込み中"),
+  },
+];
+
+// ═════════════════════════ 郡災害風險與宣告（郡指標） ═════════════════════════
+
+export const US_COUNTY_RISK_KEY = "usCountyRisk";
+export const US_RISK_RATING_MAP = vmap([["Very High", "Very high", "非常に高い", "非常高"], ["Relatively High", "Relatively high", "やや高い", "偏高"], ["Relatively Moderate", "Relatively moderate", "中程度", "中等"], ["Relatively Low", "Relatively low", "やや低い", "偏低"], ["Very Low", "Very low", "非常に低い", "非常低"]]);
+export const US_HAZARD_NAME_MAP = vmap([
+  ["內陸淹水", "Inland flooding", "内水・河川洪水"], ["寒潮", "Cold wave", "寒波"], ["颶風", "Hurricane", "ハリケーン"], ["乾旱", "Drought", "干ばつ"], ["地震", "Earthquake", "地震"], ["冰雹", "Hail", "ひょう"], ["龍捲風", "Tornado", "竜巻"], ["野火", "Wildfire", "山火事"],
+  ["雪崩", "Avalanche", "雪崩"], ["熱浪", "Heat wave", "熱波"], ["海嘯", "Tsunami", "津波"], ["冰暴", "Ice storm", "着氷性の嵐"], ["強風", "Strong wind", "強風"], ["海岸淹水", "Coastal flooding", "沿岸洪水"], ["山崩", "Landslide", "地すべり"], ["雷擊", "Lightning", "落雷"],
+]);
+const NO_DECL = l3("無資料（郡碼對不上，不是 0）", "No data (county codes do not match; not zero)", "データなし（郡コードが一致せず。0 ではない）");
+export const US_RISK_METRICS: readonly UsCountyMetric[] = [
+  { value: "rating", prop: "risk_rating", label: l3("災害風險等級（模型值）", "Hazard risk rating (modelled)", "災害リスク区分（モデル値）"), caption: l3("FEMA 全國風險指數（2025-12 版）的模型推估，不是實際損失紀錄", "Modelled estimate from the FEMA National Risk Index (December 2025), not recorded losses", "FEMA National Risk Index（2025-12 版）のモデル推計で、実際の被害記録ではない"), noData: null,
+    categories: [
+      { value: "Very High", color: "#ef4444", label: l3("非常高（17 郡）", "Very high (17)", "非常に高い（17）") },
+      { value: "Relatively High", color: "#f97316", label: l3("偏高（162）", "Relatively high (162)", "やや高い（162）") },
+      { value: "Relatively Moderate", color: "#facc15", label: l3("中等（420）", "Relatively moderate (420)", "中程度（420）") },
+      { value: "Relatively Low", color: "#38bdf8", label: l3("偏低（1,200）", "Relatively low (1,200)", "やや低い（1,200）") },
+      { value: "Very Low", color: "#818cf8", label: l3("非常低（1,345）", "Very low (1,345)", "非常に低い（1,345）") },
+    ] },
+  { value: "declarations", prop: "decl_total", label: l3("重大災害與緊急宣告次數", "Disaster declarations", "災害宣言の回数"), caption: l3("1953 年起指定到該郡的宣告件數（不含傳染病與全州宣告）", "Declarations naming the county since 1953 (excluding pandemic and statewide declarations)", "1953 年以降に郡が指定された宣言件数（感染症と州全域の宣言を除く）"), palette: "YlOrBr", noData: NO_DECL,
+    breaks: [8, 13, 18, 23, 30], bandLabels: ["0–7", "8–12", "13–17", "18–22", "23–29", "≥30"] },
+  { value: "loss", prop: "expected_annual_loss_usd", label: l3("推估年均損失（模型值）", "Expected annual loss (modelled)", "年間期待損失（モデル値）"), caption: l3("美元／年，FEMA 模型推估，不是實際損失；受郡的人口與資產規模影響", "USD per year, FEMA modelled estimate (not actual losses); scales with county population and assets", "米ドル／年。FEMA のモデル推計で実損害ではない。郡の人口・資産規模に左右される"), palette: "BuPu",
+    breaks: [4e6, 8e6, 15e6, 32e6, 90e6], bandLabels: [l3("<400 萬", "<$4M", "400 万ドル未満"), l3("400–800 萬", "$4–8M", "400–800 万"), l3("800–1,500 萬", "$8–15M", "800–1,500 万"), l3("1,500–3,200 萬", "$15–32M", "1,500–3,200 万"), l3("3,200–9,000 萬", "$32–90M", "3,200–9,000 万"), l3("≥9,000 萬", "≥$90M", "9,000 万以上")] },
+];
+export const US_RISK_NOTES: readonly L3[] = [
+  l3("風險指數與年均損失是模型值；宣告次數是歷史紀錄", "The risk rating and annual loss are modelled; declaration counts are historical records", "リスク区分と年間損失はモデル値、宣言回数は過去の記録"),
+  l3("11 個郡（康乃狄克 9、阿拉斯加 2）的宣告欄是缺資料，不是 0", "Declaration data is missing (not zero) for 11 counties: 9 in Connecticut, 2 in Alaska", "11 郡（コネチカット 9、アラスカ 2）は宣言データが欠損（0 ではない）"),
+  US_SCOPE_NOTE,
+];
+
+// ═════════════════════════ 第 7 波郡指標（事業單位、畜牧） ═════════════════════════
+
+export const US_BUSINESS_KEY = "usCountyBusiness";
+export const US_LIVESTOCK_KEY = "usCountyLivestock";
+const BUSINESS_NODATA = l3("無資料或未公布（不是 0）", "No data or not published (not zero)", "データなし／非公表（0 ではない）");
+export const US_BUSINESS_METRICS: readonly UsCountyMetric[] = [
+  { value: "establishments", prop: "establishments", label: l3("事業單位數", "Business establishments", "事業所数"), caption: l3("2023 年有受僱員工的事業單位（處）", "Establishments with paid employees, 2023", "2023 年の雇用者のいる事業所（か所）"), palette: "YlGnBu", noData: BUSINESS_NODATA,
+    breaks: [200, 400, 800, 2_000, 10_000], bandLabels: ["<200", "200–399", "400–799", "800–1,999", "2,000–9,999", "≥10,000"] },
+  { value: "employment", prop: "employment", label: l3("受僱人數", "Employees", "従業者数"), caption: l3("人，2023 年（加雜訊的估計值）", "People, 2023 (noise-infused estimates)", "人、2023 年（ノイズ付加済みの推計）"), palette: "YlGnBu", noData: BUSINESS_NODATA,
+    breaks: [2_000, 5_000, 10_000, 30_000, 150_000], bandLabels: [l3("<2,000", "<2,000", "2,000 未満"), "2,000–4,999", "5,000–9,999", "10,000–29,999", "30,000–149,999", "≥150,000"] },
+  { value: "payroll", prop: "payroll_kusd", label: l3("全年薪資總額", "Annual payroll", "年間給与総額"), caption: l3("美元，2023 年（加雜訊的估計值）", "US dollars, 2023 (noise-infused estimates)", "米ドル、2023 年（ノイズ付加済みの推計）"), palette: "BuPu", noData: BUSINESS_NODATA,
+    breaks: [80_000, 200_000, 500_000, 1_500_000, 10_000_000], bandLabels: [l3("<8,000 萬", "<$80M", "8,000 万ドル未満"), l3("8,000 萬–2 億", "$80–200M", "8,000 万–2 億"), l3("2–5 億", "$200–500M", "2–5 億"), l3("5–15 億", "$0.5–1.5B", "5–15 億"), l3("15–100 億", "$1.5–10B", "15–100 億"), l3("≥100 億", "≥$10B", "100 億以上")] },
+  { value: "mfg", prop: "mfg_establishments", label: l3("製造業事業單位數", "Manufacturing establishments", "製造業の事業所数"), caption: l3("2023 年製造業有受僱員工的事業單位（處）", "Manufacturing establishments with paid employees, 2023", "2023 年の製造業事業所（か所）"), palette: "YlOrBr", noData: BUSINESS_NODATA,
+    breaks: [10, 20, 40, 100, 400], bandLabels: ["<10", "10–19", "20–39", "40–99", "100–399", "≥400"] },
+  { value: "mfg_employment", prop: "mfg_employment", label: l3("製造業受僱人數", "Manufacturing employees", "製造業の従業者数"), caption: l3("人，2023 年（加雜訊的估計值）", "People, 2023 (noise-infused estimates)", "人、2023 年（ノイズ付加済みの推計）"), palette: "YlOrBr", noData: BUSINESS_NODATA,
+    breaks: [200, 800, 2_000, 5_000, 15_000], bandLabels: ["<200", "200–799", "800–1,999", "2,000–4,999", "5,000–14,999", "≥15,000"] },
+];
+export const US_BUSINESS_NOTES: readonly L3[] = [
+  l3("只含有受僱員工的事業單位，不含自營無員工者、多數政府機關與農場", "Only establishments with paid employees; excludes the self-employed with no staff, most government and farms", "雇用者のいる事業所のみ。無雇用の自営業、大半の政府機関、農場は含まない"),
+  l3("來源不公布的郡留空，不是 0", "Counties the source does not publish are left blank, not zero", "情報源が公表しない郡は空欄で、0 ではない"),
+  US_SCOPE_NOTE,
+];
+const LIVESTOCK_NODATA = l3("未公布或無資料（不是 0）", "Withheld or no data (not zero)", "非公表またはデータなし（0 ではない）");
+const headBands = (b: readonly number[]) => [`<${b[0]!.toLocaleString("en-US")}`, ...b.slice(0, -1).map((v, i) => `${v.toLocaleString("en-US")}–${(b[i + 1]! - 1).toLocaleString("en-US")}`), `≥${b[b.length - 1]!.toLocaleString("en-US")}`];
+const herd = (value: string, prop: string, label: L3, caption: L3, breaks: readonly number[]): UsCountyMetric =>
+  ({ value, prop, label, caption, palette: "YlOrBr", noData: LIVESTOCK_NODATA, breaks, bandLabels: headBands(breaks) });
+const STOCK_CAPTION = l3("頭（隻），2022 年底在養數量", "Head on hand at the end of 2022", "頭・羽、2022 年末の飼養数");
+export const US_LIVESTOCK_METRICS: readonly UsCountyMetric[] = [
+  herd("cattle", "cattle", l3("牛", "Cattle", "牛"), STOCK_CAPTION, [4_000, 10_000, 20_000, 40_000, 90_000]),
+  herd("hogs", "hogs", l3("豬", "Hogs", "豚"), STOCK_CAPTION, [60, 200, 1_000, 15_000, 150_000]),
+  herd("layers", "layers", l3("蛋雞", "Laying hens", "採卵鶏"), STOCK_CAPTION, [500, 1_000, 2_500, 6_500, 250_000]),
+  herd("broilers", "broilers_sold", l3("肉雞（全年出售）", "Broilers sold", "ブロイラー（年間出荷）"), l3("隻，2022 全年出售量，不可和在養數量相比", "Birds sold during 2022; not comparable with inventories", "羽、2022 年の年間出荷数。飼養数とは比較できない"), [300, 1_000, 10_000, 1_000_000, 30_000_000]),
+  herd("sheep", "sheep", l3("羊（綿羊）", "Sheep", "羊"), STOCK_CAPTION, [200, 500, 900, 1_700, 5_000]),
+];
+export const US_LIVESTOCK_NOTES: readonly L3[] = [
+  l3("2022 年農業普查的郡合計，不是牧場位置", "County totals from the 2022 Census of Agriculture, not farm locations", "2022 年農業センサスの郡合計で、牧場の位置ではない"),
+  l3("保密值（未公布）與沒有資料一律留空，不是 0；康乃狄克整州空白", "Withheld values and missing data are left blank, not zero; all of Connecticut is blank", "秘匿値と欠損は空欄で 0 ではない。コネチカット州は全域が空欄"),
+  US_SCOPE_NOTE,
+];
+
+// ═════════════════════════ 第 5 波（環境、自然保護、林業） ═════════════════════════
+
+const STATE_OR_NONE: PhField = { ...STATE_ONLY, showMissing: true };
+const optYear = (prop: string, zh: string, en: string, ja: string): PhField => ({ prop, label: l3(zh, en, ja), kind: "year" });
+const SHORT_TONS = l3("短噸", "short tons", "ショートトン");
+const HA = l3("公頃", "ha", "ha");
+const METRE = l3("公尺", "m", "m");
+const CC_BY = l3("CC BY 4.0", "CC BY 4.0", "CC BY 4.0");
+const EPA_LICENSE = l3("EPA 資料使用授權（data.gov 標 CC0 1.0）", "EPA data licence (listed as CC0 1.0 on data.gov)", "EPA データ利用許諾（data.gov では CC0 1.0）");
+
+const LANDFILL_CATS: readonly PhCat[] = [
+  cat("open", ["營運中"], "#f97316", "營運中（1,236）", "Operating (1,236)", "稼働中（1,236）"),
+  cat("closed", ["已關閉"], "#94a3b8", "已關閉（1,041）", "Closed (1,041)", "閉鎖済み（1,041）"),
+  cat("unknown", ["未知"], "#a78bfa", "狀態未知（10）", "Status unknown (10)", "状態不明（10）"),
+];
+const LANDFILL_STATUS_MAP = vmap([["營運中", "Operating", "稼働中"], ["已關閉", "Closed", "閉鎖済み"], ["未知", "Unknown", "不明"]]);
+const OWNERSHIP_MAP = vmap([["公有", "Public", "公有"], ["民營", "Private", "民営"], ["未填", "Not filled in", "未記入"]]);
+const GAS_MAP = vmap([["有", "Yes", "あり"], ["無", "No", "なし"], ["未填", "Not filled in", "未記入"]]);
+
+const WEATHER_CATS: readonly PhCat[] = [
+  cat("cocorahs", ["CoCoRaHS 志願雨量站"], "#38bdf8", "志願雨量站 CoCoRaHS（21,879）", "CoCoRaHS volunteer rain gauges (21,879)", "CoCoRaHS ボランティア雨量観測（21,879）"),
+  cat("coop", ["合作觀測員站（COOP）"], "#4ade80", "合作觀測員站 COOP（5,360）", "Cooperative observer stations, COOP (5,360)", "協力観測員の観測所 COOP（5,360）"),
+  cat("wban", ["機場等正式氣象站（WBAN）"], "#facc15", "機場等正式氣象站（1,456）", "Airport and other official stations (1,456)", "空港などの公式観測所（1,456）"),
+  cat("snotel", ["山區積雪站（SNOTEL）"], "#c084fc", "山區積雪站 SNOTEL（826）", "SNOTEL mountain snow stations (826)", "山岳積雪観測所 SNOTEL（826）"),
+];
+const NETWORK_MAP = vmap([["CoCoRaHS 志願雨量站", "CoCoRaHS volunteer rain gauge", "CoCoRaHS ボランティア雨量観測"], ["合作觀測員站（COOP）", "Cooperative observer (COOP)", "協力観測員（COOP）"], ["機場等正式氣象站（WBAN）", "Airport or other official station (WBAN)", "空港などの公式観測所（WBAN）"], ["山區積雪站（SNOTEL）", "Mountain snow station (SNOTEL)", "山岳積雪観測所（SNOTEL）"]]);
+const OBSERVES_MAP = vmap([["只有降水或降雪", "Precipitation or snow only", "降水・降雪のみ"], ["氣溫與降水", "Temperature and precipitation", "気温と降水"], ["只有氣溫", "Temperature only", "気温のみ"], ["其他要素", "Other elements", "その他の要素"]]);
+
+const AQ_CATS: readonly PhCat[] = [
+  cat("both", ["PM2.5 與臭氧"], "#c084fc", "PM2.5 與臭氧（637）", "PM2.5 and ozone (637)", "PM2.5 とオゾン（637）"),
+  cat("pm", ["PM2.5（無臭氧）"], "#fb923c", "PM2.5，無臭氧（662）", "PM2.5 without ozone (662)", "PM2.5（オゾンなし）（662）"),
+  cat("o3", ["臭氧（無 PM2.5）"], "#38bdf8", "臭氧，無 PM2.5（567）", "Ozone without PM2.5 (567)", "オゾン（PM2.5 なし）（567）"),
+  cat("other", ["其他項目"], "#94a3b8", "其他項目（380）", "Other pollutants (380)", "その他の項目（380）"),
+];
+const AQ_CAT_MAP = vmap([["PM2.5 與臭氧", "PM2.5 and ozone", "PM2.5 とオゾン"], ["PM2.5（無臭氧）", "PM2.5 without ozone", "PM2.5（オゾンなし）"], ["臭氧（無 PM2.5）", "Ozone without PM2.5", "オゾン（PM2.5 なし）"], ["其他項目", "Other pollutants", "その他の項目"]]);
+// 監測項目是固定順序的組合字串（analytics w05 build 的 ORDER），譯名由單項組出來
+const AQ_PARAM_ROWS = [["PM2.5", "PM2.5", "PM2.5"], ["PM10", "PM10", "PM10"], ["臭氧", "ozone", "オゾン"], ["二氧化氮", "nitrogen dioxide", "二酸化窒素"], ["二氧化硫", "sulphur dioxide", "二酸化硫黄"], ["一氧化碳", "carbon monoxide", "一酸化炭素"], ["鉛", "lead", "鉛"], ["其他污染物成分", "other pollutant species", "その他の汚染成分"]] as const;
+const AQ_PARAMS_MAP = vmap(Array.from({ length: 2 ** AQ_PARAM_ROWS.length - 1 }, (_, i) => {
+  const rows = AQ_PARAM_ROWS.filter((_row, bit) => ((i + 1) >> bit) & 1);
+  return [rows.map((r) => r[0]).join("、"), rows.map((r) => r[1]).join(", "), rows.map((r) => r[2]).join("、")] as const;
+}));
+const SETTING_MAP = vmap([["鄉村", "Rural", "地方部"], ["郊區", "Suburban", "郊外"], ["都市", "Urban", "都市部"], ["未填", "Not filled in", "未記入"]]);
+
+const NPL_CATS: readonly PhCat[] = [
+  cat("final", ["列管中"], "#ef4444", "列管中（1,315）", "On the list (1,315)", "指定中（1,315）"),
+  cat("proposed", ["提議列入"], "#facc15", "提議列入（36）", "Proposed (36)", "指定提案中（36）"),
+  cat("deleted", ["已除名"], "#4ade80", "已除名（454）", "Deleted from the list (454)", "指定解除（454）"),
+];
+const NPL_MAP = vmap([["列管中", "On the list", "指定中"], ["提議列入", "Proposed", "指定提案中"], ["已除名", "Deleted", "指定解除"]]);
+const BOUNDARY_MAP = vmap([["有", "Yes", "あり"], ["無（僅代表點）", "No (representative point only)", "なし（代表点のみ）"]]);
+const FEDERAL_MAP = vmap([["是", "Yes", "はい"], ["否", "No", "いいえ"], ["未填", "Not filled in", "未記入"]]);
+const NPL_NO_BOUNDARY = ["==", ["get", "has_boundary"], "無（僅代表點）"];
+
+const FOREST_UNIT_CATS: readonly PhCat[] = [
+  cat("forest", ["國有林"], "#22c55e", "國有林（105）", "National forests (105)", "国有林（105）"),
+  cat("grassland", ["國家草原"], "#eab308", "國家草原（1）", "National grassland (1)", "国立草原（1）"),
+  cat("other_unit", ["其他林務署單位"], "#14b8a6", "其他林務署單位（5）", "Other Forest Service units (5)", "その他の森林局管轄区（5）"),
+];
+const FOREST_UNIT_MAP = vmap([["國有林", "National forest", "国有林"], ["國家草原", "National grassland", "国立草原"], ["其他林務署單位", "Other Forest Service unit", "その他の森林局管轄区"]]);
+
+const REC_ROWS = [
+  ["camp", "露營地", "#22c55e", "15,570", "Campgrounds", "キャンプ場"],
+  ["trailhead", "步道口", "#f97316", "7,363", "Trailheads", "登山口"],
+  ["picnic", "野餐與日間活動", "#facc15", "2,350", "Picnic and day use", "ピクニック・日帰り利用"],
+  ["boat", "船艇、釣魚與戲水", "#38bdf8", "2,029", "Boating, fishing and swimming", "ボート・釣り・水遊び"],
+  ["view", "觀景與解說", "#c084fc", "1,488", "Viewpoints and interpretation", "展望・解説"],
+  ["lookout", "瞭望台與小屋", "#f472b6", "817", "Lookouts and cabins", "展望塔・山小屋"],
+  ["other_rec", "其他活動與住宿", "#94a3b8", "724", "Other activities and lodging", "その他の活動・宿泊"],
+  ["snow", "雪地活動", "#e2e8f0", "447", "Snow activities", "雪上活動"],
+  ["visitor", "遊客中心與服務站", "#ef4444", "299", "Visitor centres and offices", "ビジターセンター・案内所"],
+] as const;
+const REC_CATS: readonly PhCat[] = REC_ROWS.map(([id, v, color, n, en, ja]) => cat(id, [v], color, `${v}（${n}）`, `${en} (${n})`, `${ja}（${n}）`));
+const REC_MAP = vmap(REC_ROWS.map(([, v, , , en, ja]) => [v, en, ja] as const));
+const FEE_MAP = vmap([["免費", "Free", "無料"], ["收費", "Fee", "有料"], ["未填", "Not filled in", "未記入"]]);
+
+const FS_ROAD_CATS: readonly PhCat[] = [
+  cat("high_clearance", ["高底盤車輛"], "#f97316", "只適合高底盤車（139,748）", "High-clearance vehicles only (139,748)", "車高の高い車両向け（139,748）"),
+  cat("passenger", ["一般小客車可通行", "一般小客車（舒適度中）", "一般小客車（舒適度高）"], "#38bdf8", "一般小客車可通行（31,050）", "Passable by passenger cars (31,050)", "普通乗用車で通行可（31,050）"),
+];
+const MAINT_MAP = vmap([["高底盤車輛", "High-clearance vehicles", "車高の高い車両向け"], ["一般小客車可通行", "Passenger cars", "普通乗用車可"], ["一般小客車（舒適度中）", "Passenger cars, moderate comfort", "普通乗用車可（快適度 中）"], ["一般小客車（舒適度高）", "Passenger cars, high comfort", "普通乗用車可（快適度 高）"]]);
+const SURFACE_MAP = vmap([
+  ["NATIVE MATERIAL", "Native material", "現地土", "原地土石"], ["CRUSHED AGGREGATE OR GRAVEL", "Crushed aggregate or gravel", "砕石・砂利", "碎石或礫石"], ["IMPROVED NATIVE MATERIAL", "Improved native material", "改良した現地土", "改良原地土石"],
+  ["ASPHALT", "Asphalt", "アスファルト", "瀝青"], ["BITUMINOUS SURFACE TREATMENT", "Bituminous surface treatment", "瀝青表面処理", "瀝青表面處理"], ["PAVED", "Paved", "舗装", "鋪面"], ["PORTLAND CEMENT CONCRETE", "Concrete", "コンクリート", "水泥混凝土"], ["COMPACTED SOIL", "Compacted soil", "締固め土", "夯實土"], ["FROZEN SOIL", "Frozen soil", "凍土", "凍土"],
+]);
+const ROAD_WIDTHS: Readonly<Record<string, readonly [number, number]>> = { "高底盤車輛": [0.8, 1.6], "一般小客車可通行": [1.2, 2.4], "一般小客車（舒適度中）": [1.2, 2.4], "一般小客車（舒適度高）": [1.2, 2.4] };
+
+const ROADLESS_CATS: readonly PhCat[] = [
+  cat("r2001", ["2001 全國無道路規則"], "#10b981", "2001 全國規則（2,294）", "2001 national rule (2,294)", "2001 年の全国規則（2,294）"),
+  cat("colorado", ["2012 科羅拉多州規則"], "#60a5fa", "2012 科羅拉多州規則（369）", "2012 Colorado rule (369)", "2012 年コロラド州規則（369）"),
+  cat("idaho", ["2008 愛達荷州規則"], "#fbbf24", "2008 愛達荷州規則（275）", "2008 Idaho rule (275)", "2008 年アイダホ州規則（275）"),
+];
+const ROADLESS_MAP = vmap([["2001 全國無道路規則", "2001 national roadless rule", "2001 年の全国規則"], ["2012 科羅拉多州規則", "2012 Colorado rule", "2012 年コロラド州規則"], ["2008 愛達荷州規則", "2008 Idaho rule", "2008 年アイダホ州規則"]]);
+
+const PA_ROWS = [
+  ["easement", "保育地役權", "#a3e635", "66,893", "Conservation easements", "保全地役権"],
+  ["local", "地方與民間保育地", "#2dd4bf", "27,147", "Local and private conservation land", "地方・民間の保全地"],
+  ["state", "州立保育區與公園", "#38bdf8", "17,691", "State conservation areas and parks", "州の保護区・公園"],
+  ["other_fed", "其他聯邦與特別指定區", "#94a3b8", "5,503", "Other federal and special designations", "その他の連邦指定・特別指定区"],
+  ["wilderness", "荒野區與荒野研究區", "#f97316", "1,780", "Wilderness and wilderness study areas", "原生自然地域と調査地域"],
+  ["refuge", "國家野生動物保護區", "#facc15", "1,248", "National wildlife refuges", "国立野生生物保護区"],
+  ["marine", "海洋保護區", "#6366f1", "928", "Marine protected areas", "海洋保護区"],
+  ["research", "研究自然區與環境關注區", "#c084fc", "700", "Research natural and environmental concern areas", "研究自然地域・環境重点地域"],
+  ["nps", "國家公園系統與國家紀念區", "#f472b6", "209", "National Park System and national monuments", "国立公園システム・国定記念物"],
+] as const;
+const PA_CATS: readonly PhCat[] = PA_ROWS.map(([id, v, color, n, en, ja]) => cat(id, [v], color, `${v}（${n}）`, `${en} (${n})`, `${ja}（${n}）`));
+const PA_MAP = vmap(PA_ROWS.map(([, v, , , en, ja]) => [v, en, ja] as const));
+const PA_DESIGNATION_MAP = vmap([
+  ["保育地役權", "Conservation easement", "保全地役権"], ["民間保育地", "Private conservation land", "民間の保全地"], ["州立保育區", "State conservation area", "州の保護区"], ["地方保育區", "Local conservation area", "地方の保護区"], ["其他指定", "Other designation", "その他の指定"], ["遊憩區", "Recreation area", "レクリエーション地域"],
+  ["國家野生動物保護區", "National wildlife refuge", "国立野生生物保護区"], ["州立公園", "State park", "州立公園"], ["荒野區", "Wilderness area", "原生自然地域"], ["海洋保護區", "Marine protected area", "海洋保護区"], ["荒野研究區", "Wilderness study area", "原生自然調査地域"], ["研究自然區", "Research natural area", "研究自然地域"],
+  ["野生及景觀河川", "Wild and scenic river", "原生景観河川"], ["地方公園", "Local park", "地方の公園"], ["國家保育區", "National conservation area", "国立保全地域"], ["其他州指定區", "Other state designation", "その他の州指定区"], ["國家紀念區", "National monument", "国定記念物"], ["國家公園系統", "National Park System unit", "国立公園システム"],
+  ["州立荒野區", "State wilderness", "州の原生自然地域"], ["研究與教育用地", "Research and education land", "研究・教育用地"], ["歷史或文化保護區", "Historic or cultural area", "歴史・文化保護区"], ["其他聯邦指定區", "Other federal designation", "その他の連邦指定区"], ["特別指定區", "Special designation", "特別指定区"], ["重要環境關注區", "Area of critical environmental concern", "重要環境懸念地域"],
+]);
+const GAP_MAP = vmap([["GAP 1（嚴格保護）", "GAP 1 (strict protection)", "GAP 1（厳格な保護）"], ["GAP 2（保護，容許部分管理利用）", "GAP 2 (protected, some management use)", "GAP 2（保護、一部の管理利用可）"]]);
+const PA_ACCESS_MAP = vmap([["不開放", "Closed to the public", "立入不可"], ["開放", "Open", "立入可"], ["未知", "Unknown", "不明"], ["限制進入", "Restricted", "立入制限"]]);
+
+const CH_CATS: readonly PhCat[] = [
+  cat("endangered", ["瀕危"], "#ef4444", "瀕危（660）", "Endangered (660)", "絶滅危惧（660）"),
+  cat("threatened", ["受威脅"], "#fbbf24", "受威脅（187）", "Threatened (187)", "準絶滅危惧（187）"),
+  cat("proposed_listing", ["提議列瀕危", "提議列受威脅"], "#c084fc", "提議列名（26）", "Proposed for listing (26)", "指定提案中（26）"),
+];
+const LISTING_MAP = vmap([["瀕危", "Endangered", "絶滅危惧（endangered）"], ["受威脅", "Threatened", "準絶滅危惧（threatened）"], ["提議列瀕危", "Proposed endangered", "絶滅危惧の指定提案"], ["提議列受威脅", "Proposed threatened", "準絶滅危惧の指定提案"]]);
+const CH_STATUS_MAP = vmap([["最終指定", "Final designation", "最終指定"], ["提議指定", "Proposed designation", "指定提案"]]);
+
+const OBS_CATS: readonly PhCat[] = [
+  cat("o1", ["1,000–9,999 筆"], "#3b528b", "1,000–9,999 筆（305 郡）", "1,000–9,999 records (305 counties)", "1,000～9,999 件（305 郡）"),
+  cat("o2", ["1 萬–10 萬筆"], "#21918c", "1 萬–10 萬筆（1,456 郡）", "10,000–100,000 records (1,456 counties)", "1 万～10 万件（1,456 郡）"),
+  cat("o3", ["10 萬–50 萬筆"], "#5ec962", "10 萬–50 萬筆（887 郡）", "100,000–500,000 records (887 counties)", "10 万～50 万件（887 郡）"),
+  cat("o4", ["50 萬–100 萬筆"], "#b5de2b", "50 萬–100 萬筆（234 郡）", "500,000–1 million records (234 counties)", "50 万～100 万件（234 郡）"),
+  cat("o5", ["100 萬筆以上"], "#fde725", "100 萬筆以上（250 郡）", "Over 1 million records (250 counties)", "100 万件以上（250 郡）"),
+  cat("o0", [""], US_NOT_COVERED_COLOR, "無資料（12 郡）", "No data (12 counties)", "データなし（12 郡）"),
+];
+
+export const US_WAVE5_SPECS: readonly UsLayerSpec[] = [
+  {
+    key: "usLandfills", file: "us_landfills.pmtiles", sourceId: "us-landfills", srcMinzoom: 3, srcMaxzoom: 12, color: "#f97316", count: 2_287, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-landfills-circle", "landfills", 3, propGetter("status"))],
+    cats: LANDFILL_CATS,
+    title: { props: ["name"], fallback: l3("掩埋場", "Landfill", "埋立処分場") },
+    fields: [
+      txt("status", "狀態", "Status", "状態", LANDFILL_STATUS_MAP), year("year_opened", "啟用年", "Year opened", "開設年"),
+      optYear("closed_year", "已關閉年", "Year closed", "閉鎖した年"), optYear("expected_closure_year", "預計關閉年（預估）", "Expected closure (estimate)", "閉鎖予定年（見込み）"),
+      num("waste_in_place_t", "已掩埋量", "Waste in place", "埋立量", SHORT_TONS), year("waste_year", "掩埋量資料年", "Waste figure year", "埋立量の年"),
+      txt("ownership", "公有或民營", "Ownership", "所有区分", OWNERSHIP_MAP), txt("gas_collection", "沼氣收集", "Gas collection", "ガス回収", GAS_MAP), ...COUNTY_FIELDS,
+    ],
+    legendNotes: [l3("2024 年 9 月版。以沼氣利用為目的的清冊，不保證涵蓋所有掩埋場；沒有座標的場不在圖上", "September 2024 release. A register built for landfill-gas projects, not guaranteed to be complete; sites without coordinates are not shown", "2024 年 9 月版。埋立ガス利用を目的とした名簿で網羅性は保証されない。座標のない処分場は表示しない"), US_SCOPE_NOTE],
+    popupNotes: [
+      { text: l3("關閉年：無資料", "Year closed: no data", "閉鎖した年：データなし"), when: (p) => str(p.status) === "已關閉" && str(p.closed_year) === "" },
+      { text: l3("預計關閉年：無資料", "Expected closure year: no data", "閉鎖予定年：データなし"), when: (p) => str(p.status) === "營運中" && str(p.expected_closure_year) === "" },
+      NEAREST,
+    ],
+    sourceOrg: "U.S. EPA Landfill Methane Outreach Program", sourceUrl: "https://www.epa.gov/lmop/landfill-technical-data", license: US_LICENSE_PD, loading: loading("美國掩埋場載入中", "Loading U.S. landfills", "米国の埋立処分場を読み込み中"),
+  },
+  {
+    key: "usWeatherStations", file: "us_weather_stations.pmtiles", sourceId: "us-weather-stations", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 29_521, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-weather-stations-circle", "weather_stations", 3, propGetter("network"), MEDIUM_DENSE)],
+    cats: WEATHER_CATS,
+    title: { props: ["name"], fallback: l3("氣象站", "Weather station", "気象観測所") },
+    fields: [txt("network", "觀測網", "Network", "観測網", NETWORK_MAP), txt("observes", "觀測要素", "Observes", "観測要素", OBSERVES_MAP), year("first_year", "資料起始年", "Records since", "記録開始年"), num("elevation_m", "海拔", "Elevation", "標高", METRE, 1), code("station_id", "站號", "Station number", "地点番号"), ...COUNTY_FIELDS],
+    legendNotes: [l3("只有現役站位，沒有即時或歷史量測值；多數是只量雨雪的志願站", "Locations of active stations only, with no live or past readings; most are volunteer gauges measuring rain and snow", "現役観測所の位置のみで、現在値も過去の観測値も含まない。多くは雨や雪だけを測るボランティア観測"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "NOAA National Centers for Environmental Information, GHCN-Daily", sourceUrl: "https://www.ncei.noaa.gov/pub/data/ghcn/daily/", license: US_LICENSE_PD, loading: loading("美國氣象站載入中", "Loading U.S. weather stations", "米国の気象観測所を読み込み中"),
+  },
+  {
+    key: "usAirQualityStations", file: "us_air_quality_stations.pmtiles", sourceId: "us-air-quality-stations", srcMinzoom: 3, srcMaxzoom: 12, color: "#c084fc", count: 2_246, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-air-quality-stations-circle", "air_quality_stations", 3, propGetter("category"))],
+    cats: AQ_CATS,
+    title: { props: ["name"], fallback: l3("空氣品質監測站", "Air quality monitor", "大気質観測局") },
+    fields: [txt("category", "主要項目", "Main pollutants", "主な項目", AQ_CAT_MAP), { prop: "parameters", label: l3("監測項目", "Parameters", "測定項目"), showMissing: true, map: AQ_PARAMS_MAP }, txt("setting", "環境", "Setting", "立地", SETTING_MAP), code("site_id", "站號", "Site number", "地点番号"), CITY, ...COUNTY_FIELDS],
+    legendNotes: [l3("只有現役站位與監測項目，不是即時濃度；資料擷取於 2026-06-26", "Active monitor locations and what they measure, not live concentrations; extracted 26 June 2026", "現役観測局の位置と測定項目のみで、濃度の現在値ではない。データ抽出日は 2026-06-26"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. EPA Air Quality System", sourceUrl: "https://aqs.epa.gov/aqsweb/airdata/download_files.html", license: US_LICENSE_PD, loading: loading("美國空品監測站載入中", "Loading U.S. air quality monitors", "米国の大気質観測局を読み込み中"),
+  },
+  {
+    key: "usSuperfundSites", file: "us_superfund_sites.pmtiles", sourceId: "us-superfund-sites", srcMinzoom: 3, srcMaxzoom: 12, color: "#ef4444", count: 1_805, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [
+      point("us-superfund-points-circle", "superfund_points", 3, propGetter("status"), { maxzoom: 9 }),
+      polygon("us-superfund-fill", "superfund_sites", propGetter("status"), { minzoom: 9, fillOpacity: 0.5 }),
+      point("us-superfund-noboundary-circle", "superfund_sites", 9, propGetter("status"), { filter: NPL_NO_BOUNDARY }),
+    ],
+    cats: NPL_CATS,
+    title: { props: ["name"], fallback: l3("污染場址", "Superfund site", "汚染サイト") },
+    fields: [txt("status", "列管狀態", "List status", "指定状況", NPL_MAP), { prop: "area_ha", label: l3("邊界面積", "Boundary area", "境界の面積"), kind: "num", digits: 2, unit: HA }, txt("federal_facility", "聯邦設施", "Federal facility", "連邦施設", FEDERAL_MAP), txt("has_boundary", "場址邊界", "Site boundary", "敷地境界", BOUNDARY_MAP), { prop: "city", label: CITY.label }, ...COUNTY_FIELDS, { prop: "url", label: l3("EPA 場址頁", "EPA site page", "EPA のサイトページ"), kind: "link" }],
+    legendNotes: [l3("超級基金國家優先清單（NPL）。邊界是 EPA 繪製的場址範圍，不代表實際污染範圍或產權界線；拉遠時以代表點顯示", "Superfund National Priorities List. Boundaries are EPA-drawn site extents, not the contaminated area or property lines; zoomed out, sites show as representative points", "スーパーファンド全国優先リスト（NPL）。境界は EPA が描いたサイト範囲で、汚染範囲や所有界ではない。縮小時は代表点で表示"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. EPA, Superfund National Priorities List", sourceUrl: "https://www.epa.gov/superfund/superfund-national-priorities-list-npl", license: EPA_LICENSE, loading: loading("美國污染場址載入中", "Loading U.S. Superfund sites", "米国の汚染サイトを読み込み中"),
+  },
+  {
+    key: "usNationalForests", file: "us_national_forests.pmtiles", sourceId: "us-national-forests", srcMinzoom: 3, srcMaxzoom: 10, color: "#22c55e", count: 111, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.85,
+    parts: [polygon("us-national-forests-fill", "national_forests", propGetter("unit_type"), { fillOpacity: 0.4 })],
+    cats: FOREST_UNIT_CATS,
+    title: { props: ["name"], fallback: l3("國有林", "National forest", "国有林") },
+    fields: [txt("unit_type", "類型", "Type", "種別", FOREST_UNIT_MAP), { prop: "area_km2", label: l3("邊界內面積", "Area within boundary", "境界内の面積"), kind: "area" }, code("region", "林務署分區", "Forest Service region", "森林局の管区"), STATE_ONLY],
+    legendNotes: [l3("行政邊界，界內含私有與其他機關土地，不等於國有林實際持有地", "Administrative boundaries that include private and other agencies' land; not the land the Forest Service actually owns", "行政上の境界で、民有地や他機関の土地も含む。森林局の実際の所有地とは一致しない"), US_SCOPE_NOTE],
+    popupNotes: [{ text: l3("跨州的單位只標一個代表州", "Units spanning states list one representative state", "複数の州にまたがる区域は代表する 1 州のみ表示") }], sourceOrg: "USDA Forest Service", sourceUrl: "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_ForestSystemBoundaries_01/MapServer/0", license: CC_BY, loading: loading("美國國有林邊界載入中", "Loading U.S. national forest boundaries", "米国の国有林の境界を読み込み中"),
+  },
+  {
+    key: "usForestRecreationSites", file: "us_forest_recreation_sites.pmtiles", sourceId: "us-forest-recreation-sites", srcMinzoom: 3, srcMaxzoom: 12, color: "#22c55e", count: 31_087, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [point("us-forest-recreation-sites-circle", "forest_recreation_sites", 3, propGetter("category"), MEDIUM_DENSE)],
+    cats: REC_CATS,
+    title: { props: ["name"], fallback: l3("國有林遊憩點", "Forest recreation site", "国有林のレクリエーション地点") },
+    fields: [txt("category", "類型", "Type", "種別", REC_MAP), txt("fee", "收費", "Fee", "利用料", FEE_MAP), num("capacity", "容量（單位未說明）", "Capacity (unit not stated)", "収容数（単位の記載なし）"), ...COUNTY_FIELDS],
+    legendNotes: [l3("不含私人休閒小屋與污水傾倒站；開放狀態隨季節變動，本層不顯示", "Private recreation residences and dump stations are omitted; seasonal opening status is not shown", "私有の別荘と汚水投棄施設は除く。季節ごとの開放状況は表示しない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "USDA Forest Service", sourceUrl: "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0", license: CC_BY, loading: loading("美國國有林遊憩點載入中", "Loading U.S. forest recreation sites", "米国の国有林レクリエーション地点を読み込み中"),
+  },
+  {
+    key: "usForestRoads", file: "us_forest_roads.pmtiles", sourceId: "us-forest-roads", srcMinzoom: 3, srcMaxzoom: 12, color: "#f97316", count: 170_798, fetchedAt: US_WAVE34_FETCHED_AT,
+    parts: [line("us-forest-roads-line", "forest_roads", propGetter("maint_level"), { lineWidth: ROAD_WIDTHS, lowZoomLine: { zoom: 4, width: 0.8, opacity: 0.8 } })],
+    cats: FS_ROAD_CATS,
+    title: { props: ["name"], fallback: l3("林道", "Forest road", "林道") },
+    fields: [txt("maint_level", "養護等級", "Maintenance level", "維持管理の水準", MAINT_MAP), txt("surface", "路面", "Surface", "路面", SURFACE_MAP), num("length_km", "段長", "Segment length", "区間の長さ", l3("公里", "km", "km"), 2), code("road_id", "道路編號", "Road number", "路線番号"), ...COUNTY_FIELDS],
+    legendNotes: [l3("約 82% 只適合高底盤車輛；能否通行依當地公告。只含林務署現存道路；拉遠時只顯示部分路段", "About 82% suit high-clearance vehicles only; check local notices for access. Existing Forest Service roads only; wide views show a sample of segments", "約 82% は車高の高い車両向け。通行可否は現地の告知で確認。森林局の現存道路のみで、広域では一部の区間だけを表示"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "USDA Forest Service", sourceUrl: "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0", license: CC_BY, loading: loading("美國林道載入中", "Loading U.S. forest roads", "米国の林道を読み込み中"),
+  },
+  {
+    key: "usRoadlessAreas", file: "us_roadless_areas.pmtiles", sourceId: "us-roadless-areas", srcMinzoom: 3, srcMaxzoom: 11, color: "#10b981", count: 2_938, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.85,
+    parts: [polygon("us-roadless-areas-fill", "roadless_areas", propGetter("rule"), { fillOpacity: 0.5, lowZoomHalo: { maxzoom: 7, width: [2, 1], blur: [1.5, 0.5], opacity: 0.8 } })],
+    cats: ROADLESS_CATS,
+    title: { props: ["name"], fallback: l3("無道路區", "Roadless area", "道路のない区域") },
+    fields: [txt("rule", "適用規則", "Applicable rule", "適用される規則", ROADLESS_MAP), { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" }, { prop: "forest", label: l3("所屬國有林", "Forest", "国有林") }, ...COUNTY_FIELDS],
+    legendNotes: [l3("限制築路與伐木的行政分區，不代表現地完全沒有道路；面可能重疊，面積不可相加", "Administrative areas restricting road building and logging, not proof that no road exists; polygons may overlap, so do not add areas", "道路建設と伐採を制限する行政上の区域で、現地に道路が全くないという意味ではない。面が重なることがあり、面積は合算できない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "USDA Forest Service", sourceUrl: "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_InventoriedRoadlessAreas2001IdCo_01/MapServer/0", license: CC_BY, loading: loading("美國無道路區載入中", "Loading U.S. roadless areas", "米国の道路のない区域を読み込み中"),
+  },
+  {
+    key: "usProtectedAreas", file: "us_protected_areas.pmtiles", sourceId: "us-protected-areas", srcMinzoom: 3, srcMaxzoom: 11, color: "#2dd4bf", count: 122_099, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.85,
+    parts: [polygon("us-protected-areas-fill", "protected_areas", propGetter("category"), { fillOpacity: 0.4 })],
+    cats: PA_CATS,
+    title: { props: ["name"], fallback: l3("自然保護區", "Protected area", "自然保護区") },
+    fields: [txt("category", "分類", "Category", "分類", PA_MAP), txt("designation", "指定類型", "Designation", "指定の種類", PA_DESIGNATION_MAP), txt("gap", "保護等級", "Protection status", "保護の水準", GAP_MAP), num("area_ha", "面積", "Area", "面積", HA, 2), txt("access", "公眾進入", "Public access", "立ち入り", PA_ACCESS_MAP), code("manager", "管理單位代碼", "Manager code", "管理者コード"), STATE_ONLY],
+    legendNotes: [l3("只收嚴格保護與保護兩級（GAP 1–2）。面互相重疊（同一塊地常有多重指定），面積不可相加；與「公園與遊憩區」部分重複", "GAP status 1–2 only. Polygons overlap (land often has several designations), so areas must not be added up; partly duplicates Parks & Recreation Areas", "GAP 1～2 のみ。面は互いに重なる（同じ土地に複数の指定がある）ため面積は合算できない。「公園・レクリエーション地域」と一部重複"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "U.S. Geological Survey, PAD-US 4.1", sourceUrl: "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview", license: US_LICENSE_PD, loading: loading("美國自然保護區載入中", "Loading U.S. protected areas", "米国の自然保護区を読み込み中"),
+  },
+  {
+    key: "usCriticalHabitat", file: "us_critical_habitat.pmtiles", sourceId: "us-critical-habitat", srcMinzoom: 3, srcMaxzoom: 11, color: "#ef4444", count: 873, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.85,
+    parts: [polygon("us-critical-habitat-fill", "critical_habitat", propGetter("listing"), { fillOpacity: 0.4, lowZoomHalo: { maxzoom: 7, width: [2.5, 1.5], blur: [1.5, 0.5], opacity: 0.8 } })],
+    cats: CH_CATS,
+    title: { props: ["species"], fallback: l3("關鍵棲地", "Critical habitat", "重要生息地") },
+    fields: [{ prop: "species_scientific", label: l3("學名", "Scientific name", "学名"), showMissing: true }, txt("listing", "物種列名狀態", "Species listing", "種の指定区分", LISTING_MAP), txt("designation", "棲地指定", "Habitat designation", "生息地の指定", CH_STATUS_MAP), { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "area" }, code("published_date", "公告日期", "Published", "公示日"), { prop: "federal_register", label: l3("聯邦公報", "Federal Register", "連邦官報"), kind: "code" }, { prop: "county_name", label: l3("郡", "County", "郡") }, STATE_OR_NONE],
+    legendNotes: [l3("只含面狀棲地；面彼此重疊，面積不可相加。法律效力以聯邦公報為準", "Area habitats only; polygons overlap, so areas must not be added up. The Federal Register is authoritative", "面の生息地のみ。面は重なるため面積は合算できない。法的効力は連邦官報による"), l3("範圍含波多黎各、關島等屬地；52 筆沒有州別（多數在屬地）", "Includes Puerto Rico, Guam and other territories; 52 have no state (mostly in territories)", "プエルトリコ・グアム等の属領を含む。52 件は州の情報がない（多くは属領）")],
+    popupNotes: [], sourceOrg: "U.S. Fish and Wildlife Service", sourceUrl: "https://ecos.fws.gov/ecp/report/table/critical-habitat.html", license: l3("聯邦作品（服務未寫使用條款）", "Federal work (the service states no terms)", "連邦政府の著作物（利用条件の記載なし）"), loading: loading("美國關鍵棲地載入中", "Loading U.S. critical habitat", "米国の重要生息地を読み込み中"),
+  },
+  {
+    key: "usSpeciesObservations", file: "us_species_observations.pmtiles", sourceId: "us-species-observations", srcMinzoom: 3, srcMaxzoom: 9, color: "#5ec962", count: 3_144, fetchedAt: US_WAVE34_FETCHED_AT, opacity: 0.8,
+    parts: [
+      polygon("us-species-observations-fill", "species_observations", propGetter("count_class"), {}),
+    ],
+    cats: OBS_CATS,
+    title: { props: ["county_name"], fallback: l3("郡物種觀測筆數", "County species records", "郡の生物観察件数") },
+    fields: [num("observations", "觀測筆數", "Records", "観察件数"), num("per_km2", "每平方公里筆數", "Records per km²", "1 km² あたりの件数", undefined, 1), STATE_ONLY],
+    legendNotes: [l3("反映觀測多寡（人多、路近、熱門賞鳥點就多），不是物種豐富度；郡面積差很大，空白郡是無資料", "Reflects observation effort (more people, easy access, popular birding spots), not species richness; county sizes vary greatly and blank counties have no data", "観察の多さを示すもので（人が多い、行きやすい、人気の探鳥地ほど多い）、種の豊かさではない。郡の面積は大きく異なり、空白の郡はデータなし"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "GBIF.org (CC0 / CC BY 4.0 datasets)", sourceUrl: "https://www.gbif.org/", license: l3("CC0 1.0／CC BY 4.0", "CC0 1.0 / CC BY 4.0", "CC0 1.0／CC BY 4.0"), loading: loading("美國物種觀測筆數載入中", "Loading U.S. species record counts", "米国の生物観察件数を読み込み中"),
+  },
+];
+
+// ═════════════════════════ 第 6 波（政策分區、觀光、餐飲、宗教、金融、通訊） ═════════════════════════
+
+const US_W67_PLACE_SOURCE = "Overture Maps Foundation, places (2026-12-16.0)";
+const US_W67_PLACE_URL = "https://docs.overturemaps.org/guides/places/";
+const OVERTURE_LICENSE = l3("逐筆授權（CDLA-Permissive-2.0、Apache-2.0、CC0-1.0）", "Per record (CDLA-Permissive-2.0, Apache-2.0, CC0-1.0)", "レコードごと（CDLA-Permissive-2.0、Apache-2.0、CC0-1.0）");
+const OVERTURE_NOTE = l3("Overture 彙整的店家與地點資料，不是官方名冊；有漏收與分類錯誤，不含即時營業狀態", "Business and place data compiled by Overture, not an official register; entries are missing or misclassified, and opening status is not live", "Overture がまとめた店舗・地点データで公的な名簿ではない。漏れや分類の誤りがあり、営業状況はリアルタイムではない");
+const PLACE_TAIL: readonly PhField[] = [{ prop: "source", label: l3("原始來源", "Original sources", "元データ"), list: true }, { prop: "license", label: l3("授權", "Licence", "ライセンス"), list: true, map: vmap([["美國聯邦政府作品", "U.S. government work", "米国政府の著作物"]]) }];
+const rowsCats = (rows: readonly (readonly [string, string, string, string, string, string])[]): readonly PhCat[] =>
+  rows.map(([id, v, color, n, en, ja]) => cat(id, [v], color, n ? `${v}（${n}）` : v, n ? `${en} (${n})` : en, n ? `${ja}（${n}）` : ja));
+const rowsMap = (rows: readonly (readonly [string, string, string, string, string, string])[]) => vmap(rows.map(([, v, , , en, ja]) => [v, en, ja] as const));
+
+const HISTORIC_ROWS = [
+  ["building", "建築物", "#f59e0b", "63,348", "Buildings", "建造物（建物）"],
+  ["structure", "構造物", "#38bdf8", "4,906", "Structures", "構造物"],
+  ["district", "歷史街區", "#c084fc", "3,021", "Historic districts", "歴史地区"],
+  ["site", "遺址地點", "#4ade80", "1,445", "Sites", "遺跡・史跡"],
+  ["object", "物件", "#f472b6", "462", "Objects", "記念物"],
+] as const;
+const CIVIC_ROWS = [
+  ["post", "郵局", "#38bdf8", "30,834", "Post offices", "郵便局"],
+  ["hall", "市鎮政府", "#f59e0b", "20,460", "City and town halls", "市町村役場"],
+  ["library", "公共圖書館", "#4ade80", "16,742", "Public libraries", "公共図書館"],
+  ["fed_lease", "聯邦建物（租用）", "#94a3b8", "5,970", "Federal buildings (leased)", "連邦施設（賃借）"],
+  ["court", "法院", "#f472b6", "3,653", "Courthouses", "裁判所"],
+  ["fed_own", "聯邦建物（自有）", "#c084fc", "1,523", "Federal buildings (owned)", "連邦施設（所有）"],
+] as const;
+const BYWAY_CATS: readonly PhCat[] = [
+  cat("nsb", ["NSB"], "#22d3ee", "國家風景道（170）", "National Scenic Byways (170)", "ナショナル・シーニック・バイウェイ（170）"),
+  cat("aar", ["AAR"], "#f59e0b", "全美公路（57）", "All-American Roads (57)", "オール・アメリカン・ロード（57）"),
+];
+const BYWAY_MAP = vmap([["NSB", "National Scenic Byway", "ナショナル・シーニック・バイウェイ", "國家風景道"], ["AAR", "All-American Road", "オール・アメリカン・ロード", "全美公路"]]);
+const LODGING_ROWS = [
+  ["hotel", "飯店", "#38bdf8", "89,043", "Hotels", "ホテル"],
+  ["motel", "汽車旅館", "#f97316", "20,098", "Motels", "モーテル"],
+  ["bnb", "民宿", "#f472b6", "15,237", "Bed and breakfasts", "B&B・民宿"],
+  ["resort", "度假村", "#facc15", "8,138", "Resorts", "リゾート"],
+  ["inn", "旅店", "#4ade80", "2,066", "Inns", "旅館（イン）"],
+  ["hostel", "青年旅館", "#c084fc", "875", "Hostels", "ホステル"],
+  ["other_lodging", "其他住宿", "#94a3b8", "32,404", "Other lodging", "その他の宿泊"],
+] as const;
+const FOOD_ROWS = [
+  ["restaurant", "餐廳", "#f97316", "409,107", "Restaurants", "レストラン"],
+  ["fast_food", "速食與簡餐", "#facc15", "210,195", "Fast food and casual", "ファストフード・軽食"],
+] as const;
+const CAFE_ROWS = [
+  ["coffee", "咖啡與飲料", "#d97706", "85,882", "Coffee and drinks", "カフェ・ドリンク"],
+  ["bar", "酒吧與酒廠", "#c084fc", "81,488", "Bars and breweries", "バー・醸造所"],
+  ["bakery", "烘焙甜點", "#f472b6", "57,132", "Bakeries and desserts", "ベーカリー・スイーツ"],
+  ["other_food", "其他餐飲", "#94a3b8", "22,434", "Other food", "その他の飲食"],
+] as const;
+const WORSHIP_ROWS = [
+  ["christian", "基督宗教", "#38bdf8", "376,558", "Christian", "キリスト教"],
+  ["jewish", "猶太會堂", "#facc15", "3,433", "Synagogues", "シナゴーグ"],
+  ["muslim", "清真寺", "#4ade80", "2,479", "Mosques", "モスク"],
+  ["buddhist", "佛教", "#f97316", "1,910", "Buddhist", "仏教"],
+  ["hindu", "印度教", "#f472b6", "1,129", "Hindu", "ヒンドゥー教"],
+  ["sikh", "錫克教", "#c084fc", "293", "Sikh", "シク教"],
+  ["other_faith", "其他或未分類", "#94a3b8", "443", "Other or unclassified", "その他・未分類"],
+] as const;
+const FUNERAL_ROWS = [
+  ["funeral", "殯儀服務", "#a78bfa", "27,974", "Funeral services", "葬祭業"],
+  ["cremation", "火化服務", "#f97316", "954", "Cremation services", "火葬業"],
+] as const;
+const MONEY_ROWS = [
+  ["branch", "銀行分行", "#38bdf8", "72,948", "Bank branches", "銀行支店"],
+  ["credit_union", "信用合作社", "#4ade80", "31,409", "Credit unions", "信用組合"],
+  ["atm", "ATM", "#facc15", "76,167", "ATMs", "ATM"],
+  ["crypto", "加密貨幣 ATM", "#f472b6", "60,282", "Crypto ATMs", "暗号資産 ATM"],
+] as const;
+const ZONE_OZ: readonly PhCat[] = [cat("oz", ["oz"], "#22d3ee", "機會區（7,820）", "Opportunity Zones (7,820)", "オポチュニティ・ゾーン（7,820）")];
+const ZONE_QCT: readonly PhCat[] = [cat("qct", ["qct"], "#f472b6", "加碼普查區 QCT（14,315）", "Qualified Census Tracts (14,315)", "適格国勢調査区 QCT（14,315）")];
+const TRACT_FIELDS: readonly PhField[] = [code("tract_geoid", "普查區代碼", "Census tract code", "国勢調査区コード"), ...COUNTY_FIELDS];
+const ZONE_OVERLAP = l3("同一普查區可同時是機會區與加碼普查區，兩層面積不可相加", "A tract can be both an Opportunity Zone and a Qualified Census Tract; do not add the two areas", "同じ調査区が両方に該当することがあり、2 層の面積は合算できない");
+
+export const US_WAVE6_SPECS: readonly UsLayerSpec[] = [
+  {
+    key: "usOpportunityZones", file: "us_policy_zones.pmtiles", sourceId: "us-opportunity-zones", srcMinzoom: 3, srcMaxzoom: 11, color: "#22d3ee", count: 7_820, fetchedAt: "2026-12-22", opacity: 0.85,
+    parts: [polygon("us-opportunity-zones-fill", "opportunity_zones", constGetter("oz"), { fillOpacity: 0.5, lowZoomHalo: { maxzoom: 7, width: [2, 1], blur: [1.5, 0.5], opacity: 0.8 } })],
+    cats: ZONE_OZ, title: { props: [], fallback: l3("機會區", "Opportunity Zone", "オポチュニティ・ゾーン") },
+    fields: [{ prop: "rural", label: l3("鄉村機會區", "Rural zone", "農村指定"), map: vmap([["Y", "Yes", "はい", "是"], ["N", "No", "いいえ", "否"]]), showMissing: true }, ...TRACT_FIELDS],
+    legendNotes: [l3("聯邦投資稅賦優惠指定區，使用 2010 年普查區界", "Federal tax-incentive investment areas, on 2010 census tract boundaries", "連邦の投資税制優遇の指定区域。2010 年の調査区境界"), ZONE_OVERLAP, US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. Department of Housing and Urban Development", sourceUrl: "https://hudgis-hud.opendata.arcgis.com/", license: US_LICENSE_PD, loading: loading("美國機會區載入中", "Loading U.S. Opportunity Zones", "米国のオポチュニティ・ゾーンを読み込み中"),
+  },
+  {
+    key: "usQualifiedTracts", file: "us_policy_zones.pmtiles", sourceId: "us-qualified-tracts", srcMinzoom: 3, srcMaxzoom: 11, color: "#f472b6", count: 14_315, fetchedAt: "2026-12-22", opacity: 0.85,
+    parts: [polygon("us-qualified-tracts-fill", "qualified_census_tracts", constGetter("qct"), { fillOpacity: 0.5, lowZoomHalo: { maxzoom: 7, width: [2, 1], blur: [1.5, 0.5], opacity: 0.8 } })],
+    cats: ZONE_QCT, title: { props: [], fallback: l3("低收入住宅加碼普查區", "Qualified Census Tract", "適格国勢調査区") },
+    fields: TRACT_FIELDS,
+    legendNotes: [l3("低收入住宅稅額抵減可加碼的普查區（2026 年度）", "Tracts eligible for a larger low-income housing tax credit (2026)", "低所得者向け住宅税額控除が上乗せされる調査区（2026 年度）"), ZONE_OVERLAP, US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. Department of Housing and Urban Development", sourceUrl: "https://hudgis-hud.opendata.arcgis.com/", license: US_LICENSE_PD, loading: loading("美國加碼普查區載入中", "Loading Qualified Census Tracts", "適格国勢調査区を読み込み中"),
+  },
+  {
+    key: "usHistoricPlaces", file: "us_historic_places.pmtiles", sourceId: "us-historic-places", srcMinzoom: 3, srcMaxzoom: 12, color: "#f59e0b", count: 73_182, fetchedAt: "2026-12-24",
+    parts: [point("us-historic-places-circle", "historic_places", 3, propGetter("category"), MEDIUM_DENSE)],
+    cats: rowsCats(HISTORIC_ROWS), title: { props: ["name"], fallback: l3("登錄史蹟", "Historic place", "登録史跡") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(HISTORIC_ROWS)), year("listed_year", "列入年", "Year listed", "登録年"), txt("is_landmark", "國家歷史地標", "National Historic Landmark", "国定歴史建造物", YES_NO), code("ref_id", "登錄編號", "Reference number", "登録番号"), ...COUNTY_FIELDS],
+    legendNotes: [l3("國家史蹟名冊登錄點，多為示意位置，不代表範圍或入口；登錄不代表可參觀。同一案可能有多點", "National Register listings; points are mostly indicative, not boundaries or entrances. Listing does not mean public access, and one listing can have several points", "国家歴史登録財の地点。多くは目安の位置で範囲や入口ではない。登録は公開を意味せず、1 件に複数の点があることもある"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "National Park Service, National Register of Historic Places", sourceUrl: "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer", license: US_LICENSE_PD, loading: loading("美國史蹟名冊載入中", "Loading U.S. historic places", "米国の登録史跡を読み込み中"),
+  },
+  {
+    key: "usScenicByways", file: "us_scenic_byways.pmtiles", sourceId: "us-scenic-byways", srcMinzoom: 3, srcMaxzoom: 11, color: "#22d3ee", count: 227, fetchedAt: "2026-12-22",
+    parts: [line("us-scenic-byways-line", "scenic_byways", propGetter("designation"), { lineWidth: { NSB: [1.4, 3], AAR: [1.8, 3.6] } })],
+    cats: BYWAY_CATS, title: { props: ["name"], fallback: l3("國家風景道", "Scenic byway", "風景街道") },
+    fields: [txt("designation", "指定類型", "Designation", "指定の種類", BYWAY_MAP), num("length_km", "長度", "Length", "延長", l3("公里", "km", "km"), 1), STATE_ONLY],
+    legendNotes: [l3("只含聯邦指定的風景道，不含州級；州欄是代表點所在州。部分路線含渡輪航段", "Federally designated byways only; the state shown is that of a representative point. Some routes include ferry segments", "連邦指定の路線のみ。州は代表点の所在州。フェリー区間を含む路線がある"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "Federal Highway Administration", sourceUrl: "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/FHWA_ScenicByways_08042026_gdb/FeatureServer/0", license: US_LICENSE_PD, loading: loading("美國風景道載入中", "Loading U.S. scenic byways", "米国の風景街道を読み込み中"),
+  },
+  {
+    key: "usLodging", file: "us_lodging.pmtiles", sourceId: "us-lodging", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 167_861, fetchedAt: "2026-12-24",
+    parts: [point("us-lodging-circle", "lodging", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(LODGING_ROWS), title: { props: ["name"], fallback: l3("住宿", "Lodging", "宿泊施設") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(LODGING_ROWS)), num("confidence", "來源可信度", "Source confidence", "情報の信頼度", undefined, 2), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("不代表合法登記旅宿；不含露營地、整棟出租民宅與滑雪場", "Not proof of a licensed business; campgrounds, whole-home rentals and ski areas are excluded", "合法な宿泊施設とは限らない。キャンプ場、一棟貸し、スキー場は含まない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國住宿點位載入中", "Loading U.S. lodging", "米国の宿泊施設を読み込み中"),
+  },
+  {
+    key: "usEnergyStarHotels", file: "us_energy_star_hotels.pmtiles", sourceId: "us-energy-star-hotels", srcMinzoom: 3, srcMaxzoom: 12, color: "#4ade80", count: 615, fetchedAt: "2026-12-22",
+    parts: [point("us-energy-star-hotels-circle", "energy_star_hotels", 3, constGetter("es"))],
+    cats: [cat("es", ["es"], "#4ade80", "能源認證旅館（615）", "ENERGY STAR hotels (615)", "ENERGY STAR 認証ホテル（615）")], title: { props: ["name"], fallback: l3("能源認證旅館", "ENERGY STAR hotel", "省エネ認証ホテル") },
+    fields: [year("last_certified_year", "最近認證年", "Last certified", "直近の認証年"), num("years_certified", "認證年數", "Years certified", "認証年数"), txt("geocode_quality", "定位比對", "Geocode match", "位置の一致", vmap([["完全相符", "Exact", "完全一致"], ["近似相符", "Approximate", "近似一致"]])), ...COUNTY_FIELDS],
+    legendNotes: [l3("能源效率認證，不是環保標章；含歷年認證，未必現在仍有效。位置由地址推算", "An energy-efficiency certification, not an eco-label; past certifications are included and may have lapsed. Locations are geocoded from addresses", "省エネ性能の認証で環境ラベルではない。過去の認証を含み、現在も有効とは限らない。位置は住所から推定"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. EPA ENERGY STAR; U.S. Census Geocoder", sourceUrl: "https://www.energystar.gov/buildings/certified_buildings_and_plants", license: US_LICENSE_PD, loading: loading("美國能源認證旅館載入中", "Loading ENERGY STAR hotels", "省エネ認証ホテルを読み込み中"),
+  },
+  {
+    key: "usRestaurants", file: "us_restaurants.pmtiles", sourceId: "us-restaurants", srcMinzoom: 3, srcMaxzoom: 12, color: "#f97316", count: 619_302, fetchedAt: "2026-12-23",
+    parts: [point("us-fast-food-circle", "fast_food", 3, propGetter("category"), DENSE), point("us-restaurants-circle", "restaurants", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(FOOD_ROWS), title: { props: ["name"], fallback: l3("餐飲店", "Restaurant", "飲食店") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(FOOD_ROWS)), STATE_ONLY, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("只收可信度 0.95 以上，實際店家多很多，不可拿來比較密度或完整度", "Only records with confidence 0.95 or higher; there are many more businesses, so do not use it to compare density or completeness", "信頼度 0.95 以上のみで実際の店舗はずっと多い。密度や網羅性の比較には使えない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國餐廳點位載入中", "Loading U.S. restaurants", "米国のレストランを読み込み中"),
+  },
+  {
+    key: "usCafesBars", file: "us_cafes_bars.pmtiles", sourceId: "us-cafes-bars", srcMinzoom: 3, srcMaxzoom: 12, color: "#d97706", count: 246_936, fetchedAt: "2026-12-23",
+    parts: [point("us-bakery-others-circle", "bakery_others", 3, propGetter("category"), DENSE), point("us-cafes-bars-circle", "cafes_bars", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(CAFE_ROWS), title: { props: ["name"], fallback: l3("餐飲店", "Cafe or bar", "飲食店") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(CAFE_ROWS)), STATE_ONLY, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("只收可信度 0.95 以上，實際店家多很多，不可拿來比較密度或完整度", "Only records with confidence 0.95 or higher; there are many more businesses, so do not use it to compare density or completeness", "信頼度 0.95 以上のみで実際の店舗はずっと多い。密度や網羅性の比較には使えない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國咖啡酒吧點位載入中", "Loading U.S. cafes and bars", "米国のカフェ・バーを読み込み中"),
+  },
+  {
+    key: "usPublicServices", file: "us_public_services.pmtiles", sourceId: "us-public-services", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 79_182, fetchedAt: "2026-12-24",
+    parts: [point("us-public-services-circle", "public_services", 3, propGetter("category"), MEDIUM_DENSE)],
+    cats: rowsCats(CIVIC_ROWS), title: { props: ["name"], fallback: l3("公共服務據點", "Public service site", "公共サービス拠点") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(CIVIC_ROWS)), txt("also_federal_building", "同時列於聯邦建物清冊", "Also a federal building", "連邦施設台帳にも掲載", YES_NO), ...COUNTY_FIELDS, { prop: "source", label: l3("原始來源", "Original source", "元データ") }],
+    legendNotes: [l3("多個來源併成，不是完整名冊；聯邦建物含租用大樓中的單位，可能與郵局、法院重複", "Combined from several sources, not a complete register; leased federal space may duplicate post offices and courthouses", "複数の情報源の統合で網羅的な名簿ではない。賃借の連邦施設は郵便局や裁判所と重複することがある"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. Geological Survey National Structures; IMLS Public Libraries Survey FY2023; U.S. General Services Administration", sourceUrl: "https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer", license: US_LICENSE_PD, loading: loading("美國公共服務據點載入中", "Loading U.S. public service sites", "米国の公共サービス拠点を読み込み中"),
+  },
+  {
+    key: "usFinancialPoints", file: "us_financial_points.pmtiles", sourceId: "us-financial-points", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 240_806, fetchedAt: "2026-12-24",
+    parts: [point("us-financial-points-circle", "financial_points", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(MONEY_ROWS), title: { props: ["name"], fallback: l3("金融據點", "Financial service point", "金融拠点") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(MONEY_ROWS)), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [l3("銀行分行取聯邦存款保險公司（FDIC）名冊；信用合作社與 ATM 取 Overture，不完整、不是官方名冊", "Bank branches come from the FDIC list; credit unions and ATMs come from Overture and are incomplete, not an official register", "銀行支店は FDIC の名簿、信用組合と ATM は Overture によるもので不完全、公的な名簿ではない"), l3("加密貨幣 ATM 依名稱分出，多為店內兌幣機，不是銀行提款機；不含券商與保險", "Crypto ATMs are identified by name; most are in-store exchange kiosks, not bank cash machines. Brokers and insurers are excluded", "暗号資産 ATM は名称で判別。多くは店内の交換機で銀行 ATM ではない。証券・保険は含まない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "Federal Deposit Insurance Corporation; " + US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: l3("逐筆授權（FDIC 為美國聯邦政府作品）", "Per record (FDIC data is a U.S. government work)", "レコードごと（FDIC は米国政府の著作物）"), loading: loading("美國金融據點載入中", "Loading U.S. financial points", "米国の金融拠点を読み込み中"),
+  },
+  {
+    key: "usAntennaStructures", file: "us_antenna_structures.pmtiles", sourceId: "us-antenna-structures", srcMinzoom: 3, srcMaxzoom: 12, color: "#c084fc", count: 141_254, fetchedAt: "2026-12-22",
+    parts: [point("us-antenna-structures-circle", "antenna_structures", 3, constGetter("antenna"), DENSE)],
+    cats: [cat("antenna", ["antenna"], "#c084fc", "FCC 登記天線結構（141,254）", "FCC-registered antenna structures (141,254)", "FCC 登録のアンテナ構造物（141,254）")], title: { props: [], fallback: l3("天線結構", "Antenna structure", "アンテナ構造物") },
+    fields: [num("height_m", "高度", "Height", "高さ", METRE, 1), year("built_year", "建造年", "Year built", "建設年"), code("structure_type", "結構類型代碼", "Structure type code", "構造種別コード"), ...COUNTY_FIELDS],
+    legendNotes: [l3("需向航空主管機關通報的高塔登記（行動通訊、廣播、微波等），不是廣播電台名單，也不含矮天線", "Towers that require aviation notification (mobile, broadcast, microwave and more); not a list of radio stations, and short antennas are excluded", "航空当局への届出が必要な鉄塔の登録（携帯、放送、マイクロ波など）。放送局の名簿ではなく、低いアンテナは含まない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "Federal Communications Commission, Antenna Structure Registration", sourceUrl: "https://data.fcc.gov/download/pub/uls/complete/r_tower.zip", license: US_LICENSE_PD, loading: loading("美國天線結構載入中", "Loading U.S. antenna structures", "米国のアンテナ構造物を読み込み中"),
+  },
+  {
+    key: "usPlacesOfWorship", file: "us_places_of_worship.pmtiles", sourceId: "us-places-of-worship", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 386_245, fetchedAt: "2026-12-24",
+    parts: [point("us-places-of-worship-circle", "places_of_worship", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(WORSHIP_ROWS), title: { props: ["name"], fallback: l3("禮拜場所", "Place of worship", "礼拝施設") },
+    fields: [txt("category", "宗教（來源分類）", "Religion (source category)", "宗教（情報源の分類）", rowsMap(WORSHIP_ROWS)), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("只收可信度 0.8 以上的禮拜場所；宗派由來源分類推定，不含宗教團體辦公室與宗教學校", "Places of worship with confidence 0.8 or higher; religion is inferred from the source category, and religious offices and schools are excluded", "信頼度 0.8 以上の礼拝施設。宗教は情報源の分類からの推定で、団体事務所や宗教学校は含まない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國禮拜場所載入中", "Loading U.S. places of worship", "米国の礼拝施設を読み込み中"),
+  },
+  {
+    key: "usFuneralServices", file: "us_funeral_services.pmtiles", sourceId: "us-funeral-services", srcMinzoom: 3, srcMaxzoom: 12, color: "#a78bfa", count: 28_928, fetchedAt: "2026-12-24",
+    parts: [point("us-funeral-services-circle", "funeral_services", 3, propGetter("category"), MEDIUM_DENSE)],
+    cats: rowsCats(FUNERAL_ROWS), title: { props: ["name"], fallback: l3("殯葬業者", "Funeral business", "葬祭業者") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(FUNERAL_ROWS)), num("confidence", "來源可信度", "Source confidence", "情報の信頼度", undefined, 2), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("墓園不在本層（見「墓區」圖層）", "Cemeteries are not in this layer (see Cemeteries)", "墓地はこのレイヤーに含まない（「墓地」レイヤーを参照）"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國殯葬業者載入中", "Loading U.S. funeral businesses", "米国の葬祭業者を読み込み中"),
+  },
+];
+
+// ═════════════════════════ 第 7、8 波（海域、事業、畜牧、動物服務） ═════════════════════════
+
+const PLASTIC_ROWS = [
+  ["water", "Ocean water", "#38bdf8", "2,889", "Ocean water", "海水"],
+  ["sediment", "Ocean sediment", "#a78bfa", "92", "Ocean sediment", "海底堆積物"],
+  ["beach", "Beach", "#facc15", "29", "Beach sand", "海岸の砂"],
+  ["nurdle", "Nurdle Patrol", "#f97316", "9,036", "Nurdle Patrol (citizen science)", "Nurdle Patrol（市民科学）"],
+] as const;
+const PLASTIC_CATS: readonly PhCat[] = [
+  cat("water", ["Ocean water"], "#38bdf8", "海水（2,889）", "Ocean water (2,889)", "海水（2,889）"),
+  cat("sediment", ["Ocean sediment"], "#a78bfa", "海底沉積物（92）", "Ocean sediment (92)", "海底堆積物（92）"),
+  cat("beach", ["Beach"], "#facc15", "海灘沙（29）", "Beach sand (29)", "海岸の砂（29）"),
+  cat("nurdle", ["Nurdle Patrol"], "#f97316", "公民科學撿拾塑膠粒（9,036）", "Citizen-science pellet counts (9,036)", "市民科学のペレット調査（9,036）"),
+];
+const PLASTIC_MEDIUM = vmap(PLASTIC_ROWS.map(([, v, , , , ja]) => [v, v === "Beach" ? "Beach sand" : v === "Nurdle Patrol" ? "Nurdle Patrol (citizen science)" : v, ja, v === "Ocean water" ? "海水" : v === "Ocean sediment" ? "海底沉積物" : v === "Beach" ? "海灘沙" : "公民科學撿拾"] as const));
+const PLASTIC_UNIT = vmap([["pieces/m3", "pieces per m³", "個／m³", "顆／立方公尺"], ["pieces/10 mins", "pieces per 10 minutes", "個／10 分間", "顆／撿拾 10 分鐘"], ["pieces kg-1 d.w.", "pieces per kg dry weight", "個／乾燥重量 kg", "顆／公斤乾重"]]);
+const PLASTIC_CLASS = vmap([["Very High", "Very high", "非常に高い", "非常高"], ["High", "High", "高い", "高"], ["Medium", "Medium", "中", "中"], ["Low", "Low", "低い", "低"], ["Very Low", "Very low", "非常に低い", "非常低"]]);
+const THREAT_ROWS = [
+  ["oil", "油", "#f97316", "2,793", "Oil", "油"],
+  ["chemical", "化學品", "#c084fc", "327", "Chemicals", "化学物質"],
+  ["other_threat", "其他", "#38bdf8", "298", "Other", "その他"],
+  ["unclassified", "未分類", "#94a3b8", "1,237", "Unclassified", "未分類"],
+] as const;
+const SURVEY_ROWS = [
+  ["estuary", "河口與沿岸海灣", "#2dd4bf", "799", "Estuaries and coastal bays", "河口・沿岸の湾"],
+  ["lakes", "五大湖近岸", "#38bdf8", "348", "Great Lakes nearshore", "五大湖の沿岸"],
+] as const;
+const MPA_ROWS = [
+  ["multi", "全區多元利用", "#38bdf8", "606", "Multiple use throughout", "全域で多目的利用"],
+  ["zoned", "分區多元利用", "#a78bfa", "60", "Zoned multiple use", "区分して多目的利用"],
+  ["zoned_notake", "分區含禁採區", "#facc15", "24", "Zoned with no-take areas", "一部に採捕禁止区"],
+  ["notake", "禁採", "#f97316", "141", "No take", "採捕禁止"],
+  ["noimpact", "禁止干擾", "#f472b6", "7", "No impact", "かく乱禁止"],
+  ["noaccess", "禁止進入", "#ef4444", "48", "No access", "立入禁止"],
+] as const;
+const FISHING_MAP = vmap([
+  ["Commercial and Recreational Fishing Restricted", "Commercial and recreational fishing restricted", "商業・遊漁とも制限", "商業與休閒漁撈皆受限"],
+  ["No Site Restrictions", "No site restrictions", "区域独自の制限なし", "沒有額外限制"],
+  ["Commercial and Recreational Fishing Prohibited", "Commercial and recreational fishing prohibited", "商業・遊漁とも禁止", "商業與休閒漁撈皆禁止"],
+  ["Commercial Fishing Prohibited and Recreational Fishing Restricted", "Commercial prohibited, recreational restricted", "商業は禁止、遊漁は制限", "商業禁止、休閒受限"],
+  ["Restrictions Unknown", "Unknown", "不明", "未知"],
+  ["Recreational Fishing Restricted", "Recreational fishing restricted", "遊漁を制限", "休閒漁撈受限"],
+  ["Commercial Fishing Prohibited", "Commercial fishing prohibited", "商業漁業を禁止", "商業漁撈禁止"],
+  ["Commercial Fishing Restricted", "Commercial fishing restricted", "商業漁業を制限", "商業漁撈受限"],
+  ["Recreational Fishing Prohibited", "Recreational fishing prohibited", "遊漁を禁止", "休閒漁撈禁止"],
+  ["Commercial Fishing Restricted and Recreational Fishing Prohibited", "Commercial restricted, recreational prohibited", "商業は制限、遊漁は禁止", "商業受限、休閒禁止"],
+]);
+const GOV_MAP = vmap([["聯邦", "Federal", "連邦"], ["州", "State", "州"], ["合作管理", "Partnership", "共同管理"], ["地方", "Local", "地方"]]);
+const TRI_GROUPS = [
+  ["chem", ["化學"], "#c084fc", "化學（3,401）", "Chemicals (3,401)", "化学（3,401）"],
+  ["metal", ["初級金屬", "金屬製品"], "#38bdf8", "金屬（4,267）", "Metals (4,267)", "金属（4,267）"],
+  ["mineral", ["非金屬礦物"], "#a8a29e", "非金屬礦物（2,643）", "Non-metallic minerals (2,643)", "窯業・土石（2,643）"],
+  ["food", ["食品", "飲料菸草"], "#4ade80", "食品飲料菸草（1,762）", "Food, beverage and tobacco (1,762)", "食品・飲料・たばこ（1,762）"],
+  ["machine", ["機械", "運輸設備", "電機設備", "電腦電子"], "#facc15", "機械、運輸與電子（3,349）", "Machinery, transport and electronics (3,349)", "機械・輸送・電子（3,349）"],
+  ["rubber", ["塑橡膠"], "#f472b6", "塑橡膠（1,270）", "Plastics and rubber (1,270)", "プラスチック・ゴム（1,270）"],
+  ["petro", ["石油煤製品"], "#f97316", "石油煤製品（799）", "Petroleum and coal products (799)", "石油・石炭製品（799）"],
+  ["other_mfg", ["木製品", "紙", "其他製造", "家具", "印刷", "紡織", "紡織製品", "皮革"], "#94a3b8", "其他製造（1,638）", "Other manufacturing (1,638)", "その他の製造業（1,638）"],
+] as const;
+const TRI_SECTOR_MAP = vmap([
+  ["化學", "Chemicals", "化学"], ["金屬製品", "Fabricated metals", "金属製品"], ["非金屬礦物", "Non-metallic minerals", "窯業・土石"], ["食品", "Food", "食品"], ["初級金屬", "Primary metals", "一次金属"], ["運輸設備", "Transport equipment", "輸送機器"], ["塑橡膠", "Plastics and rubber", "プラスチック・ゴム"], ["機械", "Machinery", "機械"], ["石油煤製品", "Petroleum and coal products", "石油・石炭製品"], ["木製品", "Wood products", "木製品"],
+  ["電腦電子", "Computers and electronics", "電子機器"], ["電機設備", "Electrical equipment", "電気機器"], ["紙", "Paper", "紙"], ["其他製造", "Other manufacturing", "その他の製造"], ["家具", "Furniture", "家具"], ["飲料菸草", "Beverage and tobacco", "飲料・たばこ"], ["印刷", "Printing", "印刷"], ["紡織", "Textile mills", "繊維"], ["紡織製品", "Textile products", "繊維製品"], ["皮革", "Leather", "皮革"],
+]);
+const ANIMAL_ROWS = [
+  ["vet", "獸醫與動物醫院", "#38bdf8", "47,308", "Veterinarians and animal hospitals", "獣医・動物病院"],
+  ["shelter", "動物收容與救援", "#f97316", "9,801", "Animal shelters and rescues", "保護施設・救護団体"],
+] as const;
+const LBS = l3("磅", "lb", "ポンド");
+
+export const US_WAVE78_SPECS: readonly UsLayerSpec[] = [
+  {
+    key: "usMicroplastics", file: "us_marine_environment.pmtiles", sourceId: "us-microplastics", srcMinzoom: 3, srcMaxzoom: 11, color: "#38bdf8", count: 12_046, fetchedAt: "2026-12-24",
+    parts: [point("us-microplastics-circle", "microplastics", 3, propGetter("medium"), MEDIUM_DENSE)],
+    cats: PLASTIC_CATS, title: { props: [], fallback: l3("微塑膠調查樣本", "Microplastics sample", "マイクロプラスチック調査試料") },
+    fields: [txt("medium", "採樣介質", "Sample medium", "採取対象", PLASTIC_MEDIUM), year("sample_year", "採樣年", "Sample year", "採取年"), num("value", "測值", "Measured value", "測定値", undefined, 4), txt("unit", "單位", "Unit", "単位", PLASTIC_UNIT), txt("concentration_class", "來源濃度分級", "Source concentration class", "情報源の濃度区分", PLASTIC_CLASS), { prop: "sampling_method", label: l3("採樣方法", "Sampling method", "採取方法") }, { prop: "organization", label: l3("調查單位", "Organisation", "調査機関") }, STATE_ONLY],
+    legendNotes: [l3("歷年調查的樣本點（1972 起），不代表現況；不同單位的測值不可比較", "Historical samples since 1972, not current conditions; values in different units cannot be compared", "1972 年以降の調査試料で現状ではない。単位の異なる値は比較できない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "NOAA National Centers for Environmental Information, Marine Microplastics", sourceUrl: "https://www.ncei.noaa.gov/products/microplastics", license: l3("CC0 1.0", "CC0 1.0", "CC0 1.0"), loading: loading("美國微塑膠樣本載入中", "Loading microplastics samples", "マイクロプラスチック調査を読み込み中"),
+  },
+  {
+    key: "usPollutionIncidents", file: "us_marine_environment.pmtiles", sourceId: "us-pollution-incidents", srcMinzoom: 3, srcMaxzoom: 11, color: "#f97316", count: 4_655, fetchedAt: "2026-12-24",
+    parts: [point("us-pollution-incidents-circle", "pollution_incidents", 3, propGetter("threat"), MEDIUM_DENSE)],
+    cats: rowsCats(THREAT_ROWS), title: { props: ["name"], fallback: l3("污染事件", "Pollution incident", "汚染事故") },
+    fields: [txt("threat", "威脅類別", "Threat type", "脅威の種類", rowsMap(THREAT_ROWS)), year("open_year", "事件年", "Year", "発生年"), num("max_release_gallons", "最大可能洩漏量（估計）", "Maximum potential release (estimate)", "想定最大流出量（推定）", l3("加侖", "gallons", "ガロン")), STATE_ONLY],
+    legendNotes: [l3("只含 NOAA 介入過的事件（1957 起），不是全部污染事件；含河川與內陸案件。事件名稱為來源英文原文", "Only incidents NOAA responded to (since 1957), not all pollution; river and inland cases are included. Names are as given by the source", "NOAA が対応した事故のみ（1957 年以降）で全ての汚染事故ではない。河川・内陸の案件も含む。名称は情報源の英語表記"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "NOAA Office of Response and Restoration, IncidentNews", sourceUrl: "https://incidentnews.noaa.gov/", license: US_LICENSE_PD, loading: loading("美國海洋污染事件載入中", "Loading pollution incidents", "汚染事故を読み込み中"),
+  },
+  {
+    key: "usCoastalSurveySites", file: "us_coastal_survey_sites.pmtiles", sourceId: "us-coastal-survey-sites", srcMinzoom: 3, srcMaxzoom: 12, color: "#2dd4bf", count: 1_147, fetchedAt: "2026-12-24",
+    parts: [point("us-coastal-survey-sites-circle", "coastal_survey_sites", 3, propGetter("site_type"))],
+    cats: rowsCats(SURVEY_ROWS), title: { props: ["waterbody"], fallback: l3("生態調查點位", "Ecological survey site", "生態調査地点") },
+    fields: [txt("site_type", "水域類型", "Water type", "水域の種類", rowsMap(SURVEY_ROWS)), code("visit_date", "調查日期", "Visit date", "調査日"), num("station_depth_m", "站位水深", "Station depth", "地点の水深", METRE, 1), STATE_ONLY],
+    legendNotes: [l3("2020–2022 年抽樣調查的站位，不是固定監測站，也不含調查結果數值", "Sites sampled in the 2020–2022 survey, not permanent monitoring stations; no results are included", "2020～2022 年の抽出調査の地点で常設の観測所ではなく、調査結果の値は含まない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "U.S. EPA National Coastal Condition Assessment 2020", sourceUrl: "https://www.epa.gov/national-aquatic-resource-surveys/data-national-aquatic-resource-surveys", license: US_LICENSE_PD, loading: loading("美國沿海調查點位載入中", "Loading coastal survey sites", "沿岸調査地点を読み込み中"),
+  },
+  {
+    key: "usCoastalZone", file: "us_marine_protected.pmtiles", sourceId: "us-coastal-zone", srcMinzoom: 3, srcMaxzoom: 10, color: "#14b8a6", count: 29, fetchedAt: "2026-12-24", opacity: 0.8,
+    parts: [polygon("us-coastal-zone-fill", "coastal_zone", constGetter("cz"), { fillOpacity: 0.35 })],
+    cats: [cat("cz", ["cz"], "#14b8a6", "海岸管理區（29 州）", "Coastal zone (29 states)", "沿岸域管理区域（29 州）")], title: { props: [], fallback: l3("海岸管理區", "Coastal zone", "沿岸域管理区域") },
+    fields: [STATE_ONLY],
+    legendNotes: [l3("各州依海岸管理法界定的範圍（每州合併為一筆，州界外水域歸最近的州）；非官方示意界線，不可作法律依據", "Each state's coastal management area (one record per state; waters beyond state lines go to the nearest state). An unofficial indicative boundary with no legal force", "各州が沿岸域管理法に基づき定めた範囲（州ごとに 1 件、州境の外の水域は最寄りの州に含む）。非公式な目安で、法的根拠にはならない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "NOAA Office for Coastal Management", sourceUrl: "https://coast.noaa.gov/arcgis/rest/services/Hosted", license: US_LICENSE_PD, loading: loading("美國海岸管理區載入中", "Loading coastal zones", "沿岸域管理区域を読み込み中"),
+  },
+  {
+    key: "usMarineProtected", file: "us_marine_protected.pmtiles", sourceId: "us-marine-protected", srcMinzoom: 3, srcMaxzoom: 11, color: "#38bdf8", count: 886, fetchedAt: "2026-12-24", opacity: 0.85,
+    parts: [polygon("us-marine-protected-fill", "marine_protected_areas", propGetter("protection_level"), { fillOpacity: 0.4, lowZoomHalo: { maxzoom: 7, width: [2, 1], blur: [1.5, 0.5], opacity: 0.8 } })],
+    cats: rowsCats(MPA_ROWS), title: { props: ["name"], fallback: l3("海洋保護區", "Marine protected area", "海洋保護区") },
+    fields: [txt("protection_level", "保護程度", "Level of protection", "保護の程度", rowsMap(MPA_ROWS)), txt("fishing_restriction", "漁撈限制", "Fishing restrictions", "漁業の制限", FISHING_MAP), txt("gov_level", "管理層級", "Managed by", "管理主体", GOV_MAP), year("established_year", "設立年", "Established", "設立年"), { prop: "area_km2", label: l3("總面積", "Total area", "総面積"), kind: "area" }, { prop: "marine_area_km2", label: l3("海域面積", "Marine area", "海域面積"), kind: "area" }, STATE_ONLY],
+    legendNotes: [l3("面互相重疊，面積不可相加；保護區不等於禁漁（看漁撈限制）；與「自然保護區」部分重疊", "Areas overlap, so do not add them up; protected does not mean no fishing (check the restriction). Partly duplicates Protected Areas", "面は重なるため面積は合算できない。保護区は禁漁とは限らない（漁業の制限を確認）。「自然保護区」と一部重複"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "NOAA National Marine Protected Areas Center, MPA Inventory", sourceUrl: "https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/", license: US_LICENSE_PD, loading: loading("美國海洋保護區載入中", "Loading marine protected areas", "海洋保護区を読み込み中"),
+  },
+  {
+    key: "usArtificialReefs", file: "us_marine_protected.pmtiles", sourceId: "us-artificial-reefs", srcMinzoom: 3, srcMaxzoom: 12, color: "#fb7185", count: 30_391, fetchedAt: "2026-12-24",
+    parts: [point("us-artificial-reefs-circle", "artificial_reefs", 3, constGetter("reef"), MEDIUM_DENSE)],
+    cats: [cat("reef", ["reef"], "#fb7185", "人工魚礁（30,391）", "Artificial reefs (30,391)", "人工魚礁（30,391）")], title: { props: ["name"], fallback: l3("人工魚礁", "Artificial reef", "人工魚礁") },
+    fields: [{ prop: "composition", label: l3("材質（來源原文）", "Material (source text)", "材質（原文）"), showMissing: true }, num("depth_ft", "水深", "Depth", "水深", l3("英尺", "ft", "フィート")), STATE_ONLY],
+    legendNotes: [l3("由各州資料彙整，位置不可供航行使用", "Compiled from state data; not for navigation", "各州のデータの集約。航海には使用できない"), US_SCOPE_NOTE],
+    popupNotes: [], sourceOrg: "NOAA Office for Coastal Management, artificial reefs", sourceUrl: "https://coast.noaa.gov/arcgis/rest/services/Hosted", license: US_LICENSE_PD, loading: loading("美國人工魚礁載入中", "Loading artificial reefs", "人工魚礁を読み込み中"),
+  },
+  {
+    key: "usTriManufacturing", file: "us_tri_manufacturing.pmtiles", sourceId: "us-tri-manufacturing", srcMinzoom: 3, srcMaxzoom: 12, color: "#c084fc", count: 19_129, fetchedAt: "2026-12-24",
+    parts: [point("us-tri-manufacturing-circle", "tri_manufacturing", 3, propGetter("sector"), MEDIUM_DENSE)],
+    cats: TRI_GROUPS.map(([id, values, color, zh, en, ja]) => cat(id, values, color, zh, en, ja)), title: { props: ["name"], fallback: l3("製造業列管設施", "TRI manufacturing facility", "届出対象の製造施設") },
+    fields: [txt("sector", "產業", "Industry", "業種", TRI_SECTOR_MAP), num("total_release_lbs", "申報排放量（估計）", "Reported releases (estimate)", "届出排出量（推定）", LBS), num("chemicals_reported", "申報化學物質數", "Chemicals reported", "届出物質数"), ...COUNTY_FIELDS],
+    legendNotes: [l3("2024 年毒性物質排放申報；只含達門檻的製造業設施，不是工廠名冊。排放量是業者估計值，量大不等於危害大", "2024 Toxics Release Inventory: only facilities above the reporting thresholds, not a factory register. Releases are self-estimates; more weight does not mean more harm", "2024 年の有害物質排出届出。基準を超える施設のみで工場名簿ではない。排出量は事業者の推定で、量が多いほど有害とは限らない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "U.S. EPA Toxics Release Inventory 2024", sourceUrl: "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present", license: US_LICENSE_PD, loading: loading("美國製造業列管設施載入中", "Loading TRI facilities", "排出届出施設を読み込み中"),
+  },
+  {
+    key: "usSlaughterhouses", file: "us_slaughter_establishments.pmtiles", sourceId: "us-slaughterhouses", srcMinzoom: 3, srcMaxzoom: 12, color: "#fb7185", count: 1_109, fetchedAt: "2026-12-24",
+    parts: [point("us-slaughterhouses-circle", "slaughter_establishments", 3, constGetter("sl"))],
+    cats: [cat("sl", ["sl"], "#fb7185", "聯邦檢驗屠宰場（1,109）", "Federally inspected slaughter plants (1,109)", "連邦検査のと畜場（1,109）")], title: { props: ["name"], fallback: l3("屠宰場", "Slaughter plant", "と畜場") },
+    fields: [{ prop: "activities", label: l3("作業項目（來源原文）", "Activities (source text)", "業務内容（原文）"), showMissing: true }, txt("geocode_quality", "定位比對", "Geocode match", "位置の一致", vmap([["完全相符", "Exact", "完全一致"], ["近似相符", "Approximate", "近似一致"]])), ...COUNTY_FIELDS],
+    legendNotes: [l3("只含聯邦檢驗且作業含屠宰的廠，不含州檢驗廠；名冊為 2026-08 存檔。位置由地址推算，約兩成定位失敗未上圖", "Federally inspected plants that slaughter; state-inspected plants are excluded. List archived August 2026; about one in five addresses could not be located and is not shown", "連邦検査を受けと畜を行う施設のみで州検査の施設は含まない。名簿は 2026 年 8 月の保存版。約 2 割は住所から位置を特定できず非表示"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "USDA Food Safety and Inspection Service; U.S. Census Geocoder", sourceUrl: "https://www.fsis.usda.gov/inspection/establishments/meat-poultry-and-egg-product-inspection-directory", license: US_LICENSE_PD, loading: loading("美國屠宰場載入中", "Loading slaughter plants", "と畜場を読み込み中"),
+  },
+  {
+    key: "usAnimalServices", file: "us_animal_services.pmtiles", sourceId: "us-animal-services", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 57_109, fetchedAt: "2026-12-24",
+    parts: [point("us-animal-services-circle", "animal_services", 3, propGetter("category"), MEDIUM_DENSE)],
+    cats: rowsCats(ANIMAL_ROWS), title: { props: ["name"], fallback: l3("動物服務據點", "Animal service", "動物関連施設") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(ANIMAL_ROWS)), num("confidence", "來源可信度", "Source confidence", "情報の信頼度", undefined, 2), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [OVERTURE_NOTE, l3("收容救援類約一成仍非收容單位，很多沒有對外開放的場所（位置可能是通訊地址）；不含寵物店、美容、寄宿", "About one in ten shelter or rescue entries is not a shelter, and many have no public premises (the point may be a mailing address). Pet shops, grooming and boarding are excluded", "保護施設の区分の約 1 割は実際には保護施設ではなく、公開施設のない団体も多い（位置は連絡先住所の場合あり）。ペット店、美容、預かりは含まない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國動物服務據點載入中", "Loading animal services", "動物関連施設を読み込み中"),
+  },
+];
+
+export const US_DATA_SPECS: readonly UsLayerSpec[] = [...US_BASE_SPECS, ...US_WAVE2_SPECS, ...US_WAVE34_SPECS, ...US_WAVE5_SPECS, ...US_WAVE6_SPECS, ...US_WAVE78_SPECS];
 export const US_SPEC_BY_KEY: Readonly<Record<UsDataKey, UsLayerSpec>> = Object.fromEntries(US_DATA_SPECS.map((s) => [s.key, s])) as Record<UsDataKey, UsLayerSpec>;
 
 // ═════════════════════════ 圖層來源表（「說明・來源」） ═════════════════════════
@@ -1241,6 +2286,9 @@ export const US_SOURCE_INFO: Record<string, LayerSourceInfo> = {
   [US_HOUSING_KEY]: srcRow("U.S. Census Bureau (ACS 2020–2024, Building Permits Survey 2025); HUD Fair Market Rents FY2027; FHFA House Price Index", US_LICENSE_PD, "https://www.huduser.gov/portal/datasets/fmr.html", [...US_HOUSING_NOTES], US_WAVE2_FETCHED_AT),
   [US_LEGIS_KEY]: srcRow("U.S. Census Bureau, TIGER/Line 2026 (congressional and state legislative districts)", US_LICENSE_PD, "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html", [...US_LEGIS_NOTES], US_WAVE2_FETCHED_AT),
   [US_NIBRS_KEY]: srcRow("FBI Crime Data Explorer, NIBRS 2024 state incident files", US_LICENSE_PD, "https://cde.ucr.cjis.gov/", [...US_NIBRS_NOTES], US_WAVE2_FETCHED_AT),
+  [US_COUNTY_RISK_KEY]: srcRow("FEMA National Risk Index v1.20 (2025-12); OpenFEMA Disaster Declarations Summaries v2", l3("FEMA 公開資料（條款頁未能讀取）", "FEMA public data (terms page could not be read)", "FEMA 公開データ（規約ページは未確認）"), "https://hazards.fema.gov/nri/", [...US_RISK_NOTES], US_WAVE34_FETCHED_AT),
+  [US_BUSINESS_KEY]: srcRow("U.S. Census Bureau, County Business Patterns 2023", US_LICENSE_PD, "https://www.census.gov/programs-surveys/cbp.html", [...US_BUSINESS_NOTES], "2026-12-24"),
+  [US_LIVESTOCK_KEY]: srcRow("USDA National Agricultural Statistics Service, 2022 Census of Agriculture", US_LICENSE_PD, "https://www.nass.usda.gov/datasets/qs.census2022.txt.gz", [...US_LIVESTOCK_NOTES], "2026-12-24"),
   [US_PRESIDENT_KEY]: srcRow("MIT Election Data and Science Lab, 2024-elections-official; Federal Election Commission", l3("授權未明示", "Licence not stated", "ライセンス未明示"), "https://github.com/MEDSL/2024-elections-official", [...US_PRESIDENT_NOTES], US_WAVE2_FETCHED_AT),
   ...Object.fromEntries(US_DATA_SPECS.map((sp) => [sp.key, srcRow(sp.sourceOrg, sp.license, sp.sourceUrl, sp.sourceNotes, sp.fetchedAt)])),
 };

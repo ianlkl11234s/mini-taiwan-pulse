@@ -7,5 +7,12 @@ export const US_DATA_KEYS = [
   // 第 2 波（2026-12-22）
   "usSchools", "usCampuses", "usSchoolDistricts", "usChildcare", "usLongTermCare", "usHospitals", "usHealthCenters", "usHivCare", "usShelters",
   "usPolice", "usCourtsPrisons", "usBorderCrossings", "usPlaceNames", "usUrbanAreas", "usTopoIndex", "usTribalAreas", "usFireStations", "usSnapRetailers",
+  // 第 3、4 波（2026-12-22 資料）
+  "usBikeshare", "usUasFacilityMap", "usPrimarySecondaryRoads", "usGradeCrossings", "usFatalCrashes", "usBridges", "usFaults", "usTornadoTracks", "usWildfirePerimeters",
+  "usWastewater", "usMonitoringStations", "usDams", "usSportsFacilities", "usParks", "usCemeteries", "usBeachStations",
+  // 第 5 波（2026-12-22 資料）
+  "usLandfills", "usWeatherStations", "usAirQualityStations", "usSuperfundSites", "usNationalForests", "usRoadlessAreas", "usForestRecreationSites", "usForestRoads", "usProtectedAreas", "usCriticalHabitat", "usSpeciesObservations",
+  // 第 6～8 波（2026-12-22～24 資料）
+  "usOpportunityZones", "usQualifiedTracts", "usHistoricPlaces", "usScenicByways", "usLodging", "usEnergyStarHotels", "usRestaurants", "usCafesBars", "usPublicServices", "usFinancialPoints", "usAntennaStructures", "usPlacesOfWorship", "usFuneralServices", "usMicroplastics", "usPollutionIncidents", "usCoastalSurveySites", "usMarineProtected", "usCoastalZone", "usArtificialReefs", "usTriManufacturing", "usSlaughterhouses", "usAnimalServices",
 ] as const;
 export type UsDataKey = (typeof US_DATA_KEYS)[number];

@@ -1,5 +1,5 @@
 {
-  "count": 40,
+  "count": 92,
   "gisLayers": {
     "usAdminBoundaries": {
       "layers": [
@@ -7,6 +7,12 @@
         "us-admin-state-fill"
       ],
       "type": "usAdminBoundaries"
+    },
+    "usAirQualityStations": {
+      "layers": [
+        "us-air-quality-stations-circle"
+      ],
+      "type": "usAirQualityStations"
     },
     "usAirspace": {
       "layers": [
@@ -20,11 +26,54 @@
       ],
       "type": "usAmtrakRoutes"
     },
+    "usAnimalServices": {
+      "layers": [
+        "us-animal-services-circle"
+      ],
+      "type": "usAnimalServices"
+    },
+    "usAntennaStructures": {
+      "layers": [
+        "us-antenna-structures-circle"
+      ],
+      "type": "usAntennaStructures"
+    },
+    "usArtificialReefs": {
+      "layers": [
+        "us-artificial-reefs-circle"
+      ],
+      "type": "usArtificialReefs"
+    },
+    "usBeachStations": {
+      "layers": [
+        "us-beach-stations-circle"
+      ],
+      "type": "usBeachStations"
+    },
+    "usBikeshare": {
+      "layers": [
+        "us-bikeshare-circle"
+      ],
+      "type": "usBikeshare"
+    },
     "usBorderCrossings": {
       "layers": [
         "us-border-crossings-circle"
       ],
       "type": "usBorderCrossings"
+    },
+    "usBridges": {
+      "layers": [
+        "us-bridges-circle"
+      ],
+      "type": "usBridges"
+    },
+    "usCafesBars": {
+      "layers": [
+        "us-bakery-others-circle",
+        "us-cafes-bars-circle"
+      ],
+      "type": "usCafesBars"
     },
     "usCampuses": {
       "layers": [
@@ -32,17 +81,54 @@
       ],
       "type": "usCampuses"
     },
+    "usCemeteries": {
+      "layers": [
+        "us-cemeteries-circle",
+        "us-cemeteries-fill"
+      ],
+      "type": "usCemeteries"
+    },
     "usChildcare": {
       "layers": [
         "us-childcare-circle"
       ],
       "type": "usChildcare"
     },
+    "usCoastalSurveySites": {
+      "layers": [
+        "us-coastal-survey-sites-circle"
+      ],
+      "type": "usCoastalSurveySites"
+    },
+    "usCoastalZone": {
+      "layers": [
+        "us-coastal-zone-fill"
+      ],
+      "type": "usCoastalZone"
+    },
+    "usCountyBusiness": {
+      "layers": [
+        "us-county-business-fill"
+      ],
+      "type": "usCountyBusiness"
+    },
     "usCountyHousing": {
       "layers": [
         "us-county-housing-fill"
       ],
       "type": "usCountyHousing"
+    },
+    "usCountyLivestock": {
+      "layers": [
+        "us-county-livestock-fill"
+      ],
+      "type": "usCountyLivestock"
+    },
+    "usCountyRisk": {
+      "layers": [
+        "us-county-risk-fill"
+      ],
+      "type": "usCountyRisk"
     },
     "usCountySocioeconomic": {
       "layers": [
@@ -58,11 +144,47 @@
       ],
       "type": "usCourtsPrisons"
     },
+    "usCriticalHabitat": {
+      "layers": [
+        "us-critical-habitat-fill"
+      ],
+      "type": "usCriticalHabitat"
+    },
+    "usDams": {
+      "layers": [
+        "us-dams-circle"
+      ],
+      "type": "usDams"
+    },
+    "usEnergyStarHotels": {
+      "layers": [
+        "us-energy-star-hotels-circle"
+      ],
+      "type": "usEnergyStarHotels"
+    },
+    "usFatalCrashes": {
+      "layers": [
+        "us-fatal-crashes-circle"
+      ],
+      "type": "usFatalCrashes"
+    },
+    "usFaults": {
+      "layers": [
+        "us-faults-line"
+      ],
+      "type": "usFaults"
+    },
     "usFerryRoutes": {
       "layers": [
         "us-ferry-routes-line"
       ],
       "type": "usFerryRoutes"
+    },
+    "usFinancialPoints": {
+      "layers": [
+        "us-financial-points-circle"
+      ],
+      "type": "usFinancialPoints"
     },
     "usFireStations": {
       "layers": [
@@ -70,11 +192,35 @@
       ],
       "type": "usFireStations"
     },
+    "usForestRecreationSites": {
+      "layers": [
+        "us-forest-recreation-sites-circle"
+      ],
+      "type": "usForestRecreationSites"
+    },
+    "usForestRoads": {
+      "layers": [
+        "us-forest-roads-line"
+      ],
+      "type": "usForestRoads"
+    },
     "usFuelStations": {
       "layers": [
         "us-fuel-stations-circle"
       ],
       "type": "usFuelStations"
+    },
+    "usFuneralServices": {
+      "layers": [
+        "us-funeral-services-circle"
+      ],
+      "type": "usFuneralServices"
+    },
+    "usGradeCrossings": {
+      "layers": [
+        "us-grade-crossings-circle"
+      ],
+      "type": "usGradeCrossings"
     },
     "usHealthCenters": {
       "layers": [
@@ -88,6 +234,12 @@
       ],
       "type": "usHighways"
     },
+    "usHistoricPlaces": {
+      "layers": [
+        "us-historic-places-circle"
+      ],
+      "type": "usHistoricPlaces"
+    },
     "usHivCare": {
       "layers": [
         "us-hiv-care-circle"
@@ -100,6 +252,12 @@
       ],
       "type": "usHospitals"
     },
+    "usLandfills": {
+      "layers": [
+        "us-landfills-circle"
+      ],
+      "type": "usLandfills"
+    },
     "usLegislativeDistricts": {
       "layers": [
         "us-legis-congress-fill",
@@ -108,11 +266,41 @@
       ],
       "type": "usLegislativeDistricts"
     },
+    "usLodging": {
+      "layers": [
+        "us-lodging-circle"
+      ],
+      "type": "usLodging"
+    },
     "usLongTermCare": {
       "layers": [
         "us-long-term-care-circle"
       ],
       "type": "usLongTermCare"
+    },
+    "usMarineProtected": {
+      "layers": [
+        "us-marine-protected-fill"
+      ],
+      "type": "usMarineProtected"
+    },
+    "usMicroplastics": {
+      "layers": [
+        "us-microplastics-circle"
+      ],
+      "type": "usMicroplastics"
+    },
+    "usMonitoringStations": {
+      "layers": [
+        "us-monitoring-stations-circle"
+      ],
+      "type": "usMonitoringStations"
+    },
+    "usNationalForests": {
+      "layers": [
+        "us-national-forests-fill"
+      ],
+      "type": "usNationalForests"
     },
     "usNavAids": {
       "layers": [
@@ -144,17 +332,41 @@
       ],
       "type": "usOilGas"
     },
+    "usOpportunityZones": {
+      "layers": [
+        "us-opportunity-zones-fill"
+      ],
+      "type": "usOpportunityZones"
+    },
+    "usParks": {
+      "layers": [
+        "us-parks-fill"
+      ],
+      "type": "usParks"
+    },
     "usPlaceNames": {
       "layers": [
         "us-place-names-circle"
       ],
       "type": "usPlaceNames"
     },
+    "usPlacesOfWorship": {
+      "layers": [
+        "us-places-of-worship-circle"
+      ],
+      "type": "usPlacesOfWorship"
+    },
     "usPolice": {
       "layers": [
         "us-police-circle"
       ],
       "type": "usPolice"
+    },
+    "usPollutionIncidents": {
+      "layers": [
+        "us-pollution-incidents-circle"
+      ],
+      "type": "usPollutionIncidents"
     },
     "usPopulation": {
       "layers": [
@@ -183,6 +395,30 @@
       ],
       "type": "usPresident2024"
     },
+    "usPrimarySecondaryRoads": {
+      "layers": [
+        "us-primary-secondary-roads-line"
+      ],
+      "type": "usPrimarySecondaryRoads"
+    },
+    "usProtectedAreas": {
+      "layers": [
+        "us-protected-areas-fill"
+      ],
+      "type": "usProtectedAreas"
+    },
+    "usPublicServices": {
+      "layers": [
+        "us-public-services-circle"
+      ],
+      "type": "usPublicServices"
+    },
+    "usQualifiedTracts": {
+      "layers": [
+        "us-qualified-tracts-fill"
+      ],
+      "type": "usQualifiedTracts"
+    },
     "usRailLines": {
       "layers": [
         "us-rail-lines-line"
@@ -196,6 +432,25 @@
         "us-solar-fill"
       ],
       "type": "usRenewables"
+    },
+    "usRestaurants": {
+      "layers": [
+        "us-fast-food-circle",
+        "us-restaurants-circle"
+      ],
+      "type": "usRestaurants"
+    },
+    "usRoadlessAreas": {
+      "layers": [
+        "us-roadless-areas-fill"
+      ],
+      "type": "usRoadlessAreas"
+    },
+    "usScenicByways": {
+      "layers": [
+        "us-scenic-byways-line"
+      ],
+      "type": "usScenicByways"
     },
     "usSchoolDistricts": {
       "layers": [
@@ -215,11 +470,29 @@
       ],
       "type": "usShelters"
     },
+    "usSlaughterhouses": {
+      "layers": [
+        "us-slaughterhouses-circle"
+      ],
+      "type": "usSlaughterhouses"
+    },
     "usSnapRetailers": {
       "layers": [
         "us-snap-retailers-circle"
       ],
       "type": "usSnapRetailers"
+    },
+    "usSpeciesObservations": {
+      "layers": [
+        "us-species-observations-fill"
+      ],
+      "type": "usSpeciesObservations"
+    },
+    "usSportsFacilities": {
+      "layers": [
+        "us-sports-facilities-circle"
+      ],
+      "type": "usSportsFacilities"
     },
     "usStateWells": {
       "layers": [
@@ -233,6 +506,14 @@
       ],
       "type": "usStations"
     },
+    "usSuperfundSites": {
+      "layers": [
+        "us-superfund-points-circle",
+        "us-superfund-noboundary-circle",
+        "us-superfund-fill"
+      ],
+      "type": "usSuperfundSites"
+    },
     "usTopoIndex": {
       "layers": [
         "us-topo-large-fill",
@@ -240,11 +521,23 @@
       ],
       "type": "usTopoIndex"
     },
+    "usTornadoTracks": {
+      "layers": [
+        "us-tornado-tracks-line"
+      ],
+      "type": "usTornadoTracks"
+    },
     "usTransportHubs": {
       "layers": [
         "us-hubs-circle"
       ],
       "type": "usTransportHubs"
+    },
+    "usTriManufacturing": {
+      "layers": [
+        "us-tri-manufacturing-circle"
+      ],
+      "type": "usTriManufacturing"
     },
     "usTribalAreas": {
       "layers": [
@@ -252,11 +545,36 @@
       ],
       "type": "usTribalAreas"
     },
+    "usUasFacilityMap": {
+      "layers": [
+        "us-uas-ceiling-fill"
+      ],
+      "type": "usUasFacilityMap"
+    },
     "usUrbanAreas": {
       "layers": [
         "us-urban-areas-fill"
       ],
       "type": "usUrbanAreas"
+    },
+    "usWastewater": {
+      "layers": [
+        "us-wastewater-wwtp-circle",
+        "us-wastewater-cso-circle"
+      ],
+      "type": "usWastewater"
+    },
+    "usWeatherStations": {
+      "layers": [
+        "us-weather-stations-circle"
+      ],
+      "type": "usWeatherStations"
+    },
+    "usWildfirePerimeters": {
+      "layers": [
+        "us-wildfire-fill"
+      ],
+      "type": "usWildfirePerimeters"
     }
   },
   "overlays": {},
@@ -285,6 +603,54 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usAirQualityStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "PM2.5 與臭氧（637）",
+            "value": "both"
+          },
+          {
+            "label": "PM2.5，無臭氧（662）",
+            "value": "pm"
+          },
+          {
+            "label": "臭氧，無 PM2.5（567）",
+            "value": "o3"
+          },
+          {
+            "label": "其他項目（380）",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "both",
+          "pm",
+          "o3",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usAirspace": [
@@ -370,6 +736,176 @@
         "valueText": "0.85"
       }
     ],
+    "usAnimalServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "獸醫與動物醫院（47,308）",
+            "value": "vet"
+          },
+          {
+            "label": "動物收容與救援（9,801）",
+            "value": "shelter"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "vet",
+          "shelter"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usAntennaStructures": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "FCC 登記天線結構（141,254）",
+            "value": "antenna"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "antenna"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usArtificialReefs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "人工魚礁（30,391）",
+            "value": "reef"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "reef"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usBeachStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海灘水質監測站（6,843）",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usBikeshare": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "共享單車站（9,487）",
+            "value": "station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usBorderCrossings": [
       {
         "label": "類別",
@@ -397,6 +933,97 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usBridges": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "不良（41,321）",
+            "value": "poor"
+          },
+          {
+            "label": "尚可（307,844）",
+            "value": "fair"
+          },
+          {
+            "label": "良好（272,162）",
+            "value": "good"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "poor",
+          "fair",
+          "good"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usCafesBars": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "咖啡與飲料（85,882）",
+            "value": "coffee"
+          },
+          {
+            "label": "酒吧與酒廠（81,488）",
+            "value": "bar"
+          },
+          {
+            "label": "烘焙甜點（57,132）",
+            "value": "bakery"
+          },
+          {
+            "label": "其他餐飲（22,434）",
+            "value": "other_food"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "coffee",
+          "bar",
+          "bakery",
+          "other_food"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       },
       {
         "label": "大小 1.0",
@@ -447,6 +1074,39 @@
         "valueText": "0.85"
       }
     ],
+    "usCemeteries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "墓區範圍（65,755 面）",
+            "value": "cemetery"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cemetery"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usChildcare": [
       {
         "label": "類別",
@@ -495,6 +1155,106 @@
         "valueText": "1.0"
       }
     ],
+    "usCoastalSurveySites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河口與沿岸海灣（799）",
+            "value": "estuary"
+          },
+          {
+            "label": "五大湖近岸（348）",
+            "value": "lakes"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "estuary",
+          "lakes"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usCoastalZone": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海岸管理區（29 州）",
+            "value": "cz"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cz"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "usCountyBusiness": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "事業單位數",
+            "value": "establishments"
+          },
+          {
+            "label": "受僱人數",
+            "value": "employment"
+          },
+          {
+            "label": "全年薪資總額",
+            "value": "payroll"
+          },
+          {
+            "label": "製造業事業單位數",
+            "value": "mfg"
+          },
+          {
+            "label": "製造業受僱人數",
+            "value": "mfg_employment"
+          }
+        ],
+        "type": "select",
+        "value": "establishments"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
     "usCountyHousing": [
       {
         "label": "指標",
@@ -526,6 +1286,74 @@
         ],
         "type": "select",
         "value": "rent"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "usCountyLivestock": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "牛",
+            "value": "cattle"
+          },
+          {
+            "label": "豬",
+            "value": "hogs"
+          },
+          {
+            "label": "蛋雞",
+            "value": "layers"
+          },
+          {
+            "label": "肉雞（全年出售）",
+            "value": "broilers"
+          },
+          {
+            "label": "羊（綿羊）",
+            "value": "sheep"
+          }
+        ],
+        "type": "select",
+        "value": "cattle"
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "usCountyRisk": [
+      {
+        "label": "指標",
+        "options": [
+          {
+            "label": "災害風險等級（模型值）",
+            "value": "rating"
+          },
+          {
+            "label": "重大災害與緊急宣告次數",
+            "value": "declarations"
+          },
+          {
+            "label": "推估年均損失（模型值）",
+            "value": "loss"
+          }
+        ],
+        "type": "select",
+        "value": "rating"
       },
       {
         "label": "透明度 0.70",
@@ -629,6 +1457,208 @@
         "valueText": "1.0"
       }
     ],
+    "usCriticalHabitat": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "瀕危（660）",
+            "value": "endangered"
+          },
+          {
+            "label": "受威脅（187）",
+            "value": "threatened"
+          },
+          {
+            "label": "提議列名（26）",
+            "value": "proposed_listing"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "endangered",
+          "threatened",
+          "proposed_listing"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usDams": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "潰壩後果：高（16,919）",
+            "value": "high"
+          },
+          {
+            "label": "潰壩後果：中（11,324）",
+            "value": "significant"
+          },
+          {
+            "label": "潰壩後果：低（60,182）",
+            "value": "low"
+          },
+          {
+            "label": "未定（4,047）",
+            "value": "undetermined"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "high",
+          "significant",
+          "low",
+          "undetermined"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usEnergyStarHotels": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "能源認證旅館（615）",
+            "value": "es"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "es"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usFatalCrashes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "涉及行人（8,729）",
+            "value": "ped"
+          },
+          {
+            "label": "未涉及行人（28,911）",
+            "value": "no_ped"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ped",
+          "no_ped"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usFaults": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "歷史時期有活動（14,260 段）",
+            "value": "historic"
+          },
+          {
+            "label": "1.5 萬年內（38,893 段）",
+            "value": "latest"
+          },
+          {
+            "label": "13 萬年內（18,913 段）",
+            "value": "late"
+          },
+          {
+            "label": "75 萬年內（6,155 段）",
+            "value": "mid_late"
+          },
+          {
+            "label": "160 萬年內，未細分（30,125 段）",
+            "value": "quaternary"
+          },
+          {
+            "label": "其他或未定（4,463 段）",
+            "value": "other_age"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "historic",
+          "latest",
+          "late",
+          "mid_late",
+          "quaternary",
+          "other_age"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usFerryRoutes": [
       {
         "label": "類別",
@@ -663,6 +1693,54 @@
         "valueText": "0.85"
       }
     ],
+    "usFinancialPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "銀行分行（72,948）",
+            "value": "branch"
+          },
+          {
+            "label": "信用合作社（31,409）",
+            "value": "credit_union"
+          },
+          {
+            "label": "ATM（76,167）",
+            "value": "atm"
+          },
+          {
+            "label": "加密貨幣 ATM（60,282）",
+            "value": "crypto"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "branch",
+          "credit_union",
+          "atm",
+          "crypto"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usFireStations": [
       {
         "label": "類別",
@@ -694,6 +1772,108 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "usForestRecreationSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "露營地（15,570）",
+            "value": "camp"
+          },
+          {
+            "label": "步道口（7,363）",
+            "value": "trailhead"
+          },
+          {
+            "label": "野餐與日間活動（2,350）",
+            "value": "picnic"
+          },
+          {
+            "label": "船艇、釣魚與戲水（2,029）",
+            "value": "boat"
+          },
+          {
+            "label": "觀景與解說（1,488）",
+            "value": "view"
+          },
+          {
+            "label": "瞭望台與小屋（817）",
+            "value": "lookout"
+          },
+          {
+            "label": "其他活動與住宿（724）",
+            "value": "other_rec"
+          },
+          {
+            "label": "雪地活動（447）",
+            "value": "snow"
+          },
+          {
+            "label": "遊客中心與服務站（299）",
+            "value": "visitor"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "camp",
+          "trailhead",
+          "picnic",
+          "boat",
+          "view",
+          "lookout",
+          "other_rec",
+          "snow",
+          "visitor"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usForestRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "只適合高底盤車（139,748）",
+            "value": "high_clearance"
+          },
+          {
+            "label": "一般小客車可通行（31,050）",
+            "value": "passenger"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "high_clearance",
+          "passenger"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "usFuelStations": [
@@ -743,6 +1923,87 @@
           "sunoco_family",
           "chain",
           "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usFuneralServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "殯儀服務（27,974）",
+            "value": "funeral"
+          },
+          {
+            "label": "火化服務（954）",
+            "value": "cremation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "funeral",
+          "cremation"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usGradeCrossings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "平面交叉（202,325）",
+            "value": "at_grade"
+          },
+          {
+            "label": "立體：鐵路在下方通過（21,286）",
+            "value": "rail_under"
+          },
+          {
+            "label": "立體：鐵路在上方通過（18,176）",
+            "value": "rail_over"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "at_grade",
+          "rail_under",
+          "rail_over"
         ]
       },
       {
@@ -844,6 +2105,59 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usHistoricPlaces": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "建築物（63,348）",
+            "value": "building"
+          },
+          {
+            "label": "構造物（4,906）",
+            "value": "structure"
+          },
+          {
+            "label": "歷史街區（3,021）",
+            "value": "district"
+          },
+          {
+            "label": "遺址地點（1,445）",
+            "value": "site"
+          },
+          {
+            "label": "物件（462）",
+            "value": "object"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "building",
+          "structure",
+          "district",
+          "site",
+          "object"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usHivCare": [
@@ -967,6 +2281,49 @@
         "valueText": "1.0"
       }
     ],
+    "usLandfills": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營運中（1,236）",
+            "value": "open"
+          },
+          {
+            "label": "已關閉（1,041）",
+            "value": "closed"
+          },
+          {
+            "label": "狀態未知（10）",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "open",
+          "closed",
+          "unknown"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usLegislativeDistricts": [
       {
         "label": "議會層級",
@@ -995,6 +2352,69 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "usLodging": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "飯店（89,043）",
+            "value": "hotel"
+          },
+          {
+            "label": "汽車旅館（20,098）",
+            "value": "motel"
+          },
+          {
+            "label": "民宿（15,237）",
+            "value": "bnb"
+          },
+          {
+            "label": "度假村（8,138）",
+            "value": "resort"
+          },
+          {
+            "label": "旅店（2,066）",
+            "value": "inn"
+          },
+          {
+            "label": "青年旅館（875）",
+            "value": "hostel"
+          },
+          {
+            "label": "其他住宿（32,404）",
+            "value": "other_lodging"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hotel",
+          "motel",
+          "bnb",
+          "resort",
+          "inn",
+          "hostel",
+          "other_lodging"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "usLongTermCare": [
@@ -1043,6 +2463,190 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "usMarineProtected": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "全區多元利用（606）",
+            "value": "multi"
+          },
+          {
+            "label": "分區多元利用（60）",
+            "value": "zoned"
+          },
+          {
+            "label": "分區含禁採區（24）",
+            "value": "zoned_notake"
+          },
+          {
+            "label": "禁採（141）",
+            "value": "notake"
+          },
+          {
+            "label": "禁止干擾（7）",
+            "value": "noimpact"
+          },
+          {
+            "label": "禁止進入（48）",
+            "value": "noaccess"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "multi",
+          "zoned",
+          "zoned_notake",
+          "notake",
+          "noimpact",
+          "noaccess"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usMicroplastics": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海水（2,889）",
+            "value": "water"
+          },
+          {
+            "label": "海底沉積物（92）",
+            "value": "sediment"
+          },
+          {
+            "label": "海灘沙（29）",
+            "value": "beach"
+          },
+          {
+            "label": "公民科學撿拾塑膠粒（9,036）",
+            "value": "nurdle"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "water",
+          "sediment",
+          "beach",
+          "nurdle"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usMonitoringStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "河川（11,490）",
+            "value": "river"
+          },
+          {
+            "label": "地下水（3,076）",
+            "value": "groundwater"
+          },
+          {
+            "label": "雨量等氣象站（899）",
+            "value": "weather"
+          },
+          {
+            "label": "湖泊、水庫（830）",
+            "value": "lake"
+          },
+          {
+            "label": "河口、湧泉、濕地、設施等（392）",
+            "value": "other_site"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "river",
+          "groundwater",
+          "weather",
+          "lake",
+          "other_site"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usNationalForests": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國有林（105）",
+            "value": "forest"
+          },
+          {
+            "label": "國家草原（1）",
+            "value": "grassland"
+          },
+          {
+            "label": "其他林務署單位（5）",
+            "value": "other_unit"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "forest",
+          "grassland",
+          "other_unit"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "usNavAids": [
@@ -1280,6 +2884,74 @@
         "valueText": "1.0"
       }
     ],
+    "usOpportunityZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "機會區（7,820）",
+            "value": "oz"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "oz"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usParks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家公園（82 面）",
+            "value": "national"
+          },
+          {
+            "label": "州立公園（6,473）",
+            "value": "state_park"
+          },
+          {
+            "label": "州立遊憩區（4,628）",
+            "value": "state_rec"
+          },
+          {
+            "label": "地方公園（118,385）",
+            "value": "local_park"
+          },
+          {
+            "label": "地方遊憩區（19,901）",
+            "value": "local_rec"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "national",
+          "state_park",
+          "state_rec",
+          "local_park",
+          "local_rec"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usPlaceNames": [
       {
         "label": "類別",
@@ -1308,6 +2980,69 @@
         "type": "multiSelect",
         "value": [
           "settlement"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usPlacesOfWorship": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "基督宗教（376,558）",
+            "value": "christian"
+          },
+          {
+            "label": "猶太會堂（3,433）",
+            "value": "jewish"
+          },
+          {
+            "label": "清真寺（2,479）",
+            "value": "muslim"
+          },
+          {
+            "label": "佛教（1,910）",
+            "value": "buddhist"
+          },
+          {
+            "label": "印度教（1,129）",
+            "value": "hindu"
+          },
+          {
+            "label": "錫克教（293）",
+            "value": "sikh"
+          },
+          {
+            "label": "其他或未分類（443）",
+            "value": "other_faith"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "christian",
+          "jewish",
+          "muslim",
+          "buddhist",
+          "hindu",
+          "sikh",
+          "other_faith"
         ]
       },
       {
@@ -1376,6 +3111,54 @@
         "step": 0.05,
         "value": 0.75,
         "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usPollutionIncidents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "油（2,793）",
+            "value": "oil"
+          },
+          {
+            "label": "化學品（327）",
+            "value": "chemical"
+          },
+          {
+            "label": "其他（298）",
+            "value": "other_threat"
+          },
+          {
+            "label": "未分類（1,237）",
+            "value": "unclassified"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "oil",
+          "chemical",
+          "other_threat",
+          "unclassified"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       },
       {
         "label": "大小 1.0",
@@ -1579,6 +3362,181 @@
         "valueText": "0.75"
       }
     ],
+    "usPrimarySecondaryRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "主要道路，州際公路等（17,438）",
+            "value": "primary"
+          },
+          {
+            "label": "次要道路，國道、州道、郡道（245,544）",
+            "value": "secondary"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "primary",
+          "secondary"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usProtectedAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "保育地役權（66,893）",
+            "value": "easement"
+          },
+          {
+            "label": "地方與民間保育地（27,147）",
+            "value": "local"
+          },
+          {
+            "label": "州立保育區與公園（17,691）",
+            "value": "state"
+          },
+          {
+            "label": "其他聯邦與特別指定區（5,503）",
+            "value": "other_fed"
+          },
+          {
+            "label": "荒野區與荒野研究區（1,780）",
+            "value": "wilderness"
+          },
+          {
+            "label": "國家野生動物保護區（1,248）",
+            "value": "refuge"
+          },
+          {
+            "label": "海洋保護區（928）",
+            "value": "marine"
+          },
+          {
+            "label": "研究自然區與環境關注區（700）",
+            "value": "research"
+          },
+          {
+            "label": "國家公園系統與國家紀念區（209）",
+            "value": "nps"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "easement",
+          "local",
+          "state",
+          "other_fed",
+          "wilderness",
+          "refuge",
+          "marine",
+          "research",
+          "nps"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usPublicServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "郵局（30,834）",
+            "value": "post"
+          },
+          {
+            "label": "市鎮政府（20,460）",
+            "value": "hall"
+          },
+          {
+            "label": "公共圖書館（16,742）",
+            "value": "library"
+          },
+          {
+            "label": "聯邦建物（租用）（5,970）",
+            "value": "fed_lease"
+          },
+          {
+            "label": "法院（3,653）",
+            "value": "court"
+          },
+          {
+            "label": "聯邦建物（自有）（1,523）",
+            "value": "fed_own"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "post",
+          "hall",
+          "library",
+          "fed_lease",
+          "court",
+          "fed_own"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usQualifiedTracts": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "加碼普查區 QCT（14,315）",
+            "value": "qct"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "qct"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usRailLines": [
       {
         "label": "類別",
@@ -1737,6 +3695,107 @@
         "valueText": "1.0"
       }
     ],
+    "usRestaurants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "餐廳（409,107）",
+            "value": "restaurant"
+          },
+          {
+            "label": "速食與簡餐（210,195）",
+            "value": "fast_food"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "restaurant",
+          "fast_food"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usRoadlessAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "2001 全國規則（2,294）",
+            "value": "r2001"
+          },
+          {
+            "label": "2012 科羅拉多州規則（369）",
+            "value": "colorado"
+          },
+          {
+            "label": "2008 愛達荷州規則（275）",
+            "value": "idaho"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "r2001",
+          "colorado",
+          "idaho"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usScenicByways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家風景道（170）",
+            "value": "nsb"
+          },
+          {
+            "label": "全美公路（57）",
+            "value": "aar"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "nsb",
+          "aar"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usSchoolDistricts": [
       {
         "label": "類別",
@@ -1875,6 +3934,39 @@
         "valueText": "1.0"
       }
     ],
+    "usSlaughterhouses": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "聯邦檢驗屠宰場（1,109）",
+            "value": "sl"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "sl"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usSnapRetailers": [
       {
         "label": "類別",
@@ -1922,6 +4014,118 @@
           "farm",
           "specialty",
           "other"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usSpeciesObservations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1,000–9,999 筆（305 郡）",
+            "value": "o1"
+          },
+          {
+            "label": "1 萬–10 萬筆（1,456 郡）",
+            "value": "o2"
+          },
+          {
+            "label": "10 萬–50 萬筆（887 郡）",
+            "value": "o3"
+          },
+          {
+            "label": "50 萬–100 萬筆（234 郡）",
+            "value": "o4"
+          },
+          {
+            "label": "100 萬筆以上（250 郡）",
+            "value": "o5"
+          },
+          {
+            "label": "無資料（12 郡）",
+            "value": "o0"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o0"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      }
+    ],
+    "usSportsFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "健身房（118,573）",
+            "value": "gym"
+          },
+          {
+            "label": "高爾夫、飛盤高爾夫（20,254）",
+            "value": "golf"
+          },
+          {
+            "label": "球場（21,648）",
+            "value": "court"
+          },
+          {
+            "label": "游泳池（15,341）",
+            "value": "pool"
+          },
+          {
+            "label": "體育場館、運動園區（14,335）",
+            "value": "venue"
+          },
+          {
+            "label": "滑板、射擊、賽道、滑雪、溜冰、馬術、攀岩（30,068）",
+            "value": "outdoor"
+          },
+          {
+            "label": "保齡球、打擊練習與其他（32,095）",
+            "value": "other_sport"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gym",
+          "golf",
+          "court",
+          "pool",
+          "venue",
+          "outdoor",
+          "other_sport"
         ]
       },
       {
@@ -2061,6 +4265,49 @@
         "valueText": "1.0"
       }
     ],
+    "usSuperfundSites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "列管中（1,315）",
+            "value": "final"
+          },
+          {
+            "label": "提議列入（36）",
+            "value": "proposed"
+          },
+          {
+            "label": "已除名（454）",
+            "value": "deleted"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "final",
+          "proposed",
+          "deleted"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "usTopoIndex": [
       {
         "label": "類別",
@@ -2110,6 +4357,45 @@
         "valueText": "0.85"
       }
     ],
+    "usTornadoTracks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "劇烈，F／EF 4–5（656）",
+            "value": "violent"
+          },
+          {
+            "label": "強，F／EF 2–3（12,748）",
+            "value": "strong"
+          },
+          {
+            "label": "弱，F／EF 0–1（58,474）",
+            "value": "weak"
+          },
+          {
+            "label": "強度不明（1,546）",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "violent",
+          "strong",
+          "weak",
+          "unknown"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usTransportHubs": [
       {
         "label": "類別",
@@ -2144,6 +4430,74 @@
           "commercial",
           "port",
           "public_airport"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usTriManufacturing": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "化學（3,401）",
+            "value": "chem"
+          },
+          {
+            "label": "金屬（4,267）",
+            "value": "metal"
+          },
+          {
+            "label": "非金屬礦物（2,643）",
+            "value": "mineral"
+          },
+          {
+            "label": "食品飲料菸草（1,762）",
+            "value": "food"
+          },
+          {
+            "label": "機械、運輸與電子（3,349）",
+            "value": "machine"
+          },
+          {
+            "label": "塑橡膠（1,270）",
+            "value": "rubber"
+          },
+          {
+            "label": "石油煤製品（799）",
+            "value": "petro"
+          },
+          {
+            "label": "其他製造（1,638）",
+            "value": "other_mfg"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "chem",
+          "metal",
+          "mineral",
+          "food",
+          "machine",
+          "rubber",
+          "petro",
+          "other_mfg"
         ]
       },
       {
@@ -2214,6 +4568,50 @@
         "valueText": "0.85"
       }
     ],
+    "usUasFacilityMap": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "0 英尺：需另行申請（1,733）",
+            "value": "c0"
+          },
+          {
+            "label": "50–100 英尺（1,110）",
+            "value": "c100"
+          },
+          {
+            "label": "150–200 英尺（1,086）",
+            "value": "c200"
+          },
+          {
+            "label": "250–300 英尺（627）",
+            "value": "c300"
+          },
+          {
+            "label": "350–400 英尺（936）",
+            "value": "c400"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "c0",
+          "c100",
+          "c200",
+          "c300",
+          "c400"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "usUrbanAreas": [
       {
         "label": "類別",
@@ -2246,6 +4644,136 @@
           "u_large",
           "u_metro",
           "u_unstated"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "usWastewater": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "污水處理廠：大型（4,391）",
+            "value": "wwtp_major"
+          },
+          {
+            "label": "污水處理廠：小型（11,462）",
+            "value": "wwtp_minor"
+          },
+          {
+            "label": "合流制溢流排放口許可設施（684）",
+            "value": "cso"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "wwtp_major",
+          "wwtp_minor",
+          "cso"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usWeatherStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "志願雨量站 CoCoRaHS（21,879）",
+            "value": "cocorahs"
+          },
+          {
+            "label": "合作觀測員站 COOP（5,360）",
+            "value": "coop"
+          },
+          {
+            "label": "機場等正式氣象站（1,456）",
+            "value": "wban"
+          },
+          {
+            "label": "山區積雪站 SNOTEL（826）",
+            "value": "snotel"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cocorahs",
+          "coop",
+          "wban",
+          "snotel"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "usWildfirePerimeters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "野火：人為（19,960）",
+            "value": "human"
+          },
+          {
+            "label": "野火：自然（8,043）",
+            "value": "natural"
+          },
+          {
+            "label": "野火：原因不明或未填（5,225）",
+            "value": "undetermined"
+          },
+          {
+            "label": "計畫燒除（1,375）",
+            "value": "prescribed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "human",
+          "natural",
+          "undetermined",
+          "prescribed"
         ]
       },
       {

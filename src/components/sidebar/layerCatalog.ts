@@ -843,6 +843,21 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "民防避難",
     "執法治安",
     "基礎建設",
+    // 第 3、4 波（2026-12-24）
+    "災害",
+    "水資源",
+    "運動休閒",
+    "殯葬",
+    // 第 5 波（2026-12-24）
+    "環境氣候",
+    "林業",
+    "廢棄物",
+    // 第 6～8 波
+    "觀光",
+    "宗教",
+    "工商登記",
+    "農業",
+    "動物福利",
   ],
    GB: [
     // 英國（2026-10-29 英國第 0b 波；title 沿用台灣主題中文短名，與日本同名不衝突）
@@ -4675,6 +4690,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "都市紋理", layers: [fromManifest("usUrbanAreas")] },
       { title: "原住民族", layers: [fromManifest("usTribalAreas")] },
       { title: "選區", layers: [fromManifest("usLegislativeDistricts"), fromManifest("usPresident2024")] },
+      { title: "政策分區", layers: [fromManifest("usOpportunityZones"), fromManifest("usQualifiedTracts")] },
     ],
   },
   {
@@ -4684,12 +4700,15 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "場站", layers: [fromManifest("usStations")] },
       { title: "機場與港口", layers: [fromManifest("usTransportHubs")] },
-      { title: "鐵路", layers: [fromManifest("usRailLines"), fromManifest("usAmtrakRoutes")] },
-      { title: "公路", layers: [fromManifest("usHighways")] },
+      { title: "鐵路", layers: [fromManifest("usRailLines"), fromManifest("usAmtrakRoutes"), fromManifest("usGradeCrossings")] },
+      { title: "公路", layers: [fromManifest("usHighways"), fromManifest("usPrimarySecondaryRoads")] },
+      { title: "橋梁", layers: [fromManifest("usBridges")] },
+      { title: "事故", layers: [fromManifest("usFatalCrashes")] },
+      { title: "共享運具", layers: [fromManifest("usBikeshare")] },
       // 2026-12-15 補洞：海事
       { title: "航標", layers: [fromManifest("usNavAids")] },
       { title: "渡輪", layers: [fromManifest("usFerryRoutes")] },
-      { title: "空域", layers: [fromManifest("usAirspace")] },
+      { title: "空域", layers: [fromManifest("usAirspace"), fromManifest("usUasFacilityMap")] },
       { title: "口岸", layers: [fromManifest("usBorderCrossings")] },
     ],
   },
@@ -4699,6 +4718,9 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "海象觀測站", layers: [fromManifest("usOceanStations")] },
+      { title: "海洋污染", layers: [fromManifest("usMicroplastics"), fromManifest("usPollutionIncidents")] },
+      { title: "調查站位", layers: [fromManifest("usCoastalSurveySites")] },
+      { title: "海域管理", layers: [fromManifest("usMarineProtected"), fromManifest("usCoastalZone"), fromManifest("usArtificialReefs")] },
     ],
   },
   {
@@ -4714,11 +4736,126 @@ const THEME_CATALOG: ThemeDef[] = [
     ],
   },
   {
+    title: "災害",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "風險指數", layers: [fromManifest("usCountyRisk")] },
+      { title: "地質", layers: [fromManifest("usFaults")] },
+      { title: "氣象災害", layers: [fromManifest("usTornadoTracks")] },
+      { title: "野火", layers: [fromManifest("usWildfirePerimeters")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水利設施", layers: [fromManifest("usDams")] },
+      { title: "污水", layers: [fromManifest("usWastewater")] },
+      { title: "監測站", layers: [fromManifest("usMonitoringStations")] },
+      { title: "海灘", layers: [fromManifest("usBeachStations")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公園", layers: [fromManifest("usParks")] },
+      { title: "運動設施", layers: [fromManifest("usSportsFacilities")] },
+    ],
+  },
+  {
+    title: "殯葬",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "墓區", layers: [fromManifest("usCemeteries")] },
+      { title: "殯葬服務", layers: [fromManifest("usFuneralServices")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "氣象觀測", layers: [fromManifest("usWeatherStations")] },
+      { title: "空氣品質", layers: [fromManifest("usAirQualityStations")] },
+      { title: "污染場址", layers: [fromManifest("usSuperfundSites")] },
+      { title: "生態保育", layers: [fromManifest("usProtectedAreas"), fromManifest("usCriticalHabitat"), fromManifest("usSpeciesObservations")] },
+    ],
+  },
+  {
+    title: "林業",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "國有林", layers: [fromManifest("usNationalForests"), fromManifest("usRoadlessAreas")] },
+      { title: "森林遊憩", layers: [fromManifest("usForestRecreationSites")] },
+      { title: "林道", layers: [fromManifest("usForestRoads")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "掩埋場", layers: [fromManifest("usLandfills")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "史蹟", layers: [fromManifest("usHistoricPlaces")] },
+      { title: "風景道", layers: [fromManifest("usScenicByways")] },
+      { title: "住宿", layers: [fromManifest("usLodging"), fromManifest("usEnergyStarHotels")] },
+      { title: "餐飲", layers: [fromManifest("usRestaurants"), fromManifest("usCafesBars")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "禮拜場所", layers: [fromManifest("usPlacesOfWorship")] },
+    ],
+  },
+  {
+    title: "工商登記",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "製造業", layers: [fromManifest("usTriManufacturing")] },
+      { title: "事業單位", layers: [fromManifest("usCountyBusiness")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "畜牧", layers: [fromManifest("usSlaughterhouses"), fromManifest("usCountyLivestock")] },
+    ],
+  },
+  {
+    title: "動物福利",
+    country: "US",
+    defaultCollapsed: true,
+    groups: [
+      { title: "動物服務", layers: [fromManifest("usAnimalServices")] },
+    ],
+  },
+  {
     title: "基礎建設",
     country: "US",
     defaultCollapsed: true,
     groups: [
-      { title: "公共生活", layers: [fromManifest("usSnapRetailers")] },
+      { title: "公共生活", layers: [fromManifest("usSnapRetailers"), fromManifest("usPublicServices")] },
+      { title: "金融", layers: [fromManifest("usFinancialPoints")] },
+      { title: "通訊", layers: [fromManifest("usAntennaStructures")] },
     ],
   },
   {
@@ -8275,6 +8412,18 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "民防避難": "safety",
     "執法治安": "safety",
     "基礎建設": "publicLife",
+    "災害": "safety",
+    "水資源": "environment",
+    "運動休閒": "publicLife",
+    "殯葬": "publicLife",
+    "環境氣候": "environment",
+    "林業": "environment",
+    "廢棄物": "environment",
+    "觀光": "publicLife",
+    "宗教": "publicLife",
+    "工商登記": "city",
+    "農業": "environment",
+    "動物福利": "environment",
   },
   GU: {
     // 關島：大分類同印尼
@@ -8947,6 +9096,18 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "民防避難": { zh: "民防避難", sub: "Civil Defense" },
     "執法治安": { zh: "執法治安", sub: "Law & Order" },
     "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "災害": { zh: "災害", sub: "Hazard" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
+    "殯葬": { zh: "殯葬", sub: "Funeral" },
+    "環境氣候": { zh: "環境氣候", sub: "Environment" },
+    "林業": { zh: "林業", sub: "Forestry" },
+    "廢棄物": { zh: "廢棄物", sub: "Waste" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "宗教": { zh: "宗教", sub: "Religion" },
+    "工商登記": { zh: "工商登記", sub: "Business" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "動物福利": { zh: "動物福利", sub: "Animal Welfare" },
   },
   GU: {
     "底圖": { zh: "底圖", sub: "Base Map" },

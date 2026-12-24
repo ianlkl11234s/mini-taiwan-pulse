@@ -5,7 +5,7 @@ import { Row, SourceFooter, Title } from "./shared";
 import { useLocale } from "../../state/localeStore";
 import { caText } from "../../data/intlLayerShared";
 import { makePhPanel } from "./intlSpecPanel";
-import { US_ADMIN_COLOR, US_ADMIN_LEVEL_LABELS, US_DATA_SPECS, US_FETCHED_AT, US_NOT_COVERED_COLOR, US_HOUSING_METRICS, US_NIBRS_METRICS, US_NIBRS_WARNING, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_SOCIO_METRICS, US_WAVE2_FETCHED_AT, pickL3, type L3, type UsCountyMetric } from "../../data/usDataLayers";
+import { US_ADMIN_COLOR, US_ADMIN_LEVEL_LABELS, US_DATA_SPECS, US_FETCHED_AT, US_NOT_COVERED_COLOR, US_HOUSING_METRICS, US_NIBRS_METRICS, US_NIBRS_WARNING, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_SOCIO_METRICS, US_WAVE2_FETCHED_AT, US_HAZARD_NAME_MAP, US_RISK_RATING_MAP, US_RISK_METRICS, US_WAVE34_FETCHED_AT, pickL3, type L3, type UsCountyMetric } from "../../data/usDataLayers";
 import type { UsDataKey } from "../../data/usDataKeys";
 
 type P = { props: Record<string, unknown> };
@@ -126,6 +126,81 @@ export function UsCountyHousingPanel({ props }: P) {
       ["permit_units_total", { zh: "建照戶數（2025）", en: "Permitted units (2025)", ja: "建築許可戸数（2025）" }, n0],
     ]} />
     {countyFooter("U.S. Census Bureau; HUD; FHFA", "https://www.huduser.gov/portal/datasets/fmr.html", pickL3(PD, locale))}
+  </>;
+}
+
+/** 郡合計數字：缺值寫「無資料／未公布」，0 照實寫 0。 */
+function CountyCountRows({ props, color, rows, note }: P & { color: string; rows: readonly (readonly [string, L3, (v: number) => string])[]; note: L3 }) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  return <>
+    <Title color={color}>{`${caText(props.county_name)}, ${caText(props.state_abbr)}`}</Title>
+    {rows.map(([prop, label, format]) => {
+      const s = caText(props[prop]);
+      return <Row key={prop} label={pick(label)} value={s !== "" && Number.isFinite(Number(s)) ? format(Number(s)) : pick(note)} />;
+    })}
+  </>;
+}
+
+export function UsCountyBusinessPanel({ props }: P) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  const kusd = (v: number) => usd(v * 1000);
+  return <>
+    <CountyCountRows props={props} color="#38bdf8" note={noDataText} rows={[
+      ["establishments", { zh: "事業單位（處）", en: "Establishments", ja: "事業所数" }, n0],
+      ["employment", { zh: "受僱人數（估計）", en: "Employees (estimate)", ja: "従業者数（推計）" }, n0],
+      ["payroll_kusd", { zh: "全年薪資總額", en: "Annual payroll", ja: "年間給与総額" }, kusd],
+      ["mfg_establishments", { zh: "製造業事業單位", en: "Manufacturing establishments", ja: "製造業の事業所数" }, n0],
+      ["mfg_employment", { zh: "製造業受僱人數", en: "Manufacturing employees", ja: "製造業の従業者数" }, n0],
+      ["mfg_payroll_kusd", { zh: "製造業薪資總額", en: "Manufacturing payroll", ja: "製造業の給与総額" }, kusd],
+    ]} />
+    {countyFooter("U.S. Census Bureau, County Business Patterns 2023", "https://www.census.gov/programs-surveys/cbp.html", pick(PD))}
+  </>;
+}
+
+export function UsCountyLivestockPanel({ props }: P) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  const withheld = caText(props.withheld_count);
+  return <>
+    <CountyCountRows props={props} color="#f59e0b" note={{ zh: "未公布或無資料", en: "Withheld or no data", ja: "非公表またはデータなし" }} rows={[
+      ["cattle", { zh: "牛（頭）", en: "Cattle", ja: "牛（頭）" }, n0],
+      ["cattle_farms", { zh: "養牛場數", en: "Farms with cattle", ja: "牛を飼う農場数" }, n0],
+      ["hogs", { zh: "豬（頭）", en: "Hogs", ja: "豚（頭）" }, n0],
+      ["hog_farms", { zh: "養豬場數", en: "Farms with hogs", ja: "豚を飼う農場数" }, n0],
+      ["layers", { zh: "蛋雞（隻）", en: "Laying hens", ja: "採卵鶏（羽）" }, n0],
+      ["broilers_sold", { zh: "肉雞全年出售（隻）", en: "Broilers sold in 2022", ja: "ブロイラー年間出荷（羽）" }, n0],
+      ["turkeys", { zh: "火雞（隻）", en: "Turkeys", ja: "七面鳥（羽）" }, n0],
+      ["sheep", { zh: "綿羊（頭）", en: "Sheep", ja: "羊（頭）" }, n0],
+      ["goats", { zh: "山羊（頭）", en: "Goats", ja: "山羊（頭）" }, n0],
+    ]} />
+    {Number(withheld) > 0 ? <Row label={pick({ zh: "保密未公布的項目", en: "Items withheld for confidentiality", ja: "秘匿された項目数" })} value={withheld} /> : null}
+    {countyFooter("USDA NASS, 2022 Census of Agriculture", "https://www.nass.usda.gov/datasets/qs.census2022.txt.gz", pick(PD))}
+  </>;
+}
+
+/** 郡災害風險：數字先、模型值標明；宣告欄缺值寫「無資料」，0 件照實寫 0。 */
+export function UsCountyRiskPanel({ props }: P) {
+  const { locale } = useLocale();
+  const pick = (t: L3) => pickL3(t, locale);
+  const show = (prop: string, f: (v: number) => string) => {
+    const s = caText(props[prop]);
+    return s !== "" && Number.isFinite(Number(s)) ? f(Number(s)) : pick(noDataText);
+  };
+  const rating = caText(props.risk_rating);
+  const color = US_RISK_METRICS[0]!.categories!.find((c) => c.value === rating)?.color ?? US_NOT_COVERED_COLOR;
+  const named = (map: Record<string, L3>, v: string) => (v ? (map[v] ? pick(map[v]!) : v) : pick(noDataText));
+  return <>
+    <Title color={color}>{`${caText(props.county_name)}, ${caText(props.state_abbr)}`}</Title>
+    <Row label={pick({ zh: "風險指數（模型值，0–100）", en: "Risk index (modelled, 0–100)", ja: "リスク指数（モデル値 0–100）" })} value={show("risk_score", (v) => v.toFixed(1))} />
+    <Row label={pick({ zh: "風險等級", en: "Risk rating", ja: "リスク区分" })} value={named(US_RISK_RATING_MAP, rating)} />
+    <Row label={pick({ zh: "推估年均損失", en: "Expected annual loss", ja: "年間期待損失" })} value={show("expected_annual_loss_usd", usd)} />
+    <Row label={pick({ zh: "損失最高災種", en: "Largest loss hazard", ja: "損失が最大の災害" })} value={named(US_HAZARD_NAME_MAP, caText(props.top_loss_hazard))} />
+    <Row label={pick({ zh: "郡級宣告（1953 起）", en: "Declarations (since 1953)", ja: "郡指定の宣言（1953～）" })} value={show("decl_total", n0)} />
+    <Row label={pick({ zh: "其中重大災害", en: "Major disasters", ja: "うち大規模災害" })} value={show("decl_major", n0)} />
+    <Row label={pick({ zh: "最近一次宣告年", en: "Latest declaration", ja: "直近の宣言年" })} value={show("decl_latest_year", String)} />
+    <SourceFooter props={{ source_org: "FEMA National Risk Index; OpenFEMA Disaster Declarations", source_url: "https://hazards.fema.gov/nri/", license: pick({ zh: "FEMA 公開資料", en: "FEMA public data", ja: "FEMA 公開データ" }), fetched_at: US_WAVE34_FETCHED_AT }} />
   </>;
 }
 

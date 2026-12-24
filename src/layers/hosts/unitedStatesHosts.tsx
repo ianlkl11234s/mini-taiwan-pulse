@@ -53,7 +53,7 @@ export const UsAmtrakRoutesHost = makeUsDataHost("usAmtrakRoutes");
 export const UsAirspaceHost = makeUsDataHost("usAirspace");
 
 /** 郡指標（社經、住宅）：單選指標切換的分級面。 */
-function makeUsCountyHost(key: "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024"): LayerHostComponent {
+function makeUsCountyHost(key: "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usCountyRisk" | "usCountyBusiness" | "usCountyLivestock"): LayerHostComponent {
   const UsCountyHost: LayerHostComponent = ({ deps }) => {
     bumpHostRender(`useUs${key.slice(2)}Layer`);
     const p = useKeyOverlayParams(key);
@@ -92,3 +92,59 @@ export const UsUrbanAreasHost = makeUsDataHost("usUrbanAreas");
 export const UsTopoIndexHost = makeUsDataHost("usTopoIndex");
 export const UsTribalAreasHost = makeUsDataHost("usTribalAreas");
 export const UsFireStationsHost = makeUsDataHost("usFireStations");
+
+// 第 3、4 波（2026-12-24）
+export const UsBikeshareHost = makeUsDataHost("usBikeshare");
+export const UsUasFacilityMapHost = makeUsDataHost("usUasFacilityMap");
+export const UsPrimarySecondaryRoadsHost = makeUsDataHost("usPrimarySecondaryRoads");
+export const UsGradeCrossingsHost = makeUsDataHost("usGradeCrossings");
+export const UsFatalCrashesHost = makeUsDataHost("usFatalCrashes");
+export const UsBridgesHost = makeUsDataHost("usBridges");
+export const UsFaultsHost = makeUsDataHost("usFaults");
+export const UsTornadoTracksHost = makeUsDataHost("usTornadoTracks");
+export const UsWildfirePerimetersHost = makeUsDataHost("usWildfirePerimeters");
+export const UsWastewaterHost = makeUsDataHost("usWastewater");
+export const UsMonitoringStationsHost = makeUsDataHost("usMonitoringStations");
+export const UsDamsHost = makeUsDataHost("usDams");
+export const UsSportsFacilitiesHost = makeUsDataHost("usSportsFacilities");
+export const UsParksHost = makeUsDataHost("usParks");
+export const UsCemeteriesHost = makeUsDataHost("usCemeteries");
+export const UsBeachStationsHost = makeUsDataHost("usBeachStations");
+// 第 5 波（2026-12-24）
+export const UsLandfillsHost = makeUsDataHost("usLandfills");
+export const UsWeatherStationsHost = makeUsDataHost("usWeatherStations");
+export const UsAirQualityStationsHost = makeUsDataHost("usAirQualityStations");
+export const UsSuperfundSitesHost = makeUsDataHost("usSuperfundSites");
+export const UsNationalForestsHost = makeUsDataHost("usNationalForests");
+export const UsRoadlessAreasHost = makeUsDataHost("usRoadlessAreas");
+export const UsForestRecreationSitesHost = makeUsDataHost("usForestRecreationSites");
+export const UsForestRoadsHost = makeUsDataHost("usForestRoads");
+export const UsProtectedAreasHost = makeUsDataHost("usProtectedAreas");
+export const UsCriticalHabitatHost = makeUsDataHost("usCriticalHabitat");
+export const UsSpeciesObservationsHost = makeUsDataHost("usSpeciesObservations");
+// 第 6～8 波（2026-12-24）
+export const UsOpportunityZonesHost = makeUsDataHost("usOpportunityZones");
+export const UsQualifiedTractsHost = makeUsDataHost("usQualifiedTracts");
+export const UsHistoricPlacesHost = makeUsDataHost("usHistoricPlaces");
+export const UsScenicBywaysHost = makeUsDataHost("usScenicByways");
+export const UsLodgingHost = makeUsDataHost("usLodging");
+export const UsEnergyStarHotelsHost = makeUsDataHost("usEnergyStarHotels");
+export const UsRestaurantsHost = makeUsDataHost("usRestaurants");
+export const UsCafesBarsHost = makeUsDataHost("usCafesBars");
+export const UsPublicServicesHost = makeUsDataHost("usPublicServices");
+export const UsFinancialPointsHost = makeUsDataHost("usFinancialPoints");
+export const UsAntennaStructuresHost = makeUsDataHost("usAntennaStructures");
+export const UsPlacesOfWorshipHost = makeUsDataHost("usPlacesOfWorship");
+export const UsFuneralServicesHost = makeUsDataHost("usFuneralServices");
+export const UsMicroplasticsHost = makeUsDataHost("usMicroplastics");
+export const UsPollutionIncidentsHost = makeUsDataHost("usPollutionIncidents");
+export const UsCoastalSurveySitesHost = makeUsDataHost("usCoastalSurveySites");
+export const UsMarineProtectedHost = makeUsDataHost("usMarineProtected");
+export const UsCoastalZoneHost = makeUsDataHost("usCoastalZone");
+export const UsArtificialReefsHost = makeUsDataHost("usArtificialReefs");
+export const UsTriManufacturingHost = makeUsDataHost("usTriManufacturing");
+export const UsSlaughterhousesHost = makeUsDataHost("usSlaughterhouses");
+export const UsAnimalServicesHost = makeUsDataHost("usAnimalServices");
+export const UsCountyBusinessHost = makeUsCountyHost("usCountyBusiness");
+export const UsCountyLivestockHost = makeUsCountyHost("usCountyLivestock");
+export const UsCountyRiskHost = makeUsCountyHost("usCountyRisk");
