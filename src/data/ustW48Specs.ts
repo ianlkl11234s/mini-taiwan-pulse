@@ -485,7 +485,7 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
     suffix: "CriticalHabitat", data: "critical_habitat", color: "#ef4444", count: n(16, 22), opacity: 0.85, parts: area([I.habF, I.habL, I.habP], "habitat", habGet, 0.4), cats: habCats,
     title: l3("關鍵棲地", "Critical habitat", "重要生息地"), titleProps: ["name", "scientific_name"],
     fields: [
-      f("scientific_name", "學名", "Scientific name", "学名"), f("status", "物種狀態", "Species status", "指定区分", { map: dict([["Endangered", "瀕危", "Endangered", "Endangered"], ["Threatened", "受威脅", "Threatened", "Threatened"], ["Proposed Endangered", "提議列為瀕危", "Proposed endangered", "Endangered 提案"], ["Proposed Threatened", "提議列為受威脅", "Proposed threatened", "Threatened 提案"]]) }),
+      f("scientific_name", "學名", "Scientific name", "学名"), f("status", "物種狀態", "Species status", "指定区分", { map: dict([["Endangered", "瀕危", "Endangered", "絶滅危惧"], ["Threatened", "受威脅", "Threatened", "準絶滅危惧"], ["Proposed Endangered", "提議列為瀕危", "Proposed endangered", "絶滅危惧への指定提案"], ["Proposed Threatened", "提議列為受威脅", "Proposed threatened", "準絶滅危惧への指定提案"]]) }),
       f("category", "公告階段", "Rule stage", "公告段階", { map: dict([["最終公告", "最終公告", "Final rule", "最終規則"], ["提議中", "提議中", "Proposed", "提案中"]]) }),
     ],
     legend: [l3("只含面狀棲地；不同物種的範圍互相重疊；跨區範圍只顯示本地部分", "Polygon habitat only; areas of different species overlap; cross-boundary areas show only the local part", "面的な生息地のみ。種ごとの区域は重複し、区域をまたぐ範囲は当地の部分のみ表示")],
