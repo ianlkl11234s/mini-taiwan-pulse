@@ -482,8 +482,7 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
     const to = CHILD_JUMP[r.id], target = to && model?.sections.find((s) => s.id === to);
     return (
       <>
-        {!r.bar && r.value !== null && !/^0([.,]0+)?$/.test(r.value) && r.id !== "daycare_n" && profileCode && <ChildPosition code={profileCode} id={r.id} theme={palette} isDark={isDark} />}
-        {r.id === "daycare_n" && !r.bar && r.value !== "0" && profileCode && <ChildPosition code={profileCode} id={r.id} theme={palette} isDark={isDark} />}
+        {!r.bar && r.value !== null && /[1-9]/.test(r.value) && profileCode && <ChildPosition code={profileCode} id={r.id} theme={palette} isDark={isDark} />}
         {target && <button type="button" className="territory-btn tp-layer" data-tp={`child-jump-${r.id}`} onClick={() => jumpTo(target.id)}>{T.profileChildJump(target.heading)}</button>}
       </>
     );

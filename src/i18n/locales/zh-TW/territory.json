@@ -597,7 +597,7 @@
   "territory.profile.cl.faultType1": "第一類",
   "territory.profile.cl.faultType2": "第二類",
   "territory.profile.cl.childPos": "全台第 {r} 高（{n} 個鄉鎮有值）",
-  "territory.profile.cl.childPosCounty": "全臺第 {r} 高（{n} 個縣市有值）",
+  "territory.profile.cl.childPosCounty": "全台第 {r} 高（{n} 個縣市有值）",
   "territory.profile.cl.childJump": "到「{name}」看原題",
   "territory.profile.cl.companySetup": "設立",
   "territory.profile.cl.companyExit": "解散",

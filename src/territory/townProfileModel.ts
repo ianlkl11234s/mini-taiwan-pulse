@@ -565,7 +565,7 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   if (base === "daycare_cap" || base === "daycare_cap_100u2") caption = t("territory.profile.cl.daycarePlaces");
   if (base === "kg_cap") caption = t("territory.profile.cl.kgPlaces");
   if (base === "kg_cap_100") caption = t("territory.profile.cl.kgPer100");
-  if (base === "daycare_n" && v === 0) line = t("territory.profile.cl.daycareNone");
+  if ((base === "daycare_n" && v === 0) || (base === "daycare_cap_100u2" && v === 0 && town.asp?.daycare_n?.v === 0)) line = t("territory.profile.cl.daycareNone");
   if ((base === "daycare_n" || base === "daycare_cap" || base === "kg_n" || base === "kg_cap") && v > 0) {
     const parts = (["public", "nonprofit", "quasi", "private"] as const).flatMap((k) => (xn(k) === null ? [] : [t(`territory.profile.cl.kind.${k}`, { n: f0b(xn(k)!) })]));
     if (parts.length) notes.push(parts.join(lang === "en" ? ", " : "、"));

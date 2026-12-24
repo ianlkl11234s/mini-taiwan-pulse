@@ -44,6 +44,7 @@ describe.skipIf(!HAS)("鄉鎮檔案第 8 批丙：實際資料（本機有檔才
     expect(rowOf("彰化縣芳苑鄉", "liq_high_pct").sub).toContain("67.9%");
     expect(rowOf("新北市泰山區", "fault_dist_km").sub).toContain("山腳斷層（第二類）");
     expect(rowOf("金門縣金寧鄉", "daycare_n")).toMatchObject({ value: "0", sub: "平臺名冊沒有登記托嬰中心" });
+    expect(rowOf("金門縣金寧鄉", "daycare_cap_100u2").sub).toContain("平臺名冊沒有");
     expect(rowOf("金門縣烏坵鄉", "kg_n").value).toBe("0");
     expect(rowOf("金門縣烏坵鄉", "kg_cap_100")).toMatchObject({ value: null, missing: "3–5 歲幼兒不到 50 人，不算比率" });
     expect(rowOf("金門縣金寧鄉", "liq_high_pct")).toMatchObject({ value: null, missing: "未涵蓋：沒有土壤液化潛勢調查" });
