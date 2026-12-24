@@ -204,6 +204,8 @@
   "territory.profile.loading": "Loading township profiles…",
   "territory.profile.loadFailed": "Could not load township profiles",
   "territory.profile.retry": "Retry",
+  "territory.profile.slow": "The connection is slow; still loading. Wait a little longer or reload the page.",
+  "territory.profile.reload": "Reload page",
   "territory.profile.loadingLabel": "Township profiles",
   "territory.profile.notFound": "No profile found for this township",
   "territory.profile.story.start": "{name} has {pop} registered residents{change}.",

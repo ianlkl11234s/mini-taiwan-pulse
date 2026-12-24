@@ -1,6 +1,6 @@
 /**
  * 鄉鎮檔案：地圖內展開的大面板（桌機停靠在左側欄、手機放進底部面板）＋六角格切換與圖例。
- * 本檔整支由 App 以 React.lazy 載入（第一次開檔案才下載程式與 town_profiles），不增加首屏。
+ * 本檔整支由 LazyTownProfile 動態載入（地方輪廓打開時先下載程式，第一次開檔案才抓 town_profiles），不增加首屏。
  * 內容照站主核可的示意：標題、一句定位句、六軸雷達與前三／後三、各段（每項數字＋位置橫條＋名次）、相似鄉鎮、收合的資料來源。
  * 文字全是三語 i18n 模板加數字（townProfileModel.ts），這裡只排版。
  */
@@ -24,9 +24,7 @@ import {
   type BlockModel, type ListItem, type TableModel, type ProfileCtx, type ProfileRow, type TownIndex, type TownProfile, type TownProfilesState,
 } from "./townProfileModel";
 import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
-import { LAYOUT } from "../styles/designTokens";
-import { LONG_TERM_BAR_RESERVE_VAR } from "../components/longTermBar/longTermBarLayout";
-import { LEFT_DOCK_X, PROFILE_WIDTH, barTop, dockTop, bestPadding, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
+import { LEFT_DOCK_X, PROFILE_WIDTH, barTop, dockTop, bestPadding, leftHeight, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
 import { BlockView, ChildPosition, ClosureSpark, VitalSpark } from "./TownProfileCharts";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
 import { CHILD_IDS, CHILD_JUMP, GROUP_SPLIT, PROFILE_GROUPS, SECTION_DEFS } from "./townProfileSections";
@@ -38,8 +36,6 @@ import "./territory.css";
 
 /** 雷達：256 px 寬（兩側各留 70 px 放標籤，英日文最長軸名也放得下）、標籤 11 px */
 const RADAR = { w: 256, h: 176, r: 46 };
-/** 左側浮動檔案（B／C）高度：貼滿到時間軸上方（與地方輪廓面板同一個算式） */
-export const leftHeight = (top: number) => `calc(100vh - ${top}px - max(${LAYOUT.mapBottomInset + 56}px, var(${LONG_TERM_BAR_RESERVE_VAR}, 0px)))`;
 
 /** 視窗大小（resize 即更新；鏡頭留白與版面寬度都依它重算） */
 export function useViewport(): { w: number; h: number } {

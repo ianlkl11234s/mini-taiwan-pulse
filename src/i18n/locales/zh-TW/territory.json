@@ -204,6 +204,8 @@
   "territory.profile.loading": "鄉鎮檔案載入中…",
   "territory.profile.loadFailed": "鄉鎮檔案載入失敗",
   "territory.profile.retry": "重試",
+  "territory.profile.slow": "連線比較慢，還在載入。可以再等一下，或重新整理頁面。",
+  "territory.profile.reload": "重新整理頁面",
   "territory.profile.loadingLabel": "鄉鎮檔案",
   "territory.profile.notFound": "找不到這個鄉鎮的檔案",
   "territory.profile.story.start": "{name}的戶籍人口有 {pop}{change}。",
