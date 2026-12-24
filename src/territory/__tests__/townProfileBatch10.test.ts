@@ -70,4 +70,14 @@ describe.skipIf(!HAS)("鄉鎮檔案第 8 批丙：實際資料（本機有檔才
       for (const s of secs) { const ids = rowsOf(s).map((r) => r.id); expect(new Set(ids).size, s.id).toBe(ids.length); }
     }
   });
+
+  it("氣候日數：測站值附站名距離、不排名；低溫只寫約數；缺值寫原因", () => {
+    expect(rowOf("臺北市大安區", "hot35_station_days")).toMatchObject({ value: "55.4", rank: null, bar: false, sub: "臺北站，距離 2.9 公里" });
+    expect(rowOf("花蓮縣卓溪鄉", "hot35_station_days")).toMatchObject({ value: null, missing: "附近沒有條件相近的實測站" });
+    expect(rowOf("臺東縣蘭嶼鄉", "rain_days").value).toBe("208.2");
+    expect(rowOf("臺東縣蘭嶼鄉", "rain_days").rank).not.toBeNull();
+    expect(rowOf("新竹縣尖石鄉", "cold10_days")).toMatchObject({ value: "約 74", rank: null, bar: false });
+    expect(rowOf("臺北市中山區", "fault_dist_km", "en").sub).toContain("Sanchiao Fault");
+    expect(rowOf("臺北市中山區", "fault_dist_km", "ja").sub).toContain("山腳斷層");
+  });
 });

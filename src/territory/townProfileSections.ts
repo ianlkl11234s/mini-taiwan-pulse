@@ -37,7 +37,7 @@ export type BlockId = "climate" | "company" | "poptrend" | "kwhtrend" | "student
 export const MAIN_MAX = 6;
 
 /** 中性的氣候與災害補充題：不挑地方重點、不挑並排「差最多」（hi／lo／sim 由資料檔決定） */
-export const NO_PICK_IDS: ReadonlySet<string> = new Set(["closure_days", "lsls_zone", "lssz_pct", "hydrant_km2", "seismic_sds", "fault_zone_pct", "isolated", "liq_high_pct", "fault_dist_km", "co_setup_2025", "co_exit_2025", "co_net_2025", "co_net_13y"]);
+export const NO_PICK_IDS: ReadonlySet<string> = new Set(["closure_days", "lsls_zone", "lssz_pct", "cold10_days", "hot35_station_days", "hot30_station_days", "hydrant_km2", "seismic_sds", "fault_zone_pct", "isolated", "liq_high_pct", "fault_dist_km", "co_setup_2025", "co_exit_2025", "co_net_2025", "co_net_13y"]);
 
 /** 育兒條件清單（資料端 _schema.child_conditions 的順序；索引檔不帶這欄，所以列在這裡，測試核對兩邊一致） */
 export const CHILD_IDS: readonly string[] = ["kids_0_1", "daycare_cap_100u2", "daycare_n", "daycare_public_pct", "nanny_ratio_cty", "kids_3_5", "kg_cap_100", "kg_pubnp_pct", "kg_quasi_pct", "clinic_peds", "green_m2", "dist_elem", "st_pir_std"];
@@ -47,7 +47,7 @@ const KIDS_OTHER = ["daycare_cap", "kg_n", "kg_cap", "kids_0_2", "elem_class_siz
 /** 育兒條件裡原題在別段的列：可跳到那一段 */
 export const CHILD_JUMP: Readonly<Record<string, SectionId>> = { clinic_peds: "care", dist_elem: "care", green_m2: "hazard", st_pir_std: "housing" };
 /** 主畫面第二組小標插在第幾列前面（沒列就是第 3 列） */
-export const GROUP_SPLIT: Partial<Record<SectionId, number>> = { kids: CHILD_MAIN.length };
+export const GROUP_SPLIT: Partial<Record<SectionId, number>> = { kids: CHILD_MAIN.length, climate: 4 };
 
 /** 十四段，依序。輔助指標 bed_nb、stop、flood、debris 也列，但不進前三／後三 */
 /** 生活與照顧展開裡的「網路與日常服務」 */
@@ -63,7 +63,7 @@ export const SECTION_DEFS: readonly SectionDef[] = [
   { id: "culture", titleKey: "territory.profile.sec.culture", main: ["landmark", "attr_n", "herit_n", "museum"], more: ["trail_km", "camping_n"] },
   { id: "agri", titleKey: "territory.profile.sec.agri", main: ["farmland", "crop_top", "soil_top", "aqua_land", "rice_share", "chicken_pp"], more: ["crop_top#2", "crop_top#3", "soil_ph"], tables: { main: ["livestock"] } },
   { id: "housing", titleKey: "territory.profile.sec.housing", main: ["st_pir_std", "inc", "price", "unused_housing", "kwh_hh", "income_spread"], more: ["asset_income", "price_yoy", "price5y"], blocks: { main: ["kwhtrend"], more: ["hp", "income"] } },
-  { id: "climate", titleKey: "territory.profile.sec.climate", main: ["temp_year", "rain_year", "lst_summer"], more: [], blocks: { main: ["climate"] } },
+  { id: "climate", titleKey: "territory.profile.sec.climate", main: ["temp_year", "rain_year", "rain_days", "hot35_station_days", "lst_summer"], more: ["hot30_station_days", "cold10_days", "heavy_rain_days"], blocks: { main: ["climate"] } },
   { id: "hazard", titleKey: "territory.profile.sec.hazard", main: ["forest", "flood", "debris", "st_shelter_indoor_per100", "closure_days", "seismic_sds"], more: ["debris_red", "debris_streams", "big_slide", "lsls_zone", "flood_years", "lssz_pct", "fault_zone_pct", "fault_dist_km", "liq_high_pct", "isolated", "hydrant_km2", "green_m2", "eco_core"] },
   { id: "pollution", titleKey: "territory.profile.sec.pollution", main: ["complaint_top", "pm25", "soilgw", "complaint_rate", "river_rpi"], more: ["complaint_top#2", "complaint_top#3", "penalty", "livestock_water"] },
   { id: "ethnic", titleKey: "territory.profile.sec.ethnic", main: ["indigenous", "nrc", "foreign_origin", "surname", "deity_top"], more: [] },

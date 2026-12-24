@@ -65,7 +65,7 @@ describe.skipIf(!HAS)("鄉鎮檔案第 8 批甲：實際資料（本機有檔才
   it("氣候段與折線區塊", () => {
     const [, town] = find("臺北市士林區");
     const secs = buildSections(town, mk());
-    expect(secs.find((s) => s.id === "climate")!.rows.map((r) => r.id)).toEqual(["temp_year", "rain_year", "lst_summer"]);
+    expect(secs.find((s) => s.id === "climate")!.rows.map((r) => r.id)).toEqual(["temp_year", "rain_year", "rain_days", "hot35_station_days", "lst_summer"]);
     expect(secs.find((s) => s.id === "climate")!.intro).toContain("推估值");
     for (const id of ["climate", "poptrend", "kwhtrend"] as const) expect(buildBlock(id, town, mk())).not.toBeNull();
   });
