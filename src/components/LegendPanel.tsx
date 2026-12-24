@@ -1,8 +1,8 @@
 import { countrySlot, slottedList } from "../countries/slots";
 import { US_DATA_KEYS } from "../data/usDataKeys";
-import { UsAdminBoundariesLegend, UsCountyHousingLegend, UsCountySocioeconomicLegend, UsDataLegend, UsNibrsCountyLegend, UsPresident2024Legend, UsLegislativeLegend, UsPopulationLegend } from "./legend/usLegends";
-import { UST_DATA_KEYS } from "../data/ustDataKeys";
-import { UstAdminBoundariesLegend, UstDataLegend, UstPopulationLegend } from "./legend/ustLegends";
+import { UsAdminBoundariesLegend, UsCountyHousingLegend, UsCountyRiskLegend, UsCountyBusinessLegend, UsCountyLivestockLegend, UsCountySocioeconomicLegend, UsDataLegend, UsNibrsCountyLegend, UsPresident2024Legend, UsLegislativeLegend, UsPopulationLegend } from "./legend/usLegends";
+import { UST_DATA_KEYS, UST_METRIC_KEYS } from "../data/ustDataKeys";
+import { UstAdminBoundariesLegend, UstDataLegend, UstMetricLegend, UstPopulationLegend } from "./legend/ustLegends";
 import { COMPARISON_ENABLED_RECIPES } from "../data/comparisonStatisticsRecipes";
 import { JP_MEDICAL_AREA_LEVELS, JP_MEDICAL_CARE_GROUPS, JP_MEDICAL_CATEGORIES } from "../data/jpMedicalTypes";
 import { StatisticsLegend } from "./sidebar/StatisticsDetails";
@@ -49,7 +49,7 @@ import { TwCoralBleachingHeatStressLegend, TwMarineHeatwavesLegend } from "./leg
 import { HighwayDisasterHistoryLegend, LandslideAnnualLegend, LandslideDodAreasLegend, LandslideDodImpactLegend } from "./legend/landslideLegends";
 import { ATLAS_LEGENDS } from "./legend/atlasLegends";
 import { AqiLegend, AviationNoiseZonesLegend, DustForecastLegend, H3RampLegend, LightningCwaLegend, LightningLegend, MicroSensorLegend, NoiseCaptureGridLegend, NoiseControlZonesLegend, NoiseEnforcementEventsLegend, OceanCurrentsLegend, OfficialNoiseMonitoringLegend, PollutionPenaltyLegend, PollutionSeverityLegend, SoundCameraLocationsLegend, TemperatureGridLegend, TemperatureWaveLegend, UrbanHeatLegend, WasteFacilityLegend, WasteTruckLegend, WindFieldLegend } from "./legend/environmentWeatherLegends";
-import { AisstreamVesselsLegend, AllenCoralAtlasLegend, AquacultureIntegratedLegend, AquacultureLegend, AquacultureWaterSatelliteMoaLegend, AquacultureWaterUnionLegend, CoralReefDistributionLegend, GfwDarkVesselsLegend, GfwFishingEffortLegend, GfwHourlyGridLegend, GfwHourlyTracksLegend, GfwVesselPresenceLegend, IsobathLegend, MarineObservationLegend, MaritimeBoundaryLegend, PlaActivityLegend, ShipsLegend, VesselWatchLegend, WorldTrashDebrisLegend } from "./legend/maritimeLegends";
+import { AisstreamVesselsLegend, AllenCoralAtlasLegend, AquacultureIntegratedLegend, AquacultureLegend, AquacultureWaterSatelliteMoaLegend, AquacultureWaterUnionLegend, CoralReefDistributionLegend, GfwDarkVesselsLegend, GfwFishingEffortLegend, GfwHourlyGridLegend, GfwHourlyTracksLegend, GfwVesselPresenceLegend, IsobathLegend, MarineObservationLegend, MaritimeBoundaryLegend, PelyrVesselsLegend, PlaActivityLegend, ShipsLegend, VesselWatchLegend, WorldTrashDebrisLegend } from "./legend/maritimeLegends";
 import { TransitReachGridLegend, TransitReachPlaybackLegend } from "./legend/transitReachLegends";
 import { FreewayTdcsSimLegend } from "./legend/freewayTdcsSimLegends";
 import { MapchallengeFacilityLegend, MapchallengeDay19ComplaintsLegend, MapchallengeDay19PotentialLegend, MapchallengeDay19PenaltiesLegend, MapchallengeDay21OsmRoadsLegend, MapchallengeDay23TasteTermsLegend, MapchallengeDay23TastePlacesLegend, MapchallengeDay23TasteForeignLegend, MapchallengeDay23TasteIntlLegend, MapchallengeDay23TasteVariantsLegend, MapchallengeOverlapLegend, MapchallengePopulationLegend, MapchallengeScaleTcChLegend, MapchallengeSeaViewLegend, MapchallengeSeaViewRunsLegend, MapchallengeDay06CoastLegend, MapchallengeDay06LighthousesLegend, MapchallengeDay06Taipei1932Legend, MapchallengeDay06Temples1921Legend, MapchallengeDay08AccessLegend, MapchallengeDay08ParksLegend, MapchallengeDay08Plan1955Legend, MapchallengeDay08SitesLegend, MapchallengeDay09UrbanRuralLegend, MapchallengeDay17DarkRoadsLegend, MapchallengeDay17DarkSkyLegend, MapchallengeDay17NightFallLegend, MapchallengeDay17LedShareLegend } from "./legend/mapchallengeLegends";
@@ -349,6 +349,9 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "usPopulation", render: () => <UsPopulationLegend /> },
   { id: "usCountySocioeconomic", render: () => <UsCountySocioeconomicLegend /> },
   { id: "usCountyHousing", render: () => <UsCountyHousingLegend /> },
+  { id: "usCountyRisk", render: () => <UsCountyRiskLegend /> },
+  { id: "usCountyBusiness", render: () => <UsCountyBusinessLegend /> },
+  { id: "usCountyLivestock", render: () => <UsCountyLivestockLegend /> },
   { id: "usNibrsCounty", render: () => <UsNibrsCountyLegend /> },
   { id: "usPresident2024", render: () => <UsPresident2024Legend /> },
   { id: "usLegislativeDistricts", render: () => <UsLegislativeLegend /> },
@@ -373,6 +376,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "guAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="gu" /> },
   { id: "guPopulation", render: () => <UstPopulationLegend cc="gu" /> },
   ...UST_DATA_KEYS.map((key) => ({ id: key, render: () => <UstDataLegend layerKey={key} /> })),
+  ...UST_METRIC_KEYS.map((key) => ({ id: key, render: () => <UstMetricLegend layerKey={key} /> })),
   countrySlot("VN", 2), // 越南國家包（src/countries/vn/）
   countrySlot("CA", 2), // 加拿大國家包（src/countries/ca/）
   countrySlot("CN", 1), // 中國國家包（src/countries/cn/）
@@ -435,6 +439,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "plaActivity", render: () => <PlaActivityLegend /> },
   { id: "vesselWatch", render: () => <VesselWatchLegend /> },
   { id: "aisstreamVessels", render: () => <AisstreamVesselsLegend /> },
+  { id: "pelyrVessels", render: () => <PelyrVesselsLegend /> },
   { id: "gfwVesselPresence", render: () => <GfwVesselPresenceLegend /> },
   { id: "gfwHourlyGrid", render: () => <GfwHourlyGridLegend /> },
   { id: "gfwHourlyTracks", render: ({ isDark }) => <GfwHourlyTracksLegend isDark={isDark} /> },

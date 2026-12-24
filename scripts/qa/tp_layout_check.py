@@ -32,7 +32,7 @@ ap.add_argument("--sections", action="store_true", help="章節跳轉：真滑�
 ap.add_argument("--selftest", action="store_true", help="自我檢驗：故意把 body 右內距加大 150px，應該偵測到文字超出（應出現 FAIL）")
 ap.add_argument("--cjk", action="store_true", help="英日文介面殘留中文掃描：逐一切換輪廓卡各大類、展開鄉鎮檔案各段，列出畫面文字與 title／aria-label 內仍含中文的字串（en 不得有任何漢字；底圖地名不算）")
 ap.add_argument("--notes", action="store_true", help="搭配 --focus：驗說明鈕預設全收合，點開後全展開，並多拍一張展開圖")
-ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261222.json")
+ap.add_argument("--profiles", default="public/geo/h3_territory/town_profiles_20261224.json")
 opt = ap.parse_args()
 
 def ab(*a, timeout=90):

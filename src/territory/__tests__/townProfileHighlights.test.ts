@@ -44,7 +44,7 @@ describe("town profile highlights", () => {
     expect(sectionHighlight({ ...sections[0]!, rows: [{ ...row("growth"), bar: false }] }, sample)).toBeNull();
   });
 
-  const profilesPath = join(process.cwd(), "public/geo/h3_territory/town_profiles_20261222.json");
+  const profilesPath = join(process.cwd(), "public/geo/h3_territory/town_profiles_20261224.json");
   it.skipIf(!existsSync(profilesPath))("evaluates all 368 local town profiles", () => {
     const data = JSON.parse(readFileSync(profilesPath, "utf8")) as TownProfilesFile;
     const towns = Object.values(data.towns);

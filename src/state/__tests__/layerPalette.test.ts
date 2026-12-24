@@ -140,7 +140,8 @@ describe("R7 顏色解析器", () => {
     // 2026-12-18 +5 柬埔寨落地（轟炸、未爆彈、學校 ROAP、地名等點熱區）
     // 2026-12-18 +1 汶萊：GBIF 物種出現紀錄（6.3 萬點）
     // 2026-12-23 +2 台灣補洞：涼適點、交通號誌（≥1 萬點）
-    expect(HEATMAP_PALETTE_KEYS).toHaveLength(199);
+    // 2026-12-24 +2 波多黎各：道路設施、地震紀錄（≥1 萬點）
+    expect(HEATMAP_PALETTE_KEYS).toHaveLength(201);
     for (const key of HEATMAP_PALETTE_KEYS) {
       const spec = getParamsSpec(key)!.find((s) => s.kind === "palette" && s.role === "heatmap")!;
       const theme = layerHeatmapTheme(key);

@@ -7,9 +7,15 @@ const zh = territoryText(((key: string, params?: Record<string, string | number>
   String((zhTW as Record<string, string>)[key] ?? key).replace(/\{(\w+)\}/g, (_, k: string) => String(params?.[k] ?? ""))) as never);
 
 describe("領土格模式切換 store", () => {
+  it("第一次打開預設是鄉鎮", () => {
+    expect(territoryStore.getSnapshot().mode).toBe("town");
+  });
+});
+
+describe("領土格模式切換 store：切換後", () => {
   beforeEach(() => { territoryStore.setMode("grid"); territoryStore.setOpen(false); });
 
-  it("預設格子；換模式清掉選取", () => {
+  it("換模式清掉選取", () => {
     expect(territoryStore.getSnapshot().mode).toBe("grid");
     territoryStore.select({ h3: "x" }, [121, 25]);
     territoryStore.setMode("town");

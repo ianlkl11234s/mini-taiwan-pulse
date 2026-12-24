@@ -15,7 +15,7 @@ import type { BnDataKey } from "../countries/bn/keys";
 import type { MyDataKey } from "../countries/my/keys";
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
 import type { UsDataKey } from '../data/usDataKeys';
-import type { UstAreaKey, UstDataKey } from '../data/ustDataKeys';
+import type { UstAreaKey, UstDataKey, UstMetricKey } from '../data/ustDataKeys';
 import type { JpLayerKey } from "../countries/jp/keys";
 import type { IdLayerKey } from "../countries/id/keys";
 import type { VnLayerKey } from "../countries/vn/keys";
@@ -214,7 +214,7 @@ export type ExpandableLayerKey =
   | "antivenomHospitals" // G53 批 1（2026-11-09）
   | "postMailboxes" // G53 批 1（2026-11-09）
   | "motorcycleInspectionStations" // G53 批 1（2026-11-09）
-  | "newsEvents" | "globalEvents" | "plaActivity" | "vesselWatch" | "aisstreamVessels" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTracks" | "gfwFishingEffort" | "gfwDarkVessels"
+  | "newsEvents" | "globalEvents" | "plaActivity" | "vesselWatch" | "aisstreamVessels" | "pelyrVessels" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTracks" | "gfwFishingEffort" | "gfwDarkVessels"
   | "firingNoticeAreas"
   // 🗳 政治 Politics：2026 選舉活動（owner-only RPC）
   | "electionEvents2026" | "pollingStations2024" | "councilDistricts2026"
@@ -520,8 +520,8 @@ export type ExpandableLayerKey =
   | CnDataKey | CnRasterKey
   | CaWaveKey
   // 國家包的圖層（是否可展開由 manifest 的 expandable 決定）
-  | UstAreaKey | UstDataKey
-  | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usLegislativeDistricts" | UsDataKey
+  | UstAreaKey | UstDataKey | UstMetricKey
+  | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usCountyRisk" | "usCountyBusiness" | "usCountyLivestock" | "usLegislativeDistricts" | UsDataKey
   | PackLayerKey;
 
 /** 渲染模式：3D（Three.js 含高度）或 2D（Mapbox 原生平面） */
@@ -889,7 +889,7 @@ export interface FeatureInfo {
     | "siteStudyM" | "siteStudyMRanges" | "siteStudyMParcels" | "siteStudyMPast"
     | "fire119Live" | "pbsRoadEventsLive"
     | "dengueCluster" | "navNotice" | "tideSwellAlert"
-    | "aisstreamVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
+    | "aisstreamVessel" | "pelyrVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
     | "roadEvent" | "roadExcavation" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay" | "freewayCmsReplay"
     | "provincialRoad" | "highway" | "cyclingRoute" | "railRoutes"
     | "fireEvent" | "fireStation" | "fireHydrant" | "fireIsochrone"
@@ -1159,8 +1159,8 @@ export interface FeatureInfo {
     // 與 Agent 協作：暫時分析結果（MainMapConnection 點擊 → 停靠面板；非 manifest 圖層）
     | "analysisResult"
     // 搬進國家包的 popup 類型（各國 popupTypes.ts，codemod 產生）
-    | UstAreaKey | UstDataKey
-    | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usLegislativeDistricts" | UsDataKey
+    | UstAreaKey | UstDataKey | UstMetricKey
+    | "usAdminBoundaries" | "usPopulation" | "usCountySocioeconomic" | "usCountyHousing" | "usNibrsCounty" | "usPresident2024" | "usCountyRisk" | "usCountyBusiness" | "usCountyLivestock" | "usLegislativeDistricts" | UsDataKey
     | PackPopupType;
   properties: Record<string, unknown>;
   /** 點擊位置 (lng, lat)，給「選中光暈」用 */
@@ -1169,12 +1169,15 @@ export interface FeatureInfo {
 
 // ── 圖層控制 ──
 
-export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | SgDataKey | KhLayerKey | TlDataKey | BnDataKey | MyDataKey | UstAreaKey | UstDataKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
+export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | SgDataKey | KhLayerKey | TlDataKey | BnDataKey | MyDataKey | UstAreaKey | UstDataKey | UstMetricKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
   usAdminBoundaries: boolean;
   usPopulation: boolean;
   usCountySocioeconomic: boolean;
   usCountyHousing: boolean;
   usNibrsCounty: boolean;
+  usCountyRisk: boolean;
+  usCountyBusiness: boolean;
+  usCountyLivestock: boolean;
   usPresident2024: boolean;
   usLegislativeDistricts: boolean;
   statsWasteRecyclingRate: boolean;
@@ -1439,6 +1442,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   firingNoticeAreas: boolean;  // G36 射擊公告區 187 則
   /** AISStream 最近回報船位（migration 371 RPC；獨立於全量 ships 與 GFW） */
   aisstreamVessels: boolean;
+  /** 日本周邊即時船舶（Pelyr；owner-only RPC get_pelyr_vessels_live；mig 597） */
+  pelyrVessels: boolean;
   /** Global Fishing Watch 每日/延遲 vessel presence（獨立於 AISStream） */
   gfwVesselPresence: boolean;
   /** Global Fishing Watch HIGH 格網的小時 vessel presence（時間軸逐時切片） */

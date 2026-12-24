@@ -104,10 +104,14 @@ type Table = Readonly<Record<string, Pair>>;
 const lookup = (t: Table, zh: string, lang: TerritoryLang | "zh-TW"): string => (lang === "zh-TW" || !t[zh] ? zh : pick(t[zh]!, lang));
 
 /** 第 2 批起，缺值原因 m 與註記 n 的三語由資料端提供（_schema.aspects2_text）；先查它，沒有再用前端表 */
-export interface Aspects2Text { m?: Record<string, { en: string; ja: string }>; n?: Record<string, { en: string; ja: string }> }
-const fromData = (tbl: Record<string, { en: string; ja: string }> | undefined, zh: string, lang: TerritoryLang | "zh-TW"): string | null => {
+type DataText = Record<string, { en: string; ja: string } | readonly [string, string]>;
+export interface Aspects2Text { m?: DataText; n?: DataText }
+/** 第 8 批甲新增的條目寫成 [en, ja]，之前的是 {en, ja}：兩種都收 */
+const fromData = (tbl: Record<string, { en: string; ja: string } | readonly [string, string]> | undefined, zh: string, lang: TerritoryLang | "zh-TW"): string | null => {
   const e = tbl?.[zh];
-  return e && lang !== "zh-TW" ? (lang === "en" ? e.en : e.ja) : null;
+  if (!e || lang === "zh-TW") return null;
+  const [en, ja] = "en" in e ? [e.en, e.ja] : e;
+  return lang === "en" ? en : ja;
 };
 export const trMissing = (zh: string, lang: TerritoryLang | "zh-TW", extra?: Aspects2Text): string => fromData(extra?.m, zh, lang) ?? lookup(MISSING_REASONS, zh, lang);
 export const trCrop = (zh: string, lang: TerritoryLang | "zh-TW"): string => lookup(CROPS, zh, lang);

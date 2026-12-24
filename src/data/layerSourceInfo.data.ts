@@ -4,6 +4,7 @@
 // 字串值是原文；{ key } 是既有 i18n key；{ "zh-TW", en, ja } 是三語各自的原文。
 // 型別與解析在 ./layerSourceInfo.ts。
 import { UST_SOURCE_INFO } from "./ustDataLayers";
+import { UST_METRIC_SOURCE_INFO } from "./ustMetricLayers";
 import { US_SOURCE_INFO } from "./usDataLayers";
 import type { LayerSourceInfo, SourceText } from "./layerSourceInfo";
 import { extensibleRecord } from "../countries/slots";
@@ -12,6 +13,7 @@ import { WORLD_SKI_SOURCE_INFO } from "./worldSkiSpecs";
 export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibleRecord("layerSourceInfo", {
   ...US_SOURCE_INFO,
   ...UST_SOURCE_INFO,
+  ...UST_METRIC_SOURCE_INFO,
   a1AccidentRealtime: { org: "內政部警政署（NPA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/12197", from: "catalog" },
   accessibleParkFacilities: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", attribution: ["© OpenStreetMap contributors"], from: "legend" },
   activeFaults: { org: "中央氣象署（CWA）、經濟部地質調查及礦業管理中心（GSMMA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/E-A0073-001", from: "catalog" },
@@ -392,6 +394,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   osmSubstationsEhv: { org: "OpenStreetMap", license: "ODbL（Open Database License）— 衍生品須保留歸屬與開放", url: "https://overpass.kumi.systems/api/interpreter", from: "catalog" },
   osmWindTurbines: { org: "OpenStreetMap", license: "ODbL（Open Database License）— 衍生品須保留歸屬與開放", url: "https://overpass.kumi.systems/api/interpreter", from: "catalog" },
   parksTaipei: { org: "臺北市公園路燈工程管理處 / 臺中市建設局 / 臺南市工務局", license: "OGDL-Taiwan-1.0（政府資料開放授權條款 1.0）", url: "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=9cb342e2-9f0b-4657-bdd3-74753098dc6a", from: "catalog" },
+  pelyrVessels: { org: "Pelyr、Public AIS", url: "https://pelyr.com/pelyr-data-license", license: "Pelyr Data Licence 2.0（非商用）", attribution: ["AIS data from Pelyr (pelyr.com), Pelyr Data Licence 2.0", "AIS data from Public AIS (publicais.org)"], from: "popup" },
   pbsRoadEventsLive: { org: { key: "popup.liveIncidents.sourcePbs" }, url: "https://data.gov.tw/dataset/15221", license: "政府資料開放授權條款-第1版", from: "popup" },
   performingVenues: { org: "文化部", license: "OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/6478", from: "catalog" },
   pipelineGas: { org: "Global Energy Monitor", license: "CC BY 4.0", url: "https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/", from: "catalog" },

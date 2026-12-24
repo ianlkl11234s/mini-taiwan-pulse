@@ -9,6 +9,7 @@ import { oneOfParam, paramBool, paramStr, useLayerParams } from "../../layers/la
 import { PLA_KIND_COLORS, PLA_KIND_LABELS } from "../../data/plaTracksLoader";
 import { VESSEL_CLASSES } from "../../data/vesselWatchTypes";
 import { SHIP_TYPE_LEGEND, SHIP_TYPE_COLORS_DARK, SHIP_FISHING_GLOW_LEGEND } from "../../data/shipTrails";
+import { PELYR_ATTRIBUTION, PUBLIC_AIS_ATTRIBUTION, pelyrSnapshotStore } from "../../data/pelyrVesselsLoader";
 import { GFW_HOURLY_GRID_V4_COLOR_BANDS } from "../../data/gfwHourlyGridTypes";
 import { getGfwHourlyGridDataWindowSnapshot, subscribeGfwHourlyGridDataWindow } from "../../state/gfwHourlyGridDataWindowStore";
 import { useGfwV4TrackDataWindow } from "../../state/gfwV4TrackDataWindowStore";
@@ -282,6 +283,27 @@ export function AisstreamVesselsLegend() {
       <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textFaint, marginTop: 4 }}>
         {i18n.t("legend.maritime.aisNote")}
       </div>
+    </div>
+  );
+}
+
+/** 日本周邊即時船舶（站主限定）：船種色票與 ships 共用；授權要求逐來源署名 */
+export function PelyrVesselsLegend() {
+  const i18n = useLocale();
+  const { t, formatDateTime } = i18n;
+  const snap = useSyncExternalStore(pelyrSnapshotStore.subscribe, pelyrSnapshotStore.getSnapshot, pelyrSnapshotStore.getSnapshot);
+  const latest = snap?.latestObservedAt ? new Date(snap.latestObservedAt) : null;
+  return (
+    <div>
+      <LegendTitle zh={t("legend.maritime.pelyrTitle")} />
+      <FireCatRows
+        cats={SHIP_TYPE_LEGEND.map((s) => ({ color: SHIP_TYPE_COLORS_DARK[s.bucket], label: enumLabel("shipTypeBucket", s.bucket, s.label, i18n) }))}
+      />
+      {snap && <LegendNote>{t("legend.maritime.pelyrCount", { total: snap.total })}</LegendNote>}
+      {latest && <LegendNote>{t("legend.maritime.pelyrLatest", { time: formatDateTime(latest, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) })}</LegendNote>}
+      {snap?.truncated && <LegendNote>{t("legend.liveIncidents.truncated")}</LegendNote>}
+      <LegendNote>{t("legend.maritime.pelyrNote")}</LegendNote>
+      <LegendNote>{PELYR_ATTRIBUTION}; {PUBLIC_AIS_ATTRIBUTION}</LegendNote>
     </div>
   );
 }

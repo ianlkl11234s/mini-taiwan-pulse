@@ -10,8 +10,8 @@ import { buildBlock, buildSections, rowsOf, type ProfileCtx, type TownProfilesFi
 import type { TownDetailsFile } from "../townProfileDetails";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261222.json");
-const DETAILS = join(root, "public/geo/h3_territory/town_details_20261222.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
+const DETAILS = join(root, "public/geo/h3_territory/town_details_20261224.json");
 const load = (lang: string, f = "territory"): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, `${f}.json`), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;

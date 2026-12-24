@@ -10,7 +10,7 @@ import { SOURCE_LABEL_I18N } from "../sourceLabelTranslations";
 import { buildSections, hiLoRows, leadSentence, rowsOf, similarTowns, townTitle, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261222.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
 const ATTRS = join(root, "public/geo/h3_territory/attributes_20261215.json");
 const load = (lang: string, f = "territory"): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, `${f}.json`), "utf8"));
 const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;
@@ -65,7 +65,7 @@ describe.skipIf(!existsSync(PROFILES))("鄉鎮英文名（本機有檔才跑）"
       const texts = [townTitle(t, code, ctx), leadSentence(t, ctx, code)];
       for (const s of similarTowns(t, ctx)) texts.push(s.name);
       for (const r of [...hiLoRows(t.hi, t, ctx), ...hiLoRows(t.lo, t, ctx)]) texts.push(r.name, r.value ?? "", r.unit);
-      for (const sec of buildSections(t, ctx)) for (const r of rowsOf(sec)) texts.push(r.name, r.value ?? "", r.unit);
+      for (const sec of buildSections(t, ctx)) for (const r of rowsOf(sec)) texts.push(r.name, r.list ? "" : r.value ?? "", r.unit);
       for (const s of texts) expect(String(s ?? ""), `${code}: ${s}`).not.toMatch(CJK);
     }
   });

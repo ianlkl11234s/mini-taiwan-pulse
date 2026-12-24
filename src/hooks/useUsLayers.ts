@@ -5,7 +5,7 @@ import { paletteRamp, resampleRamp } from "../map/palettes";
 import { paramDefault } from "../data/layerParamsSpec";
 import {
   US_ADMIN_COLOR, US_ADMIN_LEVELS, US_DENSITY_BREAKS_BY_LEVEL, US_NOT_COVERED_COLOR, US_POP_KEY, US_POP_LEVELS, type UsAdminLevel, type UsPopLevel,
-  US_HOUSING_METRICS, US_LEGIS_KEY, US_NIBRS_METRICS, US_PRESIDENT_METRICS, US_LEGIS_LEVELS, US_SOCIO_METRICS, type UsCountyMetric,
+  US_HOUSING_METRICS, US_LEGIS_KEY, US_NIBRS_METRICS, US_PRESIDENT_METRICS, US_LEGIS_LEVELS, US_RISK_METRICS, US_BUSINESS_METRICS, US_LIVESTOCK_METRICS, US_SOCIO_METRICS, type UsCountyMetric,
 } from "../data/usDataLayers";
 import { useGbPmtilesLayers, type SourceSpec } from "./intlPmtilesLayers";
 
@@ -24,8 +24,8 @@ function setPaint(map: MapboxMap, id: string, paint: Record<string, unknown>) {
   for (const [k, v] of Object.entries(paint)) map.setPaintProperty(id, k as any, v as any);
 }
 
-function levelSource(prefix: string, file: string, level: { value: string; srcMinzoom: number; srcMaxzoom: number }, loading: string): SourceSpec {
-  return { id: `${prefix}-${level.value}`, file, minzoom: level.srcMinzoom, maxzoom: level.srcMaxzoom, attribution: "", loading };
+function levelSource(prefix: string, file: string, level: { value: string; srcMinzoom: number; srcMaxzoom: number }, loading: string, attribution: string): SourceSpec {
+  return { id: `${prefix}-${level.value}`, file, minzoom: level.srcMinzoom, maxzoom: level.srcMaxzoom, attribution, loading };
 }
 
 // ═════════════════════════ 行政邊界 ═════════════════════════
@@ -36,7 +36,7 @@ export const US_ADMIN_LAYER_IDS = {
   state: { fill: "us-admin-state-fill", line: "us-admin-state-line" },
   county: { fill: "us-admin-county-fill", line: "us-admin-county-line" },
 } as const;
-const ADMIN_SOURCES = US_ADMIN_LEVELS.map((lv) => levelSource("us-admin", "us_admin_boundaries.pmtiles", lv, "美國行政邊界載入中"));
+const ADMIN_SOURCES = US_ADMIN_LEVELS.map((lv) => levelSource("us-admin", "us_admin_boundaries.pmtiles", lv, "美國行政邊界載入中", "U.S. Census Bureau, Cartographic Boundary Files 2025"));
 
 function useAdminLevel(mapRef: MapRef, i: number, visible: boolean, opacity: number, isDark: boolean) {
   const level = US_ADMIN_LEVELS[i]!;
@@ -90,7 +90,7 @@ export function usDensityColorExpr(isDark: boolean, level: UsPopLevel = "state")
 function usePopLevel(mapRef: MapRef, i: number, visible: boolean, opacity: number, isDark: boolean) {
   const level = US_POP_LEVELS[i]!;
   const ids = US_POP_LAYER_IDS[level.value];
-  const source = levelSource("us-population", "us_population.pmtiles", level, "美國人口載入中");
+  const source = levelSource("us-population", "us_population.pmtiles", level, "美國人口載入中", "U.S. Census Bureau, ACS 2020–2024");
   const def = opacityDefault(US_POP_KEY, 0.7);
   const fillPaint = () => hookFillPaint(US_POP_KEY, ids.fill, { "fill-color": usDensityColorExpr(isDark, level.value), "fill-opacity": clamp01(opacity) },
     { "fill-color": usDensityColorExpr(isDark, level.value), "fill-opacity": def }, isDark);
@@ -127,18 +127,24 @@ export function useUsPopulationLayers(mapRef: MapRef, visible: boolean, opacity:
 export const US_COUNTY_LAYER_IDS = {
   usCountySocioeconomic: { fill: "us-county-socio-fill", line: "us-county-socio-line" },
   usCountyHousing: { fill: "us-county-housing-fill", line: "us-county-housing-line" },
+  usCountyRisk: { fill: "us-county-risk-fill", line: "us-county-risk-line" },
+  usCountyBusiness: { fill: "us-county-business-fill", line: "us-county-business-line" },
+  usCountyLivestock: { fill: "us-county-livestock-fill", line: "us-county-livestock-line" },
   usNibrsCounty: { fill: "us-nibrs-county-fill", line: "us-nibrs-county-line" },
   usPresident2024: { fill: "us-president-fill", line: "us-president-line" },
 } as const;
 export type UsCountyKey = keyof typeof US_COUNTY_LAYER_IDS;
-const COUNTY_METRICS: Record<UsCountyKey, readonly UsCountyMetric[]> = { usCountySocioeconomic: US_SOCIO_METRICS, usCountyHousing: US_HOUSING_METRICS, usNibrsCounty: US_NIBRS_METRICS, usPresident2024: US_PRESIDENT_METRICS };
+const COUNTY_METRICS: Record<UsCountyKey, readonly UsCountyMetric[]> = { usCountySocioeconomic: US_SOCIO_METRICS, usCountyHousing: US_HOUSING_METRICS, usNibrsCounty: US_NIBRS_METRICS, usCountyRisk: US_RISK_METRICS, usCountyBusiness: US_BUSINESS_METRICS, usCountyLivestock: US_LIVESTOCK_METRICS, usPresident2024: US_PRESIDENT_METRICS };
 /** 總統選舉：非「有資料」的郡加虛線框（無資料與部分未公開）。 */
 const US_PRESIDENT_FLAG_ID = "us-president-flag";
 const COUNTY_SOURCES = {
-  usCountySocioeconomic: { id: "us-county-socio", file: "us_county_socioeconomic.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡社經指標載入中", sourceLayer: "county_socioeconomic" },
-  usCountyHousing: { id: "us-county-housing", file: "us_county_housing.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國郡住宅指標載入中", sourceLayer: "county_housing" },
-  usNibrsCounty: { id: "us-nibrs-county", file: "us_nibrs_county.pmtiles", minzoom: 3, maxzoom: 10, attribution: "", loading: "美國各郡犯罪通報載入中", sourceLayer: "counties" },
-  usPresident2024: { id: "us-president-2024", file: "us_president_2024_county.pmtiles", minzoom: 3, maxzoom: 9, attribution: "", loading: "美國 2024 總統選舉載入中", sourceLayer: "president_2024" },
+  usCountySocioeconomic: { id: "us-county-socio", file: "us_county_socioeconomic.pmtiles", minzoom: 3, maxzoom: 9, attribution: "U.S. Census Bureau ACS 2020–2024；USDA ERS；CDC/ATSDR SVI", loading: "美國郡社經指標載入中", sourceLayer: "county_socioeconomic" },
+  usCountyHousing: { id: "us-county-housing", file: "us_county_housing.pmtiles", minzoom: 3, maxzoom: 9, attribution: "U.S. Census Bureau ACS／BPS；HUD；FHFA", loading: "美國郡住宅指標載入中", sourceLayer: "county_housing" },
+  usCountyRisk: { id: "us-county-risk", file: "us_county_risk.pmtiles", minzoom: 3, maxzoom: 9, attribution: "FEMA National Risk Index；OpenFEMA", loading: "美國郡災害風險載入中", sourceLayer: "county_risk" },
+  usCountyBusiness: { id: "us-county-business", file: "us_county_business.pmtiles", minzoom: 3, maxzoom: 9, attribution: "U.S. Census Bureau, County Business Patterns", loading: "美國郡事業單位載入中", sourceLayer: "county_business" },
+  usCountyLivestock: { id: "us-county-livestock", file: "us_county_livestock.pmtiles", minzoom: 3, maxzoom: 9, attribution: "USDA National Agricultural Statistics Service", loading: "美國郡畜牧載入中", sourceLayer: "county_livestock" },
+  usNibrsCounty: { id: "us-nibrs-county", file: "us_nibrs_county.pmtiles", minzoom: 3, maxzoom: 10, attribution: "FBI Crime Data Explorer, NIBRS 2024", loading: "美國各郡犯罪通報載入中", sourceLayer: "counties" },
+  usPresident2024: { id: "us-president-2024", file: "us_president_2024_county.pmtiles", minzoom: 3, maxzoom: 9, attribution: "MIT Election Data and Science Lab；Federal Election Commission", loading: "美國 2024 總統選舉載入中", sourceLayer: "president_2024" },
 } as const satisfies Record<string, SourceSpec & { sourceLayer: string }>;
 
 /** 序列指標的色階（色盤庫暗／淡版重新取樣；正負值用紫橙雙向色盤）。圖例與地圖共用。 */
@@ -198,7 +204,7 @@ export const US_LEGIS_LAYER_IDS = {
   state_upper: { fill: "us-legis-upper-fill", line: "us-legis-upper-line" },
   state_lower: { fill: "us-legis-lower-fill", line: "us-legis-lower-line" },
 } as const;
-const LEGIS_SOURCES = US_LEGIS_LEVELS.map((lv) => ({ id: `us-legis-${lv.value}`, file: "us_legislative_districts.pmtiles", minzoom: 3, maxzoom: 10, attribution: "", loading: "美國議會選區載入中" }));
+const LEGIS_SOURCES = US_LEGIS_LEVELS.map((lv) => ({ id: `us-legis-${lv.value}`, file: "us_legislative_districts.pmtiles", minzoom: 3, maxzoom: 10, attribution: "U.S. Census Bureau, TIGER/Line 2026", loading: "美國議會選區載入中" }));
 
 function useLegisLevel(mapRef: MapRef, i: number, visible: boolean, opacity: number, isDark: boolean) {
   const level = US_LEGIS_LEVELS[i]!;

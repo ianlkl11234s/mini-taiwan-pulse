@@ -5444,10 +5444,228 @@
   ]
  },
  {
+  "key": "guAirportNoise",
+  "country": "GU",
+  "datasets": [
+   "gu_airport_noise"
+  ]
+ },
+ {
+  "key": "guAllRoads",
+  "country": "GU",
+  "datasets": [
+   "gu_all_roads"
+  ]
+ },
+ {
+  "key": "guAnimalServices",
+  "country": "GU",
+  "datasets": [
+   "gu_animal_services"
+  ]
+ },
+ {
+  "key": "guAssessedValue",
+  "country": "GU",
+  "datasets": [
+   "gu_assessed_value"
+  ]
+ },
+ {
+  "key": "guAttractions",
+  "country": "GU",
+  "datasets": [
+   "gu_attractions"
+  ]
+ },
+ {
+  "key": "guBeachStations",
+  "country": "GU",
+  "datasets": [
+   "gu_beach_stations"
+  ]
+ },
+ {
+  "key": "guBridges",
+  "country": "GU",
+  "datasets": [
+   "gu_bridges"
+  ]
+ },
+ {
+  "key": "guBroadcastAntennas",
+  "country": "GU",
+  "datasets": [
+   "gu_broadcast_antennas"
+  ]
+ },
+ {
+  "key": "guBuildings",
+  "country": "GU",
+  "datasets": [
+   "gu_building_density",
+   "gu_buildings"
+  ]
+ },
+ {
+  "key": "guCareFacilities",
+  "country": "GU",
+  "datasets": [
+   "gu_care_facilities"
+  ]
+ },
+ {
+  "key": "guCemeteries",
+  "country": "GU",
+  "datasets": [
+   "gu_cemeteries"
+  ]
+ },
+ {
+  "key": "guChamorroLandTrust",
+  "country": "GU",
+  "datasets": [
+   "gu_chamorro_land_trust"
+  ]
+ },
+ {
+  "key": "guCoastalSurveySites",
+  "country": "GU",
+  "datasets": [
+   "gu_coastal_survey_sites"
+  ]
+ },
+ {
+  "key": "guContours",
+  "country": "GU",
+  "datasets": [
+   "gu_contours"
+  ]
+ },
+ {
+  "key": "guCriticalHabitat",
+  "country": "GU",
+  "datasets": [
+   "gu_critical_habitat"
+  ]
+ },
+ {
+  "key": "guCultureVenues",
+  "country": "GU",
+  "datasets": [
+   "gu_culture_venues"
+  ]
+ },
+ {
+  "key": "guDams",
+  "country": "GU",
+  "datasets": [
+   "gu_dams"
+  ]
+ },
+ {
+  "key": "guEarthquakes",
+  "country": "GU",
+  "datasets": [
+   "gu_earthquakes"
+  ]
+ },
+ {
+  "key": "guFederalAgencies",
+  "country": "GU",
+  "datasets": [
+   "gu_federal_agencies"
+  ]
+ },
+ {
+  "key": "guFinancialPoints",
+  "country": "GU",
+  "datasets": [
+   "gu_financial_points"
+  ]
+ },
+ {
+  "key": "guFireEms",
+  "country": "GU",
+  "datasets": [
+   "gu_fire_ems"
+  ]
+ },
+ {
+  "key": "guFoodPlaces",
+  "country": "GU",
+  "datasets": [
+   "gu_food_places"
+  ]
+ },
+ {
+  "key": "guForestInventoryAreas",
+  "country": "GU",
+  "datasets": [
+   "gu_forest_inventory_areas"
+  ]
+ },
+ {
   "key": "guFuelStations",
   "country": "GU",
   "datasets": [
    "gu_fuel_stations"
+  ]
+ },
+ {
+  "key": "guFuneralServices",
+  "country": "GU",
+  "datasets": [
+   "gu_funeral_services"
+  ]
+ },
+ {
+  "key": "guHistoricPlaces",
+  "country": "GU",
+  "datasets": [
+   "gu_historic_places"
+  ]
+ },
+ {
+  "key": "guLandUseApplications",
+  "country": "GU",
+  "datasets": [
+   "gu_land_use_applications"
+  ]
+ },
+ {
+  "key": "guLandfills",
+  "country": "GU",
+  "datasets": [
+   "gu_landfills"
+  ]
+ },
+ {
+  "key": "guLandslide",
+  "country": "GU",
+  "datasets": [
+   "gu_landslide"
+  ]
+ },
+ {
+  "key": "guLegislativeDistricts",
+  "country": "GU",
+  "datasets": [
+   "gu_legislative_districts"
+  ]
+ },
+ {
+  "key": "guLiquefaction",
+  "country": "GU",
+  "datasets": [
+   "gu_liquefaction"
+  ]
+ },
+ {
+  "key": "guLodging",
+  "country": "GU",
+  "datasets": [
+   "gu_lodging"
   ]
  },
  {
@@ -5458,10 +5676,88 @@
   ]
  },
  {
+  "key": "guMarineProtected",
+  "country": "GU",
+  "datasets": [
+   "gu_marine_protected"
+  ]
+ },
+ {
+  "key": "guMarineStations",
+  "country": "GU",
+  "datasets": [
+   "gu_marine_stations"
+  ]
+ },
+ {
+  "key": "guMedical",
+  "country": "GU",
+  "datasets": [
+   "gu_facilities"
+  ]
+ },
+ {
+  "key": "guMilitaryAreas",
+  "country": "GU",
+  "datasets": [
+   "gu_military_areas"
+  ]
+ },
+ {
+  "key": "guMonitoringStations",
+  "country": "GU",
+  "datasets": [
+   "gu_monitoring_locations"
+  ]
+ },
+ {
+  "key": "guParks",
+  "country": "GU",
+  "datasets": [
+   "gu_parks"
+  ]
+ },
+ {
   "key": "guPetroleum",
   "country": "GU",
   "datasets": [
    "gu_petroleum"
+  ]
+ },
+ {
+  "key": "guPlaceNames",
+  "country": "GU",
+  "datasets": [
+   "gu_place_names"
+  ]
+ },
+ {
+  "key": "guPlacesOfWorship",
+  "country": "GU",
+  "datasets": [
+   "gu_places_of_worship"
+  ]
+ },
+ {
+  "key": "guPoliceJustice",
+  "country": "GU",
+  "datasets": [
+   "gu_police_stations",
+   "gu_courts_corrections"
+  ]
+ },
+ {
+  "key": "guPolicyZones",
+  "country": "GU",
+  "datasets": [
+   "gu_policy_zones"
+  ]
+ },
+ {
+  "key": "guPollutionIncidents",
+  "country": "GU",
+  "datasets": [
+   "gu_marine_environment"
   ]
  },
  {
@@ -5486,10 +5782,96 @@
   ]
  },
  {
+  "key": "guProtectedAreas",
+  "country": "GU",
+  "datasets": [
+   "gu_protected_areas",
+   "gu_conservation_areas"
+  ]
+ },
+ {
+  "key": "guPublicServices",
+  "country": "GU",
+  "datasets": [
+   "gu_public_services"
+  ]
+ },
+ {
   "key": "guRenewables",
   "country": "GU",
   "datasets": [
    "gu_renewables"
+  ]
+ },
+ {
+  "key": "guRiskIndex",
+  "country": "GU",
+  "datasets": [
+   "gu_risk_index"
+  ]
+ },
+ {
+  "key": "guRoadFacilities",
+  "country": "GU",
+  "datasets": [
+   "gu_road_facilities"
+  ]
+ },
+ {
+  "key": "guSchools",
+  "country": "GU",
+  "datasets": [
+   "gu_schools",
+   "gu_campuses"
+  ]
+ },
+ {
+  "key": "guShoreProtection",
+  "country": "GU",
+  "datasets": [
+   "gu_shore_protection"
+  ]
+ },
+ {
+  "key": "guSocioeconomic",
+  "country": "GU",
+  "datasets": [
+   "gu_socioeconomic"
+  ]
+ },
+ {
+  "key": "guSoilTypes",
+  "country": "GU",
+  "datasets": [
+   "gu_soil_types"
+  ]
+ },
+ {
+  "key": "guSpeciesObservations",
+  "country": "GU",
+  "datasets": [
+   "gu_species_observations"
+  ]
+ },
+ {
+  "key": "guSportsFacilities",
+  "country": "GU",
+  "datasets": [
+   "gu_sports_places"
+  ]
+ },
+ {
+  "key": "guSuperfundSites",
+  "country": "GU",
+  "datasets": [
+   "gu_superfund_sites"
+  ]
+ },
+ {
+  "key": "guTopoIndex",
+  "country": "GU",
+  "datasets": [
+   "gu_historical_topo_index"
   ]
  },
  {
@@ -5504,6 +5886,90 @@
   "country": "GU",
   "datasets": [
    "gu_transport_hubs"
+  ]
+ },
+ {
+  "key": "guTriManufacturing",
+  "country": "GU",
+  "datasets": [
+   "gu_tri_manufacturing"
+  ]
+ },
+ {
+  "key": "guTsunamiWarning",
+  "country": "GU",
+  "datasets": [
+   "gu_tsunami_warning"
+  ]
+ },
+ {
+  "key": "guUasFacilityMap",
+  "country": "GU",
+  "datasets": [
+   "gu_uas_facility_map"
+  ]
+ },
+ {
+  "key": "guUrbanAreas",
+  "country": "GU",
+  "datasets": [
+   "gu_urban_areas"
+  ]
+ },
+ {
+  "key": "guWastewater",
+  "country": "GU",
+  "datasets": [
+   "gu_wastewater_plants"
+  ]
+ },
+ {
+  "key": "guWaterQualityStations",
+  "country": "GU",
+  "datasets": [
+   "gu_water_quality_stations"
+  ]
+ },
+ {
+  "key": "guWaterServiceAreas",
+  "country": "GU",
+  "datasets": [
+   "gu_water_service_areas"
+  ]
+ },
+ {
+  "key": "guWatersheds",
+  "country": "GU",
+  "datasets": [
+   "gu_watersheds_streams"
+  ]
+ },
+ {
+  "key": "guWeatherStations",
+  "country": "GU",
+  "datasets": [
+   "gu_weather_stations"
+  ]
+ },
+ {
+  "key": "guWetlands",
+  "country": "GU",
+  "datasets": [
+   "gu_wetlands"
+  ]
+ },
+ {
+  "key": "guWildfirePerimeters",
+  "country": "GU",
+  "datasets": [
+   "gu_wildfire_perimeters"
+  ]
+ },
+ {
+  "key": "guZoning",
+  "country": "GU",
+  "datasets": [
+   "gu_zoning"
   ]
  },
  {
@@ -11686,6 +12152,11 @@
   "datasets": []
  },
  {
+  "key": "pelyrVessels",
+  "country": "WORLD",
+  "datasets": []
+ },
+ {
   "key": "performingVenues",
   "country": "TW",
   "datasets": [
@@ -12339,10 +12810,249 @@
   ]
  },
  {
+  "key": "prAgriPoints",
+  "country": "PR",
+  "datasets": [
+   "pr_agri_points"
+  ]
+ },
+ {
+  "key": "prAirQualityStations",
+  "country": "PR",
+  "datasets": [
+   "pr_air_quality_stations"
+  ]
+ },
+ {
+  "key": "prAllRoads",
+  "country": "PR",
+  "datasets": [
+   "pr_all_roads"
+  ]
+ },
+ {
+  "key": "prAnimalServices",
+  "country": "PR",
+  "datasets": [
+   "pr_animal_services"
+  ]
+ },
+ {
+  "key": "prAttractions",
+  "country": "PR",
+  "datasets": [
+   "pr_attractions"
+  ]
+ },
+ {
+  "key": "prBeachStations",
+  "country": "PR",
+  "datasets": [
+   "pr_beach_stations"
+  ]
+ },
+ {
+  "key": "prBridges",
+  "country": "PR",
+  "datasets": [
+   "pr_bridges"
+  ]
+ },
+ {
+  "key": "prBroadcastAntennas",
+  "country": "PR",
+  "datasets": [
+   "pr_broadcast_antennas"
+  ]
+ },
+ {
+  "key": "prBuildings",
+  "country": "PR",
+  "datasets": [
+   "pr_building_density",
+   "pr_buildings"
+  ]
+ },
+ {
+  "key": "prCareFacilities",
+  "country": "PR",
+  "datasets": [
+   "pr_care_facilities"
+  ]
+ },
+ {
+  "key": "prCemeteries",
+  "country": "PR",
+  "datasets": [
+   "pr_cemeteries"
+  ]
+ },
+ {
+  "key": "prCoastalSurveySites",
+  "country": "PR",
+  "datasets": [
+   "pr_coastal_survey_sites"
+  ]
+ },
+ {
+  "key": "prContours",
+  "country": "PR",
+  "datasets": [
+   "pr_contours"
+  ]
+ },
+ {
+  "key": "prCountyBusiness",
+  "country": "PR",
+  "datasets": [
+   "pr_county_business"
+  ]
+ },
+ {
+  "key": "prCrimeStats",
+  "country": "PR",
+  "datasets": [
+   "pr_crime_stats"
+  ]
+ },
+ {
+  "key": "prCriticalHabitat",
+  "country": "PR",
+  "datasets": [
+   "pr_critical_habitat"
+  ]
+ },
+ {
+  "key": "prCultureVenues",
+  "country": "PR",
+  "datasets": [
+   "pr_culture_venues"
+  ]
+ },
+ {
+  "key": "prDams",
+  "country": "PR",
+  "datasets": [
+   "pr_dams"
+  ]
+ },
+ {
+  "key": "prDroughtMonitor",
+  "country": "PR",
+  "datasets": [
+   "pr_drought_monitor"
+  ]
+ },
+ {
+  "key": "prEarthquakes",
+  "country": "PR",
+  "datasets": [
+   "pr_earthquakes"
+  ]
+ },
+ {
+  "key": "prFatalCrashes",
+  "country": "PR",
+  "datasets": [
+   "pr_fatal_crashes"
+  ]
+ },
+ {
+  "key": "prFemaHistory",
+  "country": "PR",
+  "datasets": [
+   "pr_fema_history"
+  ]
+ },
+ {
+  "key": "prFinancialPoints",
+  "country": "PR",
+  "datasets": [
+   "pr_financial_points"
+  ]
+ },
+ {
+  "key": "prFireEms",
+  "country": "PR",
+  "datasets": [
+   "pr_fire_ems"
+  ]
+ },
+ {
+  "key": "prFoodPlaces",
+  "country": "PR",
+  "datasets": [
+   "pr_food_places"
+  ]
+ },
+ {
+  "key": "prForestRecreationSites",
+  "country": "PR",
+  "datasets": [
+   "pr_forest_recreation_sites"
+  ]
+ },
+ {
   "key": "prFuelStations",
   "country": "PR",
   "datasets": [
    "pr_fuel_stations"
+  ]
+ },
+ {
+  "key": "prFuneralServices",
+  "country": "PR",
+  "datasets": [
+   "pr_funeral_services"
+  ]
+ },
+ {
+  "key": "prGovernor2024",
+  "country": "PR",
+  "datasets": [
+   "pr_governor_2024"
+  ]
+ },
+ {
+  "key": "prHistoricPlaces",
+  "country": "PR",
+  "datasets": [
+   "pr_historic_places"
+  ]
+ },
+ {
+  "key": "prHurricaneTracks",
+  "country": "PR",
+  "datasets": [
+   "pr_hurricane_tracks"
+  ]
+ },
+ {
+  "key": "prLandfills",
+  "country": "PR",
+  "datasets": [
+   "pr_landfills"
+  ]
+ },
+ {
+  "key": "prLandslideSusceptibility",
+  "country": "PR",
+  "datasets": [
+   "pr_landslide_susceptibility"
+  ]
+ },
+ {
+  "key": "prLegislativeDistricts",
+  "country": "PR",
+  "datasets": [
+   "pr_legislative_districts"
+  ]
+ },
+ {
+  "key": "prLodging",
+  "country": "PR",
+  "datasets": [
+   "pr_lodging"
   ]
  },
  {
@@ -12353,10 +13063,95 @@
   ]
  },
  {
+  "key": "prMarineProtected",
+  "country": "PR",
+  "datasets": [
+   "pr_marine_protected"
+  ]
+ },
+ {
+  "key": "prMarineStations",
+  "country": "PR",
+  "datasets": [
+   "pr_marine_stations"
+  ]
+ },
+ {
+  "key": "prMedical",
+  "country": "PR",
+  "datasets": [
+   "pr_facilities"
+  ]
+ },
+ {
+  "key": "prMicroplastics",
+  "country": "PR",
+  "datasets": [
+   "pr_marine_environment"
+  ]
+ },
+ {
+  "key": "prMonitoringStations",
+  "country": "PR",
+  "datasets": [
+   "pr_monitoring_locations"
+  ]
+ },
+ {
+  "key": "prNationalForests",
+  "country": "PR",
+  "datasets": [
+   "pr_national_forests"
+  ]
+ },
+ {
+  "key": "prParks",
+  "country": "PR",
+  "datasets": [
+   "pr_parks"
+  ]
+ },
+ {
   "key": "prPetroleum",
   "country": "PR",
   "datasets": [
    "pr_petroleum"
+  ]
+ },
+ {
+  "key": "prPlaceNames",
+  "country": "PR",
+  "datasets": [
+   "pr_place_names"
+  ]
+ },
+ {
+  "key": "prPlacesOfWorship",
+  "country": "PR",
+  "datasets": [
+   "pr_places_of_worship"
+  ]
+ },
+ {
+  "key": "prPoliceJustice",
+  "country": "PR",
+  "datasets": [
+   "pr_police_stations",
+   "pr_courts_corrections"
+  ]
+ },
+ {
+  "key": "prPolicyZones",
+  "country": "PR",
+  "datasets": [
+   "pr_policy_zones"
+  ]
+ },
+ {
+  "key": "prPollutionIncidents",
+  "country": "PR",
+  "datasets": [
+   "pr_marine_environment"
   ]
  },
  {
@@ -12381,10 +13176,117 @@
   ]
  },
  {
+  "key": "prProtectedAreas",
+  "country": "PR",
+  "datasets": [
+   "pr_protected_areas"
+  ]
+ },
+ {
+  "key": "prPublicServices",
+  "country": "PR",
+  "datasets": [
+   "pr_public_services"
+  ]
+ },
+ {
+  "key": "prRecyclingPoints",
+  "country": "PR",
+  "datasets": [
+   "pr_recycling_points"
+  ]
+ },
+ {
   "key": "prRenewables",
   "country": "PR",
   "datasets": [
    "pr_renewables"
+  ]
+ },
+ {
+  "key": "prRiskIndex",
+  "country": "PR",
+  "datasets": [
+   "pr_risk_index"
+  ]
+ },
+ {
+  "key": "prRoadFacilities",
+  "country": "PR",
+  "datasets": [
+   "pr_road_facilities"
+  ]
+ },
+ {
+  "key": "prRoadlessAreas",
+  "country": "PR",
+  "datasets": [
+   "pr_roadless_areas"
+  ]
+ },
+ {
+  "key": "prSchools",
+  "country": "PR",
+  "datasets": [
+   "pr_schools",
+   "pr_campuses",
+   "pr_childcare_centers"
+  ]
+ },
+ {
+  "key": "prShelters",
+  "country": "PR",
+  "datasets": [
+   "pr_shelters"
+  ]
+ },
+ {
+  "key": "prSocioeconomic",
+  "country": "PR",
+  "datasets": [
+   "pr_socioeconomic"
+  ]
+ },
+ {
+  "key": "prSpeciesObservations",
+  "country": "PR",
+  "datasets": [
+   "pr_species_observations"
+  ]
+ },
+ {
+  "key": "prSportsFacilities",
+  "country": "PR",
+  "datasets": [
+   "pr_sports_places"
+  ]
+ },
+ {
+  "key": "prStormEvents",
+  "country": "PR",
+  "datasets": [
+   "pr_storm_events"
+  ]
+ },
+ {
+  "key": "prSuperfundSites",
+  "country": "PR",
+  "datasets": [
+   "pr_superfund_sites"
+  ]
+ },
+ {
+  "key": "prTopoIndex",
+  "country": "PR",
+  "datasets": [
+   "pr_historical_topo_index"
+  ]
+ },
+ {
+  "key": "prTrafficVolume",
+  "country": "PR",
+  "datasets": [
+   "pr_traffic_volume"
   ]
  },
  {
@@ -12399,6 +13301,77 @@
   "country": "PR",
   "datasets": [
    "pr_transport_hubs"
+  ]
+ },
+ {
+  "key": "prTriManufacturing",
+  "country": "PR",
+  "datasets": [
+   "pr_tri_manufacturing"
+  ]
+ },
+ {
+  "key": "prTsunamiWarning",
+  "country": "PR",
+  "datasets": [
+   "pr_tsunami_zones",
+   "pr_tsunami_warning"
+  ]
+ },
+ {
+  "key": "prUasFacilityMap",
+  "country": "PR",
+  "datasets": [
+   "pr_uas_facility_map"
+  ]
+ },
+ {
+  "key": "prUrbanAreas",
+  "country": "PR",
+  "datasets": [
+   "pr_urban_areas"
+  ]
+ },
+ {
+  "key": "prWastewater",
+  "country": "PR",
+  "datasets": [
+   "pr_wastewater_plants"
+  ]
+ },
+ {
+  "key": "prWaterServiceAreas",
+  "country": "PR",
+  "datasets": [
+   "pr_water_service_areas"
+  ]
+ },
+ {
+  "key": "prWatersheds",
+  "country": "PR",
+  "datasets": [
+   "pr_watersheds_streams"
+  ]
+ },
+ {
+  "key": "prWeatherStations",
+  "country": "PR",
+  "datasets": [
+   "pr_weather_stations"
+  ]
+ },
+ {
+  "key": "prWetlands",
+  "country": "PR",
+  "datasets": [
+   "pr_wetlands"
+  ]
+ },
+ {
+  "key": "prWildfirePerimeters",
+  "country": "PR",
+  "datasets": [
+   "pr_wildfire_perimeters"
   ]
  },
  {
@@ -22063,6 +23036,13 @@
   ]
  },
  {
+  "key": "usAirQualityStations",
+  "country": "US",
+  "datasets": [
+   "us_air_quality_stations"
+  ]
+ },
+ {
   "key": "usAirspace",
   "country": "US",
   "datasets": [
@@ -22077,10 +23057,66 @@
   ]
  },
  {
+  "key": "usAnimalServices",
+  "country": "US",
+  "datasets": [
+   "us_animal_services"
+  ]
+ },
+ {
+  "key": "usAntennaStructures",
+  "country": "US",
+  "datasets": [
+   "us_antenna_structures"
+  ]
+ },
+ {
+  "key": "usArtificialReefs",
+  "country": "US",
+  "datasets": [
+   "us_marine_protected"
+  ]
+ },
+ {
+  "key": "usAttractions",
+  "country": "US",
+  "datasets": [
+   "us_attractions"
+  ]
+ },
+ {
+  "key": "usBeachStations",
+  "country": "US",
+  "datasets": [
+   "us_beach_stations"
+  ]
+ },
+ {
+  "key": "usBikeshare",
+  "country": "US",
+  "datasets": [
+   "us_bikeshare"
+  ]
+ },
+ {
   "key": "usBorderCrossings",
   "country": "US",
   "datasets": [
    "us_border_crossings"
+  ]
+ },
+ {
+  "key": "usBridges",
+  "country": "US",
+  "datasets": [
+   "us_bridges"
+  ]
+ },
+ {
+  "key": "usCafesBars",
+  "country": "US",
+  "datasets": [
+   "us_cafes_bars"
   ]
  },
  {
@@ -22091,6 +23127,13 @@
   ]
  },
  {
+  "key": "usCemeteries",
+  "country": "US",
+  "datasets": [
+   "us_cemeteries"
+  ]
+ },
+ {
   "key": "usChildcare",
   "country": "US",
   "datasets": [
@@ -22098,10 +23141,45 @@
   ]
  },
  {
+  "key": "usCoastalSurveySites",
+  "country": "US",
+  "datasets": [
+   "us_coastal_survey_sites"
+  ]
+ },
+ {
+  "key": "usCoastalZone",
+  "country": "US",
+  "datasets": [
+   "us_marine_protected"
+  ]
+ },
+ {
+  "key": "usCountyBusiness",
+  "country": "US",
+  "datasets": [
+   "us_county_business"
+  ]
+ },
+ {
   "key": "usCountyHousing",
   "country": "US",
   "datasets": [
    "us_county_housing"
+  ]
+ },
+ {
+  "key": "usCountyLivestock",
+  "country": "US",
+  "datasets": [
+   "us_county_livestock"
+  ]
+ },
+ {
+  "key": "usCountyRisk",
+  "country": "US",
+  "datasets": [
+   "us_county_risk"
   ]
  },
  {
@@ -22119,10 +23197,59 @@
   ]
  },
  {
+  "key": "usCriticalHabitat",
+  "country": "US",
+  "datasets": [
+   "us_critical_habitat"
+  ]
+ },
+ {
+  "key": "usCultureVenues",
+  "country": "US",
+  "datasets": [
+   "us_culture_venues"
+  ]
+ },
+ {
+  "key": "usDams",
+  "country": "US",
+  "datasets": [
+   "us_dams"
+  ]
+ },
+ {
+  "key": "usEnergyStarHotels",
+  "country": "US",
+  "datasets": [
+   "us_energy_star_hotels"
+  ]
+ },
+ {
+  "key": "usFatalCrashes",
+  "country": "US",
+  "datasets": [
+   "us_fatal_crashes"
+  ]
+ },
+ {
+  "key": "usFaults",
+  "country": "US",
+  "datasets": [
+   "us_faults"
+  ]
+ },
+ {
   "key": "usFerryRoutes",
   "country": "US",
   "datasets": [
    "us_ferry_routes"
+  ]
+ },
+ {
+  "key": "usFinancialPoints",
+  "country": "US",
+  "datasets": [
+   "us_financial_points"
   ]
  },
  {
@@ -22133,10 +23260,38 @@
   ]
  },
  {
+  "key": "usForestRecreationSites",
+  "country": "US",
+  "datasets": [
+   "us_forest_recreation_sites"
+  ]
+ },
+ {
+  "key": "usForestRoads",
+  "country": "US",
+  "datasets": [
+   "us_forest_roads"
+  ]
+ },
+ {
   "key": "usFuelStations",
   "country": "US",
   "datasets": [
    "us_fuel_stations"
+  ]
+ },
+ {
+  "key": "usFuneralServices",
+  "country": "US",
+  "datasets": [
+   "us_funeral_services"
+  ]
+ },
+ {
+  "key": "usGradeCrossings",
+  "country": "US",
+  "datasets": [
+   "us_grade_crossings"
   ]
  },
  {
@@ -22154,6 +23309,13 @@
   ]
  },
  {
+  "key": "usHistoricPlaces",
+  "country": "US",
+  "datasets": [
+   "us_historic_places"
+  ]
+ },
+ {
   "key": "usHivCare",
   "country": "US",
   "datasets": [
@@ -22168,6 +23330,13 @@
   ]
  },
  {
+  "key": "usLandfills",
+  "country": "US",
+  "datasets": [
+   "us_landfills"
+  ]
+ },
+ {
   "key": "usLegislativeDistricts",
   "country": "US",
   "datasets": [
@@ -22175,10 +23344,45 @@
   ]
  },
  {
+  "key": "usLodging",
+  "country": "US",
+  "datasets": [
+   "us_lodging"
+  ]
+ },
+ {
   "key": "usLongTermCare",
   "country": "US",
   "datasets": [
    "us_long_term_care"
+  ]
+ },
+ {
+  "key": "usMarineProtected",
+  "country": "US",
+  "datasets": [
+   "us_marine_protected"
+  ]
+ },
+ {
+  "key": "usMicroplastics",
+  "country": "US",
+  "datasets": [
+   "us_marine_environment"
+  ]
+ },
+ {
+  "key": "usMonitoringStations",
+  "country": "US",
+  "datasets": [
+   "us_monitoring_stations"
+  ]
+ },
+ {
+  "key": "usNationalForests",
+  "country": "US",
+  "datasets": [
+   "us_national_forests"
   ]
  },
  {
@@ -22210,6 +23414,20 @@
   ]
  },
  {
+  "key": "usOpportunityZones",
+  "country": "US",
+  "datasets": [
+   "us_policy_zones"
+  ]
+ },
+ {
+  "key": "usParks",
+  "country": "US",
+  "datasets": [
+   "us_parks"
+  ]
+ },
+ {
   "key": "usPlaceNames",
   "country": "US",
   "datasets": [
@@ -22217,10 +23435,24 @@
   ]
  },
  {
+  "key": "usPlacesOfWorship",
+  "country": "US",
+  "datasets": [
+   "us_places_of_worship"
+  ]
+ },
+ {
   "key": "usPolice",
   "country": "US",
   "datasets": [
    "us_police"
+  ]
+ },
+ {
+  "key": "usPollutionIncidents",
+  "country": "US",
+  "datasets": [
+   "us_marine_environment"
   ]
  },
  {
@@ -22252,6 +23484,34 @@
   ]
  },
  {
+  "key": "usPrimarySecondaryRoads",
+  "country": "US",
+  "datasets": [
+   "us_primary_secondary_roads"
+  ]
+ },
+ {
+  "key": "usProtectedAreas",
+  "country": "US",
+  "datasets": [
+   "us_protected_areas"
+  ]
+ },
+ {
+  "key": "usPublicServices",
+  "country": "US",
+  "datasets": [
+   "us_public_services"
+  ]
+ },
+ {
+  "key": "usQualifiedTracts",
+  "country": "US",
+  "datasets": [
+   "us_policy_zones"
+  ]
+ },
+ {
   "key": "usRailLines",
   "country": "US",
   "datasets": [
@@ -22263,6 +23523,27 @@
   "country": "US",
   "datasets": [
    "us_renewables"
+  ]
+ },
+ {
+  "key": "usRestaurants",
+  "country": "US",
+  "datasets": [
+   "us_restaurants"
+  ]
+ },
+ {
+  "key": "usRoadlessAreas",
+  "country": "US",
+  "datasets": [
+   "us_roadless_areas"
+  ]
+ },
+ {
+  "key": "usScenicByways",
+  "country": "US",
+  "datasets": [
+   "us_scenic_byways"
   ]
  },
  {
@@ -22287,10 +23568,31 @@
   ]
  },
  {
+  "key": "usSlaughterhouses",
+  "country": "US",
+  "datasets": [
+   "us_slaughter_establishments"
+  ]
+ },
+ {
   "key": "usSnapRetailers",
   "country": "US",
   "datasets": [
    "us_snap_retailers"
+  ]
+ },
+ {
+  "key": "usSpeciesObservations",
+  "country": "US",
+  "datasets": [
+   "us_species_observations"
+  ]
+ },
+ {
+  "key": "usSportsFacilities",
+  "country": "US",
+  "datasets": [
+   "us_sports_facilities"
   ]
  },
  {
@@ -22308,10 +23610,24 @@
   ]
  },
  {
+  "key": "usSuperfundSites",
+  "country": "US",
+  "datasets": [
+   "us_superfund_sites"
+  ]
+ },
+ {
   "key": "usTopoIndex",
   "country": "US",
   "datasets": [
    "us_historical_topo_index"
+  ]
+ },
+ {
+  "key": "usTornadoTracks",
+  "country": "US",
+  "datasets": [
+   "us_tornado_tracks"
   ]
  },
  {
@@ -22322,6 +23638,13 @@
   ]
  },
  {
+  "key": "usTriManufacturing",
+  "country": "US",
+  "datasets": [
+   "us_tri_manufacturing"
+  ]
+ },
+ {
   "key": "usTribalAreas",
   "country": "US",
   "datasets": [
@@ -22329,10 +23652,38 @@
   ]
  },
  {
+  "key": "usUasFacilityMap",
+  "country": "US",
+  "datasets": [
+   "us_uas_facility_map"
+  ]
+ },
+ {
   "key": "usUrbanAreas",
   "country": "US",
   "datasets": [
    "us_urban_areas"
+  ]
+ },
+ {
+  "key": "usWastewater",
+  "country": "US",
+  "datasets": [
+   "us_wastewater"
+  ]
+ },
+ {
+  "key": "usWeatherStations",
+  "country": "US",
+  "datasets": [
+   "us_weather_stations"
+  ]
+ },
+ {
+  "key": "usWildfirePerimeters",
+  "country": "US",
+  "datasets": [
+   "us_wildfire_perimeters"
   ]
  },
  {

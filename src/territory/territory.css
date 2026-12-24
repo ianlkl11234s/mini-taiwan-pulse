@@ -121,6 +121,13 @@
 .tp-row .tp-info { padding: var(--space-sm); margin-left: 0; }
 .tp-year { margin-left: var(--space-sm); font-size: var(--font-xs); white-space: nowrap; }
 .tp-reason, .tp-rownote { font-size: var(--font-md); line-height: 1.5; padding: var(--space-xs) 0; }
+.tp-reason, .tp-label { text-wrap: balance; }
+.tp-sub { white-space: pre-line; }
+/* 圖表載入前先留高度（依圖的長寬比），下面的按鈕才不會在點下去時跳開 */
+.tp-slot-closure { aspect-ratio: 340 / 92; }
+.tp-slot-climate { aspect-ratio: 340 / 165; }
+.tp-slot-company { aspect-ratio: 340 / 120; }
+.tp-slot-pos { min-height: 36px; }
 .tp-track { position: relative; height: 4px; margin: var(--space-md) var(--space-xs); border-radius: var(--radius-pill); display: block; }
 .tp-axis { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-xs); text-align: center; font-size: var(--font-base); }
 .tp-tick { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; }
@@ -234,3 +241,11 @@
 .pc-scale { display: inline-flex; align-items: center; gap: var(--space-xs); }
 .pc-error { display: flex; align-items: center; gap: var(--space-md); }
 .pc-tag { position: fixed; z-index: var(--z-map-overlay); pointer-events: none; padding: 4px 10px; border: 1px solid; border-radius: var(--radius-md); font: var(--font-weight-semibold) var(--font-lg)/1.4 var(--font-cjk); }
+
+/* 清單型題目（代表景點、博物館、親子館） */
+.tp-list ul { list-style: none; margin: var(--space-xs) 0 0; padding: 0; font-size: var(--font-lg); line-height: 1.5; overflow-wrap: anywhere; }
+.tp-list li + li { margin-top: var(--space-xs); }
+.tp-list li small { display: block; font-size: var(--font-md); }
+.tp-list .tp-layer { margin-top: var(--space-sm); }
+.pc-cell .tp-list ul { font-size: var(--font-base); }
+.pc-cell .tp-list li small { font-size: var(--font-base); }

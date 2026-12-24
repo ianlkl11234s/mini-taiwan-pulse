@@ -19,7 +19,7 @@ import { useLocale } from "../state/localeStore";
 import { privacyHref } from "../privacy/privacyLocale";
 import { Z_INDEX } from "../styles/designTokens";
 import { collectLayerAttributions, readMapSourceViews } from "../map/attribution/mapAttribution";
-import { groupAttributions, OTHER_LICENSE, parseAttributions } from "../map/attribution/attributionParse";
+import { groupAttributions, OTHER_LICENSE, parseAttributions, pinnedAttributions } from "../map/attribution/attributionParse";
 import "./attributionBar.css";
 
 /** 訂閱地圖 source／style 變動，回傳目前可見圖層的 attribution 原字串（內容不變時維持同一陣列）。 */
@@ -74,6 +74,7 @@ export function AttributionBar({ map, host, isDark }: AttributionBarProps) {
   const raws = useMemo(() => [...new Set([...leftRaws, ...rightRaws])], [leftRaws, rightRaws]);
   const entries = useMemo(() => parseAttributions(raws), [raws]);
   const groups = useMemo(() => groupAttributions(entries), [entries]);
+  const pinned = useMemo(() => pinnedAttributions(raws), [raws]);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -134,6 +135,9 @@ export function AttributionBar({ map, host, isDark }: AttributionBarProps) {
     <>
       {createPortal(
         <span className={`pulse-attrib-row ${theme}`}>
+          {pinned.map((text) => (
+            <span key={text} className="pulse-attrib-pinned">{text} <span className="pulse-attrib-sep" aria-hidden="true">·</span></span>
+          ))}
           {count > 0 && <>
           <button
             ref={toggleRef}

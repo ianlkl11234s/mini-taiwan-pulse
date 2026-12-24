@@ -2,7 +2,7 @@
  * 兩地並排（比較模式 `places`，站主 2026-12-22 核可版面）：左邊面板先列差最多的項目、再逐類並排；右邊兩張地圖各畫一個鄉鎮的六角格。
  * 整支由 App lazy 載入。入口：工具列「比較」選單、鄉鎮檔案的「和另一個地方比」。
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import type { Map as MapboxMap } from "mapbox-gl";
 import { ArrowLeft, ArrowLeftRight, ChevronDown, Ruler } from "lucide-react";
@@ -14,7 +14,7 @@ import { usePopoverDismiss } from "../components/toolbar/CompareMenu";
 import { PlaceCompareMapView } from "../map/PlaceCompareMapView";
 import { alignScale, scaleMatchedZoom, type ScaleSyncableMap } from "../map/compareSync";
 import { CardDisclosure } from "./TerritoryCard";
-import { HexLegend, SourceBlock, leftHeight, profilePaintAttr, joinStatus, useProfileCtx, useTownProfiles, useTownRecord, useViewport } from "./TownProfile";
+import { HexLegend, NameList, SourceBlock, leftHeight, profilePaintAttr, joinStatus, useProfileCtx, useTownProfiles, useTownRecord, useViewport } from "./TownProfile";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
 import { LEFT_DOCK_X, barTop, dockTop } from "./townProfileLayout";
 import { cameraZoom, cellMetersOf, fitZoom, useTownProfileHexLayer, type CameraPadding } from "./townProfileHexLayer";
@@ -264,7 +264,9 @@ function Cell({ cell, color }: { cell: CompareCell; color: string }) {
   const T = useTerritoryText();
   return (
     <div className="pc-cell" title={cell.rankTitle ?? undefined}>
-      {cell.text !== null ? <b style={{ color: p.textStrong }}>{cell.text}</b> : <span style={{ color: p.textMuted }}>{cell.missing ?? T.uncovered}</span>}
+      {cell.list ? <NameList items={cell.list} palette={p} />
+        : cell.text !== null ? <b style={{ color: p.textStrong }}>{cell.text}</b> : <span style={{ color: p.textMuted }}>{cell.missing ?? T.uncovered}</span>}
+      {cell.sub && <small style={{ color: p.textDefault }}>{cell.sub}</small>}
       {cell.text !== null && cell.rank && <small style={{ color }}>{cell.rank}</small>}
     </div>
   );
@@ -363,7 +365,12 @@ function Panel({ a, b, fullA, fullB, state, retry, ctx, isDark, vw, total }: { a
                 <h3 id={`pc-h-${s.id}`} className="pc-h" style={{ color: p.textStrong }}>{s.heading}</h3>
                 {s.rows.map((r) => <RowView key={r.id} row={r} colors={colors} />)}
                 {s.tables.map((tb) => <TableView key={tb.id} table={tb} colors={colors} />)}
-                {s.more.length > 0 && <CardDisclosure label={T.profileMore(s.more.length)}>{s.more.map((r) => <RowView key={r.id} row={r} colors={colors} />)}</CardDisclosure>}
+                {s.more.length > 0 && <CardDisclosure label={T.profileMore(s.more.length)}>{s.moreLead && <h4 className="tp-group">{t(s.moreLead)}</h4>}{s.more.map((r) => (
+                  <Fragment key={r.id}>
+                    {s.moreGroup && s.more.find((x) => s.moreGroup!.ids.includes(x.id))?.id === r.id && <h4 className="tp-group">{t(s.moreGroup.titleKey)}</h4>}
+                    <RowView row={r} colors={colors} />
+                  </Fragment>
+                ))}</CardDisclosure>}
               </section>
             ))}
             <div className="tp-sec" style={{ borderTop: `1px solid ${p.border}` }}>
