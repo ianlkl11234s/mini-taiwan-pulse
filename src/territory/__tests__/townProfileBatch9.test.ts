@@ -51,6 +51,10 @@ describe.skipIf(!HAS)("鄉鎮檔案第 8 批甲：實際資料（本機有檔才
     expect(rowOf("花蓮縣卓溪鄉", "closure_days").sub).toContain("停課另計");
   });
 
+  it("缺名的斷層（nan、空字串）不顯示", () => {
+    for (const code of Object.keys(file.towns)) for (const id of ["seismic_sds", "fault_zone_pct"]) expect(buildRow(id, file.towns[code]!, mk()).sub ?? "", `${code} ${id}`).not.toMatch(/nan|、$|、、/);
+  });
+
   it("高差註記：寫多數居民住的海拔範圍", () => {
     const r = rowOf("臺中市和平區", "temp_year");
     expect(r.sub).toContain("多數居民住在海拔");

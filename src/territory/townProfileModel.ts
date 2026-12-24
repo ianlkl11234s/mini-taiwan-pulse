@@ -409,6 +409,9 @@ function listItems(base: string, x: Record<string, unknown>, ctx: ProfileCtx): L
   });
 }
 
+/** 資料端的斷層名清單有 "nan" 與空字串（缺名）：不顯示 */
+const faultNames = (v: unknown): string[] => (Array.isArray(v) ? (v as string[]).filter((n) => n && n !== "nan") : []);
+
 function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: boolean): ProfileRow {
   const { t, fmt, lang } = ctx;
   const [base, nth] = id.split("#") as [string, string | undefined];
@@ -542,12 +545,12 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   if (base === "closure_days" && xn("school") !== null) line = t("territory.profile.cl.school", { n: f0b(xn("school")!) });
   if (base === "seismic_sds") {
     caption = t("territory.profile.cl.seismicPlain");
-    const faults = Array.isArray(x.faults) ? (x.faults as string[]) : [];
+    const faults = faultNames(x.faults);
     line = [asNote, faults.length ? t("territory.profile.cl.faults", { names: faults.join(lang === "en" ? ", " : "、") }) : null].filter(Boolean).join("\n") || undefined;
   }
   if (base === "lsls_zone" && xn("households") !== null && v > 0) line = t("territory.profile.cl.protected", { n: f0b(xn("households")!) });
   if (base === "isolated" && xn("households") !== null && xn("population") !== null && v > 0) line = t("territory.profile.cl.isolated", { h: f0b(xn("households")!), p: f0b(xn("population")!) });
-  if (base === "fault_zone_pct" && Array.isArray(x.faults) && x.faults.length) line = t("territory.profile.cl.faultZone", { names: (x.faults as string[]).join(lang === "en" ? ", " : "、") });
+  if (base === "fault_zone_pct" && faultNames(x.faults).length) line = t("territory.profile.cl.faultZone", { names: faultNames(x.faults).join(lang === "en" ? ", " : "、") });
   if (base === "hydrant_km2" && xn("n") !== null) nz("territory.profile.cl.hydrantN", { n: f0b(xn("n")!) });
   // 固定顯示過的註記不再收進說明
   if (asNote && (base === "seismic_sds" || base === "lst_summer" || (heightNote && line))) { const i = notes.indexOf(asNote); if (i >= 0) notes.splice(i, 1); }
