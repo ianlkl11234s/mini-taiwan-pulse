@@ -4850,6 +4850,8 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "史蹟", layers: [fromManifest("usHistoricPlaces")] },
       { title: "風景道", layers: [fromManifest("usScenicByways")] },
+      { title: "景點", layers: [fromManifest("usAttractions")] },
+      { title: "文化", layers: [fromManifest("usCultureVenues")] },
       { title: "住宿", layers: [fromManifest("usLodging"), fromManifest("usEnergyStarHotels")] },
       { title: "餐飲", layers: [fromManifest("usRestaurants"), fromManifest("usCafesBars")] },
     ],

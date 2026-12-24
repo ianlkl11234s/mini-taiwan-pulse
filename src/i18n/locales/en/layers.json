@@ -1699,6 +1699,8 @@
   "layer.usQualifiedTracts": "Qualified Census Tracts",
   "layer.usHistoricPlaces": "Historic Places",
   "layer.usScenicByways": "Scenic Byways",
+  "layer.usCultureVenues": "Cultural Venues",
+  "layer.usAttractions": "Attractions",
   "layer.usLodging": "Lodging",
   "layer.usEnergyStarHotels": "ENERGY STAR Hotels",
   "layer.usRestaurants": "Restaurants",
@@ -1814,7 +1816,7 @@
   "layer.prMarineStations": "Marine Stations (Puerto Rico)",
   "layer.prTriManufacturing": "TRI Facilities (Puerto Rico)",
   "layer.prAgriPoints": "Agricultural Sites (Puerto Rico)",
-  "layer.prAnimalServices": "Veterinary Clinics (Puerto Rico)",
+  "layer.prAnimalServices": "Veterinary & Animal Rescue (Puerto Rico)",
   "layer.guWastewater": "Wastewater Plants (Guam)",
   "layer.guMonitoringStations": "Monitoring Locations (Guam)",
   "layer.guWaterQualityStations": "Water Quality Stations (Guam)",
@@ -1853,7 +1855,7 @@
   "layer.guMarineStations": "Marine Stations (Guam)",
   "layer.guTriManufacturing": "TRI Facilities (Guam)",
   "layer.guSoilTypes": "Soil Types (Guam)",
-  "layer.guAnimalServices": "Veterinary Clinics (Guam)",
+  "layer.guAnimalServices": "Veterinary & Animal Rescue (Guam)",
   "layer.guMarineProtected": "Marine Protected Areas (Guam)",
   "layer.prCountyBusiness": "Business Patterns (Puerto Rico)"
 }

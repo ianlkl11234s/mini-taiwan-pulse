@@ -639,11 +639,16 @@
           {
             "label": "獸醫與動物醫院",
             "value": "vet"
+          },
+          {
+            "label": "動物收容與救援",
+            "value": "shelter"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "vet"
+          "vet",
+          "shelter"
         ]
       },
       {
@@ -696,10 +701,6 @@
         "label": "類別",
         "options": [
           {
-            "label": "露營地",
-            "value": "camp"
-          },
-          {
             "label": "水上樂園",
             "value": "water"
           },
@@ -714,15 +715,19 @@
           {
             "label": "水族館",
             "value": "aquarium"
+          },
+          {
+            "label": "主題樂園與大型遊樂設施",
+            "value": "theme"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "camp",
           "water",
           "garden",
           "zoo",
-          "aquarium"
+          "aquarium",
+          "theme"
         ]
       },
       {
@@ -1116,6 +1121,14 @@
           {
             "label": "文化中心",
             "value": "center"
+          },
+          {
+            "label": "劇院與劇團",
+            "value": "theatre"
+          },
+          {
+            "label": "晚餐劇場",
+            "value": "dinner"
           }
         ],
         "type": "multiSelect",
@@ -1123,7 +1136,9 @@
           "library",
           "museum",
           "gallery",
-          "center"
+          "center",
+          "theatre",
+          "dinner"
         ]
       },
       {
@@ -3512,7 +3527,7 @@
             "value": "estuary"
           },
           {
-            "label": "河口與近岸水域",
+            "label": "河口深水水域",
             "value": "deepwater"
           },
           {

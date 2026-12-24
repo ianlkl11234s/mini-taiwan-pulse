@@ -371,6 +371,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["us-opportunity-zones-fill"], type: "usOpportunityZones" },
   { layers: ["us-qualified-tracts-fill"], type: "usQualifiedTracts" },
   { layers: ["us-scenic-byways-line"], type: "usScenicByways" },
+  { layers: ["us-culture-venues-circle"], type: "usCultureVenues" },
+  { layers: ["us-attractions-circle"], type: "usAttractions" },
   { layers: ["us-marine-protected-fill"], type: "usMarineProtected" },
   { layers: ["us-coastal-zone-fill"], type: "usCoastalZone" },
   { layers: ["us-campuses-fill"], type: "usCampuses" },

@@ -10981,8 +10981,8 @@
   },
   {
    "path": "public/world/gu_attractions.pmtiles",
-   "bytes": 5517,
-   "sha256": "bbf932452b99018604685b683d6dcacd4df8af86cdac3dce0ea1885337072ec7",
+   "bytes": 6337,
+   "sha256": "ddff5b462de66825a245a7e15569e7fc67fbbb1078cc094fe0410f52605cedcd",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gu_attractions.pmtiles"
   },
@@ -11086,8 +11086,8 @@
   },
   {
    "path": "public/world/gu_culture_venues.pmtiles",
-   "bytes": 14988,
-   "sha256": "ed4f114d12f64a9080c057fc79e5a55c9ec14d7683c95c16913744975b42485f",
+   "bytes": 17450,
+   "sha256": "0b2767d53eab7b88b5a41bc438f277564891fa51e40288488e49562b9fafe486",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gu_culture_venues.pmtiles"
   },
@@ -11485,8 +11485,8 @@
   },
   {
    "path": "public/world/gu_wetlands.pmtiles",
-   "bytes": 903738,
-   "sha256": "ac9b15effb7ea090fde0d300d14c7507215dd511144148098f0387c366ae483d",
+   "bytes": 922946,
+   "sha256": "9a2c64b55280c7580747c40dfa9fb1a5222994271bfdf3d18ccb8bed878e3f2f",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/gu_wetlands.pmtiles"
   },
@@ -16777,8 +16777,8 @@
   },
   {
    "path": "public/world/pr_attractions.pmtiles",
-   "bytes": 120263,
-   "sha256": "10e8f45128d5e6b8737135ee7066e8671d8d40bfdb2ce8a2bcee5a0b7167ad04",
+   "bytes": 126364,
+   "sha256": "b91c3c2239b5a32112d4ac1f99c0a368201c66f302bf9d00c85bd4a601c20d02",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/pr_attractions.pmtiles"
   },
@@ -16889,8 +16889,8 @@
   },
   {
    "path": "public/world/pr_culture_venues.pmtiles",
-   "bytes": 286539,
-   "sha256": "33b2d548fa63fa8525d516e3e2589abfc6e4250c2f2b6e6d069b68d257162ae7",
+   "bytes": 327184,
+   "sha256": "e7538f7de79465ae202899e1e6a0f4d7eea91e0062a86a3feb24f36a1898a983",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/pr_culture_venues.pmtiles"
   },
@@ -17274,8 +17274,8 @@
   },
   {
    "path": "public/world/pr_tsunami_zones.pmtiles",
-   "bytes": 1780505,
-   "sha256": "a174c5e467065d76cf8b02fd0791a818ae7ecdb2527012a5956c4a7c7f8fc389",
+   "bytes": 1782774,
+   "sha256": "1db7a96312e31c6632163d0728353584557dde3c50f58fc11a8bd76153d82413",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/pr_tsunami_zones.pmtiles"
   },
@@ -17323,8 +17323,8 @@
   },
   {
    "path": "public/world/pr_wetlands.pmtiles",
-   "bytes": 11465538,
-   "sha256": "b52ea9396e07713c382505ddb1bd1a072ba210dd8916bcb725bc1b25d823f10d",
+   "bytes": 11636658,
+   "sha256": "582ac5a542c57085712ac302d18349333a9b192ea835b1eab0cf316ce5ba878c",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/pr_wetlands.pmtiles"
   },
@@ -18834,6 +18834,13 @@
    "s3_key": "deploy-assets/world/us_aton.pmtiles"
   },
   {
+   "path": "public/world/us_attractions.pmtiles",
+   "bytes": 17359619,
+   "sha256": "3271f969c6bcf120acf3f9de0f16b720ee00422330312e70e521baef7cb2e811",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_attractions.pmtiles"
+  },
+  {
    "path": "public/world/us_beach_stations.pmtiles",
    "bytes": 3207118,
    "sha256": "2a205fa3fc25f8196f162267be7777de5812c45c46ef16b7adad67fbe7a09735",
@@ -18944,6 +18951,13 @@
    "sha256": "100fa1ff441cf51fe6dd9cad05a8ebbbdd3d3de9287edc3582deb1b115c3797b",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_critical_habitat.pmtiles"
+  },
+  {
+   "path": "public/world/us_culture_venues.pmtiles",
+   "bytes": 49396471,
+   "sha256": "7b7f943d89bd249554c0ff91726eb045fa01551a79b95b142cfda90a4bb45c94",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/us_culture_venues.pmtiles"
   },
   {
    "path": "public/world/us_dams.pmtiles",

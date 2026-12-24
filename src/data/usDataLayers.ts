@@ -1976,6 +1976,33 @@ const BYWAY_CATS: readonly PhCat[] = [
   cat("aar", ["AAR"], "#f59e0b", "全美公路（57）", "All-American Roads (57)", "オール・アメリカン・ロード（57）"),
 ];
 const BYWAY_MAP = vmap([["NSB", "National Scenic Byway", "ナショナル・シーニック・バイウェイ", "國家風景道"], ["AAR", "All-American Road", "オール・アメリカン・ロード", "全美公路"]]);
+const CULTURE_ROWS = [
+  ["museum", "博物館", "#f59e0b", "31,342", "Museums", "博物館"],
+  ["gallery", "藝廊", "#c084fc", "41,815", "Galleries", "ギャラリー"],
+  ["center", "文化中心", "#f472b6", "2,608", "Cultural centres", "文化センター"],
+  ["theatre", "劇院與劇團", "#ef4444", "2,789", "Theatres and companies", "劇場・劇団"],
+  ["hall", "表演藝術中心與禮堂", "#38bdf8", "1,253", "Performing arts centres and auditoriums", "舞台芸術センター・公会堂"],
+  ["outdoor", "戶外劇場", "#a3e635", "741", "Outdoor theatres", "野外劇場"],
+  ["concert", "音樂廳與交響樂團", "#2dd4bf", "673", "Concert halls and orchestras", "コンサートホール・楽団"],
+  ["live", "現場音樂與舞廳", "#818cf8", "577", "Live music and ballrooms", "ライブ会場・舞踏場"],
+  ["dinner", "晚餐劇場", "#a16207", "126", "Dinner theatres", "ディナーシアター"],
+] as const;
+const ATTRACTION_ROWS = [
+  ["camp", "露營地", "#22c55e", "10,193", "Campgrounds", "キャンプ場"],
+  ["water", "水上樂園", "#38bdf8", "2,029", "Water parks", "ウォーターパーク"],
+  ["zoo", "動物園", "#f59e0b", "1,898", "Zoos", "動物園"],
+  ["garden", "植物園", "#a3e635", "1,673", "Botanical gardens", "植物園"],
+  ["aquarium", "水族館", "#2dd4bf", "756", "Aquariums", "水族館"],
+  ["trampoline", "彈跳床與室內遊樂場", "#c084fc", "547", "Trampoline and indoor play", "トランポリン・室内遊び場"],
+  ["theme", "主題樂園與大型遊樂設施", "#ef4444", "533", "Theme parks and big rides", "テーマパーク・大型遊具"],
+  ["arcade", "遊藝場與家庭娛樂中心", "#f472b6", "410", "Arcades and family fun centres", "ゲームセンター・家族娯楽施設"],
+  ["haunted", "鬼屋", "#818cf8", "178", "Haunted houses", "お化け屋敷"],
+  ["laser", "雷射槍、漆彈與卡丁車", "#a16207", "125", "Laser tag, paintball and karts", "レーザー銃・ペイント弾・カート"],
+  ["minigolf", "迷你高爾夫", "#fde047", "62", "Mini golf", "ミニゴルフ"],
+  ["escape", "密室逃脫", "#94a3b8", "60", "Escape rooms", "脱出ゲーム"],
+] as const;
+const BY_NAME_NOTE = l3("細分類依店名判讀，認不出類型的沒有收，不是完整名冊", "Sub-types are read from the venue name; places whose type cannot be told are left out, so this is not a complete list", "細分類は名称から判断。種類が分からない施設は未収録で、完全な一覧ではない");
+
 const LODGING_ROWS = [
   ["hotel", "飯店", "#38bdf8", "89,043", "Hotels", "ホテル"],
   ["motel", "汽車旅館", "#f97316", "20,098", "Motels", "モーテル"],
@@ -2051,6 +2078,22 @@ export const US_WAVE6_SPECS: readonly UsLayerSpec[] = [
     fields: [txt("designation", "指定類型", "Designation", "指定の種類", BYWAY_MAP), num("length_km", "長度", "Length", "延長", l3("公里", "km", "km"), 1), STATE_ONLY],
     legendNotes: [l3("只含聯邦指定的風景道，不含州級；州欄是代表點所在州。部分路線含渡輪航段", "Federally designated byways only; the state shown is that of a representative point. Some routes include ferry segments", "連邦指定の路線のみ。州は代表点の所在州。フェリー区間を含む路線がある"), US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "Federal Highway Administration", sourceUrl: "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/FHWA_ScenicByways_08042026_gdb/FeatureServer/0", license: US_LICENSE_PD, loading: loading("美國風景道載入中", "Loading U.S. scenic byways", "米国の風景街道を読み込み中"),
+  },
+  {
+    key: "usCultureVenues", file: "us_culture_venues.pmtiles", sourceId: "us-culture-venues", srcMinzoom: 3, srcMaxzoom: 12, color: "#f59e0b", count: 81_924, fetchedAt: "2026-12-24",
+    parts: [point("us-culture-venues-circle", "culture_venues", 3, propGetter("category"), DENSE)],
+    cats: rowsCats(CULTURE_ROWS), title: { props: ["name"], fallback: l3("文化場館", "Cultural venue", "文化施設") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(CULTURE_ROWS)), num("confidence", "來源可信度", "Source confidence", "情報の信頼度", undefined, 2), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [BY_NAME_NOTE, l3("交響樂團多為樂團登記地點，不一定是音樂廳；晚餐劇場含巡迴演出公司；只有位置，不含節目", "Orchestra points are often the organisation's address rather than a hall; dinner theatres include touring companies; locations only, no programmes", "交響楽団は団体の登録所在地が多く、ホールとは限らない。ディナーシアターは巡回公演会社を含む。位置のみで公演情報はない"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: US_W67_PLACE_SOURCE, sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國文化場館載入中", "Loading U.S. cultural venues", "米国の文化施設を読み込み中"),
+  },
+  {
+    key: "usAttractions", file: "us_attractions.pmtiles", sourceId: "us-attractions", srcMinzoom: 3, srcMaxzoom: 12, color: "#22c55e", count: 18_464, fetchedAt: "2026-12-24",
+    parts: [point("us-attractions-circle", "attractions", 3, propGetter("category"), MEDIUM_DENSE)],
+    cats: rowsCats(ATTRACTION_ROWS), title: { props: ["name"], fallback: l3("遊憩景點", "Attraction", "行楽施設") },
+    fields: [txt("category", "類型", "Type", "種別", rowsMap(ATTRACTION_ROWS)), ...COUNTY_FIELDS, ...PLACE_TAIL],
+    legendNotes: [BY_NAME_NOTE, l3("露營地含聯邦地形圖登錄點，其餘是商業地點資料", "Campgrounds include federal map records; the rest is commercial place data", "キャンプ場は連邦の地図記録を含む。その他は事業所の地点データ"), US_SCOPE_NOTE],
+    popupNotes: [NEAREST], sourceOrg: "Overture Maps Foundation, places; USGS", sourceUrl: US_W67_PLACE_URL, license: OVERTURE_LICENSE, loading: loading("美國遊憩景點載入中", "Loading U.S. attractions", "米国の行楽施設を読み込み中"),
   },
   {
     key: "usLodging", file: "us_lodging.pmtiles", sourceId: "us-lodging", srcMinzoom: 3, srcMaxzoom: 12, color: "#38bdf8", count: 167_861, fetchedAt: "2026-12-24",
@@ -2208,7 +2251,7 @@ export const US_WAVE78_SPECS: readonly UsLayerSpec[] = [
     parts: [point("us-pollution-incidents-circle", "pollution_incidents", 3, propGetter("threat"), MEDIUM_DENSE)],
     cats: rowsCats(THREAT_ROWS), title: { props: ["name"], fallback: l3("污染事件", "Pollution incident", "汚染事故") },
     fields: [txt("threat", "威脅類別", "Threat type", "脅威の種類", rowsMap(THREAT_ROWS)), year("open_year", "事件年", "Year", "発生年"), num("max_release_gallons", "最大可能洩漏量（估計）", "Maximum potential release (estimate)", "想定最大流出量（推定）", l3("加侖", "gallons", "ガロン")), STATE_ONLY],
-    legendNotes: [l3("只含 NOAA 介入過的事件（1957 起），不是全部污染事件；含河川與內陸案件。事件名稱為來源英文原文", "Only incidents NOAA responded to (since 1957), not all pollution; river and inland cases are included. Names are as given by the source", "NOAA が対応した事故のみ（1957 年以降）で全ての汚染事故ではない。河川・内陸の案件も含む。名称は情報源の英語表記"), US_SCOPE_NOTE],
+    legendNotes: [l3("位置是來源登記的概略座標", "Positions are the approximate coordinates recorded by the source", "位置は出典に登録されたおおよその座標"), l3("只含 NOAA 介入過的事件（1957 起），不是全部污染事件；含河川與內陸案件。事件名稱為來源英文原文", "Only incidents NOAA responded to (since 1957), not all pollution; river and inland cases are included. Names are as given by the source", "NOAA が対応した事故のみ（1957 年以降）で全ての汚染事故ではない。河川・内陸の案件も含む。名称は情報源の英語表記"), US_SCOPE_NOTE],
     popupNotes: [], sourceOrg: "NOAA Office of Response and Restoration, IncidentNews", sourceUrl: "https://incidentnews.noaa.gov/", license: US_LICENSE_PD, loading: loading("美國海洋污染事件載入中", "Loading pollution incidents", "汚染事故を読み込み中"),
   },
   {

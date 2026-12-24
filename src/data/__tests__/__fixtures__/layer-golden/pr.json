@@ -699,11 +699,16 @@
           {
             "label": "獸醫與動物醫院",
             "value": "vet"
+          },
+          {
+            "label": "動物收容與救援",
+            "value": "shelter"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "vet"
+          "vet",
+          "shelter"
         ]
       },
       {
@@ -748,6 +753,14 @@
           {
             "label": "水族館",
             "value": "aquarium"
+          },
+          {
+            "label": "彈跳床與室內遊樂場",
+            "value": "trampoline"
+          },
+          {
+            "label": "迷你高爾夫",
+            "value": "minigolf"
           }
         ],
         "type": "multiSelect",
@@ -756,7 +769,9 @@
           "water",
           "garden",
           "zoo",
-          "aquarium"
+          "aquarium",
+          "trampoline",
+          "minigolf"
         ]
       },
       {
@@ -1242,6 +1257,30 @@
           {
             "label": "文化中心",
             "value": "center"
+          },
+          {
+            "label": "劇院與劇團",
+            "value": "theatre"
+          },
+          {
+            "label": "表演藝術中心與禮堂",
+            "value": "hall"
+          },
+          {
+            "label": "戶外劇場",
+            "value": "outdoor"
+          },
+          {
+            "label": "音樂廳與交響樂團",
+            "value": "concert"
+          },
+          {
+            "label": "現場音樂與舞廳",
+            "value": "live"
+          },
+          {
+            "label": "晚餐劇場",
+            "value": "dinner"
           }
         ],
         "type": "multiSelect",
@@ -1249,7 +1288,13 @@
           "library",
           "museum",
           "gallery",
-          "center"
+          "center",
+          "theatre",
+          "hall",
+          "outdoor",
+          "concert",
+          "live",
+          "dinner"
         ]
       },
       {
@@ -4102,7 +4147,7 @@
             "value": "estuary"
           },
           {
-            "label": "河口與近岸水域",
+            "label": "河口深水水域",
             "value": "deepwater"
           },
           {

@@ -1699,6 +1699,8 @@
   "layer.usQualifiedTracts": "適格国勢調査区",
   "layer.usHistoricPlaces": "国家歴史登録財",
   "layer.usScenicByways": "ナショナル・シーニック・バイウェイ",
+  "layer.usCultureVenues": "文化施設",
+  "layer.usAttractions": "行楽施設",
   "layer.usLodging": "宿泊施設",
   "layer.usEnergyStarHotels": "ENERGY STAR 認証ホテル",
   "layer.usRestaurants": "レストラン",
@@ -1814,7 +1816,7 @@
   "layer.prMarineStations": "海象観測地点（プエルトリコ）",
   "layer.prTriManufacturing": "有害物質の届出施設（プエルトリコ）",
   "layer.prAgriPoints": "農業拠点（プエルトリコ）",
-  "layer.prAnimalServices": "動物病院（プエルトリコ）",
+  "layer.prAnimalServices": "獣医・動物保護施設（プエルトリコ）",
   "layer.guWastewater": "下水処理場（グアム）",
   "layer.guMonitoringStations": "水文観測地点（グアム）",
   "layer.guWaterQualityStations": "水質調査地点（グアム）",
@@ -1853,7 +1855,7 @@
   "layer.guMarineStations": "海象観測地点（グアム）",
   "layer.guTriManufacturing": "有害物質の届出施設（グアム）",
   "layer.guSoilTypes": "土壌区分（グアム）",
-  "layer.guAnimalServices": "動物病院（グアム）",
+  "layer.guAnimalServices": "獣医・動物保護施設（グアム）",
   "layer.guMarineProtected": "海洋保護区（グアム）",
   "layer.prCountyBusiness": "事業所統計（プエルトリコ）"
 }

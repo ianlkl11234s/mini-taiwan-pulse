@@ -23073,6 +23073,13 @@
   ]
  },
  {
+  "key": "usAttractions",
+  "country": "US",
+  "datasets": [
+   "us_attractions"
+  ]
+ },
+ {
   "key": "usBeachStations",
   "country": "US",
   "datasets": [
@@ -23189,6 +23196,13 @@
   "country": "US",
   "datasets": [
    "us_critical_habitat"
+  ]
+ },
+ {
+  "key": "usCultureVenues",
+  "country": "US",
+  "datasets": [
+   "us_culture_venues"
   ]
  },
  {

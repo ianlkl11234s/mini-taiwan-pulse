@@ -1,7 +1,7 @@
 /**
  * 美國屬地第 4–8 波（2026-12-24）規格驅動圖層：波多黎各、關島共用同一份產生器，由 `ustDataLayers.ts` 併入 `UST_DATA_SPECS`。
  * 資料、授權與限制見 taipei-gis-analytics `docs/topic-research/{puerto_rico,guam}_opendata/waves/w04–w08/`。
- * HOLD 不接；表演場館、遊樂類、動物收容救援等站主決定（動物層只接獸醫院）。子圖層 id 寫成字面值（gisClickRegistry 測試以字面比對）。
+ * HOLD 不接；表演場館與遊樂類依名稱細分類收錄、動物收容救援照收（站主 2026-12-24 決定）。子圖層 id 寫成字面值（gisClickRegistry 測試以字面比對）。
  * 本檔只 import 型別（避免循環相依）。
  */
 import type { L3, PhCat, PhCatGetter, PhField, PhPart } from "./intlLayerShared";
@@ -495,13 +495,13 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
   const wetCats = [
     cat("riverine", ["Riverine"], "#38bdf8", "河道濕地", "Riverine", "河川"), cat("emergent", ["Freshwater Emergent Wetland"], "#a3e635", "淡水草澤", "Freshwater emergent", "淡水草本湿地"),
     cat("forested", ["Freshwater Forested/Shrub Wetland"], "#22c55e", "淡水林澤／灌叢", "Freshwater forested / shrub", "淡水の樹林・低木湿地"), cat("pond", ["Freshwater Pond", "Lake"], "#2dd4bf", "池塘與湖泊", "Ponds and lakes", "池・湖"),
-    cat("estuary", ["Estuarine and Marine Wetland"], "#f59e0b", "河口與海岸濕地", "Estuarine and marine wetland", "河口・海岸湿地"), cat("deepwater", ["Estuarine and Marine Deepwater"], "#6366f1", "河口與近岸水域", "Estuarine and marine deepwater", "河口・沿岸の水域"),
+    cat("estuary", ["Estuarine and Marine Wetland"], "#f59e0b", "河口與海岸濕地", "Estuarine and marine wetland", "河口・海岸湿地"), cat("deepwater", ["Estuarine and Marine Deepwater"], "#6366f1", "河口深水水域", "Estuarine deepwater", "河口の深い水域"),
   ];
   add({
-    suffix: "Wetlands", data: "wetlands", color: "#22c55e", count: n(16347, 1878), opacity: 0.85, parts: [fill(I.wetlands, "wetlands", prop("category"), 0.6)], cats: wetCats,
+    suffix: "Wetlands", data: "wetlands", color: "#22c55e", count: n(16357, 1878), opacity: 0.85, parts: [fill(I.wetlands, "wetlands", prop("category"), 0.6, { filter: ["!=", ["get", "water_zone"], "海洋深水"] })], cats: wetCats,
     other: l3("未分類", "Not classified", "区分なし"), title: l3("濕地", "Wetland", "湿地"), titleProps: [],
     fields: [f("category", "類型", "Type", "種別", { map: { ...catMap(wetCats), NA: l3("未分類", "Not classified", "区分なし") } }), f("code", "分類代碼", "Classification code", "分類コード", { kind: "code" }), acres("acres")],
-    legend: [l3("航照判讀結果，不是法定濕地界線；含河口與近岸水域類型", "Aerial photo interpretation, not a regulatory boundary; includes estuarine and nearshore water", "空中写真判読で法定境界ではない。河口・沿岸水域を含む")],
+    legend: [l3("航照判讀結果，不是法定濕地界線；沒有顯示外海（海洋深水）", "Aerial photo interpretation, not a regulatory boundary; open ocean (marine deepwater) is not shown", "空中写真判読で法定境界ではない。外洋（海の深い水域）は表示しない")],
     org: "USFWS National Wetlands Inventory", url: "https://www.fws.gov/program/national-wetlands-inventory", license: PD, load: ["濕地", "wetlands", "湿地"],
   });
 
@@ -574,11 +574,14 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
   const cultureCats = [
     cat("library", ["圖書館"], "#4ade80", "圖書館", "Libraries", "図書館"), cat("museum", ["博物館"], "#f59e0b", "博物館", "Museums", "博物館"),
     cat("gallery", ["藝廊"], "#c084fc", "藝廊", "Galleries", "ギャラリー"), cat("center", ["文化中心"], "#f472b6", "文化中心", "Cultural centres", "文化センター"),
-  ];
+    cat("theatre", ["劇院與劇團"], "#ef4444", "劇院與劇團", "Theatres and companies", "劇場・劇団"), cat("hall", ["表演藝術中心與禮堂"], "#38bdf8", "表演藝術中心與禮堂", "Performing arts centres", "舞台芸術センター・公会堂"),
+    cat("outdoor", ["戶外劇場"], "#a3e635", "戶外劇場", "Outdoor theatres", "野外劇場"), cat("concert", ["音樂廳與交響樂團"], "#2dd4bf", "音樂廳與交響樂團", "Concert halls and orchestras", "コンサートホール・楽団"),
+    cat("live", ["現場音樂與舞廳"], "#818cf8", "現場音樂與舞廳", "Live music and ballrooms", "ライブ会場・舞踏場"), cat("dinner", ["晚餐劇場"], "#a16207", "晚餐劇場", "Dinner theatres", "ディナーシアター"),
+  ].filter((c) => pr || ["museum", "gallery", "library", "center", "theatre", "dinner"].includes(c.id));
   add({
-    suffix: "CultureVenues", data: "culture_venues", color: "#f59e0b", count: n(458, 14), parts: [point(I.culture, "venues", prop("category"))], cats: cultureCats,
+    suffix: "CultureVenues", data: "culture_venues", color: "#f59e0b", count: n(550, 17), parts: [point(I.culture, "venues", prop("category"))], cats: cultureCats,
     title: l3("文化設施", "Cultural venue", "文化施設"), fields: [f("category", "類型", "Type", "種別", { map: catMap(cultureCats) }), SRC],
-    legend: [l3("只是場館位置，不含節目；表演場館尚未收錄；商業地點資料有漏收與分類錯誤", "Venue locations only, no programmes; performance venues not yet included; place data has gaps and misclassifications", "施設の位置のみ。公演施設は未収録。地点データには漏れと誤分類がある")],
+    legend: [l3("細分類依店名判讀，認不出類型的沒有收，不是完整名冊", "Sub-types are read from the venue name; places whose type cannot be told are left out, so this is not a complete list", "細分類は名称から判断。種類が分からない施設は未収録で、完全な一覧ではない"), l3("交響樂團多為樂團登記地點；晚餐劇場含巡迴演出公司；只有位置，不含節目", "Orchestra points are often the organisation's address; dinner theatres include touring companies; no programmes", "交響楽団は団体の所在地が多い。ディナーシアターは巡回公演会社を含む。公演情報はない")],
     org: "IMLS Public Libraries Survey FY2023；Overture Maps Foundation", url: "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls", license: FED_OVERTURE, load: ["文化設施", "cultural venues", "文化施設"],
   });
   const histCats = [
@@ -595,11 +598,14 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
   const attrCats = [
     cat("camp", ["露營地"], "#22c55e", "露營地", "Campgrounds", "キャンプ場"), cat("water", ["水上樂園"], "#38bdf8", "水上樂園", "Water parks", "ウォーターパーク"),
     cat("garden", ["植物園"], "#a3e635", "植物園", "Botanical gardens", "植物園"), cat("zoo", ["動物園"], "#f59e0b", "動物園", "Zoos", "動物園"), cat("aquarium", ["水族館"], "#2dd4bf", "水族館", "Aquariums", "水族館"),
-  ];
+    cat("trampoline", ["彈跳床與室內遊樂場"], "#c084fc", "彈跳床與室內遊樂場", "Trampoline and indoor play", "トランポリン・室内遊び場"),
+    cat("theme", ["主題樂園與大型遊樂設施"], "#ef4444", "主題樂園與大型遊樂設施", "Theme parks and big rides", "テーマパーク・大型遊具"),
+    cat("minigolf", ["迷你高爾夫"], "#fde047", "迷你高爾夫", "Mini golf", "ミニゴルフ"),
+  ].filter((c) => (pr ? c.id !== "theme" : ["water", "garden", "zoo", "aquarium", "theme"].includes(c.id)));
   add({
-    suffix: "Attractions", data: "attractions", color: "#22c55e", count: n(99, 5), parts: [point(I.attractions, "attractions", prop("category"))], cats: attrCats,
+    suffix: "Attractions", data: "attractions", color: "#22c55e", count: n(104, 6), parts: [point(I.attractions, "attractions", prop("category"))], cats: attrCats,
     title: l3("遊憩景點", "Attraction", "行楽施設"), fields: [f("category", "類型", "Type", "種別", { map: catMap(attrCats) })],
-    legend: [l3("商業地點資料，不是官方名冊；遊樂園類（彈跳床等）尚未收錄", "Commercial place data, not an official list; amusement venues are not yet included", "事業所の地点データで公式一覧ではない。遊戯施設は未収録")],
+    legend: [l3("細分類依店名判讀，認不出類型的沒有收，不是完整名冊", "Sub-types are read from the venue name; places whose type cannot be told are left out, so this is not a complete list", "細分類は名称から判断。種類が分からない施設は未収録で、完全な一覧ではない"), l3("商業地點資料，不是官方名冊", "Commercial place data, not an official list", "事業所の地点データで公式一覧ではない")],
     org: "Overture Maps Foundation（places）", url: "https://docs.overturemaps.org/guides/places/", license: OVERTURE, load: ["遊憩景點", "attractions", "行楽施設"],
   });
   const lodgeCats = [
@@ -677,7 +683,7 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
     suffix: "PollutionIncidents", data: "marine_environment", color: "#f97316", count: n(74, 23), parts: [point(I.incidents, "incidents", prop("category"))], cats: incCats,
     other: l3("未分類", "Not classified", "区分なし"), title: l3("海洋污染事件", "Marine incident", "海洋事故"),
     fields: [f("category", "威脅類型", "Threat", "脅威の種類", { map: catMap(incCats) }), f("open_date", "立案日期", "Opened", "受付日", { kind: "code" }), f("commodity", "物質（原文）", "Commodity (source text)", "物質（原文）"), num("max_potential_release_gal", "最大可能外洩量", "Max potential release", "最大流出可能量", "gal")],
-    legend: [l3("歷年事件，不是現況；只含聯邦海洋暨大氣總署介入者，含少數非污染事件（天候、失蹤等）", "Past incidents, not current conditions; only those NOAA responded to, including a few non-pollution cases", "過去の事例で現況ではない。NOAA が対応した件のみで、汚染以外も少数含む")],
+    legend: [l3("位置是來源登記的概略座標", "Positions are the approximate coordinates recorded by the source", "位置は出典に登録されたおおよその座標"), l3("歷年事件，不是現況；只含聯邦海洋暨大氣總署介入者，含少數非污染事件（天候、失蹤等）", "Past incidents, not current conditions; only those NOAA responded to, including a few non-pollution cases", "過去の事例で現況ではない。NOAA が対応した件のみで、汚染以外も少数含む")],
     org: "NOAA IncidentNews", url: "https://incidentnews.noaa.gov/", license: PD, load: ["海洋污染事件", "marine incidents", "海洋事故"],
   });
   if (pr) {
@@ -758,13 +764,13 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
       org: "Overture Maps Foundation（places）", url: "https://docs.overturemaps.org/guides/places/", license: OVERTURE, load: ["農業據點", "agricultural sites", "農業拠点"],
     });
   }
-  const vetCats = [cat("vet", ["獸醫與動物醫院"], "#38bdf8", "獸醫與動物醫院", "Veterinary clinics and animal hospitals", "動物病院")];
+  const vetCats = [cat("vet", ["獸醫與動物醫院"], "#38bdf8", "獸醫與動物醫院", "Veterinary clinics and animal hospitals", "動物病院"), cat("shelter", ["動物收容與救援"], "#f97316", "動物收容與救援", "Animal shelters and rescues", "保護施設・救護団体")];
   add({
-    suffix: "AnimalServices", data: "animal_services", color: "#38bdf8", count: n(184, 3),
-    parts: [point(I.animals, "services", prop("category"), { filter: ["==", ["get", "category"], "獸醫與動物醫院"] })], cats: vetCats,
-    title: l3("獸醫院", "Veterinary clinic", "動物病院"), fields: [],
-    legend: [l3("只顯示獸醫與動物醫院；商業地點資料，不是官方名冊", "Veterinary clinics only; commercial place data, not an official list", "動物病院のみ表示。地点データで公式一覧ではない")],
-    org: "Overture Maps Foundation（places）", url: "https://docs.overturemaps.org/guides/places/", license: OVERTURE, load: ["獸醫院", "veterinary clinics", "動物病院"],
+    suffix: "AnimalServices", data: "animal_services", color: "#38bdf8", count: n(196, 4),
+    parts: [point(I.animals, "services", prop("category"))], cats: vetCats,
+    title: l3("動物服務據點", "Animal service", "動物関連施設"), fields: [f("category", "類型", "Type", "種別", { map: catMap(vetCats) })],
+    legend: [l3("商業地點資料，不是官方名冊；收容救援類可能有非收容單位，很多沒有對外開放的場所", "Commercial place data, not an official list; some shelter or rescue entries are not shelters and many have no public premises", "事業所の地点データで公式一覧ではない。保護施設の区分には該当しない団体もあり、公開施設のない団体も多い")],
+    org: "Overture Maps Foundation（places）", url: "https://docs.overturemaps.org/guides/places/", license: OVERTURE, load: ["動物服務", "animal services", "動物関連施設"],
   });
   return specs;
 }

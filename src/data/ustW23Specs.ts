@@ -452,7 +452,7 @@ export function w23SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
     cat("evac", ["evacuation_zone"], "#f97316", "疏散區", "Evacuation zone", "避難対象区域"),
   ];
   specs.push({
-    ...base("tsunami_warning", "TsunamiWarning"), color: "#f97316", count: n(100 + 3316, 23), opacity: 0.8,
+    ...base("tsunami_warning", "TsunamiWarning"), color: "#f97316", count: n(100 + 3325, 23), opacity: 0.8,
     ...(pr ? { file: file("tsunami_zones"), sourceId: src("tsunami_zones") } : {}),
     parts: pr ? [
       fill(P.zones, "zones", prop("category"), 0.45),
