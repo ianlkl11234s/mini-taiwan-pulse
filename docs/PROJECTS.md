@@ -59,6 +59,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-24（19:00 以後；原 2026-12-23） | 分析倉庫舊版清理：12-23 晚又換了新版 `20261223T094249Z`，要等切換滿 24 小時。先看 dry-run，再跑 `pulse-secret-run warehouse-archive --worktree <pulse-data worktree> --execute`。跑完 R2 只剩 `20261223T094249Z`，S3 封存留這版加 `20261222T060000Z` | Claude | WH-NEXT、CHK-1223 |
 | 2027-01-20 | Agent 金鑰 30 天到期（12-23 產生，約 2027-01-22 失效），過期後 AI 地圖工具全部連不上：站主到主地圖機器人面板「連線設定」重新產生，再到 mini-pulse-gis-mcp 跑 `pbpaste \| npm run token:save` | 站主 | AI-LOGIN-1 |
 | 2026-12-23 | 收集器隔天複查：(1) 船舶 aisstream 是否又有台灣到日本西南的船位（12-22 來源只送歐洲），`collector` log 的「沒有訊息，重新連線」次數；(2) 急診刷新改交易鎖（mig 592）後，每小時排程都成功 | Claude | COL-AIS-1、SBE-5、CHK-1223 |
+| 2026-12-31 | AISStream 上游永久停止服務：決定「AISStream 船舶」圖層換來源或下架，停掉收集器並改來源標示 | 站主決定、Claude 執行 | COL-AIS-1 |
 | 2026-12-28 | 每週自動更新第三輪：確認有跑、有通知；analytics #662 已合併，看易成孤島地區與藝文活動兩份是否通過，再請站主放行 | Claude＋站主 | AUTOUPD-1 |
 | 2026-12-23 | 環境部 PM2.5 微型感測 colife_pm25（collectors e218acf，12-22 15:13 首輪 9,057 點）：高雄市 1,326 點與雲林縣 359 點的上游 12-22 13:48 起沒有新觀測，地圖只畫最近一小時所以看不到；確認上游恢復、點有回來，S3 `colife_pm25/archives/` 有當日歸檔 | Claude | CHK-1223 |
 | 2027-01-19 | 停水歷史累積滿 28 天：前端民生卡接上「跟平常比」（讀 `get_water_outage_28d`，計算口徑要和 waterItem 一致；不足 28 天前只寫還不能比） | Claude | MON-FEEDS |
