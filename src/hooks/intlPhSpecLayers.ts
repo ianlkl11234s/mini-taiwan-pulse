@@ -181,7 +181,7 @@ export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visibl
           isDark, opacityScale: clamp01(opacity) / def, intensity: spec.heat.intensity,
         }));
       }
-      const base = { source: source.id, "source-layer": part.sourceLayer, minzoom: pointsFrom, ...(filter ? { filter } : {}) };
+      const base = { source: source.id, "source-layer": part.sourceLayer, minzoom: pointsFrom, ...(part.maxzoom !== undefined ? { maxzoom: part.maxzoom } : {}), ...(filter ? { filter } : {}) };
       if (part.geom === "point") {
         builds.push({
           id: part.id,

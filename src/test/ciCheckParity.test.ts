@@ -13,6 +13,15 @@ describe("npm run check ⇔ CI", () => {
     expect(names(ci)).toEqual(local);
   });
 
+  it("帶金鑰的步驟只準備檔案；會載入 src/ 的資產測試在斷網的容器裡跑", () => {
+    const steps = ci.split(/\n {6}- /);
+    const keyed = steps.filter((s) => s.includes("secrets."));
+    expect(keyed.map((s) => s.match(/\n {8}run: (.*)/)?.[1])).toEqual(["npm run check:assets -- --download-only"]);
+    const assetTests = steps.filter((s) => s.includes("vitest.assets.config.ts"));
+    expect(assetTests).toHaveLength(1);
+    expect(assetTests[0]).toMatch(/docker run .*--network none/);
+  });
+
   it("每個 check:* 都有定義", () => {
     for (const n of names(pkg.scripts.check ?? "")) expect(pkg.scripts[n], n).toBeTruthy();
   });

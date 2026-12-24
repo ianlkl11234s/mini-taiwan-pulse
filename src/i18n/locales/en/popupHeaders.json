@@ -89,6 +89,7 @@
   "popupHeader.climateField": "Climate Field Readings",
   "popupHeader.rasterProbe": "Layer Readings",
   "popupHeader.aisstreamVessel": "AISStream Vessels",
+  "popupHeader.pelyrVessel": "Live Vessels around Japan",
   "popupHeader.gfwHourlyTrack": "GFW Sampled Approximate Tracks",
   "popupHeader.gfwDarkVessel": "GFW SAR Detections Unmatched to AIS",
   "popupHeader.isobathLine": "Seafloor Depth Contours",

@@ -133,3 +133,8 @@ export function groupAttributions(entries: readonly AttributionEntry[]): Attribu
     .sort(([a], [b]) => licenseRank(a) - licenseRank(b) || a.localeCompare(b))
     .map(([license, list]) => ({ license, entries: [...list].sort((a, b) => a.text.localeCompare(b.text, "zh-Hant")) }));
 }
+
+/** 授權要求「看得到資料就要看得到署名」的來源：收合時也要整句顯示在版權列（Pelyr Data Licence 2.0 §3.1）。 */
+export function pinnedAttributions(raws: readonly string[]): string[] {
+  return raws.filter((raw) => raw.includes("AIS data from Pelyr"));
+}

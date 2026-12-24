@@ -1,6 +1,7 @@
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
-import { US_ADMIN_LEVELS, US_DATA_SPECS, US_HOUSING_METRICS, US_LEGIS_LEVELS, US_NIBRS_METRICS, US_POP_LEVELS, US_SOCIO_METRICS } from "./usDataLayers";
+import { US_ADMIN_LEVELS, US_DATA_SPECS, US_HOUSING_METRICS, US_LEGIS_LEVELS, US_NIBRS_METRICS, US_POP_LEVELS, US_RISK_METRICS, US_SOCIO_METRICS, US_BUSINESS_METRICS, US_LIVESTOCK_METRICS } from "./usDataLayers";
 import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
+import { UST_METRIC_SPECS, ustMetricOptions } from "./ustMetricLayers";
 import { layerIndexRow } from "./layerIndex";
 import type { PackLayerKey } from "../countries/packKeys";
 import { HISTORICAL_MAP_GROUPS, historicalMapEraOptionZh } from './historicalMapSinica';
@@ -1247,6 +1248,30 @@ const STATIC_LAYER_PARAMS_SPEC = {
     },
     opacitySlider("usCountySocioeconomicOpacity", 0.7),
   ],
+  usCountyRisk: [
+    {
+      kind: "select", category: "data", name: "usCountyRiskMetric", label: "指標", default: "rating",
+      options: US_RISK_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usCountyRiskMetricIdx", encode: US_RISK_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usCountyRiskOpacity", 0.7),
+  ],
+  usCountyBusiness: [
+    {
+      kind: "select", category: "data", name: "usCountyBusinessMetric", label: "指標", default: "establishments",
+      options: US_BUSINESS_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usCountyBusinessMetricIdx", encode: US_BUSINESS_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usCountyBusinessOpacity", 0.7),
+  ],
+  usCountyLivestock: [
+    {
+      kind: "select", category: "data", name: "usCountyLivestockMetric", label: "指標", default: "cattle",
+      options: US_LIVESTOCK_METRICS.map((m) => l3Option(m.value, m.label)),
+      out: "usCountyLivestockMetricIdx", encode: US_LIVESTOCK_METRICS.map((m) => m.value),
+    },
+    opacitySlider("usCountyLivestockOpacity", 0.7),
+  ],
   usNibrsCounty: [
     {
       kind: "select", category: "data", name: "usNibrsCountyMetric", label: "指標", default: "status",
@@ -1302,12 +1327,21 @@ const STATIC_LAYER_PARAMS_SPEC = {
       opacitySlider(`${cc}PopulationOpacity`, 0.7),
     ]],
   ])),
-  // 美國屬地規格驅動 8×2 層：類別多選（順序＝規格 cats＋「其他」＝bitmask）
+  // 美國屬地分級面（第 2–3 波）：指標下拉（順序＝ metrics）＋透明度
+  ...Object.fromEntries(UST_METRIC_SPECS.map((spec) => [spec.key, [
+    ...(spec.metrics.length > 1 ? [{
+      kind: "select" as const, category: "data" as const, name: `${spec.key}Metric`, label: "指標", default: spec.metrics[0]!.value,
+      options: ustMetricOptions(spec), out: `${spec.key}MetricIdx`, encode: spec.metrics.map((m) => m.value),
+    }] : []),
+    opacitySlider(`${spec.key}Opacity`, 0.7),
+  ]])),
+  // 美國屬地規格驅動層：類別多選（順序＝規格 cats＋「其他」＝bitmask）
   ...Object.fromEntries(UST_DATA_SPECS.map((spec) => {
     const hasPoint = spec.parts.some((p) => p.geom === "point");
     const pointOnly = spec.parts.every((p) => p.geom === "point");
     return [spec.key, [
-      categoryMultiSelect(spec.key, ustCatOptions(spec)),
+      categoryMultiSelect(spec.key, ustCatOptions(spec), spec.defaultCats ? serializeMultiSelectValues([...spec.defaultCats]) : undefined),
+      ...(spec.heat ? [heatmapPalette(spec.key)] : []),
       opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
       ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
     ]];
@@ -2273,6 +2307,10 @@ const STATIC_LAYER_PARAMS_SPEC = {
   ],
   aisstreamVessels: [
     { kind: "slider", name: "aisstreamVesselsOpacity", labelPrefix: "透明度", digits: 2, default: 0.9, min: 0, max: 1, step: 0.05 },
+  ],
+  pelyrVessels: [
+    opacitySlider("pelyrVesselsOpacity", 0.9),
+    scaleSlider("pelyrVesselsScale", 1),
   ],
   gfwVesselPresence: [
     { kind: "slider", name: "gfwVesselPresenceOpacity", labelPrefix: "透明度", digits: 2, default: 0.75, min: 0, max: 1, step: 0.05 },

@@ -23,8 +23,8 @@ function setPaint(map: MapboxMap, id: string, paint: Record<string, unknown>) {
   for (const [k, v] of Object.entries(paint)) map.setPaintProperty(id, k as any, v as any);
 }
 
-const levelSource = (prefix: string, file: string, level: UstLevel, loading: string): SourceSpec =>
-  ({ id: `${prefix}-${level.value}`, file, minzoom: level.srcMinzoom, maxzoom: level.srcMaxzoom, attribution: "", loading });
+const levelSource = (prefix: string, file: string, level: UstLevel, loading: string, attribution: string): SourceSpec =>
+  ({ id: `${prefix}-${level.value}`, file, minzoom: level.srcMinzoom, maxzoom: level.srcMaxzoom, attribution, loading });
 
 /** layer id：`<cc>-admin-<level>-fill|line`、`<cc>-population-<level>-fill|line`（gisClickRegistry 以字面值登記）。 */
 const ADMIN_IDS: Record<string, { fill: string; line: string }> = {
@@ -46,7 +46,7 @@ export const ustPopLayerIds = (cc: UstCc, level: string) => POP_IDS[`${cc}-${lev
 function useAdminLevel(mapRef: MapRef, cc: UstCc, level: UstLevel, visible: boolean, opacity: number, isDark: boolean) {
   const key = `${cc}AdminBoundaries`;
   const ids = ustAdminLayerIds(cc, level.value);
-  const source = levelSource(`${cc}-admin`, `${cc}_admin_boundaries.pmtiles`, level, `${UST_NAME[cc].zh}行政邊界載入中`);
+  const source = levelSource(`${cc}-admin`, `${cc}_admin_boundaries.pmtiles`, level, `${UST_NAME[cc].zh}行政邊界載入中`, "U.S. Census Bureau, Cartographic Boundary Files 2024");
   const color = BOUNDARY_GRAY[isDark ? "dark" : "light"];
   const def = opacityDefault(key, 0.85);
   const linePaint = () => ({
@@ -101,7 +101,7 @@ export function ustDensityColorExpr(cc: UstCc, level: string, isDark: boolean): 
 function usePopLevel(mapRef: MapRef, cc: UstCc, level: UstLevel, visible: boolean, opacity: number, isDark: boolean) {
   const key = `${cc}Population`;
   const ids = ustPopLayerIds(cc, level.value);
-  const source = levelSource(`${cc}-population`, `${cc}_population.pmtiles`, level, `${UST_NAME[cc].zh}人口載入中`);
+  const source = levelSource(`${cc}-population`, `${cc}_population.pmtiles`, level, `${UST_NAME[cc].zh}人口載入中`, cc === "pr" ? "U.S. Census Bureau, ACS 2020–2024" : "GovGuamGIS 2020 Census（授權未明示）");
   const def = opacityDefault(key, 0.7);
   const color = () => ustDensityColorExpr(cc, level.value, isDark);
   const fillPaint = () => hookFillPaint(key, ids.fill, { "fill-color": color(), "fill-opacity": clamp01(opacity) }, { "fill-color": color(), "fill-opacity": def }, isDark);

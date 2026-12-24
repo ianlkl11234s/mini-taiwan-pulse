@@ -295,6 +295,7 @@ export const HOOK_POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOr
   gfwHourlyTracks: "B", // 資料驅動半徑，2026-09-29 拍板 · GFW 小時近似航跡 Hourly Tracks · src/hooks/useGfwHourlyTracksLayer.ts
   globalEvents: "S", // 全球重大事件 Global Events · src/hooks/useGlobalEventsLayer.ts
   aisstreamVessels: "L", // AISStream 船舶 AISStream Vessels · src/hooks/useGlobalMaritimeLayers.ts
+  pelyrVessels: "S", // 日本周邊即時船舶 Live Vessels around Japan · src/hooks/usePelyrVesselsLayer.ts
   gfwVesselPresence: "L", // GFW 舊版每日船舶 Historical Presence · src/hooks/useGlobalMaritimeLayers.ts
   groundwater: "B", // 資料驅動半徑，2026-09-29 拍板 · 地下水井 Groundwater · src/hooks/useGroundwaterLayer.ts
   groundwaterWells: "M", // 水井點位 Wells · src/hooks/useGroundwaterWellsLayer.ts

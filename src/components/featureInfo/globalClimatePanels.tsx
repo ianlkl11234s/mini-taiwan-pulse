@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from "react";
-import { Row } from "./shared";
+import { Row, SourceFooter } from "./shared";
+import { shipTypeBucket, shipTypeBucketLabel } from "../../data/shipTrails";
+import { PELYR_ATTRIBUTION, PUBLIC_AIS_ATTRIBUTION } from "../../data/pelyrVesselsLoader";
 import { displayCountryCode } from "../../data/countryCodeFips";
 import { localeStore, useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
@@ -420,6 +422,27 @@ export function AisstreamVesselPanel({ props }: { props: Record<string, unknown>
       <Row field="observedAt" value={fmtMaritimeTime(props.observed_at, i18n)} />
       <Row label={t("popup.globalClimate.messageAge")} value={props.age_seconds == null ? "—" : t("popup.globalClimate.secondsValue", { value: Number(props.age_seconds).toFixed(0) })} />
       <Row field="dataSource" value="AISStream（AIS message feed）" />
+    </div>
+  );
+}
+
+/** 日本周邊即時船舶：缺值顯示「—」，停船（0 節）照樣顯示 0 */
+export function PelyrVesselPanel({ props }: { props: Record<string, unknown> }) {
+  const i18n = useLocale();
+  const { t } = i18n;
+  const bucket = shipTypeBucket(Number(props.ship_type ?? 0));
+  const isPublicAis = props.source_id === "10116";
+  return (
+    <div>
+      <Row field="vesselName" value={String(props.ship_name ?? "—")} />
+      <Row label="MMSI" value={String(props.mmsi ?? "—")} />
+      <Row label={t("popup.transport.vesselType")} value={props.ship_type == null ? "—" : enumLabel("shipTypeBucket", bucket, shipTypeBucketLabel(bucket), i18n)} />
+      <Row label={t("popup.globalClimate.speedCourse")} value={`${props.speed_knots ?? "—"} kt / ${props.course_deg ?? "—"}°`} />
+      <Row label={t("popup.globalClimate.destination")} value={String(props.destination ?? "—")} />
+      <Row field="observedAt" value={fmtMaritimeTime(props.observed_at, i18n)} />
+      <SourceFooter props={isPublicAis
+        ? { source_org: PUBLIC_AIS_ATTRIBUTION, source_url: "https://publicais.org/ais-sources-and-licenses/" }
+        : { source_org: PELYR_ATTRIBUTION, source_url: "https://pelyr.com/pelyr-data-license" }} />
     </div>
   );
 }

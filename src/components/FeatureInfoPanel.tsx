@@ -10,7 +10,7 @@ import { VN_DATA_KEYS } from "../countries/vn/keys";
 import { TH_DATA_KEYS } from "../countries/th/keys";
 import { ID_DATA_KEYS } from "../countries/id/keys";
 import { CN_DATA_KEYS } from "../countries/cn/keys";
-import { UST_AREA_KEYS, UST_DATA_KEYS } from "../data/ustDataKeys";
+import { UST_AREA_KEYS, UST_DATA_KEYS, UST_METRIC_KEYS } from "../data/ustDataKeys";
 import { US_DATA_KEYS } from "../data/usDataKeys";
 import { NO_DATA_KEYS } from "../countries/no/keys";
 import { EE_DATA_KEYS } from "../countries/ee/keys";
@@ -79,9 +79,10 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   ...FR_DATA_KEYS,
   "usAdminBoundaries",
   "usPopulation",
-  "usCountySocioeconomic", "usCountyHousing", "usNibrsCounty", "usPresident2024", "usLegislativeDistricts", // 美國第 2 波自訂層：usPanels 自掛 SourceFooter
+  "usCountySocioeconomic", "usCountyHousing", "usNibrsCounty", "usPresident2024", "usCountyRisk", "usCountyBusiness", "usCountyLivestock", "usLegislativeDistricts", // 美國第 2 波自訂層：usPanels 自掛 SourceFooter
   ...UST_AREA_KEYS, // 美國屬地：ustPanels 自掛 SourceFooter
   ...UST_DATA_KEYS,
+  ...UST_METRIC_KEYS,
   ...CN_DATA_KEYS,
   ...CA_WAVE_KEYS, // 加拿大第 3–8 波：makePhPanel 自掛 SourceFooter
   "twMarineHeat", // 台灣圖層延伸 B6：海洋熱浪／珊瑚熱壓力 panel 依兩層各自掛 SourceFooter
@@ -93,6 +94,7 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   "councilDistricts2026",
   // 即時 119 案件／警廣即時路況（站主限定）：RPC feature 無來源欄，panel 自掛 SourceFooter
   "fire119Live", "pbsRoadEventsLive",
+  "pelyrVessel", // 日本周邊即時船舶（站主限定）：依 source_id 署名，panel 自掛 SourceFooter
   // 台灣圖層延伸 B8：R2 即時快照三層，panel 自掛 SourceFooter（來源機關＋data.gov.tw／CWA 開放資料頁）
   "dengueCluster", "navNotice", "tideSwellAlert",
   // 道路挖掘施工：多機關來源，panel 依 src 自掛 SourceFooter

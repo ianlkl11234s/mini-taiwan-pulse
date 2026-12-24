@@ -60,8 +60,8 @@ import {
 } from "./hosts/hazardHosts";
 import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
-import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS } from "./hosts/ustHosts";
-import { UsAdminHost, UsPopulationHost, UsNibrsCountyHost, UsPresident2024Host, UsSnapRetailersHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost, UsNavAidsHost, UsOceanStationsHost, UsFerryRoutesHost, UsAmtrakRoutesHost, UsAirspaceHost, UsSchoolsHost, UsCampusesHost, UsSchoolDistrictsHost, UsChildcareHost, UsLongTermCareHost, UsHospitalsHost, UsHealthCentersHost, UsHivCareHost, UsSheltersHost, UsPoliceHost, UsCourtsPrisonsHost, UsBorderCrossingsHost, UsPlaceNamesHost, UsUrbanAreasHost, UsTopoIndexHost, UsTribalAreasHost, UsFireStationsHost, UsCountySocioeconomicHost, UsCountyHousingHost, UsLegislativeDistrictsHost } from "./hosts/unitedStatesHosts";
+import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS, UST_METRIC_HOSTS } from "./hosts/ustHosts";
+import { UsCultureVenuesHost, UsAttractionsHost, UsBikeshareHost, UsUasFacilityMapHost, UsPrimarySecondaryRoadsHost, UsGradeCrossingsHost, UsFatalCrashesHost, UsBridgesHost, UsFaultsHost, UsTornadoTracksHost, UsWildfirePerimetersHost, UsWastewaterHost, UsMonitoringStationsHost, UsDamsHost, UsSportsFacilitiesHost, UsParksHost, UsCemeteriesHost, UsBeachStationsHost, UsLandfillsHost, UsWeatherStationsHost, UsAirQualityStationsHost, UsSuperfundSitesHost, UsNationalForestsHost, UsRoadlessAreasHost, UsForestRecreationSitesHost, UsForestRoadsHost, UsProtectedAreasHost, UsCriticalHabitatHost, UsSpeciesObservationsHost, UsOpportunityZonesHost, UsQualifiedTractsHost, UsHistoricPlacesHost, UsScenicBywaysHost, UsLodgingHost, UsEnergyStarHotelsHost, UsRestaurantsHost, UsCafesBarsHost, UsPublicServicesHost, UsFinancialPointsHost, UsAntennaStructuresHost, UsPlacesOfWorshipHost, UsFuneralServicesHost, UsMicroplasticsHost, UsPollutionIncidentsHost, UsCoastalSurveySitesHost, UsMarineProtectedHost, UsCoastalZoneHost, UsArtificialReefsHost, UsTriManufacturingHost, UsSlaughterhousesHost, UsAnimalServicesHost, UsCountyBusinessHost, UsCountyLivestockHost, UsCountyRiskHost, UsAdminHost, UsPopulationHost, UsNibrsCountyHost, UsPresident2024Host, UsSnapRetailersHost, UsStationsHost, UsRailLinesHost, UsHighwaysHost, UsTransportHubsHost, UsPowerPlantsHost, UsPowerGridHost, UsRenewablesHost, UsOilGasHost, UsStateWellsHost, UsFuelStationsHost, UsNavAidsHost, UsOceanStationsHost, UsFerryRoutesHost, UsAmtrakRoutesHost, UsAirspaceHost, UsSchoolsHost, UsCampusesHost, UsSchoolDistrictsHost, UsChildcareHost, UsLongTermCareHost, UsHospitalsHost, UsHealthCentersHost, UsHivCareHost, UsSheltersHost, UsPoliceHost, UsCourtsPrisonsHost, UsBorderCrossingsHost, UsPlaceNamesHost, UsUrbanAreasHost, UsTopoIndexHost, UsTribalAreasHost, UsFireStationsHost, UsCountySocioeconomicHost, UsCountyHousingHost, UsLegislativeDistrictsHost } from "./hosts/unitedStatesHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
@@ -74,7 +74,7 @@ import {
   NuscGammaRadiationHost, WaterEffluentLiveHost, CemsStackLiveHost, CwaUvDailyHost,
 } from "./hosts/environmentHosts";
 import { EarthquakesGlobalHost, TyphoonTracksHost, TyphoonAgencyForecastsHost, WorldTrashDebrisHost, GlobalEventsHost, WindFieldHost, OceanCurrentsHost, DustForecastHost, DisasterAlertHost, PlaActivityHost, VesselWatchHost } from "./hosts/climateHosts";
-import { GlobalMaritimeHost, GfwDarkVesselsHost, GfwFishingEffortHost, GfwHourlyGridHost, GfwHourlyTracksHost } from "./hosts/globalMaritimeHosts";
+import { GlobalMaritimeHost, GfwDarkVesselsHost, GfwFishingEffortHost, GfwHourlyGridHost, GfwHourlyTracksHost, PelyrVesselsHost } from "./hosts/globalMaritimeHosts";
 import {
   SatellitesHost, RoadEventsHost, RoadExcavationHost, FireEventsHost, FireLatestHost,
   WasteCleaningSquadHost, FreewayHost, RoadCongestionHost,
@@ -311,6 +311,60 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useUsNibrsCountyLayer", keys: ["usNibrsCounty"], Host: UsNibrsCountyHost },
   { id: "useUsPresident2024Layer", keys: ["usPresident2024"], Host: UsPresident2024Host },
   { id: "useUsSnapRetailersLayer", keys: ["usSnapRetailers"], Host: UsSnapRetailersHost },
+  { id: "useUsBikeshareLayer", keys: ["usBikeshare"], Host: UsBikeshareHost },
+  { id: "useUsUasFacilityMapLayer", keys: ["usUasFacilityMap"], Host: UsUasFacilityMapHost },
+  { id: "useUsPrimarySecondaryRoadsLayer", keys: ["usPrimarySecondaryRoads"], Host: UsPrimarySecondaryRoadsHost },
+  { id: "useUsGradeCrossingsLayer", keys: ["usGradeCrossings"], Host: UsGradeCrossingsHost },
+  { id: "useUsFatalCrashesLayer", keys: ["usFatalCrashes"], Host: UsFatalCrashesHost },
+  { id: "useUsBridgesLayer", keys: ["usBridges"], Host: UsBridgesHost },
+  { id: "useUsFaultsLayer", keys: ["usFaults"], Host: UsFaultsHost },
+  { id: "useUsTornadoTracksLayer", keys: ["usTornadoTracks"], Host: UsTornadoTracksHost },
+  { id: "useUsWildfirePerimetersLayer", keys: ["usWildfirePerimeters"], Host: UsWildfirePerimetersHost },
+  { id: "useUsWastewaterLayer", keys: ["usWastewater"], Host: UsWastewaterHost },
+  { id: "useUsMonitoringStationsLayer", keys: ["usMonitoringStations"], Host: UsMonitoringStationsHost },
+  { id: "useUsDamsLayer", keys: ["usDams"], Host: UsDamsHost },
+  { id: "useUsSportsFacilitiesLayer", keys: ["usSportsFacilities"], Host: UsSportsFacilitiesHost },
+  { id: "useUsParksLayer", keys: ["usParks"], Host: UsParksHost },
+  { id: "useUsCemeteriesLayer", keys: ["usCemeteries"], Host: UsCemeteriesHost },
+  { id: "useUsBeachStationsLayer", keys: ["usBeachStations"], Host: UsBeachStationsHost },
+  { id: "useUsOpportunityZonesLayer", keys: ["usOpportunityZones"], Host: UsOpportunityZonesHost },
+  { id: "useUsQualifiedTractsLayer", keys: ["usQualifiedTracts"], Host: UsQualifiedTractsHost },
+  { id: "useUsHistoricPlacesLayer", keys: ["usHistoricPlaces"], Host: UsHistoricPlacesHost },
+  { id: "useUsScenicBywaysLayer", keys: ["usScenicByways"], Host: UsScenicBywaysHost },
+  { id: "useUsCultureVenuesLayer", keys: ["usCultureVenues"], Host: UsCultureVenuesHost },
+  { id: "useUsAttractionsLayer", keys: ["usAttractions"], Host: UsAttractionsHost },
+  { id: "useUsLodgingLayer", keys: ["usLodging"], Host: UsLodgingHost },
+  { id: "useUsEnergyStarHotelsLayer", keys: ["usEnergyStarHotels"], Host: UsEnergyStarHotelsHost },
+  { id: "useUsRestaurantsLayer", keys: ["usRestaurants"], Host: UsRestaurantsHost },
+  { id: "useUsCafesBarsLayer", keys: ["usCafesBars"], Host: UsCafesBarsHost },
+  { id: "useUsPublicServicesLayer", keys: ["usPublicServices"], Host: UsPublicServicesHost },
+  { id: "useUsFinancialPointsLayer", keys: ["usFinancialPoints"], Host: UsFinancialPointsHost },
+  { id: "useUsAntennaStructuresLayer", keys: ["usAntennaStructures"], Host: UsAntennaStructuresHost },
+  { id: "useUsPlacesOfWorshipLayer", keys: ["usPlacesOfWorship"], Host: UsPlacesOfWorshipHost },
+  { id: "useUsFuneralServicesLayer", keys: ["usFuneralServices"], Host: UsFuneralServicesHost },
+  { id: "useUsMicroplasticsLayer", keys: ["usMicroplastics"], Host: UsMicroplasticsHost },
+  { id: "useUsPollutionIncidentsLayer", keys: ["usPollutionIncidents"], Host: UsPollutionIncidentsHost },
+  { id: "useUsCoastalSurveySitesLayer", keys: ["usCoastalSurveySites"], Host: UsCoastalSurveySitesHost },
+  { id: "useUsMarineProtectedLayer", keys: ["usMarineProtected"], Host: UsMarineProtectedHost },
+  { id: "useUsCoastalZoneLayer", keys: ["usCoastalZone"], Host: UsCoastalZoneHost },
+  { id: "useUsArtificialReefsLayer", keys: ["usArtificialReefs"], Host: UsArtificialReefsHost },
+  { id: "useUsTriManufacturingLayer", keys: ["usTriManufacturing"], Host: UsTriManufacturingHost },
+  { id: "useUsSlaughterhousesLayer", keys: ["usSlaughterhouses"], Host: UsSlaughterhousesHost },
+  { id: "useUsAnimalServicesLayer", keys: ["usAnimalServices"], Host: UsAnimalServicesHost },
+  { id: "useUsCountyBusinessLayer", keys: ["usCountyBusiness"], Host: UsCountyBusinessHost },
+  { id: "useUsCountyLivestockLayer", keys: ["usCountyLivestock"], Host: UsCountyLivestockHost },
+  { id: "useUsLandfillsLayer", keys: ["usLandfills"], Host: UsLandfillsHost },
+  { id: "useUsWeatherStationsLayer", keys: ["usWeatherStations"], Host: UsWeatherStationsHost },
+  { id: "useUsAirQualityStationsLayer", keys: ["usAirQualityStations"], Host: UsAirQualityStationsHost },
+  { id: "useUsSuperfundSitesLayer", keys: ["usSuperfundSites"], Host: UsSuperfundSitesHost },
+  { id: "useUsNationalForestsLayer", keys: ["usNationalForests"], Host: UsNationalForestsHost },
+  { id: "useUsRoadlessAreasLayer", keys: ["usRoadlessAreas"], Host: UsRoadlessAreasHost },
+  { id: "useUsForestRecreationSitesLayer", keys: ["usForestRecreationSites"], Host: UsForestRecreationSitesHost },
+  { id: "useUsForestRoadsLayer", keys: ["usForestRoads"], Host: UsForestRoadsHost },
+  { id: "useUsProtectedAreasLayer", keys: ["usProtectedAreas"], Host: UsProtectedAreasHost },
+  { id: "useUsCriticalHabitatLayer", keys: ["usCriticalHabitat"], Host: UsCriticalHabitatHost },
+  { id: "useUsSpeciesObservationsLayer", keys: ["usSpeciesObservations"], Host: UsSpeciesObservationsHost },
+  { id: "useUsCountyRiskLayer", keys: ["usCountyRisk"], Host: UsCountyRiskHost },
   { id: "useUsLegislativeLayers", keys: ["usLegislativeDistricts"], Host: UsLegislativeDistrictsHost },
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
@@ -333,6 +387,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useGuAdminLayers", keys: ["guAdminBoundaries"], Host: GuAdminHost },
   { id: "useGuPopulationLayers", keys: ["guPopulation"], Host: GuPopulationHost },
   ...Object.entries(UST_DATA_HOSTS).map(([key, Host]) => ({ id: `use${key[0]!.toUpperCase()}${key.slice(1)}Layer`, keys: [key as keyof typeof UST_DATA_HOSTS], Host })),
+  ...Object.entries(UST_METRIC_HOSTS).map(([key, Host]) => ({ id: `use${key[0]!.toUpperCase()}${key.slice(1)}Layer`, keys: [key as keyof typeof UST_METRIC_HOSTS], Host })),
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("PH", 2), // 菲律賓國家包（src/countries/ph/）
@@ -359,6 +414,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
     keys: ["aisstreamVessels", "gfwVesselPresence"],
     Host: GlobalMaritimeHost,
   },
+  { id: "usePelyrVesselsLayer", keys: ["pelyrVessels"], Host: PelyrVesselsHost },
   { id: "useGfwHourlyGridLayer", keys: ["gfwHourlyGrid"], Host: GfwHourlyGridHost },
   { id: "useGfwHourlyTracksLayer", keys: ["gfwHourlyTracks"], Host: GfwHourlyTracksHost },
   { id: "useGfwFishingEffortLayer", keys: ["gfwFishingEffort"], Host: GfwFishingEffortHost },
