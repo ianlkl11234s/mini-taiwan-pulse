@@ -3314,6 +3314,32 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["世界", "海事", "船舶", "AISStream"],
   },
 
+  // 日本周邊即時船舶（owner-only RPC get_pelyr_vessels_live；gis-platform mig 597 登記 gated_layers）
+  pelyrVessels: {
+    key: "pelyrVessels",
+    country: "WORLD", section: { theme: "全球海事 Global Maritime", group: "船舶" },
+    ...layerName({ zh: "日本周邊即時船舶", alt: "Live Vessels around Japan" }),
+    expandable: true,
+    color: "#38bdf8",
+    icon: Ship,
+    upstream: {
+      status: "catalog_missing",
+      datasets: [],
+      processing: "data-collectors pelyr_vessels（pulse-host，每 10 分鐘）：Pelyr HTTPS API 免費方案，北緯 30–46、東經 128.5–146 分格抓取，超過單次上限就再切細 → Supabase live.pelyr_vessels_current（mig 597，每艘只留最新一筆）；歷史在 S3。前端只經 owner-only RPC 讀取。",
+      note: "站主限定：Pelyr Data Licence 2.0 限非商用、需署名，且不得以檔案或會回傳船位的公開介面提供給第三人。不進 embed／分析倉庫／MCP。岸台訊號為主，沖繩到九州之間與外海幾乎收不到，沒有點不代表沒有船；範圍邊緣會帶到韓國東南岸。",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "usePelyrVesselsLayer 自建 geojson source＋circle：開著時每 2 分鐘重抓 get_pelyr_vessels_live（最近 60 分鐘），不接時間軸。無靜態檔要部署。",
+    },
+    legend: "pelyrVessels",
+    popup: "pelyrVessel",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "站主限定。日本本土沿岸最近 60 分鐘有回報的船舶，依船種上色；資料每 10 分鐘更新。沖繩到九州之間收不到訊號。",
+    topics: ["世界", "日本", "海事", "船舶", "即時", "OWNER_ONLY"],
+  },
+
   gfwVesselPresence: {
     key: "gfwVesselPresence",
     country: "WORLD", section: { theme: "全球海事 Global Maritime", group: "船舶" },

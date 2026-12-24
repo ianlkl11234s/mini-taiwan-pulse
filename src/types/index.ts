@@ -214,7 +214,7 @@ export type ExpandableLayerKey =
   | "antivenomHospitals" // G53 批 1（2026-11-09）
   | "postMailboxes" // G53 批 1（2026-11-09）
   | "motorcycleInspectionStations" // G53 批 1（2026-11-09）
-  | "newsEvents" | "globalEvents" | "plaActivity" | "vesselWatch" | "aisstreamVessels" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTracks" | "gfwFishingEffort" | "gfwDarkVessels"
+  | "newsEvents" | "globalEvents" | "plaActivity" | "vesselWatch" | "aisstreamVessels" | "pelyrVessels" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTracks" | "gfwFishingEffort" | "gfwDarkVessels"
   | "firingNoticeAreas"
   // 🗳 政治 Politics：2026 選舉活動（owner-only RPC）
   | "electionEvents2026" | "pollingStations2024" | "councilDistricts2026"
@@ -889,7 +889,7 @@ export interface FeatureInfo {
     | "siteStudyM" | "siteStudyMRanges" | "siteStudyMParcels" | "siteStudyMPast"
     | "fire119Live" | "pbsRoadEventsLive"
     | "dengueCluster" | "navNotice" | "tideSwellAlert"
-    | "aisstreamVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
+    | "aisstreamVessel" | "pelyrVessel" | "gfwVesselPresence" | "gfwHourlyGrid" | "gfwHourlyTrack" | "gfwFishingEffort" | "gfwDarkVessel"
     | "roadEvent" | "roadExcavation" | "roadCongestion" | "freewayCongestion" | "freewayGantryReplay" | "freewayCmsReplay"
     | "provincialRoad" | "highway" | "cyclingRoute" | "railRoutes"
     | "fireEvent" | "fireStation" | "fireHydrant" | "fireIsochrone"
@@ -1442,6 +1442,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   firingNoticeAreas: boolean;  // G36 射擊公告區 187 則
   /** AISStream 最近回報船位（migration 371 RPC；獨立於全量 ships 與 GFW） */
   aisstreamVessels: boolean;
+  /** 日本周邊即時船舶（Pelyr；owner-only RPC get_pelyr_vessels_live；mig 597） */
+  pelyrVessels: boolean;
   /** Global Fishing Watch 每日/延遲 vessel presence（獨立於 AISStream） */
   gfwVesselPresence: boolean;
   /** Global Fishing Watch HIGH 格網的小時 vessel presence（時間軸逐時切片） */

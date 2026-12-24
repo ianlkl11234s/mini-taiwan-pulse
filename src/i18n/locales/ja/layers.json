@@ -594,6 +594,7 @@
   "layer.allenCoralAtlas": "サンゴ礁の生息地分類",
   "layer.globalEvents": "世界の重大事件",
   "layer.aisstreamVessels": "AISStream 船舶",
+  "layer.pelyrVessels": "日本周辺のリアルタイム船舶",
   "layer.gfwVesselPresence": "GFW 旧版の日次船舶",
   "layer.gfwHourlyGrid": "GFW 時間別船舶グリッド",
   "layer.gfwHourlyTracks": "GFW 時間別の推定航跡",

@@ -132,7 +132,7 @@ import { PowerPlantPanel, OsmSubstationPanel, OsmPowerLinePanel, OsmPowerTowerPa
 import { LightningStrikePanel, NuclearStationPanel, EarthquakePanel, EarthquakeReplayStationPanel, EarthquakeReplayTownPanel, MountainRescuePanel } from "./hazardPanels";
 import {
   EarthquakeGlobalPanel, TyphoonTrackPanel, TyphoonAgencyForecastPanel, ClimateFieldPanel, WorldTrashDebrisPanel, GlobalEventPanel,
-  AisstreamVesselPanel, GfwVesselPresencePanel, GfwHourlyGridPanel, GfwHourlyTrackPanel, GfwFishingEffortPanel, GfwDarkVesselPanel,
+  AisstreamVesselPanel, PelyrVesselPanel, GfwVesselPresencePanel, GfwHourlyGridPanel, GfwHourlyTrackPanel, GfwFishingEffortPanel, GfwDarkVesselPanel,
 } from "./globalClimatePanels";
 import {
   CountyBoundaryPanel, TownshipBoundaryPanel, VillageBoundaryPanel,
@@ -294,6 +294,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   plaActivity: PlaActivityPanel,
   vesselWatch: VesselWatchPanel,
   aisstreamVessel: AisstreamVesselPanel,
+  pelyrVessel: PelyrVesselPanel,
   gfwVesselPresence: GfwVesselPresencePanel,
   gfwHourlyGrid: GfwHourlyGridPanel,
   gfwHourlyTrack: GfwHourlyTrackPanel,
@@ -995,6 +996,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   ...WORLD_SKI_HEADER_LABELS,
   allenCoralAtlas: "珊瑚礁棲地分類 Allen Coral Atlas（私人研究）",
   aisstreamVessel: "AISStream 船舶",
+  pelyrVessel: "日本周邊即時船舶",
   gfwVesselPresence: "GFW 舊版每日船舶（歷史）",
   gfwHourlyGrid: "GFW 小時船舶網格",
   gfwHourlyTrack: "GFW 抽樣近似航跡",

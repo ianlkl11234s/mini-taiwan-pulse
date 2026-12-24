@@ -394,6 +394,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   osmSubstationsEhv: { org: "OpenStreetMap", license: "ODbL（Open Database License）— 衍生品須保留歸屬與開放", url: "https://overpass.kumi.systems/api/interpreter", from: "catalog" },
   osmWindTurbines: { org: "OpenStreetMap", license: "ODbL（Open Database License）— 衍生品須保留歸屬與開放", url: "https://overpass.kumi.systems/api/interpreter", from: "catalog" },
   parksTaipei: { org: "臺北市公園路燈工程管理處 / 臺中市建設局 / 臺南市工務局", license: "OGDL-Taiwan-1.0（政府資料開放授權條款 1.0）", url: "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=9cb342e2-9f0b-4657-bdd3-74753098dc6a", from: "catalog" },
+  pelyrVessels: { org: "Pelyr、Public AIS", url: "https://pelyr.com/pelyr-data-license", license: "Pelyr Data Licence 2.0（非商用）", attribution: ["AIS data from Pelyr (pelyr.com), Pelyr Data Licence 2.0", "AIS data from Public AIS (publicais.org)"], from: "popup" },
   pbsRoadEventsLive: { org: { key: "popup.liveIncidents.sourcePbs" }, url: "https://data.gov.tw/dataset/15221", license: "政府資料開放授權條款-第1版", from: "popup" },
   performingVenues: { org: "文化部", license: "OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/6478", from: "catalog" },
   pipelineGas: { org: "Global Energy Monitor", license: "CC BY 4.0", url: "https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/", from: "catalog" },

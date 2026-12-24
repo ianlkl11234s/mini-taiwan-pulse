@@ -134,6 +134,8 @@ export const POPUP_PER_FEATURE_SOURCE = new Set<string>([
   "religionTemples", "religionChurches", "religionAncestralHalls", "religionFoundations", "religionOtherWorship", "religionTop100",
   // 日本：逐筆年份署名、多源住宿
   "jpDid", "jpAccommodationCanonical", "jpAccommodationJta", "jpAccommodationLocal", "jpAccommodationOsm",
+  // 日本周邊即時船舶：每艘來自 Pelyr 或 Public AIS，授權要求看得到資料處就要署名
+  "pelyrVessel",
   // 菲律賓 OpenAQ：每站授權不同
   "phOpenaqAir",
   // 英國：依來源欄切換機關／連結，或郵遞區號定位加註 ONSPD
