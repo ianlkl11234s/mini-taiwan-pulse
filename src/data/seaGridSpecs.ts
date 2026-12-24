@@ -64,7 +64,7 @@ function lstSpec<K extends string>(key: K, cc: "tl" | "bn", zh: string, en: stri
       { prop: "label", label: l3("地表溫度", "Surface temperature", "地表面温度"), map: { "資料不足（有效期數少於 8）": NOT_COVERED } },
     ],
     legendNotes: [
-      l3(`${zh}地表溫度（地面、屋頂、樹冠表面），不是氣溫；2024 年平均，網格約 1 公里`, `${en} land surface temperature (ground, roofs, canopy), not air temperature; 2024 mean, about 1 km grid`, `${ja}の地表面温度（地面・屋根・樹冠の表面）で気温ではない。2024 年平均、約 1 km 格子`),
+      l3(`地表溫度（地面、屋頂、樹冠表面），不是氣溫；2024 年平均，網格約 1 公里`, `${en} land surface temperature (ground, roofs, canopy), not air temperature; 2024 mean, about 1 km grid`, `${ja}の地表面温度（地面・屋根・樹冠の表面）で気温ではない。2024 年平均、約 1 km 格子`),
       l3("只有無雲時有值，偏向晴天；衛星過境時間與早年不同，不宜和舊年份直接比。非即時", "Values exist only for cloud-free views, so they lean to clear days; the satellite overpass time has drifted, so do not compare directly with older years. Not real-time", "雲のない観測のみで晴天寄り。衛星の通過時刻がずれているため過去の年と直接比較できない。リアルタイムではない"),
     ],
     popupNotes: [],
