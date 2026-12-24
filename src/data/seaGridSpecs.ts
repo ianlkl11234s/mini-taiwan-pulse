@@ -155,7 +155,7 @@ const myFloods: SeaGridSpec<"myFloods2021Eos"> = {
   parts: [
     { id: "my-floods-footprint-fill", sourceLayer: "footprint", geom: "fill", minzoom: 4, cat: kind, fillOpacity: 0.22 },
     { id: "my-floods-footprint-line", sourceLayer: "footprint", geom: "line", minzoom: 4, cat: kind },
-    { id: "my-floods-flood-fill", sourceLayer: "flood", geom: "fill", minzoom: 4, cat: kind, lowZoomHalo: { maxzoom: 9 } },
+    { id: "my-floods-flood-fill", sourceLayer: "flood", geom: "fill", minzoom: 4, cat: kind },
   ],
   cats: [
     cat("flood", ["flood_proxy"], FLOOD, l3("雷達判讀可能淹水", "Possible flooding (radar)", "レーダー判読の浸水可能性"), ["my-floods-flood-fill"]),
@@ -216,8 +216,8 @@ function terrain(cc: "tl" | "sg" | "bn", zh: string, en: string, ja: string, min
   return [
     { ...base, key: `${P}Hillshade`, kind: "hillshade", file: `${cc}_terrain_hillshade.pmtiles`, sourceId: `${cc}-terrain-hillshade`, layerId: `${cc}-terrain-hillshade-raster`, opacity: 0.5, notes: [dsm], loading: l3(`${zh}山體陰影載入中`, `Loading ${en} hillshade`, `${ja}の陰影起伏を読み込み中`) },
     { ...base, key: `${P}Relief`, kind: "relief", file: `${cc}_terrain_relief.pmtiles`, sourceId: `${cc}-terrain-relief`, layerId: `${cc}-terrain-relief-raster`, opacity: 0.6,
-      steps: colors.map((color, i) => ({ color, label: i === colors.length - 1 ? `≥${stops[i]!.toLocaleString("en-US")} m` : stops[i]!.toLocaleString("en-US") })),
-      notes: [l3(`色別標高（m），最高約 ${max} m；海域與國界外透明`, `Elevation tint (m), up to about ${max} m; sea and areas outside the border are transparent`, `段彩標高（m）、最高約 ${max} m。海域と国境外は透明`), dsm], loading: l3(`${zh}色別標高載入中`, `Loading ${en} elevation tint`, `${ja}の段彩標高を読み込み中`) },
+      steps: colors.map((color, i) => ({ color, label: `${stops[i]!.toLocaleString("en-US")}${i === colors.length - 1 ? "+" : ""}` })),
+      notes: [l3(`色別標高（m），最高約 ${max} m；海域與國界外透明。2021 版 DSM，含植被與建物高度`, `Elevation tint (m), up to about ${max} m; sea and areas outside the border are transparent. 2021 release DSM, includes vegetation and building heights`, `段彩標高（m）、最高約 ${max} m。海域と国境外は透明。2021 年版 DSM で植生・建物の高さを含む`)], loading: l3(`${zh}色別標高載入中`, `Loading ${en} elevation tint`, `${ja}の段彩標高を読み込み中`) },
   ];
 }
 export const TL_RASTER_SPECS = terrain("tl", "東帝汶", "Timor-Leste", "東ティモール", 6, [0, 100, 300, 600, 1000, 1500, 2000, 2500], "2,952");
