@@ -19,7 +19,7 @@ entry-docs（Harness 回歸＋PROJECTS ↔ BACKLOG 一致性＋已發布 CHANGEL
 changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監測腳本測試 → 入倉守門 → lock 外引用；sparse-checkout 跳過 public/）
           ├─ build（tsc -b ＋ vite build）
           ├─ test ×4 片（vitest --shard；sparse-checkout 只取 public/ 的網站素材）
-          └─ assets（資產測試：依 lock 從 R2 下載（還沒發版的新檔改從 S3）、比對 sha256 後驗內容）
+          └─ assets（先依 lock 從 R2 下載（還沒發版的新檔改從 S3）、比對 sha256；再到斷網的容器裡跑資產測試）
                 └─ ci-ok（彙總 entry-docs 與上面全部；永遠會出現）
 ```
 
@@ -81,7 +81,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
   - 路徑**不在基準 lock**（PR、develop push：`origin/master`；master push：推送前的 master）→ 用 lock 的 `s3_key` 從 S3 `deploy-assets/` 下載，**一樣比對 sha256 與 bytes**，照跑全部資產測試。檔案只在 runner 上（放 `$RUNNER_TEMP`，不進 `.asset-cache`，因為公開 repo 的 actions 快取可被 fork PR 還原），不寫回 R2、不提早公開。
   - 路徑**已在基準 lock** → 紅：正式站應該已經有，R2 缺檔是真的壞了（用 deploy-workers 的 `sync_only` 補）。
   - S3 也沒有、S3 內容與 lock 不符、讀不到基準 lock → 紅。只有 R2 的 404 會改走 S3；403、5xx、R2 內容不符照舊紅。
-  - 金鑰是既有的唯讀 `PULSE_SYNC_S3_*`（IAM `pulse-r2-sync`），只給 assets 那一步。fork PR 拿不到 secret，新檔會紅並印出「沒有 S3 唯讀金鑰」。log 第一行會印金鑰有沒有、基準是哪個 ref。
+  - 金鑰是既有的唯讀 `PULSE_SYNC_S3_*`（IAM `pulse-r2-sync`），只給 assets job 的「Fetch assets」那一步，那一步只準備檔案。資產測試會載入 PR 的 `src/`，所以另外一步放進 `node:22-slim` 容器跑：斷網、看不到 runner 的程序和環境變數（2026-12-24；拆成兩步還不夠，同一台 runner 有 sudo，讀得到 runner 程序的記憶體）。守門在 `src/test/ciCheckParity.test.ts`。fork PR 拿不到 secret，新檔會紅並印出「沒有 S3 唯讀金鑰」。log 第一行會印金鑰有沒有、基準是哪個 ref。
   - 所以新增資產的流程是：`build-public-assets-lock.py add` → `upload-deploy-assets.sh` 上傳 S3 → 開 PR；**不必再為了 CI 先同步 R2**。決策邏輯在 `scripts/deploy/asset-source.mjs`（測試 `src/test/checkAssetsSource.test.ts`）。
 - **lock 新增的檔都要真的上傳了（CI-11，2026-11-24）**：上面只管 `asset-test-files.txt` 列的測試用檔；`check:assets` 另外在準備檔案前，把 lock 相對基準 lock（同上：PR 與 develop push 用 `origin/master`，master push 用推送前的 master）**新增或改了內容**的每一筆 r2 條目做 HEAD 核對，不下載：
   - 公開空間（`r2_base`）HEAD 200 且 `Content-Length` 等於 lock 的 bytes → 綠。
@@ -99,6 +99,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 | 2026-11-08 | 三 job 平行＋test 分 2 片、forks（PR #899 第三輪） | 3 分 06 秒 | quick 52s、build 159s、test 166s／173s（各片 checkout 約 65s、vitest 85s／94s，288＋285 檔，合計與單片相同）|
 | 2026-11-08 | CI-4 資料檔移出 git 後（PR #943） | 2 分 06 秒 | build 103s、test 102s／114s、quick 69s、assets 49s |
 | 2026-11-08 | test 分 4 片＋tsc 增量快取（PR #944 第 4 輪，快取命中） | 1 分 25 秒 | test 66–72s、quick 65s、build 59s（tsc 9s，未命中時 33s）、assets 40s |
+| 2026-12-24 | 資產測試放進容器（PR #1680） | 不變（最慢的仍是 test 137s） | assets 79s：準備檔案 16s、容器裡測試 26s（含下載映像檔）；拆開前同一步 32s；測試同為 274 項 |
 
 ## 8. 部署（deploy-workers.yml）
 
