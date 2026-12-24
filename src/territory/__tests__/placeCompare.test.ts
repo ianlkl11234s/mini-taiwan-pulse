@@ -89,7 +89,7 @@ describe("兩地並排：畜禽表", () => {
   });
 });
 
-const REAL = join(root, "public/geo/h3_territory/town_profiles_20261222.json");
+const REAL = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
 describe.skipIf(!existsSync(REAL))("兩地並排：真實資料", () => {
   const data: TownProfilesFile = existsSync(REAL) ? JSON.parse(readFileSync(REAL, "utf8")) : ({} as never);
   const ctx = existsSync(REAL) ? ctxOf(data._schema, data.towns) : (null as never);

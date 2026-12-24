@@ -110,7 +110,7 @@ describe("索引還原", () => {
   });
 });
 
-const DIR = join(__dirname, "../../../public/geo/h3_territory"), RAW = join(DIR, "town_profiles_20261222.json"), INDEX = join(DIR, "town_profiles_20261222_index.json");
+const DIR = join(__dirname, "../../../public/geo/h3_territory"), RAW = join(DIR, "town_profiles_20261224.json"), INDEX = join(DIR, "town_profiles_20261224_index.json");
 const SLICES = existsSync(DIR) ? readdirSync(DIR).filter((f) => /^town_profiles_\d{5}_20261222\.json$/.test(f)) : [];
 const HAS = existsSync(RAW) && existsSync(INDEX) && SLICES.length > 0;
 describe.skipIf(!HAS)("切檔成品（368 鄉鎮）", () => {

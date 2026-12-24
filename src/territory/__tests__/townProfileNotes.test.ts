@@ -14,7 +14,7 @@ import { Row, SectionNotes, TableBlock } from "../TownProfile";
 import { buildSections, type ProfileCtx, type ProfileRow, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261222.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const SAMPLE = ["63000030", "10009080", "63000040", "10008020", "09020060"]; // 大安、大埤、中山、埔里、烏坵

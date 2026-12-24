@@ -1,8 +1,10 @@
 /**
- * 鄉鎮檔案的小圖：人口金字塔、組成橫條（婚姻、教育、農工服務）、年序列折線（出生率、死亡率、所得中位數）。
+ * 鄉鎮檔案的小圖：人口金字塔、組成橫條（婚姻、教育、農工服務）、年序列折線（出生率、死亡率、所得中位數、國小與國中學生數）。
  * 圖表資料（town_details，約 690 KB）只在這一塊捲進畫面或展開時才載入（DetailSlot）；載入中有提示、失敗寫錯誤並可重試，不畫成 0。
  * 顏色：類別色取 MAP_CATEGORICAL（設計規範的類別無語意色盤，色弱安全），折線用 accent；組成只給占比、不給等級。
  */
+import { useLocale } from "../state/localeStore";
+import { childRankText } from "./townProfileModel";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { FeaturePalette } from "../components/featureInfo/featureTheme";
@@ -64,11 +66,11 @@ export function DetailView({ state, retry, code, theme, isDark, children }: { st
 }
 
 /** 圖表位置：進到畫面才載入圖表資料 */
-export function DetailSlot({ code, theme, isDark, children }: { code: string; theme: FeaturePalette; isDark: boolean; children: (d: TownDetail | null, file: TownDetailsFile) => ReactNode }) {
+export function DetailSlot({ code, theme, isDark, className, children }: { className?: string; code: string; theme: FeaturePalette; isDark: boolean; children: (d: TownDetail | null, file: TownDetailsFile) => ReactNode }) {
   const T = useTerritoryText();
   const [ref, seen] = useSeen();
   const { state, retry } = useTownDetails(seen, T.profileDetailLoadingLabel);
-  return <div ref={ref} className="tp-detail"><DetailView state={state} retry={retry} code={code} theme={theme} isDark={isDark}>{children}</DetailView></div>;
+  return <div ref={ref} className={className ? `tp-detail ${className}` : "tp-detail"}><DetailView state={state} retry={retry} code={code} theme={theme} isDark={isDark}>{children}</DetailView></div>;
 }
 
 // ── 圖 ────────────────────────────────────────────────────────────
@@ -161,6 +163,141 @@ export function SparkChart({ years, values, name, lang, theme, isDark, fmtValue,
   );
 }
 
+// ── 逐月氣溫（折線、左軸）與雨量（長條、右軸）─────────────────────
+export function ClimateChart({ detail, name, theme, isDark, fmt }: { detail: TownDetail | null; name: string; theme: FeaturePalette; isDark: boolean; fmt: (n: number) => string }) {
+  const T = useTerritoryText();
+  const temps = detail?.climate?.t ?? [], rains = detail?.climate?.p ?? [];
+  const tv = temps.filter((v): v is number => v !== null), pv = rains.filter((v): v is number => v !== null);
+  if (!tv.length && !pv.length) return NONE(theme, T.profileDetailNone);
+  const W = 340, H = 132, left = 26, right = 34, top = 14, base = H - 14;
+  const tLo = Math.min(0, Math.floor(Math.min(...tv) / 10) * 10), tHi = Math.max(10, Math.ceil(Math.max(...tv) / 10) * 10);
+  const pHi = Math.max(100, Math.ceil(Math.max(...pv) / 100) * 100);
+  const slot = (W - left - right) / 12;
+  const cx = (i: number) => left + slot * (i + 0.5);
+  const yT = (v: number) => base - ((v - tLo) / (tHi - tLo)) * (base - top);
+  const yP = (v: number) => base - (v / pHi) * (base - top);
+  const rainColor = categoricalColor(0, isDark), tempColor = categoricalColor(1, isDark);
+  const text = { fontSize: FONT_SIZE.xs, fill: theme.textDim, fontFamily: FONT_DATA };
+  return (
+    <figure className="tp-chart">
+      <div className="tp-legend-inline" style={{ color: theme.textMuted }}>
+        <span><i style={{ background: tempColor }} />{T.profileTempAxis}</span><span><i style={{ background: rainColor }} />{T.profileRainAxis}</span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name}：${temps.map((v, i) => `${i + 1}: ${v ?? "—"} ℃ / ${rains[i] ?? "—"} mm`).join("；")}`} className="tp-svg">
+        {[0, 0.5, 1].map((k) => {
+          const y = base - k * (base - top);
+          return (
+            <g key={k}>
+              <line x1={left} x2={W - right} y1={y} y2={y} stroke={theme.border} strokeWidth={1} />
+              <text {...text} x={left - 3} y={y + 3} textAnchor="end">{fmt(tLo + k * (tHi - tLo))}</text>
+              <text {...text} x={W - right + 3} y={y + 3}>{fmt(pHi * k)}</text>
+            </g>
+          );
+        })}
+        <text {...text} x={left - 3} y={8} textAnchor="end">℃</text>
+        <text {...text} x={W - right + 3} y={8}>mm</text>
+        {rains.map((v, i) => v === null ? null : <rect key={i} x={cx(i) - slot * 0.3} y={yP(v)} width={slot * 0.6} height={base - yP(v)} fill={rainColor}><title>{`${i + 1}: ${fmt(v)} mm`}</title></rect>)}
+        {tv.length === 12 && <polyline points={temps.map((v, i) => `${cx(i)},${yT(v!)}`).join(" ")} fill="none" stroke={tempColor} strokeWidth={2} />}
+        {temps.map((v, i) => v === null ? null : <circle key={i} cx={cx(i)} cy={yT(v)} r={2.5} fill={tempColor}><title>{`${i + 1}: ${fmt(v)} ℃`}</title></circle>)}
+        {temps.map((_, i) => <text {...text} key={i} x={cx(i)} y={H - 3} textAnchor="middle">{i + 1}</text>)}
+      </svg>
+      <figcaption style={{ color: theme.textDim }}>{T.profileClimateNote}</figcaption>
+    </figure>
+  );
+}
+
+// ── 逐年停班（長條）與停課（數字另列）─────────────────────────────
+function ClosureChart({ detail, theme, isDark }: { detail: TownDetail | null; theme: FeaturePalette; isDark: boolean }) {
+  const T = useTerritoryText();
+  const c = detail?.closure;
+  if (!c || !c.years.length) return NONE(theme, T.profileDetailNone);
+  const W = 340, H = 92, left = 34, top = 12, base = 62;
+  const max = Math.max(1, ...c.work.map((v) => v ?? 0));
+  const slot = (W - left) / c.years.length;
+  const cx = (i: number) => left + slot * (i + 0.5);
+  const bar = isDark ? COLORS.accent : LIGHT.accent;
+  const text = { fontSize: FONT_SIZE.xs, fill: theme.textDim, fontFamily: FONT_DATA, textAnchor: "middle" as const };
+  const num = (v: number | null | undefined) => v ?? "—";
+  return (
+    <figure className="tp-chart">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={c.years.map((y, i) => `${y} ${T.profileWorkOff} ${num(c.work[i])} ${T.profileSchoolOff} ${num(c.school[i])}`).join("；")} className="tp-svg">
+        <line x1={left} x2={W} y1={base} y2={base} stroke={theme.border} strokeWidth={1} />
+        <text {...text} textAnchor="start" x={0} y={base - 6}>{T.profileWorkOff}</text>
+        <text {...text} textAnchor="start" x={0} y={H - 2}>{T.profileSchoolOff}</text>
+        {c.years.map((year, i) => {
+          const v = c.work[i] ?? null, h = v === null ? 0 : (v / max) * (base - top);
+          return (
+            <g key={year}>
+              <rect x={cx(i) - slot * 0.3} y={base - h} width={slot * 0.6} height={h} fill={bar} />
+              <text {...text} x={cx(i)} y={base - h - 3} fill={theme.textStrong}>{num(v)}</text>
+              <text {...text} x={cx(i)} y={base + 12}>{year}</text>
+              <text {...text} x={cx(i)} y={H - 2} fill={theme.textDefault}>{num(c.school[i])}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </figure>
+  );
+}
+
+/** 停班天數列下的逐年小圖 */
+export function ClosureSpark({ code, theme, isDark }: { code: string; theme: FeaturePalette; isDark: boolean }) {
+  return <DetailSlot code={code} theme={theme} isDark={isDark} className="tp-slot-closure">{(d) => <ClosureChart detail={d} theme={theme} isDark={isDark} />}</DetailSlot>;
+}
+
+// ── 公司設立與解散逐年折線（兩條同一把尺，底線＝0）───────────────
+function CompanyChart({ detail, theme, isDark, fmt }: { detail: TownDetail | null; theme: FeaturePalette; isDark: boolean; fmt: (n: number) => string }) {
+  const T = useTerritoryText();
+  const c = detail?.company;
+  if (!c || !c.years.length) return NONE(theme, T.profileDetailNone);
+  const W = 340, H = 100, left = 34, right = 8, top = 8, base = H - 14;
+  const max = Math.max(1, ...[...c.setup, ...c.exit].map((v) => v ?? 0));
+  const n = c.years.length;
+  const x = (i: number) => left + (n === 1 ? 0 : (i / (n - 1)) * (W - left - right));
+  const y = (v: number) => base - (v / max) * (base - top);
+  const series = [{ k: "setup", label: T.profileCompanySetup, v: c.setup, color: categoricalColor(0, isDark) }, { k: "exit", label: T.profileCompanyExit, v: c.exit, color: categoricalColor(1, isDark) }];
+  const text = { fontSize: FONT_SIZE.xs, fill: theme.textDim, fontFamily: FONT_DATA };
+  const end = (v: (number | null)[], i: number) => (v[i] === null || v[i] === undefined ? "—" : fmt(v[i]!));
+  return (
+    <figure className="tp-chart">
+      <div className="tp-legend-inline" style={{ color: theme.textMuted }}>
+        {series.map((s) => <span key={s.k}><i style={{ background: s.color }} />{s.label}　{c.years[0]} {end(s.v, 0)} → {c.years[n - 1]} {end(s.v, n - 1)}</span>)}
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={c.years.map((yr, i) => `${yr} ${T.profileCompanySetup} ${end(c.setup, i)} ${T.profileCompanyExit} ${end(c.exit, i)}`).join("；")} className="tp-svg">
+        {[0, 1].map((k) => <g key={k}><line x1={left} x2={W - right} y1={y(max * k)} y2={y(max * k)} stroke={theme.border} strokeWidth={1} /><text {...text} x={left - 3} y={y(max * k) + 3} textAnchor="end">{fmt(max * k)}</text></g>)}
+        {series.map((s) => (
+          <g key={s.k}>
+            {s.v.every((v) => v !== null) && <polyline points={s.v.map((v, i) => `${x(i)},${y(v!)}`).join(" ")} fill="none" stroke={s.color} strokeWidth={1.5} />}
+            {s.v.map((v, i) => v === null ? null : <circle key={i} cx={x(i)} cy={y(v)} r={2} fill={s.color}><title>{`${c.years[i]} ${s.label}: ${fmt(v)}`}</title></circle>)}
+          </g>
+        ))}
+        {[0, Math.floor((n - 1) / 2), n - 1].map((i) => <text {...text} key={i} x={x(i)} y={H - 2} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}>{c.years[i]}</text>)}
+      </svg>
+    </figure>
+  );
+}
+
+/** 不排名的育兒條件題：全台位置（圖表資料的 child_pos）。值是 0 或沒有資料時不寫名次 */
+export function ChildPosition({ code, id, theme, isDark }: { code: string; id: string; theme: FeaturePalette; isDark: boolean }) {
+  const T = useTerritoryText();
+  const { active, t } = useLocale();
+  return (
+    <DetailSlot code={code} theme={theme} isDark={isDark} className="tp-slot-pos">
+      {(d, file) => {
+        const p = d?.child_pos?.[id];
+        const rank = childRankText({ t, lang: active === "en" ? "en" : active === "ja" ? "ja" : "zh-TW" }, file.towns, code, id);
+        if (!p || !rank) return null;
+        return (
+          <div className="tp-meter" data-pos={id}>
+            <span className="tp-track" aria-hidden style={{ background: theme.bgStrong }}><i className="tp-tick" style={{ background: theme.textMuted }} /><i className="tp-dot" style={{ left: `${p[0] * 100}%` }} /></span>
+            <div className="tp-rownote" style={{ color: theme.textMuted }}>{T.profileChildPos(id === "nanny_ratio_cty", rank, p[2])}</div>
+          </div>
+        );
+      }}
+    </DetailSlot>
+  );
+}
+
 // ── 總統選舉三屆折線（只畫黨名與得票率；顏色是中性類別色，避開藍綠，不代表立場）──
 const PRES_PARTIES = ["dpp", "kmt", "tpp"] as const;
 const PRES_COLOR_IDX: Record<(typeof PRES_PARTIES)[number], number> = { dpp: 3, kmt: 4, tpp: 7 };
@@ -210,8 +347,8 @@ export function PresChart({ detail, file, name, lang, theme, isDark, fmt }: { de
 const HP_PARTIAL_YEAR = 2026;
 
 // ── 區塊（標題、年份、一句話、圖）────────────────────────────────────
-export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney, fmtPing }: {
-  block: BlockModel; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmt: (n: number) => string; fmtMoney: (v: number) => string; fmtPing: (v: number) => string;
+export function BlockView({ block, code, theme, isDark, lang, fmt, fmtCount, fmtMoney, fmtPing }: {
+  block: BlockModel; code: string; theme: FeaturePalette; isDark: boolean; lang: TerritoryLang; fmt: (n: number) => string; fmtCount: (n: number) => string; fmtMoney: (v: number) => string; fmtPing: (v: number) => string;
 }) {
   const T = useTerritoryText();
   const note = useNoteToggle();
@@ -221,9 +358,27 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtMoney, fmt
         {block.title}{block.year && <small className="tp-year" style={{ color: theme.textDim }}>{block.year}</small>}
         {block.footnotes && block.footnotes.length > 0 && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={block.title} color={theme.textDim} />}
       </div>
-      {block.caption && <div className="tp-rownote" style={{ color: theme.textDefault }}>{block.caption}</div>}
-      <DetailSlot code={code} theme={theme} isDark={isDark}>
-        {(d, file) => block.id === "pyramid" ? <PyramidChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmt} />
+      {block.caption && <div className="tp-rownote tp-sub" style={{ color: theme.textDefault }}>{block.caption}</div>}
+      <DetailSlot code={code} theme={theme} isDark={isDark} className={block.id === "climate" ? "tp-slot-climate" : block.id === "company" ? "tp-slot-company" : undefined}>
+        {(d, file) => block.id === "climate" ? <ClimateChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmtCount} />
+          : block.id === "poptrend" ? ([["pop", T.profileTrendPop, fmtCount], ["old_pct", T.profileTrendOld, (v: number) => `${fmt(v)}%`]] as const).map(([k, label, f]) => (
+              <div key={k} data-trend={k}>
+                <div className="tp-rownote" style={{ color: theme.textMuted }}>{label}</div>
+                <SparkChart years={d?.trend?.pop_years} values={d?.trend?.[k]} name={label} lang={lang} theme={theme} isDark={isDark} fmtValue={f} />
+              </div>
+            ))
+          : block.id === "company" ? <CompanyChart detail={d} theme={theme} isDark={isDark} fmt={fmtCount} />
+          : block.id === "kwhtrend" ? <SparkChart years={d?.trend?.kwh_years} values={d?.trend?.kwh} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmt} />
+          : block.id === "students" ? (["elem", "junior"] as const).map((k) => {
+            const label = k === "elem" ? T.profileStudentsElem : T.profileStudentsJunior;
+            return (
+              <div key={k} data-students={k}>
+                <div className="tp-rownote" style={{ color: theme.textMuted }}>{label}</div>
+                <SparkChart years={d?.stu?.years} values={d?.stu?.[k]} name={label} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtCount} />
+              </div>
+            );
+          })
+          : block.id === "pyramid" ? <PyramidChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmt} />
           : block.id === "income" ? <SparkChart years={d?.income?.years} values={d?.income?.median_wan} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtMoney} calendarYears />
           : block.id === "hp" ? <>
             <SparkChart years={d?.hp?.years} values={d?.hp?.med} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmtPing} partial={{ year: HP_PARTIAL_YEAR, label: T.profilePartialYear }} />

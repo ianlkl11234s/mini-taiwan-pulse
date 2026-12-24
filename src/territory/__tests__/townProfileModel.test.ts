@@ -4,6 +4,7 @@ import { VectorTile } from "@mapbox/vector-tile";
 import Pbf from "pbf";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
+import { CHILD_IDS } from "../townProfileSections";
 import { translate } from "../../i18n/translate";
 import { GRID_FIELDS, gridAttribute, profilePins, rowLayer } from "../townProfileThemes";
 import { territoryStore } from "../territoryStore";
@@ -201,16 +202,17 @@ describe("鄉鎮檔案：列、名次、並列", () => {
     expect(buildRow("growth", baseTown({ ind: { growth: ind(1, 1, 368, 1.4) } }), make("zh-TW")).position).toBe(1);
     expect(hiLoRows(["growth", "nope", "bed"], baseTown({ ind: { growth: ind(1), bed: null } }), make("zh-TW")).map((r) => r.id)).toEqual(["growth"]);
   });
-  it("十一段依序；設定表的 key 都在 schema 裡、主畫面每段 ≤ 6 個（MAIN_MAX＝6）、沒有重複列", () => {
-    expect(SECTION_DEFS.map((s) => s.id)).toEqual(["population", "flow", "care", "transport", "work", "agri", "housing", "hazard", "pollution", "ethnic", "politics"]);
+  it("十四段依序；設定表的 key 都在 schema 裡、主畫面每段 ≤ 6 個（MAIN_MAX＝6）、沒有重複列", () => {
+    expect(SECTION_DEFS.map((s) => s.id)).toEqual(["population", "flow", "kids", "care", "transport", "work", "culture", "agri", "housing", "climate", "hazard", "pollution", "ethnic", "politics"]);
     const seen = new Set<string>();
     for (const s of SECTION_DEFS) {
       expect(MAIN_MAX).toBe(6);
       expect(s.main.length, s.id).toBeLessThanOrEqual(6);
-      const ASPECTS = ["price5y", "commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26", "birth_rate", "death_rate", "home_death", "income_spread", "work_pop", "biz_age", "doctors", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "farmland", "soil_top", "soil_ph", "aqua_land", "factory", "debris_streams", "pm25", "soilgw", "penalty", "livestock_water", "indigenous", "nrc", "foreign_origin", "surname", "day_night", "fire", "fire_resp", "asset_income", "rice_share", "uninsured", "ped_share", "kg_public", "acc_casualty", "biz_new3", "rooms_100", "chicken_pp", "big_slide", "flood_years", "green_m2", "eco_core", "complaint_rate", "deity_top", "price_yoy", "river_rpi"];
+      const ASPECTS = ["price5y", "commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26", "birth_rate", "death_rate", "home_death", "income_spread", "work_pop", "biz_age", "doctors", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "farmland", "soil_top", "soil_ph", "aqua_land", "factory", "debris_streams", "pm25", "soilgw", "penalty", "livestock_water", "indigenous", "nrc", "foreign_origin", "surname", "day_night", "fire", "fire_resp", "asset_income", "rice_share", "uninsured", "ped_share", "kg_public", "acc_casualty", "biz_new3", "rooms_100", "chicken_pp", "big_slide", "flood_years", "green_m2", "eco_core", "complaint_rate", "deity_top", "price_yoy", "river_rpi", "kids_0_1", "kids_0_2", "kids_3_5", "elem_students", "elem_chg", "elem_schools", "nanny_ratio_cty", "elem_class_size", "remote_schools", "cram_density", "family_center", "landmark", "attr_n", "herit_n", "museum", "trail_km", "camping_n", "net_mobile", "net_fixed", "water_pct", "gas_pct", "pharmacy_10k", "atm_10k", "ev_n", "temp_year", "rain_year", "lst_summer", "closure_days", "seismic_sds", "lsls_zone", "lssz_pct", "fault_zone_pct", "isolated", "hydrant_km2", "dist_elem", "rain_days", "heavy_rain_days", "cold10_days", "hot35_station_days", "hot30_station_days", "daycare_n", "daycare_cap", "daycare_cap_100u2", "daycare_public_pct", "kg_n", "kg_cap", "kg_cap_100", "kg_pubnp_pct", "kg_quasi_pct", "co_setup_2025", "co_exit_2025", "co_net_2025", "co_net_13y", "liq_high_pct", "fault_dist_km"];
       for (const id of [...s.main, ...s.more]) {
         const base = id.split("#")[0]!; // key#n＝該題第 n 名項目
         expect(!!SCHEMA.indicators[base] || ASPECTS.includes(base), id).toBe(true);
+        if (s.id === "kids" && CHILD_IDS.includes(id)) continue; // 育兒條件重列別段的題
         expect(seen.has(id), `重複 ${id}`).toBe(false); seen.add(id);
       }
     }
@@ -388,7 +390,7 @@ describe("鄉鎮檔案：開關與還原", () => {
   });
 });
 
-const REAL = join(root, "public/geo/h3_territory/town_profiles_20261222.json");
+const REAL = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
 describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔才跑）", () => {
   const data: TownProfilesFile = existsSync(REAL) ? JSON.parse(readFileSync(REAL, "utf8")) : ({} as never);
   it("368 個鄉鎮，每個都有 bbox、sim 代碼存在、ind 是 7 欄", () => {
@@ -424,13 +426,15 @@ describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔�
   it("368 鄉鎮 × 全指標：名次方向用原始值獨立重算（高／低、並列），0 值不出現名次、非 0 不顯示成 0", () => {
     const ctx = realCtx("zh-TW");
     const all: Record<string, number[]> = {};
-    for (const id of Object.keys(data._schema.indicators)) all[id] = Object.values(data.towns).map((t) => t.ind[id]?.[0]).filter((v): v is number => typeof v === "number" && !(["debris_red", "aqua_land", "factory", "farmland", "big_slide", "flood_years", "eco_core", "rooms_100"].includes(id) && v === 0)); // 這幾題 0 不排名，名次只在值 > 0 之間
+    for (const id of Object.keys(data._schema.indicators)) all[id] = Object.values(data.towns).map((t) => (t.ind[id]?.[1] === null && t.ind[id]?.[0] !== 0 ? null : t.ind[id]?.[0])).filter((v): v is number => typeof v === "number" && !(["debris_red", "aqua_land", "factory", "farmland", "big_slide", "flood_years", "eco_core", "rooms_100", "lsls_zone", "lssz_pct"].includes(id) && v === 0)); // 這幾題 0 不排名，名次只在值 > 0 之間
     let checked = 0;
     for (const [code, t] of Object.entries(data.towns)) {
       for (const [id, def] of Object.entries(data._schema.indicators)) {
         const i = t.ind[id];
         if (!i || i[0] === null) { expect(buildRow(id, t, ctx).rank, `${code} ${id}`).toBeNull(); continue; }
         const row = buildRow(id, t, ctx);
+        if (id === "cold10_days") { expect(row.rank).toBeNull(); continue; } // 誤差大於鄉鎮間差距，前端不排名
+        if (i[1] === null && i[0] !== 0) { expect(row.rank, `${code} ${id} 不排名`).toBeNull(); continue; }
         const vals = all[id]!;
         const v = i[0];
         const high = 1 + vals.filter((x) => x > v).length;

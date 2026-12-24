@@ -16,8 +16,8 @@ import { loadTownDetails, pyramidModel, resetTownDetailsCache, sparkModel, stack
 import { rowsOf, buildSections, rowValueText, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261222.json");
-const DETAILS = join(root, "public/geo/h3_territory/town_details_20261222.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
+const DETAILS = join(root, "public/geo/h3_territory/town_details_20261224.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;
@@ -34,7 +34,7 @@ describe("鄉鎮檔案圖表資料：載入", () => {
     await expect(loadTownDetails("x")).resolves.toBeTruthy();
     await loadTownDetails("x");
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(String(fetchMock.mock.calls[0]![0])).toContain("town_details_20261222.json");
+    expect(String(fetchMock.mock.calls[0]![0])).toContain("town_details_20261224.json");
   });
   it("HTTP 錯誤與契約不符都算失敗", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) }));
@@ -157,7 +157,7 @@ describe.skipIf(!HAS)("鄉鎮檔案第 2 批：實際資料（本機有檔才跑
   it("各段放對位置：人口（金字塔、婚姻、教育）、生活與照顧（在家過世）、產業（行業）、居住與所得（所得）", () => {
     const secs = buildSections(profiles.towns[ZHONGSHAN]!, mk());
     const by = (id: string) => secs.find((s) => s.id === id)!;
-    expect(by("population").blocks.map((b) => b.id)).toEqual(["pyramid"]);
+    expect(by("population").blocks.map((b) => b.id)).toEqual(["pyramid", "poptrend"]);
     expect(by("population").moreBlocks.map((b) => b.id)).toEqual(["marital", "edu"]);
     expect(by("population").rows.map((r) => r.id)).toEqual(["reg_pop", "growth", "old", "solo_hh", "gfr"]);
     expect(by("population").more.map((r) => r.id)).toEqual(["birth_rate", "death_rate"]);
@@ -170,10 +170,10 @@ describe.skipIf(!HAS)("鄉鎮檔案第 2 批：實際資料（本機有檔才跑
   });
   it("烏坵：行業有主值照樣出區塊；沒有主值的題整塊不出現（不畫 0）", () => {
     const secs = buildSections(profiles.towns[UWU]!, mk());
-    expect(secs.find((s) => s.id === "work")!.blocks.map((b) => b.id)).toEqual(["industry"]);
+    expect(secs.find((s) => s.id === "work")!.blocks.map((b) => b.id)).toEqual(["industry", "company"]);
     const t = structuredClone(profiles.towns[UWU]!);
     t.asp!.industry!.v = null;
-    expect(buildSections(t, mk()).find((s) => s.id === "work")!.blocks).toEqual([]);
+    expect(buildSections(t, mk()).find((s) => s.id === "work")!.blocks.map((b) => b.id)).toEqual(["company"]);
   });
   it("最大行業名稱的英日文對照與圖表資料的 labels 一致", () => {
     const labels = details._schema.labels.industry!;
