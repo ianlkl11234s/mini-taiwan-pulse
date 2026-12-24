@@ -1055,7 +1055,7 @@ const US_DATA_ENTRY_META: Record<UsDataKey, { theme: string; group: string; zh: 
   usScenicByways: { theme: "觀光", group: "風景道", zh: "國家風景道", alt: "Scenic Byways", icon: Signpost, dataset: "us_scenic_byways", topics: ["美國", "觀光", "風景道", "自駕", "FHWA"],
     description: "美國聯邦指定風景道 227 條", processing: "FHWA 風景道線；PMTiles scenic_byways z3–11", note: "公有領域" },
   usCultureVenues: { theme: "觀光", group: "文化", zh: "文化場館", alt: "Cultural Venues", icon: Landmark, dataset: "us_culture_venues", topics: ["美國", "觀光", "文化", "博物館", "劇院", "Overture"],
-    description: "美國博物館、藝廊、劇院等文化場館 81,924 處（依店名細分，非完整名冊）", processing: "Overture places 文化類依名稱細分；PMTiles culture_venues z3–12", note: "Overture 逐筆授權" },
+    description: "美國博物館、藝廊、劇院等文化場館 89,635 處（依店名細分，非完整名冊）", processing: "Overture places 文化類依名稱細分；PMTiles culture_venues z3–12", note: "Overture 逐筆授權" },
   usAttractions: { theme: "觀光", group: "景點", zh: "遊憩景點", alt: "Attractions", icon: FerrisWheel, dataset: "us_attractions", topics: ["美國", "觀光", "露營", "動物園", "主題樂園", "Overture"],
     description: "美國露營地、水上樂園、動物園、遊樂場等 18,464 處（非完整名冊）", processing: "USGS 營地＋Overture 遊樂類依名稱細分；PMTiles attractions z3–12", note: "Overture 逐筆授權" },
   usLodging: { theme: "觀光", group: "住宿", zh: "住宿點位", alt: "Lodging", icon: BedDouble, dataset: "us_lodging", topics: ["美國", "觀光", "住宿", "飯店", "民宿", "Overture"],

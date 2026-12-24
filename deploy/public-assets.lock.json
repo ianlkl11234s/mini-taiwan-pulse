@@ -18954,8 +18954,8 @@
   },
   {
    "path": "public/world/us_culture_venues.pmtiles",
-   "bytes": 49396471,
-   "sha256": "7b7f943d89bd249554c0ff91726eb045fa01551a79b95b142cfda90a4bb45c94",
+   "bytes": 52467979,
+   "sha256": "b0ff7f5eb998f3d4e1c63c02268e8cfdc3f617a1476f2e232ee9ff74a27eb625",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_culture_venues.pmtiles"
   },

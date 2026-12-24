@@ -1980,12 +1980,12 @@ const CULTURE_ROWS = [
   ["museum", "博物館", "#f59e0b", "31,342", "Museums", "博物館"],
   ["gallery", "藝廊", "#c084fc", "41,815", "Galleries", "ギャラリー"],
   ["center", "文化中心", "#f472b6", "2,608", "Cultural centres", "文化センター"],
-  ["theatre", "劇院與劇團", "#ef4444", "2,789", "Theatres and companies", "劇場・劇団"],
-  ["hall", "表演藝術中心與禮堂", "#38bdf8", "1,253", "Performing arts centres and auditoriums", "舞台芸術センター・公会堂"],
-  ["outdoor", "戶外劇場", "#a3e635", "741", "Outdoor theatres", "野外劇場"],
-  ["concert", "音樂廳與交響樂團", "#2dd4bf", "673", "Concert halls and orchestras", "コンサートホール・楽団"],
-  ["live", "現場音樂與舞廳", "#818cf8", "577", "Live music and ballrooms", "ライブ会場・舞踏場"],
-  ["dinner", "晚餐劇場", "#a16207", "126", "Dinner theatres", "ディナーシアター"],
+  ["theatre", "劇院與劇團", "#ef4444", "8,902", "Theatres and companies", "劇場・劇団"],
+  ["hall", "表演藝術中心與禮堂", "#38bdf8", "2,531", "Performing arts centres and auditoriums", "舞台芸術センター・公会堂"],
+  ["outdoor", "戶外劇場", "#a3e635", "904", "Outdoor theatres", "野外劇場"],
+  ["concert", "音樂廳與交響樂團", "#2dd4bf", "763", "Concert halls and orchestras", "コンサートホール・楽団"],
+  ["live", "現場音樂與舞廳", "#818cf8", "602", "Live music and ballrooms", "ライブ会場・舞踏場"],
+  ["dinner", "晚餐劇場", "#a16207", "168", "Dinner theatres", "ディナーシアター"],
 ] as const;
 const ATTRACTION_ROWS = [
   ["camp", "露營地", "#22c55e", "10,193", "Campgrounds", "キャンプ場"],
@@ -2080,7 +2080,7 @@ export const US_WAVE6_SPECS: readonly UsLayerSpec[] = [
     popupNotes: [], sourceOrg: "Federal Highway Administration", sourceUrl: "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/FHWA_ScenicByways_08042026_gdb/FeatureServer/0", license: US_LICENSE_PD, loading: loading("美國風景道載入中", "Loading U.S. scenic byways", "米国の風景街道を読み込み中"),
   },
   {
-    key: "usCultureVenues", file: "us_culture_venues.pmtiles", sourceId: "us-culture-venues", srcMinzoom: 3, srcMaxzoom: 12, color: "#f59e0b", count: 81_924, fetchedAt: "2026-12-24",
+    key: "usCultureVenues", file: "us_culture_venues.pmtiles", sourceId: "us-culture-venues", srcMinzoom: 3, srcMaxzoom: 12, color: "#f59e0b", count: 89_635, fetchedAt: "2026-12-24",
     parts: [point("us-culture-venues-circle", "culture_venues", 3, propGetter("category"), DENSE)],
     cats: rowsCats(CULTURE_ROWS), title: { props: ["name"], fallback: l3("文化場館", "Cultural venue", "文化施設") },
     fields: [txt("category", "類型", "Type", "種別", rowsMap(CULTURE_ROWS)), num("confidence", "來源可信度", "Source confidence", "情報の信頼度", undefined, 2), ...COUNTY_FIELDS, ...PLACE_TAIL],
