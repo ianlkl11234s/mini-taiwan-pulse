@@ -112,6 +112,8 @@ export interface ShipSceneOptions {
   trailDurationSec?: number;
   /** 拖尾取樣間距（秒），預設 10；同畫面船多、船位稀疏時放大才不會超過頂點上限 */
   trailStepSec?: number;
+  /** 船點直接用船種色票。預設 false：材質底色（青藍）會再乘上船種色，點色和圖例有落差（台灣船舶現況） */
+  exactOrbColor?: boolean;
 }
 
 /**
@@ -160,10 +162,12 @@ export class ShipScene {
 
   private readonly trailDuration: number;
   private readonly trailStep: number;
+  private readonly exactOrbColor: boolean;
 
   constructor(opts: ShipSceneOptions = {}) {
     this.trailDuration = opts.trailDurationSec ?? TRAIL_DURATION;
     this.trailStep = opts.trailStepSec ?? TRAIL_STEP;
+    this.exactOrbColor = opts.exactOrbColor ?? false;
     this.scene = new THREE.Scene();
     this.camera = new THREE.Camera();
   }
@@ -180,7 +184,7 @@ export class ShipScene {
 
     // 主船舶點：2D 圓點（比球體在俯視/球面視角更清楚）
     const mat = new THREE.MeshBasicMaterial({
-      color: SHIP_COLOR_DARK,
+      color: this.exactOrbColor ? 0xffffff : SHIP_COLOR_DARK,
       transparent: true,
       opacity: 0.92,
       blending: THREE.AdditiveBlending,
@@ -224,7 +228,7 @@ export class ShipScene {
     this.forceRebuild = true;
     if (this.instancedMesh) {
       const mat = this.instancedMesh.material as THREE.MeshBasicMaterial;
-      mat.color.copy(isDark ? SHIP_COLOR_DARK : SHIP_COLOR_LIGHT);
+      if (!this.exactOrbColor) mat.color.copy(isDark ? SHIP_COLOR_DARK : SHIP_COLOR_LIGHT);
       mat.blending = isDark ? THREE.AdditiveBlending : THREE.NormalBlending;
       mat.opacity = isDark ? 0.85 : 0.7;
     }

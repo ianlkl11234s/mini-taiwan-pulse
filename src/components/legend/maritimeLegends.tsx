@@ -308,7 +308,7 @@ export function PelyrVesselsLegend() {
           : <LegendNote>{t("legend.maritime.pelyrDayEmpty", { date: dayLabel(snap.date) })}</LegendNote>
         : snap && <LegendNote>{t("legend.maritime.pelyrCount", { total: snap.total })}</LegendNote>}
       {snap?.total === 0 && firstDay && lastDay && <LegendNote>{t("legend.maritime.pelyrDayRange", { from: dayLabel(firstDay), to: dayLabel(lastDay) })}</LegendNote>}
-      {latest && <LegendNote>{t("legend.maritime.pelyrLatest", { time: formatDateTime(latest, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) })}</LegendNote>}
+      {latest && snap?.mode !== "history" && <LegendNote>{t("legend.maritime.pelyrLatest", { time: formatDateTime(latest, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) })}</LegendNote>}
       {snap?.truncated && <LegendNote>{t("legend.liveIncidents.truncated")}</LegendNote>}
       {snap && <LegendNote>{t(snap.mode === "points" ? "legend.maritime.pelyrPointsOnly" : "legend.maritime.pelyrTrailNote")}</LegendNote>}
       <LegendNote>{t("legend.maritime.pelyrNote")}</LegendNote>

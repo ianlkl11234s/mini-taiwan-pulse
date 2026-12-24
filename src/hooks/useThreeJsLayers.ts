@@ -282,7 +282,7 @@ export function useThreeJsLayers({
     map.addLayer(bundle.createShipLayer({
       id: PELYR_3D_LAYER_ID,
       loadingLabel: "日本周邊船舶航跡 渲染中",
-      sceneOptions: { trailDurationSec: PELYR_TRAIL_SEC, trailStepSec: PELYR_TRAIL_STEP_SEC },
+      sceneOptions: { trailDurationSec: PELYR_TRAIL_SEC, trailStepSec: PELYR_TRAIL_STEP_SEC, exactOrbColor: true },
       getCurrentTime: () => timeRef.current,
       getShips: () => pelyrTrails.ships,
       getIsDarkTheme: () => isDarkThemeRef.current,
