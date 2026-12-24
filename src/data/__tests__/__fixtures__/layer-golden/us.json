@@ -1608,27 +1608,27 @@
             "value": "center"
           },
           {
-            "label": "劇院與劇團（2,789）",
+            "label": "劇院與劇團（8,902）",
             "value": "theatre"
           },
           {
-            "label": "表演藝術中心與禮堂（1,253）",
+            "label": "表演藝術中心與禮堂（2,531）",
             "value": "hall"
           },
           {
-            "label": "戶外劇場（741）",
+            "label": "戶外劇場（904）",
             "value": "outdoor"
           },
           {
-            "label": "音樂廳與交響樂團（673）",
+            "label": "音樂廳與交響樂團（763）",
             "value": "concert"
           },
           {
-            "label": "現場音樂與舞廳（577）",
+            "label": "現場音樂與舞廳（602）",
             "value": "live"
           },
           {
-            "label": "晚餐劇場（126）",
+            "label": "晚餐劇場（168）",
             "value": "dinner"
           }
         ],
