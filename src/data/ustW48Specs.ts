@@ -492,15 +492,16 @@ export function w48SpecsFor(cc: UstCc, h: UstW23Helpers): UstLayerSpec[] {
     org: "USFWS Critical Habitat", url: "https://ecos.fws.gov/ecp/report/table/critical-habitat.html", license: PD, load: ["關鍵棲地", "critical habitat", "重要生息地"],
   });
 
+  // category「NA」目前只有分類代碼 L（湖泊）的面（波多黎各 21 個，關島 0），併入池塘與湖泊
   const wetCats = [
     cat("riverine", ["Riverine"], "#38bdf8", "河道濕地", "Riverine", "河川"), cat("emergent", ["Freshwater Emergent Wetland"], "#a3e635", "淡水草澤", "Freshwater emergent", "淡水草本湿地"),
-    cat("forested", ["Freshwater Forested/Shrub Wetland"], "#22c55e", "淡水林澤／灌叢", "Freshwater forested / shrub", "淡水の樹林・低木湿地"), cat("pond", ["Freshwater Pond", "Lake"], "#2dd4bf", "池塘與湖泊", "Ponds and lakes", "池・湖"),
+    cat("forested", ["Freshwater Forested/Shrub Wetland"], "#22c55e", "淡水林澤／灌叢", "Freshwater forested / shrub", "淡水の樹林・低木湿地"), cat("pond", ["Freshwater Pond", "Lake", "NA"], "#2dd4bf", "池塘與湖泊", "Ponds and lakes", "池・湖"),
     cat("estuary", ["Estuarine and Marine Wetland"], "#f59e0b", "河口與海岸濕地", "Estuarine and marine wetland", "河口・海岸湿地"), cat("deepwater", ["Estuarine and Marine Deepwater"], "#6366f1", "河口深水水域", "Estuarine deepwater", "河口の深い水域"),
   ];
   add({
     suffix: "Wetlands", data: "wetlands", color: "#22c55e", count: n(16357, 1878), opacity: 0.85, parts: [fill(I.wetlands, "wetlands", prop("category"), 0.6, { filter: ["!=", ["get", "water_zone"], "海洋深水"] })], cats: wetCats,
     other: l3("未分類", "Not classified", "区分なし"), title: l3("濕地", "Wetland", "湿地"), titleProps: [],
-    fields: [f("category", "類型", "Type", "種別", { map: { ...catMap(wetCats), NA: l3("未分類", "Not classified", "区分なし") } }), f("code", "分類代碼", "Classification code", "分類コード", { kind: "code" }), acres("acres")],
+    fields: [f("category", "類型", "Type", "種別", { map: { ...catMap(wetCats) } }), f("code", "分類代碼", "Classification code", "分類コード", { kind: "code" }), acres("acres")],
     legend: [l3("航照判讀結果，不是法定濕地界線；沒有顯示外海（海洋深水）", "Aerial photo interpretation, not a regulatory boundary; open ocean (marine deepwater) is not shown", "空中写真判読で法定境界ではない。外洋（海の深い水域）は表示しない")],
     org: "USFWS National Wetlands Inventory", url: "https://www.fws.gov/program/national-wetlands-inventory", license: PD, load: ["濕地", "wetlands", "湿地"],
   });

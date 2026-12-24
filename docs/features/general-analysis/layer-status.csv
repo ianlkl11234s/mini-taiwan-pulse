@@ -2325,6 +2325,143 @@ guPowerGrid,輸電線與變電所 Power Lines & Substations,GU,關島,能源,cus
 guRenewables,風機與太陽能 Wind Turbines & Solar,GU,關島,能源,custom,verified,gu_renewables,,ds_energy_gu_renewables,POINT+POLYGON,2026-11-25,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,關島太陽能 83 處、風機 1 座
 guFuelStations,加油站 Fuel Stations,GU,關島,能源,custom,verified,gu_fuel_stations,,ds_energy_gu_fuel_stations,POINT,2026-11-25,unknown,yes,spatial,warehouse,warehouse,official,,,,,,關島加油站 46 處（Overture）
 guPetroleum,油氣設施 Oil & Gas Facilities,GU,關島,能源,custom,verified,gu_petroleum,,ds_energy_gu_petroleum,LINESTRING+POINT+POLYGON,2026-11-25,unknown,yes,spatial,warehouse,warehouse,official,,,,,,關島油品儲運站 1、儲槽 150、管線 48（HIFLD、OSM）
+prContours,等高線 Contour Lines,PR,波多黎各,底圖,custom,verified,pr_contours,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各等高線 9,643 段（由 3DEP 高程模型推算）"
+prBuildings,建物 Buildings,PR,波多黎各,人口社經,custom,verified,pr_building_density pr_buildings,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各建物：密度格網 28,532 格、輪廓約 216 萬棟（放大到街區才顯示）"
+prPlaceNames,地名 Place Names,PR,波多黎各,底圖,custom,verified,pr_place_names,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各官方地名 5,823 處"
+prUrbanAreas,都市區範圍 Urban Areas,PR,波多黎各,人口社經,custom,verified,pr_urban_areas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各 2020 普查都市區 26 個
+prTopoIndex,歷史地形圖索引 Historical Topo Map Index,PR,波多黎各,底圖,custom,verified,pr_historical_topo_index,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各歷史地形圖幅 354 框（點開可看官方掃描檔）
+prLegislativeDistricts,議會選區 Legislative Districts,PR,波多黎各,人口社經,custom,verified,pr_legislative_districts,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各參議院 8 區、眾議院 40 區、聯邦代表 1 區
+prSchools,學校與校地 Schools & Campuses,PR,波多黎各,教育,custom,verified,pr_schools pr_campuses pr_childcare_centers,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各公立中小學、大專、大專校地與托育中心
+prMedical,醫療設施 Medical Facilities,PR,波多黎各,醫療,custom,verified,pr_facilities,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各醫院、社區健康中心、愛滋照護單位 234 處
+prCareFacilities,照護機構 Care Facilities,PR,波多黎各,社福長照,custom,verified,pr_care_facilities,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各照護與安置據點 64 處（多數來自 OSM）
+prFireEms,消防救護站 Fire & EMS Stations,PR,波多黎各,消防,custom,verified,pr_fire_ems,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各消防救護站 98 處
+prShelters,避難收容場所名冊 Shelter Roster,PR,波多黎各,民防避難,custom,verified,pr_shelters,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各備用避難收容場所 1,336 處（名冊，不是開設中）"
+prPoliceJustice,"警察與法院監所 Police, Courts & Corrections",PR,波多黎各,執法治安,custom,verified,pr_police_stations pr_courts_corrections,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各警察據點 193、法院與矯正機構 73 處
+prTsunamiWarning,海嘯警報與疏散區 Tsunami Warning & Zones,PR,波多黎各,災害,custom,verified,pr_tsunami_zones pr_tsunami_warning,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各海嘯警報器 100 處、淹水模擬（2012 版）與疏散區
+prUasFacilityMap,無人機飛行高度上限 Drone Altitude Ceilings,PR,波多黎各,交通,custom,verified,pr_uas_facility_map,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各機場周邊無人機高度上限格網 1,763 格"
+prAllRoads,全部道路 All Roads,PR,波多黎各,交通,custom,verified,pr_all_roads,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各全部道路 164,553 段（巷道放大後顯示）"
+prBridges,橋梁 Bridges,PR,波多黎各,交通,custom,verified,pr_bridges,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各公路橋 2,433 座（定期檢查評等）"
+prRoadFacilities,道路設施 Road Facilities,PR,波多黎各,交通,custom,verified,pr_road_facilities,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各停車場、行人穿越處、號誌等 11,617 處"
+prTrafficVolume,交通量 Traffic Volume,PR,波多黎各,交通,custom,verified,pr_traffic_volume,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各交通量調查點 3,354 處（2019–2022）"
+prFatalCrashes,死亡事故 Fatal Crashes,PR,波多黎各,交通,custom,verified,pr_fatal_crashes,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各 2023 年死亡事故 297 件
+prEarthquakes,地震紀錄 Earthquake History,PR,波多黎各,災害,custom,verified,pr_earthquakes,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各周邊歷史地震 15,630 筆"
+prStormEvents,氣象災害事件 Storm Events,PR,波多黎各,災害,custom,verified,pr_storm_events,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各 2006–2026 有座標的氣象災害事件 3,788 筆"
+prHurricaneTracks,颶風路徑 Hurricane Tracks,PR,波多黎各,災害,custom,verified,pr_hurricane_tracks,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各周邊歷史颶風路徑 140 條
+prWildfirePerimeters,野火周界 Wildfire Perimeters,PR,波多黎各,災害,custom,verified,pr_wildfire_perimeters,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各近年野火周界 43 處
+prMarineProtected,海洋保護區與魚礁 Marine Protected Areas & Reefs,PR,波多黎各,海洋,custom,verified,pr_marine_protected,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各海洋保護區、人工魚礁與海岸管理區
+guContours,等高線 Contour Lines,GU,關島,底圖,custom,verified,gu_contours,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島等高線 413 段（由 3DEP 高程模型推算）
+guBuildings,建物 Buildings,GU,關島,人口社經,custom,verified,gu_building_density gu_buildings,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"關島建物：密度格網 1,057 格、輪廓約 2.9 萬棟（放大到街區才顯示）"
+guPlaceNames,地名 Place Names,GU,關島,底圖,custom,verified,gu_place_names,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島官方地名 928 處
+guUrbanAreas,都市區範圍 Urban Areas,GU,關島,人口社經,custom,verified,gu_urban_areas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島 2020 普查都市區 2 個
+guTopoIndex,歷史地形圖索引 Historical Topo Map Index,GU,關島,底圖,custom,verified,gu_historical_topo_index,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島歷史地形圖幅 9 框（點開可看官方掃描檔）
+guLegislativeDistricts,議會選區 Legislative Districts,GU,關島,人口社經,custom,verified,gu_legislative_districts,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島聯邦代表選區（全島單一席；島議會不分區）
+guSchools,學校與校地 Schools & Campuses,GU,關島,教育,custom,verified,gu_schools gu_campuses,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島公立中小學、大專與大專校地
+guMedical,醫療設施 Medical Facilities,GU,關島,醫療,custom,verified,gu_facilities,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島醫院、社區健康中心等 8 處
+guCareFacilities,公衛社福據點 Health & Social Offices,GU,關島,社福長照,custom,verified,gu_care_facilities,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島公衛與社福辦公據點 8 處（GovGuamGIS，授權未明示）
+guFireEms,消防救護站 Fire & EMS Stations,GU,關島,消防,custom,verified,gu_fire_ems,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島消防救護站 23 處
+guPoliceJustice,"警察與法院監所 Police, Courts & Corrections",GU,關島,執法治安,custom,verified,gu_police_stations gu_courts_corrections,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島警察據點 15、法院與矯正機構 5 處
+guFederalAgencies,聯邦機關 Federal Agencies,GU,關島,執法治安,custom,verified,gu_federal_agencies,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島 911 地圖上的聯邦機關 8 處
+guTsunamiWarning,海嘯集合點與疏散區 Tsunami Assembly & Zones,GU,關島,災害,custom,verified,gu_tsunami_warning,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島海嘯避難集合點 22 處與疏散區
+guUasFacilityMap,無人機飛行高度上限 Drone Altitude Ceilings,GU,關島,交通,custom,verified,gu_uas_facility_map,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島機場周邊無人機高度上限格網 549 格
+guAllRoads,全部道路 All Roads,GU,關島,交通,custom,verified,gu_all_roads,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"關島全部道路 10,412 段（巷道放大後顯示）"
+guBridges,橋梁 Bridges,GU,關島,交通,custom,verified,gu_bridges,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島橋梁路段 120 段（群眾圖資，無評等）
+guRoadFacilities,道路設施 Road Facilities,GU,關島,交通,custom,verified,gu_road_facilities,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島停車場、行人穿越處、號誌等 682 處
+guEarthquakes,地震紀錄 Earthquake History,GU,關島,災害,custom,verified,gu_earthquakes,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"關島周邊歷史地震 3,889 筆"
+guWildfirePerimeters,野火周界 Wildfire Perimeters,GU,關島,災害,custom,verified,gu_wildfire_perimeters,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島近年野火周界 92 處
+guChamorroLandTrust,Chamorro 土地信託 Chamorro Land Trust,GU,關島,人口社經,custom,verified,gu_chamorro_land_trust,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"關島 Chamorro 土地信託土地 1,029 塊（只有範圍）"
+guLandUseApplications,土地使用申請案 Land Use Applications,GU,關島,人口社經,custom,verified,gu_land_use_applications,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島土地使用申請案 131 件
+guLiquefaction,土壤液化潛勢 Liquefaction Susceptibility,GU,關島,災害,custom,verified,gu_liquefaction,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島土壤液化潛勢分級（減災計畫）
+guLandslide,坡地崩塌潛勢 Landslide Susceptibility,GU,關島,災害,custom,verified,gu_landslide,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島坡地崩塌潛勢分級（減災計畫）
+prWastewater,污水處理廠 Wastewater Plants,PR,波多黎各,水資源,custom,verified,pr_wastewater_plants,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各污水處理廠 63 處（排放許可）
+prMonitoringStations,水文站位 Monitoring Locations,PR,波多黎各,水資源,custom,verified,pr_monitoring_locations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各 USGS 水文站位 7,232 處"
+prWatersheds,集水區與水系 Watersheds & Streams,PR,波多黎各,水資源,custom,verified,pr_watersheds_streams,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各 HUC12 集水區 227 個
+prWaterServiceAreas,供水範圍 Water Service Areas,PR,波多黎各,水資源,custom,verified,pr_water_service_areas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各社區供水系統服務範圍 71 個
+prDams,水壩 Dams,PR,波多黎各,水資源,custom,verified,pr_dams,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各水壩 36 座（全國水壩名冊）
+prBeachStations,海灘監測站 Beach Monitoring Stations,PR,波多黎各,水資源,custom,verified,pr_beach_stations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各海灘監測站 46 處
+prDroughtMonitor,乾旱監測 Drought Monitor,PR,波多黎各,環境氣候,custom,verified,pr_drought_monitor,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各乾旱分級（2026-12-15 週快照）
+prWeatherStations,氣象站 Weather Stations,PR,波多黎各,環境氣候,custom,verified,pr_weather_stations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各氣象站 110 處
+prAirQualityStations,空氣品質測站 Air Quality Stations,PR,波多黎各,環境氣候,custom,verified,pr_air_quality_stations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各現役空氣品質測站 12 站
+prSuperfundSites,超級基金污染場址 Superfund Sites,PR,波多黎各,環境氣候,custom,verified,pr_superfund_sites,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各超級基金場址 26 處
+prLandfills,掩埋場 Landfills,PR,波多黎各,廢棄物,custom,verified,pr_landfills,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各掩埋場 32 處
+prRecyclingPoints,回收點 Recycling Points,PR,波多黎各,廢棄物,custom,verified,pr_recycling_points,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各回收點 19 處（群眾圖資）
+prSportsFacilities,運動場所 Sports Places,PR,波多黎各,運動休閒,custom,verified,pr_sports_places,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各運動場所 1,397 處"
+prParks,公園 Parks,PR,波多黎各,運動休閒,custom,verified,pr_parks,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各州立與地方公園 413 處
+prCemeteries,墓園 Cemeteries,PR,波多黎各,殯葬,custom,verified,pr_cemeteries,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各墓園 56 處
+prFuneralServices,殯儀服務 Funeral Services,PR,波多黎各,殯葬,custom,verified,pr_funeral_services,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各殯儀服務 266 處
+prNationalForests,國家森林 National Forest,PR,波多黎各,林業,custom,verified,pr_national_forests,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各 El Yunque 國家森林範圍
+prForestRecreationSites,森林遊憩據點 Forest Recreation Sites,PR,波多黎各,林業,custom,verified,pr_forest_recreation_sites,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各 El Yunque 遊憩據點 26 處
+prRoadlessAreas,無道路區 Roadless Areas,PR,波多黎各,林業,custom,verified,pr_roadless_areas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各 El Yunque 盤點無道路區 2 處
+prProtectedAreas,保護區 Protected Areas,PR,波多黎各,環境氣候,custom,verified,pr_protected_areas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各保護區 206 處（GAP 1–2）
+prCriticalHabitat,關鍵棲地 Critical Habitat,PR,波多黎各,環境氣候,custom,verified,pr_critical_habitat,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各瀕危物種關鍵棲地 16 筆
+prWetlands,濕地 Wetlands,PR,波多黎各,環境氣候,custom,verified,pr_wetlands,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各濕地 16,357 塊（不顯示外海）"
+prSpeciesObservations,物種觀測紀錄 Species Observations,PR,波多黎各,環境氣候,custom,verified,pr_species_observations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各各市物種觀測紀錄筆數
+prPolicyZones,政策分區 Policy Zones,PR,波多黎各,人口社經,custom,verified,pr_policy_zones,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各機會區與低收入住宅合格普查區
+prCultureVenues,文化設施 Cultural Venues,PR,波多黎各,觀光,custom,verified,pr_culture_venues,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各文化設施 550 處
+prHistoricPlaces,史蹟名錄 Historic Places,PR,波多黎各,觀光,custom,verified,pr_historic_places,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各國家史蹟名錄 358 筆
+prAttractions,遊憩景點 Attractions,PR,波多黎各,觀光,custom,verified,pr_attractions,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各露營地、水上樂園、動物園等 104 處
+prLodging,住宿 Lodging,PR,波多黎各,觀光,custom,verified,pr_lodging,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各住宿 1,426 處"
+prFoodPlaces,餐飲店家 Food & Drink,PR,波多黎各,觀光,custom,verified,pr_food_places,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各餐飲店家 7,772 處"
+prPlacesOfWorship,禮拜場所 Places of Worship,PR,波多黎各,宗教,custom,verified,pr_places_of_worship,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"波多黎各禮拜場所 2,604 處"
+prFinancialPoints,金融服務點 Financial Services,PR,波多黎各,基礎建設,custom,verified,pr_financial_points,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各銀行、信用合作社、ATM 385 處
+prPublicServices,公共服務據點 Public Services,PR,波多黎各,基礎建設,custom,verified,pr_public_services,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各郵局、市政廳、聯邦建物 259 處
+prBroadcastAntennas,廣播與天線 Broadcast & Antennas,PR,波多黎各,基礎建設,custom,verified,pr_broadcast_antennas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各廣播電臺 331 與天線結構 768
+prPollutionIncidents,海洋污染事件 Marine Incidents,PR,波多黎各,海洋,custom,verified,pr_marine_environment,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各周邊海域事件 74 件
+prMicroplastics,微塑膠樣本 Microplastics Samples,PR,波多黎各,海洋,custom,verified,pr_marine_environment,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,周邊加勒比海微塑膠樣本 406 筆
+prCoastalSurveySites,珊瑚礁調查站位 Reef Survey Sites,PR,波多黎各,海洋,custom,verified,pr_coastal_survey_sites,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各珊瑚礁魚類調查站位 901 處
+prMarineStations,海象觀測站 Marine Stations,PR,波多黎各,海洋,custom,verified,pr_marine_stations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各水位站、浮標 22 處
+prTriManufacturing,有毒物質申報設施 TRI Facilities,PR,波多黎各,工商登記,custom,verified,pr_tri_manufacturing,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各 TRI 申報設施 81 處
+prAgriPoints,農業據點 Agricultural Sites,PR,波多黎各,農業,custom,verified,pr_agri_points,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各農業資材與市集 83 處
+prAnimalServices,獸醫與動物收容救援 Veterinary & Animal Rescue,PR,波多黎各,動物福利,custom,verified,pr_animal_services,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各獸醫與動物收容救援 196 處
+guWastewater,污水處理廠 Wastewater Plants,GU,關島,水資源,custom,verified,gu_wastewater_plants,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島污水處理廠 6 處（排放許可）
+guMonitoringStations,水文站位 Monitoring Locations,GU,關島,水資源,custom,verified,gu_monitoring_locations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島 USGS 水文站位 313 處
+guWaterQualityStations,水質採樣站 Water Quality Stations,GU,關島,水資源,custom,verified,gu_water_quality_stations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"關島水質採樣站 2,448 處（歷年）"
+guWatersheds,集水區與水系 Watersheds & Streams,GU,關島,水資源,custom,verified,gu_watersheds_streams,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島集水區 10 個與水系線 930 段
+guWaterServiceAreas,供水範圍 Water Service Areas,GU,關島,水資源,custom,verified,gu_water_service_areas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島供水系統服務範圍 3 個
+guDams,水壩 Dams,GU,關島,水資源,custom,verified,gu_dams,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島水壩 1 座（Fena）
+guShoreProtection,護岸設施 Shore Protection,GU,關島,海洋,custom,verified,gu_shore_protection,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島護岸設施 209 處
+guBeachStations,海灘監測站 Beach Monitoring Stations,GU,關島,水資源,custom,verified,gu_beach_stations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島海灘監測站 93 處
+guWeatherStations,氣象站 Weather Stations,GU,關島,環境氣候,custom,verified,gu_weather_stations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島氣象站 11 處
+guSuperfundSites,超級基金污染場址 Superfund Sites,GU,關島,環境氣候,custom,verified,gu_superfund_sites,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島超級基金場址 2 處
+guAirportNoise,航空噪音等值線 Aircraft Noise Contours,GU,關島,環境氣候,custom,verified,gu_airport_noise,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島機場周邊噪音等值線（規劃模型）
+guLandfills,掩埋場 Landfills,GU,關島,廢棄物,custom,verified,gu_landfills,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島掩埋場 2 處
+guSportsFacilities,運動場所 Sports Places,GU,關島,運動休閒,custom,verified,gu_sports_places,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島運動場所 88 處
+guParks,公園 Parks,GU,關島,運動休閒,custom,verified,gu_parks,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島公園 70 處（GovGuamGIS，授權未明示）
+guCemeteries,墓園 Cemeteries,GU,關島,殯葬,custom,verified,gu_cemeteries,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島墓園 17 處（點位）
+guFuneralServices,殯儀服務 Funeral Services,GU,關島,殯葬,custom,verified,gu_funeral_services,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島殯儀服務 2 處
+guForestInventoryAreas,森林盤點分區 Forest Inventory Areas,GU,關島,林業,custom,verified,gu_forest_inventory_areas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島森林資源盤點分區 89 塊
+guProtectedAreas,保護區 Protected Areas,GU,關島,環境氣候,custom,verified,gu_protected_areas gu_conservation_areas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島保護區 15 處與政府保育區 4 處
+guCriticalHabitat,關鍵棲地 Critical Habitat,GU,關島,環境氣候,custom,verified,gu_critical_habitat,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島瀕危物種關鍵棲地 22 筆
+guWetlands,濕地 Wetlands,GU,關島,環境氣候,custom,verified,gu_wetlands,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"關島濕地 1,878 塊"
+guSpeciesObservations,物種觀測紀錄 Species Observations,GU,關島,環境氣候,custom,verified,gu_species_observations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島各村物種觀測紀錄筆數
+guPolicyZones,政策分區 Policy Zones,GU,關島,人口社經,custom,verified,gu_policy_zones,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島機會區 25 區
+guZoning,土地使用分區 Zoning,GU,關島,人口社經,custom,verified,gu_zoning,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島土地使用分區 122 面
+guMilitaryAreas,軍事設施範圍 Military Installations,GU,關島,人口社經,custom,verified,gu_military_areas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島軍事設施 3 處（普查製圖範圍）
+guSoilTypes,土壤分類 Soil Types,GU,關島,農業,custom,verified,gu_soil_types,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"關島土壤調查單元 1,445 面"
+guCultureVenues,文化設施 Cultural Venues,GU,關島,觀光,custom,verified,gu_culture_venues,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島文化設施 17 處
+guHistoricPlaces,史蹟名錄 Historic Places,GU,關島,觀光,custom,verified,gu_historic_places,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島國家史蹟名錄 68 筆
+guAttractions,遊憩景點 Attractions,GU,關島,觀光,custom,verified,gu_attractions,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島水上樂園、動物園、主題樂園等 6 處
+guLodging,住宿 Lodging,GU,關島,觀光,custom,verified,gu_lodging,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島住宿 76 處
+guFoodPlaces,餐飲店家 Food & Drink,GU,關島,觀光,custom,verified,gu_food_places,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島餐飲店家 201 處
+guPlacesOfWorship,禮拜場所 Places of Worship,GU,關島,宗教,custom,verified,gu_places_of_worship,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島禮拜場所 77 處
+guFinancialPoints,金融服務點 Financial Services,GU,關島,基礎建設,custom,verified,gu_financial_points,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島銀行、信用合作社、ATM 31 處
+guPublicServices,公共服務據點 Public Services,GU,關島,基礎建設,custom,verified,gu_public_services,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島郵局、村辦公室、聯邦建物 30 處
+guBroadcastAntennas,廣播與天線 Broadcast & Antennas,GU,關島,基礎建設,custom,verified,gu_broadcast_antennas,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島廣播電臺 37 與天線結構 26
+guPollutionIncidents,海洋污染事件 Marine Incidents,GU,關島,海洋,custom,verified,gu_marine_environment,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島周邊海域事件 23 件
+guCoastalSurveySites,珊瑚礁調查站位 Reef Survey Sites,GU,關島,海洋,custom,verified,gu_coastal_survey_sites,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島珊瑚礁魚類調查站位 328 處
+guMarineStations,海象觀測站 Marine Stations,GU,關島,海洋,custom,verified,gu_marine_stations,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島水位站、浮標 4 處
+guMarineProtected,海洋保護區 Marine Protected Areas,GU,關島,海洋,custom,verified,gu_marine_protected,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島海洋保護區 9 處與沿岸管理區界
+guTriManufacturing,有毒物質申報設施 TRI Facilities,GU,關島,工商登記,custom,verified,gu_tri_manufacturing,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島 TRI 申報設施 1 處
+guAnimalServices,獸醫與動物收容救援 Veterinary & Animal Rescue,GU,關島,動物福利,custom,verified,gu_animal_services,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島獸醫與動物收容救援 4 處
+prSocioeconomic,社經指標 Socioeconomic Indicators,PR,波多黎各,人口社經,custom,verified,pr_socioeconomic,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各市與普查區的所得、房價、租金、城鄉分類
+guSocioeconomic,社經指標 Socioeconomic Indicators,GU,關島,人口社經,custom,verified,gu_socioeconomic,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島各村人口、年齡、家戶數
+prGovernor2024,州長選舉 2024 Governor Election 2024,PR,波多黎各,人口社經,custom,verified,pr_governor_2024,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各 2024 州長選舉各市得票（非官方彙整）
+prCrimeStats,犯罪通報 Reported Offences,PR,波多黎各,執法治安,custom,verified,pr_crime_stats,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各各市第一類犯罪通報件數（2026 年 1–9 月初步）
+prLandslideSusceptibility,易崩塌地形 Landslide-prone Terrain,PR,波多黎各,災害,custom,verified,pr_landslide_susceptibility,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各各市易崩塌地形占比與清冊崩塌數
+prRiskIndex,天災風險 Natural Hazard Risk,PR,波多黎各,災害,custom,verified,pr_risk_index,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各各市天災預期年損失
+guRiskIndex,天災風險 Natural Hazard Risk,GU,關島,災害,custom,verified,gu_risk_index,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島各普查區天災預期年損失
+prFemaHistory,聯邦災害紀錄 Federal Disaster History,PR,波多黎各,災害,custom,verified,pr_fema_history,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各各市聯邦災害宣告與復原工程
+prCountyBusiness,商業型態統計 Business Patterns,PR,波多黎各,工商登記,custom,verified,pr_county_business,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,波多黎各各市有員工事業單位、就業、薪資（2023）
+guAssessedValue,土地評定值 Assessed Land Value,GU,關島,人口社經,custom,verified,gu_assessed_value,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,關島各村土地評定值加總與地塊數
 prAdminBoundaries,行政區界 Administrative Boundaries,PR,波多黎各,底圖,custom,verified,pr_admin_boundaries,,ds_base_map_pr_admin_boundaries,MULTIPOLYGON+POLYGON,2026-11-25,unknown,yes,spatial,warehouse,warehouse,official,,,,,,波多黎各行政區界（屬地、78 市、901 區；Census 製圖邊界 2024）
 prPopulation,人口密度 Population Density（ACS 2020–2024）,PR,波多黎各,人口社經,custom,verified,pr_population,,ds_demographics_pr_population,MULTIPOLYGON+POLYGON,2026-11-25,unknown,yes,spatial,warehouse,warehouse,official,,,,,,波多黎各人口密度（ACS 2020–2024 五年估計；市、區兩層級）
 guAdminBoundaries,行政區界 Administrative Boundaries,GU,關島,底圖,custom,verified,gu_admin_boundaries,,ds_base_map_gu_admin_boundaries,MULTIPOLYGON+POLYGON,2026-11-25,unknown,yes,spatial,warehouse,warehouse,official,,,,,,關島行政區界（島界、19 村；Census 製圖邊界 2024）
@@ -2481,6 +2618,8 @@ usOpportunityZones,機會區 Opportunity Zones,US,美國,人口社經,custom,ver
 usQualifiedTracts,低收入住宅加碼普查區 Qualified Census Tracts,US,美國,人口社經,custom,verified,us_policy_zones,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國低收入住宅稅額抵減加碼普查區 14,315 個（2026）"
 usHistoricPlaces,國家史蹟名冊 Historic Places,US,美國,觀光,custom,verified,us_historic_places,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國國家史蹟名冊 73,182 點（多為示意位置）"
 usScenicByways,國家風景道 Scenic Byways,US,美國,觀光,custom,verified,us_scenic_byways,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國聯邦指定風景道 227 條"
+usCultureVenues,文化場館 Cultural Venues,US,美國,觀光,custom,verified,us_culture_venues,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國博物館、藝廊、劇院等文化場館 89,635 處（依店名細分，非完整名冊）"
+usAttractions,遊憩景點 Attractions,US,美國,觀光,custom,verified,us_attractions,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國露營地、水上樂園、動物園、遊樂場等 18,464 處（非完整名冊）"
 usLodging,住宿點位 Lodging,US,美國,觀光,custom,verified,us_lodging,,,,2026-12-24,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國住宿點位 167,861 處（Overture 彙整，非官方名冊）"
 usEnergyStarHotels,能源認證旅館 ENERGY STAR Hotels,US,美國,觀光,custom,verified,us_energy_star_hotels,,,,2026-12-22,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國 ENERGY STAR 認證旅館 615 家（含歷年認證）"
 usRestaurants,餐廳 Restaurants,US,美國,觀光,custom,verified,us_restaurants,,,,2026-12-23,unknown,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"美國餐廳與速食 619,302 家（Overture，可信度 0.95 以上）"
