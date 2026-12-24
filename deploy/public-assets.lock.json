@@ -17925,8 +17925,8 @@
   },
   {
    "path": "public/world/us_critical_habitat.pmtiles",
-   "bytes": 21892607,
-   "sha256": "4023d123c4bd32463e954a2579d80264b9737dacc3035a55479e534014036810",
+   "bytes": 21799834,
+   "sha256": "100fa1ff441cf51fe6dd9cad05a8ebbbdd3d3de9287edc3582deb1b115c3797b",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_critical_habitat.pmtiles"
   },
@@ -18135,8 +18135,8 @@
   },
   {
    "path": "public/world/us_parks.pmtiles",
-   "bytes": 65334152,
-   "sha256": "635323a20ab57faebcfb9e919594ad5e3b303369ba0a9f48b0ee057d681f36b3",
+   "bytes": 65864195,
+   "sha256": "2e8430b21f8aa9f01c2040642d7c78100ae9a0907232f88ac000a7a0251f0bfd",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_parks.pmtiles"
   },
@@ -18205,8 +18205,8 @@
   },
   {
    "path": "public/world/us_protected_areas.pmtiles",
-   "bytes": 81710604,
-   "sha256": "fa2618e551dbb098a649095a1c5e4b3a141af64e56d264dac5d1af13a77f8320",
+   "bytes": 81794771,
+   "sha256": "c107b76e9a8657c1513b6be017693195c3221215d65d9ea3f12c3522257bba10",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_protected_areas.pmtiles"
   },
@@ -18317,8 +18317,8 @@
   },
   {
    "path": "public/world/us_superfund_sites.pmtiles",
-   "bytes": 6055644,
-   "sha256": "1531e65e70123a1aba4c789533af47e997ccaa484820d079e543a26e5412dc97",
+   "bytes": 6142553,
+   "sha256": "a94e5699d5b8a36520cf6987c0a48084945958890a56e7d86ab0d2cce6d1dfd1",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_superfund_sites.pmtiles"
   },
@@ -18380,8 +18380,8 @@
   },
   {
    "path": "public/world/us_wildfire_perimeters.pmtiles",
-   "bytes": 21973059,
-   "sha256": "e2f6964455989858af51e3f03fd0dc66c6b1282acbb0516056186d8a2731f680",
+   "bytes": 22465190,
+   "sha256": "4a00256bf25b71ecc0798ca5271b94f4c76d59403a80385cc91d124e72279c65",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/us_wildfire_perimeters.pmtiles"
   },
