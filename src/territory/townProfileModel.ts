@@ -8,7 +8,7 @@ import { withLoading } from "../lib/loadingRegistry";
 import type { LocaleSnapshot } from "../state/localeStore";
 import type { StaticMessageKey } from "../i18n/keys";
 import type { GradeState, TerritoryLang } from "./territoryAttributes";
-import { SECTION_DEFS, type BlockId, type SectionId, type TableId } from "./townProfileSections";
+import { CHILD_JUMP, SECTION_DEFS, type BlockId, type SectionId, type TableId } from "./townProfileSections";
 import { trComplaint, trCrop, trIndustry, trMissing, trNote, type Aspects2Text } from "./townProfileGlossary";
 
 /** 鄉鎮檔案與六角格各有自己的版本標籤（第 2 批只換了鄉鎮檔案；格子在 territoryAttributes 仍是 20261215） */
@@ -179,7 +179,7 @@ const RANK_KEYS: Record<RankWord, { hi: StaticMessageKey; lo: StaticMessageKey; 
   ms: { hi: "territory.profile.rank.msHi", lo: "territory.profile.rank.msLo", hiTie: "territory.profile.rank.msHiTie", loTie: "territory.profile.rank.msLoTie" },
   fn: { hi: "territory.profile.rank.fnHi", lo: "territory.profile.rank.fnLo", hiTie: "territory.profile.rank.fnHiTie", loTie: "territory.profile.rank.fnLoTie" },
 };
-const ordinalEn = (n: number): string => {
+export const ordinalEn = (n: number): string => {
   const m = n % 100;
   if (m >= 11 && m <= 13) return `${n}th`;
   return `${n}${({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th"}`;
@@ -325,7 +325,13 @@ export function yearLabel(t: T, raw: string): string {
   if (head.includes(" 對 ")) { const [a, b] = head.split(" 對 "); return t("territory.profile.year.vs", { a: yearLabel(t, a!), b: yearLabel(t, b!) }); }
   const mr = /^(\d{4}-\d{2})～(\d{4}-\d{2})$/.exec(head);
   if (mr) return t("territory.profile.year.ymRange", { a: yearLabel(t, mr[1]!), b: yearLabel(t, mr[2]!) });
-  let e = /^(\d{4}) 年版$/.exec(head);
+  let e = /^名額 (\d{4}-\d{2})；人口 (\d{4}-\d{2})$/.exec(raw.trim());
+  if (e) return t("territory.profile.cl.year.placesPop", { a: yearLabel(t, e[1]!), b: yearLabel(t, e[2]!) });
+  e = /^(\d{4}-\d{2}-\d{2}) 取得$/.exec(head);
+  if (e) return t("territory.profile.cl.year.fetched", { d: yearLabel(t, e[1]!) });
+  e = /^(\d{4})／(\d{4}) 圖資$/.exec(head);
+  if (e) return t("territory.profile.cl.year.maps", { a: e[1]!, b: e[2]! });
+  e = /^(\d{4}) 年版$/.exec(head);
   if (e) return t("territory.profile.cl.year.edition", { y: e[1]! });
   e = /^(\d{4})–(\d{4}) 年 (\d+)–(\d+) 月$/.exec(head);
   if (e) return t("territory.profile.cl.year.months", { a: e[1]!, b: e[2]!, m: e[3]!, n: e[4]! });
@@ -363,6 +369,7 @@ const ASP_NOTE_KEYS: Record<string, StaticMessageKey> = {
   net_mobile: "territory.profile.w8.note.net", net_fixed: "territory.profile.w8.note.net", water_pct: "territory.profile.w8.note.water_pct",
   pharmacy_10k: "territory.profile.w8.note.pharmacy_10k", atm_10k: "territory.profile.w8.note.atm_10k", ev_n: "territory.profile.w8.note.register",
   temp_year: "territory.profile.cl.note.temp_year", rain_year: "territory.profile.cl.note.rain_year", closure_days: "territory.profile.cl.note.closure_days", seismic_sds: "territory.profile.cl.note.seismic_sds", lst_summer: "territory.profile.cl.note.lst_summer", lsls_zone: "territory.profile.cl.note.lsls_zone", isolated: "territory.profile.cl.note.isolated", hydrant_km2: "territory.profile.cl.note.hydrant_km2", fault_zone_pct: "territory.profile.cl.note.fault_zone_pct", lssz_pct: "territory.profile.cl.note.lssz_pct",
+  daycare_n: "territory.profile.cl.note.daycare_n", daycare_cap: "territory.profile.cl.note.daycare_cap", daycare_cap_100u2: "territory.profile.cl.note.daycare_cap_100u2", daycare_public_pct: "territory.profile.cl.note.daycare_public_pct", kg_n: "territory.profile.cl.note.kg_n", kg_cap: "territory.profile.cl.note.kg_cap", kg_cap_100: "territory.profile.cl.note.kg_cap_100", kg_pubnp_pct: "territory.profile.cl.note.kg_pubnp_pct", kg_quasi_pct: "territory.profile.cl.note.kg_quasi_pct", co_setup_2025: "territory.profile.cl.note.company", co_exit_2025: "territory.profile.cl.note.company", co_net_2025: "territory.profile.cl.note.company", co_net_13y: "territory.profile.cl.note.company", liq_high_pct: "territory.profile.cl.note.liq_high_pct", fault_dist_km: "territory.profile.cl.note.fault_dist_km",
 };
 /** 長單位改成短字（72 px 的數字欄放不下「per 10,000 residents」；每萬人寫進名稱） */
 const ASP_UNIT_KEYS: Record<string, StaticMessageKey> = {
@@ -373,8 +380,9 @@ const ASP_UNIT_KEYS: Record<string, StaticMessageKey> = {
   finance_branch: "territory.profile.unit.store", factory: "territory.profile.unit.store", livestock_water: "territory.profile.unit.store",
   cram_density: "territory.profile.unit.store", pharmacy_10k: "territory.profile.unit.store", atm_10k: "territory.profile.unit.site",
   soilgw: "territory.profile.unit.site", debris_streams: "territory.profile.unit.stream", penalty: "territory.profile.unit.case", pm25: "territory.profile.unit.tonYear",
+  daycare_cap: "territory.profile.cl.unit.places", kg_cap: "territory.profile.cl.unit.places", daycare_cap_100u2: "territory.profile.cl.unit.places", kg_cap_100: "territory.profile.cl.unit.places",
 };
-const ASP_NAME_KEYS: Record<string, StaticMessageKey> = { kwh_hh: "territory.profile.name.kwh_hh", gfr: "territory.profile.name.gfr", kids_0_1: "territory.profile.w8.name.kids_0_1", seismic_sds: "territory.profile.cl.name.seismic_sds", lsls_zone: "territory.profile.cl.name.lsls_zone" };
+const ASP_NAME_KEYS: Record<string, StaticMessageKey> = { kwh_hh: "territory.profile.name.kwh_hh", gfr: "territory.profile.name.gfr", kids_0_1: "territory.profile.w8.name.kids_0_1", seismic_sds: "territory.profile.cl.name.seismic_sds", lsls_zone: "territory.profile.cl.name.lsls_zone", fault_dist_km: "territory.profile.cl.name.fault_dist_km" };
 /** 排名名次（第 2、3 名）的作物與陳情類型：id 寫成 base#n */
 const NTH_NAME_KEYS: Record<string, StaticMessageKey> = { crop_top: "territory.profile.name.cropN", complaint_top: "territory.profile.name.complaintN" };
 
@@ -473,6 +481,7 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
       r.sub = t("territory.profile.w8.tests", { n: fmt(x.tests, { maximumFractionDigits: 0 }) });
     }
     if (base === "gas_pct" && x.no_pipeline === true) r.keep = true;
+    if (base === "liq_high_pct") r.missing = t("territory.profile.cl.uncoveredWhy", { why: r.missing ?? "" });
     return r;
   }
   if (base === "debris_red" && typeof x.streams === "number" && typeof x.last === "number") notes.push(t("territory.profile.asp.debrisRed", { streams: x.streams, last: x.last }));
@@ -552,8 +561,19 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   if (base === "isolated" && xn("households") !== null && xn("population") !== null && v > 0) line = t("territory.profile.cl.isolated", { h: f0b(xn("households")!), p: f0b(xn("population")!) });
   if (base === "fault_zone_pct" && faultNames(x.faults).length) line = t("territory.profile.cl.faultZone", { names: faultNames(x.faults).join(lang === "en" ? ", " : "、") });
   if (base === "hydrant_km2" && xn("n") !== null) nz("territory.profile.cl.hydrantN", { n: f0b(xn("n")!) });
+  // 第 8 批丙：托育、幼兒園名額、液化、斷層距離
+  if (base === "daycare_cap" || base === "daycare_cap_100u2") caption = t("territory.profile.cl.daycarePlaces");
+  if (base === "kg_cap") caption = t("territory.profile.cl.kgPlaces");
+  if (base === "kg_cap_100") caption = t("territory.profile.cl.kgPer100");
+  if (base === "daycare_n" && v === 0) line = t("territory.profile.cl.daycareNone");
+  if ((base === "daycare_n" || base === "daycare_cap" || base === "kg_n" || base === "kg_cap") && v > 0) {
+    const parts = (["public", "nonprofit", "quasi", "private"] as const).flatMap((k) => (xn(k) === null ? [] : [t(`territory.profile.cl.kind.${k}`, { n: f0b(xn(k)!) })]));
+    if (parts.length) notes.push(parts.join(lang === "en" ? ", " : "、"));
+  }
+  if (base === "liq_high_pct" && xn("cover") !== null) line = [t("territory.profile.cl.liqCover", { n: f1b(xn("cover")!) }), asNote].filter(Boolean).join("\n");
+  if (base === "fault_dist_km" && typeof x.fault === "string") line = t("territory.profile.cl.nearest", { name: x.fault, type: x.type === "第一類" ? t("territory.profile.cl.faultType1") : x.type === "第二類" ? t("territory.profile.cl.faultType2") : String(x.type ?? "") });
   // 固定顯示過的註記不再收進說明
-  if (asNote && (base === "seismic_sds" || base === "lst_summer" || (heightNote && line))) { const i = notes.indexOf(asNote); if (i >= 0) notes.splice(i, 1); }
+  if (asNote && (base === "seismic_sds" || base === "lst_summer" || base === "liq_high_pct" || (heightNote && line))) { const i = notes.indexOf(asNote); if (i >= 0) notes.splice(i, 1); }
   const extra = { ...(line && { sub: line }), ...(caption && { caption }) };
   const tight = unit === "%" || unit === "‰";
   if (ind && ind[0] !== null && (ind[1] !== null || ind[0] === 0)) {
@@ -642,7 +662,7 @@ export interface TableRow { id: string; name: string; value: string | null; aux:
 export interface TableModel { id: TableId; title: string; year: string | null; rows: TableRow[]; notes: string[] }
 export interface SectionModel { id: SectionId; heading: string; intro: string | null; rows: ProfileRow[]; more: ProfileRow[]; blocks: BlockModel[]; moreBlocks: BlockModel[]; tables: TableModel[]; moreTables: TableModel[]; notes: string[] }
 
-const BLOCK_ASPECT: Record<BlockId, string> = { climate: "temp_year", poptrend: "temp_year", kwhtrend: "temp_year", students: "elem_students", pyramid: "pyramid", marital: "marital", edu: "edu", industry: "industry", income: "income_spread", pres: "pres24", hp: "price5y" };
+const BLOCK_ASPECT: Record<BlockId, string> = { company: "co_setup_2025", climate: "temp_year", poptrend: "temp_year", kwhtrend: "temp_year", students: "elem_students", pyramid: "pyramid", marital: "marital", edu: "edu", industry: "industry", income: "income_spread", pres: "pres24", hp: "price5y" };
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const pct1 = (fmt: Fmt, v: number) => fixed(fmt, v, 1);
 const PM_SRC_KEYS: Record<string, StaticMessageKey> = { point: "territory.profile.asp.src.point", line: "territory.profile.asp.src.line", area: "territory.profile.asp.src.area" };
@@ -730,6 +750,13 @@ export function buildBlock(id: BlockId, town: TownProfile, ctx: ProfileCtx): Blo
   if (id === "climate" || id === "poptrend" || id === "kwhtrend") {
     if (!def) return null;
     return { id, title: t(`territory.profile.cl.block.${id}`), year: id === "climate" && def.year ? yearLabel(t, def.year) : null, caption: null, hint: null, footnotes: [t(`territory.profile.cl.block.${id}Note`)] };
+  }
+  if (id === "company") {
+    const net = num(town.asp?.co_net_13y?.v);
+    if (!def || !asp || net === null) return null;
+    const sign = net > 0 ? "+" : net < 0 ? "−" : "";
+    return { id, title: t("territory.profile.cl.block.company"), year: t("territory.profile.year.range", { a: "2013", b: "2025" }), hint: null,
+      caption: `${t("territory.profile.cl.companyNet", { n: sign + fmt(Math.abs(net), { maximumFractionDigits: 0 }) })}\n${t("territory.profile.cl.companyCaveat")}` };
   }
   if (!def || !asp || asp.v === null || asp.v === undefined) return null;
   const x = (asp.x ?? {}) as Record<string, unknown>;
@@ -850,7 +877,8 @@ export function buildSections(town: TownProfile, ctx: ProfileCtx): SectionModel[
     const mt = (ids: readonly TableId[] | undefined) => (ids ?? []).flatMap((b) => { const m = buildTable(b, town, ctx); return m ? [m] : []; });
     const tables = mt(def.tables?.main), moreTables = mt(def.tables?.more);
     const intro = sectionIntro(id, town, ctx);
-    if (!sectionHasData(def.introIsData, intro, [...rows, ...more]) && blocks.length + moreBlocks.length + tables.length + moreTables.length === 0) continue;
+    // 孩子段重列自別段的題不算「本段有資料」
+    if (!sectionHasData(def.introIsData, intro, [...rows, ...more].filter((r) => !(id === "kids" && CHILD_JUMP[r.id]))) && blocks.length + moreBlocks.length + tables.length + moreTables.length === 0) continue;
     const notes: string[] = [];
     if (id === "care") notes.push(t("territory.profile.care.note"));
     if (id === "transport") { notes.push(t("territory.profile.transit.note")); if (town.low_reg === 1) notes.push(t("territory.stateTransitLowRegistry")); }

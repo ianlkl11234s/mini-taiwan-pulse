@@ -4,6 +4,7 @@ import { VectorTile } from "@mapbox/vector-tile";
 import Pbf from "pbf";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
+import { CHILD_IDS } from "../townProfileSections";
 import { translate } from "../../i18n/translate";
 import { GRID_FIELDS, gridAttribute, profilePins, rowLayer } from "../townProfileThemes";
 import { territoryStore } from "../territoryStore";
@@ -207,10 +208,11 @@ describe("鄉鎮檔案：列、名次、並列", () => {
     for (const s of SECTION_DEFS) {
       expect(MAIN_MAX).toBe(6);
       expect(s.main.length, s.id).toBeLessThanOrEqual(6);
-      const ASPECTS = ["price5y", "commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26", "birth_rate", "death_rate", "home_death", "income_spread", "work_pop", "biz_age", "doctors", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "farmland", "soil_top", "soil_ph", "aqua_land", "factory", "debris_streams", "pm25", "soilgw", "penalty", "livestock_water", "indigenous", "nrc", "foreign_origin", "surname", "day_night", "fire", "fire_resp", "asset_income", "rice_share", "uninsured", "ped_share", "kg_public", "acc_casualty", "biz_new3", "rooms_100", "chicken_pp", "big_slide", "flood_years", "green_m2", "eco_core", "complaint_rate", "deity_top", "price_yoy", "river_rpi", "kids_0_1", "kids_0_2", "kids_3_5", "elem_students", "elem_chg", "elem_schools", "nanny_ratio_cty", "elem_class_size", "remote_schools", "cram_density", "family_center", "landmark", "attr_n", "herit_n", "museum", "trail_km", "camping_n", "net_mobile", "net_fixed", "water_pct", "gas_pct", "pharmacy_10k", "atm_10k", "ev_n", "temp_year", "rain_year", "lst_summer", "closure_days", "seismic_sds", "lsls_zone", "lssz_pct", "fault_zone_pct", "isolated", "hydrant_km2"];
+      const ASPECTS = ["price5y", "commute_out", "unused_housing", "gfr", "solo_hh", "kwh_hh", "crop_top", "debris_red", "night_vs_reg", "weekend_ratio", "smr", "complaint_top", "turnout26", "birth_rate", "death_rate", "home_death", "income_spread", "work_pop", "biz_age", "doctors", "clinic_peds", "clinic_obgyn", "bed_acute", "bed_chronic", "bed_psych", "finance_branch", "farmland", "soil_top", "soil_ph", "aqua_land", "factory", "debris_streams", "pm25", "soilgw", "penalty", "livestock_water", "indigenous", "nrc", "foreign_origin", "surname", "day_night", "fire", "fire_resp", "asset_income", "rice_share", "uninsured", "ped_share", "kg_public", "acc_casualty", "biz_new3", "rooms_100", "chicken_pp", "big_slide", "flood_years", "green_m2", "eco_core", "complaint_rate", "deity_top", "price_yoy", "river_rpi", "kids_0_1", "kids_0_2", "kids_3_5", "elem_students", "elem_chg", "elem_schools", "nanny_ratio_cty", "elem_class_size", "remote_schools", "cram_density", "family_center", "landmark", "attr_n", "herit_n", "museum", "trail_km", "camping_n", "net_mobile", "net_fixed", "water_pct", "gas_pct", "pharmacy_10k", "atm_10k", "ev_n", "temp_year", "rain_year", "lst_summer", "closure_days", "seismic_sds", "lsls_zone", "lssz_pct", "fault_zone_pct", "isolated", "hydrant_km2", "dist_elem", "daycare_n", "daycare_cap", "daycare_cap_100u2", "daycare_public_pct", "kg_n", "kg_cap", "kg_cap_100", "kg_pubnp_pct", "kg_quasi_pct", "co_setup_2025", "co_exit_2025", "co_net_2025", "co_net_13y", "liq_high_pct", "fault_dist_km"];
       for (const id of [...s.main, ...s.more]) {
         const base = id.split("#")[0]!; // key#n＝該題第 n 名項目
         expect(!!SCHEMA.indicators[base] || ASPECTS.includes(base), id).toBe(true);
+        if (s.id === "kids" && CHILD_IDS.includes(id)) continue; // 育兒條件重列別段的題
         expect(seen.has(id), `重複 ${id}`).toBe(false); seen.add(id);
       }
     }

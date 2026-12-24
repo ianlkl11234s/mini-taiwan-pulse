@@ -20,10 +20,10 @@ const NEUTRAL = ["day_night", "asset_income", "rice_share", "ped_share", "kg_pub
 
 describe("鄉鎮檔案設定：第 7 批放哪一段", () => {
   it("20 題都有位置、沒有重複，主畫面仍 ≤ 6", () => {
-    const placed = SECTION_DEFS.flatMap((s) => [...s.main, ...s.more]);
+    const placed = SECTION_DEFS.filter((s) => s.id !== "kids").flatMap((s) => [...s.main, ...s.more]);
     for (const k of NEW) expect(placed.filter((p) => p === k).length, k).toBe(1);
     for (const s of SECTION_DEFS) expect(s.main.length, s.id).toBeLessThanOrEqual(6);
-    const where = (k: string) => SECTION_DEFS.find((s) => [...s.main, ...s.more].includes(k))!.id;
+    const where = (k: string) => SECTION_DEFS.filter((s) => s.id !== "kids").find((s) => [...s.main, ...s.more].includes(k))!.id;
     expect(where("day_night")).toBe("flow");
     expect(["fire", "fire_resp", "uninsured", "kg_public"].map(where)).toEqual(["care", "care", "care", "care"]);
     expect(["acc_casualty", "ped_share"].map(where)).toEqual(["transport", "transport"]);

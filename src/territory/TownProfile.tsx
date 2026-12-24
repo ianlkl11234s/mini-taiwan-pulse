@@ -27,9 +27,9 @@ import { POP_BREAKS, cellMetersOf, hexColors, fallbackTransitAttr, useTownProfil
 import { LAYOUT } from "../styles/designTokens";
 import { LONG_TERM_BAR_RESERVE_VAR } from "../components/longTermBar/longTermBarLayout";
 import { LEFT_DOCK_X, PROFILE_WIDTH, barTop, dockTop, bestPadding, mobilePadding, paddingCandidates, type BarSize } from "./townProfileLayout";
-import { BlockView, ClosureSpark, VitalSpark } from "./TownProfileCharts";
+import { BlockView, ChildPosition, ClosureSpark, VitalSpark } from "./TownProfileCharts";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
-import { PROFILE_GROUPS, SECTION_DEFS } from "./townProfileSections";
+import { CHILD_IDS, CHILD_JUMP, GROUP_SPLIT, PROFILE_GROUPS, SECTION_DEFS } from "./townProfileSections";
 import { sectionHighlight, townHighlights } from "./townProfileHighlights";
 import { gridAttribute, profilePins, rowLayer, SECTION_MAPS } from "./townProfileThemes";
 import { TerritoryLegend } from "./TerritoryLegend";
@@ -476,9 +476,21 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const fmtPing = (v: number) => (lang === "en" ? enMoney(i18n.t, i18n.formatNumber, v, true) : `${fmt1(v)} ${i18n.t("territory.profile.unit.wanPing")}`);
   const fmtMoney = (v: number) => (lang === "en" ? enMoney(i18n.t, i18n.formatNumber, v, false) : `${fmt1(v)} ${i18n.t("territory.profile.unit.wan")}`);
   const mapButton = (layer?: ProfileLayer) => layer && <MapButton key={layer} list={list} layer={layer} />;
-  const rowWithSpark = (r: ProfileRow, focus = false) => (
+  /** 育兒條件列：不排名的題補全台位置；原題在別段的可跳過去 */
+  const childExtra = (r: ProfileRow) => {
+    if (!CHILD_IDS.includes(r.id)) return null;
+    const to = CHILD_JUMP[r.id], target = to && model?.sections.find((s) => s.id === to);
+    return (
+      <>
+        {!r.bar && r.value !== null && !/^0([.,]0+)?$/.test(r.value) && r.id !== "daycare_n" && profileCode && <ChildPosition code={profileCode} id={r.id} theme={palette} isDark={isDark} />}
+        {r.id === "daycare_n" && !r.bar && r.value !== "0" && profileCode && <ChildPosition code={profileCode} id={r.id} theme={palette} isDark={isDark} />}
+        {target && <button type="button" className="territory-btn tp-layer" data-tp={`child-jump-${r.id}`} onClick={() => jumpTo(target.id)}>{T.profileChildJump(target.heading)}</button>}
+      </>
+    );
+  };
+  const rowWithSpark = (r: ProfileRow, focus = false, child = false) => (
     <Fragment key={r.id}>
-      <Row row={r} t={palette} plain={plain} focus={focus} mapButton={mapButton(rowLayer(r.id))} />
+      <Row row={r} t={palette} plain={plain} focus={focus} mapButton={child ? <>{childExtra(r)}{mapButton(rowLayer(r.id))}</> : mapButton(rowLayer(r.id))} />
       {r.spark === "closure_days" && profileCode && <ClosureSpark code={profileCode} theme={palette} isDark={isDark} />}
       {r.spark && r.spark !== "closure_days" && profileCode && <VitalSpark kind={r.spark} last={r.sparkLast} name={r.name} code={profileCode} theme={palette} isDark={isDark} lang={lang} fmtValue={(v) => `${fmt1(v)}‰`} />}
     </Fragment>
@@ -488,7 +500,10 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
   const sectionBlock = (s: NonNullable<typeof model>["sections"][number]) => {
     const groups = PROFILE_GROUPS[s.id];
     const pick = town && sectionHighlight(s, town);
-    const main = (r: ProfileRow) => rowWithSpark(r, r.id === pick?.id);
+    const kids = s.id === "kids";
+    const main = (r: ProfileRow) => rowWithSpark(r, r.id === pick?.id, kids);
+    const split = GROUP_SPLIT[s.id] ?? 2;
+    const def = SECTION_DEFS.find((d) => d.id === s.id);
     return (
       <section key={`${profileCode}-${s.id}`} id={`tp-s-${s.id}`} className="tp-sec" aria-labelledby={`tp-h-${s.id}`} style={{ borderTop: `1px solid ${palette.border}` }}>
         <h3 id={`tp-h-${s.id}`} style={{ margin: "0 0 4px", fontSize: FONT_SIZE.lg, fontWeight: FONT_WEIGHT.bold, color: palette.textStrong }}>{s.heading}</h3>
@@ -497,17 +512,18 @@ export function TownProfilePanel({ isDark, variant }: { isDark: boolean; variant
           <>
             <h4 className="tp-group">{i18n.t(groups[0])}</h4>
             <div className="tp-duo">{s.rows.slice(0, 2).map(main)}</div>
-            {s.rows.length > 2 && <h4 className="tp-group">{i18n.t(groups[1])}</h4>}
-            {s.rows.slice(2).map(main)}
+            {s.rows.slice(2, split).map(main)}
+            {s.rows.length > split && <h4 className="tp-group">{i18n.t(groups[1])}</h4>}
+            {s.rows.slice(split).map(main)}
           </>
         ) : s.rows.map(main)}
         {SECTION_MAPS[s.id] && <div className="tp-map-choices"><span>{T.profileRelated}</span>{SECTION_MAPS[s.id]?.map(mapButton)}</div>}
         {s.tables.map(tableView)}
         {s.blocks.map(blockView)}
-        {s.more.length + s.moreBlocks.length + s.moreTables.length > 0 && <CardDisclosure label={T.profileMore(s.more.length + s.moreBlocks.length + s.moreTables.length)}>{s.more.map((r) => {
-          const g = SECTION_DEFS.find((d) => d.id === s.id)?.moreGroup;
+        {s.more.length + s.moreBlocks.length + s.moreTables.length > 0 && <CardDisclosure label={T.profileMore(s.more.length + s.moreBlocks.length + s.moreTables.length)}>{def?.moreLead && <h4 className="tp-group">{i18n.t(def.moreLead)}</h4>}{s.more.filter((r) => !(r.id === "co_net_13y" && s.blocks.some((b) => b.id === "company"))).map((r) => {
+          const g = def?.moreGroup, row = rowWithSpark(r, false, kids);
           return g && s.more.find((x) => g.ids.includes(x.id))?.id === r.id
-            ? <Fragment key={r.id}><h4 className="tp-group">{i18n.t(g.titleKey)}</h4>{rowWithSpark(r)}</Fragment> : rowWithSpark(r);
+            ? <Fragment key={r.id}><h4 className="tp-group">{i18n.t(g.titleKey)}</h4>{row}</Fragment> : row;
         })}{s.moreTables.map(tableView)}{s.moreBlocks.map(blockView)}</CardDisclosure>}
         <SectionNotes notes={s.notes} name={s.heading} palette={palette} />
       </section>

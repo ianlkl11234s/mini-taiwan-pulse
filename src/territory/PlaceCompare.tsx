@@ -365,7 +365,7 @@ function Panel({ a, b, fullA, fullB, state, retry, ctx, isDark, vw, total }: { a
                 <h3 id={`pc-h-${s.id}`} className="pc-h" style={{ color: p.textStrong }}>{s.heading}</h3>
                 {s.rows.map((r) => <RowView key={r.id} row={r} colors={colors} />)}
                 {s.tables.map((tb) => <TableView key={tb.id} table={tb} colors={colors} />)}
-                {s.more.length > 0 && <CardDisclosure label={T.profileMore(s.more.length)}>{s.more.map((r) => (
+                {s.more.length > 0 && <CardDisclosure label={T.profileMore(s.more.length)}>{s.moreLead && <h4 className="tp-group">{t(s.moreLead)}</h4>}{s.more.map((r) => (
                   <Fragment key={r.id}>
                     {s.moreGroup && s.more.find((x) => s.moreGroup!.ids.includes(x.id))?.id === r.id && <h4 className="tp-group">{t(s.moreGroup.titleKey)}</h4>}
                     <RowView row={r} colors={colors} />

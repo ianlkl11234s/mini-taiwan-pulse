@@ -3,6 +3,8 @@
  * 圖表資料（town_details，約 690 KB）只在這一塊捲進畫面或展開時才載入（DetailSlot）；載入中有提示、失敗寫錯誤並可重試，不畫成 0。
  * 顏色：類別色取 MAP_CATEGORICAL（設計規範的類別無語意色盤，色弱安全），折線用 accent；組成只給占比、不給等級。
  */
+import { useLocale } from "../state/localeStore";
+import { ordinalEn } from "./townProfileModel";
 import { NoteBody, NoteButton, useNoteToggle } from "./TownProfileNotes";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { FeaturePalette } from "../components/featureInfo/featureTheme";
@@ -243,6 +245,58 @@ export function ClosureSpark({ code, theme, isDark }: { code: string; theme: Fea
   return <DetailSlot code={code} theme={theme} isDark={isDark} className="tp-slot-closure">{(d) => <ClosureChart detail={d} theme={theme} isDark={isDark} />}</DetailSlot>;
 }
 
+// ── 公司設立與解散逐年折線（兩條同一把尺，底線＝0）───────────────
+function CompanyChart({ detail, theme, isDark, fmt }: { detail: TownDetail | null; theme: FeaturePalette; isDark: boolean; fmt: (n: number) => string }) {
+  const T = useTerritoryText();
+  const c = detail?.company;
+  if (!c || !c.years.length) return NONE(theme, T.profileDetailNone);
+  const W = 340, H = 100, left = 34, right = 8, top = 8, base = H - 14;
+  const max = Math.max(1, ...[...c.setup, ...c.exit].map((v) => v ?? 0));
+  const n = c.years.length;
+  const x = (i: number) => left + (n === 1 ? 0 : (i / (n - 1)) * (W - left - right));
+  const y = (v: number) => base - (v / max) * (base - top);
+  const series = [{ k: "setup", label: T.profileCompanySetup, v: c.setup, color: categoricalColor(0, isDark) }, { k: "exit", label: T.profileCompanyExit, v: c.exit, color: categoricalColor(1, isDark) }];
+  const text = { fontSize: FONT_SIZE.xs, fill: theme.textDim, fontFamily: FONT_DATA };
+  const end = (v: (number | null)[], i: number) => (v[i] === null || v[i] === undefined ? "—" : fmt(v[i]!));
+  return (
+    <figure className="tp-chart">
+      <div className="tp-legend-inline" style={{ color: theme.textMuted }}>
+        {series.map((s) => <span key={s.k}><i style={{ background: s.color }} />{s.label}　{c.years[0]} {end(s.v, 0)} → {c.years[n - 1]} {end(s.v, n - 1)}</span>)}
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={c.years.map((yr, i) => `${yr} ${T.profileCompanySetup} ${end(c.setup, i)} ${T.profileCompanyExit} ${end(c.exit, i)}`).join("；")} className="tp-svg">
+        {[0, 1].map((k) => <g key={k}><line x1={left} x2={W - right} y1={y(max * k)} y2={y(max * k)} stroke={theme.border} strokeWidth={1} /><text {...text} x={left - 3} y={y(max * k) + 3} textAnchor="end">{fmt(max * k)}</text></g>)}
+        {series.map((s) => (
+          <g key={s.k}>
+            {s.v.every((v) => v !== null) && <polyline points={s.v.map((v, i) => `${x(i)},${y(v!)}`).join(" ")} fill="none" stroke={s.color} strokeWidth={1.5} />}
+            {s.v.map((v, i) => v === null ? null : <circle key={i} cx={x(i)} cy={y(v)} r={2} fill={s.color}><title>{`${c.years[i]} ${s.label}: ${fmt(v)}`}</title></circle>)}
+          </g>
+        ))}
+        {[0, Math.floor((n - 1) / 2), n - 1].map((i) => <text {...text} key={i} x={x(i)} y={H - 2} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}>{c.years[i]}</text>)}
+      </svg>
+    </figure>
+  );
+}
+
+/** 不排名的育兒條件題：全台位置（圖表資料的 child_pos）。值是 0 或沒有資料時不寫名次 */
+export function ChildPosition({ code, id, theme, isDark }: { code: string; id: string; theme: FeaturePalette; isDark: boolean }) {
+  const T = useTerritoryText();
+  const { active } = useLocale();
+  return (
+    <DetailSlot code={code} theme={theme} isDark={isDark} className="tp-slot-pos">
+      {(d) => {
+        const p = d?.child_pos?.[id];
+        if (!p) return null;
+        return (
+          <div className="tp-meter" data-pos={id}>
+            <span className="tp-track" aria-hidden style={{ background: theme.bgStrong }}><i className="tp-tick" style={{ background: theme.textMuted }} /><i className="tp-dot" style={{ left: `${p[0] * 100}%` }} /></span>
+            <div className="tp-rownote" style={{ color: theme.textMuted }}>{T.profileChildPos(id === "nanny_ratio_cty", active === "en" ? ordinalEn(p[1]) : String(p[1]), p[2])}</div>
+          </div>
+        );
+      }}
+    </DetailSlot>
+  );
+}
+
 // ── 總統選舉三屆折線（只畫黨名與得票率；顏色是中性類別色，避開藍綠，不代表立場）──
 const PRES_PARTIES = ["dpp", "kmt", "tpp"] as const;
 const PRES_COLOR_IDX: Record<(typeof PRES_PARTIES)[number], number> = { dpp: 3, kmt: 4, tpp: 7 };
@@ -303,8 +357,8 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtCount, fmt
         {block.title}{block.year && <small className="tp-year" style={{ color: theme.textDim }}>{block.year}</small>}
         {block.footnotes && block.footnotes.length > 0 && <NoteButton open={note.open} id={note.id} onToggle={note.toggle} name={block.title} color={theme.textDim} />}
       </div>
-      {block.caption && <div className="tp-rownote" style={{ color: theme.textDefault }}>{block.caption}</div>}
-      <DetailSlot code={code} theme={theme} isDark={isDark} className={block.id === "climate" ? "tp-slot-climate" : undefined}>
+      {block.caption && <div className="tp-rownote tp-sub" style={{ color: theme.textDefault }}>{block.caption}</div>}
+      <DetailSlot code={code} theme={theme} isDark={isDark} className={block.id === "climate" ? "tp-slot-climate" : block.id === "company" ? "tp-slot-company" : undefined}>
         {(d, file) => block.id === "climate" ? <ClimateChart detail={d} name={block.title} theme={theme} isDark={isDark} fmt={fmtCount} />
           : block.id === "poptrend" ? ([["pop", T.profileTrendPop, fmtCount], ["old_pct", T.profileTrendOld, (v: number) => `${fmt(v)}%`]] as const).map(([k, label, f]) => (
               <div key={k} data-trend={k}>
@@ -312,6 +366,7 @@ export function BlockView({ block, code, theme, isDark, lang, fmt, fmtCount, fmt
                 <SparkChart years={d?.trend?.pop_years} values={d?.trend?.[k]} name={label} lang={lang} theme={theme} isDark={isDark} fmtValue={f} />
               </div>
             ))
+          : block.id === "company" ? <CompanyChart detail={d} theme={theme} isDark={isDark} fmt={fmtCount} />
           : block.id === "kwhtrend" ? <SparkChart years={d?.trend?.kwh_years} values={d?.trend?.kwh} name={block.title} lang={lang} theme={theme} isDark={isDark} fmtValue={fmt} />
           : block.id === "students" ? (["elem", "junior"] as const).map((k) => {
             const label = k === "elem" ? T.profileStudentsElem : T.profileStudentsJunior;

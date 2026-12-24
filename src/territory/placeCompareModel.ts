@@ -12,7 +12,7 @@ export interface PlaceSide extends Place { town: TownProfile }
 export interface CompareCell { text: string | null; rank: string | null; rankTitle: string | null; missing: string | null; list?: ProfileRow["list"]; sub?: string }
 export interface CompareRow { id: string; name: string; year: string | null; hint: string | null; a: CompareCell; b: CompareCell; notes: string[] }
 export interface CompareTable { id: TableId; title: string; year: string | null; rows: CompareRow[]; notes: string[] }
-export interface CompareSection { id: SectionId; heading: string; rows: CompareRow[]; more: CompareRow[]; moreGroup?: SectionDef["moreGroup"]; tables: CompareTable[] }
+export interface CompareSection { id: SectionId; heading: string; rows: CompareRow[]; more: CompareRow[]; moreLead?: SectionDef["moreLead"]; moreGroup?: SectionDef["moreGroup"]; tables: CompareTable[] }
 export interface CompareDiff { section: CompareSection; row: CompareRow }
 
 const EXCLUDED: ReadonlySet<SectionId> = new Set(["ethnic", "politics", "kids", "culture", "climate"]);
@@ -78,7 +78,7 @@ function compareTable(id: TableId, a: PlaceSide, b: PlaceSide, ctx: ProfileCtx):
 export function compareSections(a: PlaceSide, b: PlaceSide, ctx: ProfileCtx): CompareSection[] {
   const rows = (ids: readonly string[]) => ids.flatMap((id) => compareRow(id, a, b, ctx) ?? []);
   return SECTION_DEFS.map((def) => ({
-    id: def.id, heading: ctx.t(def.titleKey), rows: rows(def.main), more: rows(def.more), moreGroup: def.moreGroup,
+    id: def.id, heading: ctx.t(def.titleKey), rows: rows(def.main), more: rows(def.more), moreGroup: def.moreGroup, moreLead: def.moreLead,
     tables: [...(def.tables?.main ?? []), ...(def.tables?.more ?? [])].flatMap((id) => compareTable(id, a, b, ctx) ?? []),
   })).filter((s) => s.rows.length + s.more.length + s.tables.length > 0);
 }

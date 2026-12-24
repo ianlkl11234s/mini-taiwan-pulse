@@ -27,7 +27,11 @@ export interface ClimateData { t: (number | null)[]; p: (number | null)[] }
 /** 逐年停班、停課天數 */
 export interface ClosureData { years: number[]; work: (number | null)[]; school: (number | null)[] }
 export interface TrendData { pop_years: number[]; pop: (number | null)[]; old_pct: (number | null)[]; kwh_years: number[]; kwh: (number | null)[] }
+export interface CompanyData { years: number[]; setup: (number | null)[]; exit: (number | null)[] }
 export interface TownDetail {
+  company?: CompanyData | null;
+  /** 育兒條件各項的全台位置：[0–1 位置, 由高到低名次, 有值數] */
+  child_pos?: Record<string, [number, number, number] | null> | null;
   climate?: ClimateData | null;
   closure?: ClosureData | null;
   trend?: TrendData | null;

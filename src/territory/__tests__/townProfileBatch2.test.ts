@@ -170,10 +170,10 @@ describe.skipIf(!HAS)("鄉鎮檔案第 2 批：實際資料（本機有檔才跑
   });
   it("烏坵：行業有主值照樣出區塊；沒有主值的題整塊不出現（不畫 0）", () => {
     const secs = buildSections(profiles.towns[UWU]!, mk());
-    expect(secs.find((s) => s.id === "work")!.blocks.map((b) => b.id)).toEqual(["industry"]);
+    expect(secs.find((s) => s.id === "work")!.blocks.map((b) => b.id)).toEqual(["industry", "company"]);
     const t = structuredClone(profiles.towns[UWU]!);
     t.asp!.industry!.v = null;
-    expect(buildSections(t, mk()).find((s) => s.id === "work")!.blocks).toEqual([]);
+    expect(buildSections(t, mk()).find((s) => s.id === "work")!.blocks.map((b) => b.id)).toEqual(["company"]);
   });
   it("最大行業名稱的英日文對照與圖表資料的 labels 一致", () => {
     const labels = details._schema.labels.industry!;

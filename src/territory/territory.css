@@ -126,6 +126,8 @@
 /* 圖表載入前先留高度（依圖的長寬比），下面的按鈕才不會在點下去時跳開 */
 .tp-slot-closure { aspect-ratio: 340 / 92; }
 .tp-slot-climate { aspect-ratio: 340 / 165; }
+.tp-slot-company { aspect-ratio: 340 / 120; }
+.tp-slot-pos { min-height: 36px; }
 .tp-track { position: relative; height: 4px; margin: var(--space-md) var(--space-xs); border-radius: var(--radius-pill); display: block; }
 .tp-axis { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-xs); text-align: center; font-size: var(--font-base); }
 .tp-tick { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; }

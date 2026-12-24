@@ -67,7 +67,8 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
         // 所有顯示值清單（含名次）：舊版所有有值列，新版一個不少
         const flat = (rows: { id: string; value: string | null; rank: string | null }[]) => rows.filter((r) => r.value !== null && r.id !== "bus" && r.id !== "stop").map((r) => `${r.id}|${r.value}|${r.rank ?? ""}`).sort();
         const oldIds = new Set(base.sections.flatMap((s) => s.rows.map((r) => r.id)));
-        expect(flat(now.flatMap((s) => rowsOf(s).filter((r) => oldIds.has(r.id)).map((r) => ({ id: r.id, value: rowValueText(r), rank: r.rank }))))).toEqual(flat(base.sections.flatMap((s) => s.rows)));
+        // 孩子段的育兒條件會重列別段的題（公園綠地、房價年數、到國小距離），不重複計
+        expect(flat(now.filter((s) => s.id !== "kids").flatMap((s) => rowsOf(s).filter((r) => oldIds.has(r.id)).map((r) => ({ id: r.id, value: rowValueText(r), rank: r.rank }))))).toEqual(flat(base.sections.flatMap((s) => s.rows)));
       });
     }
   }
@@ -176,7 +177,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
         for (const r of rowsOf(sec)) out.push(...(r.list ?? []).map((i) => i.sub ?? ""), r.sub ?? "", r.name, r.list ? "" : r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
       }
       // 斷層名同清單名稱：專有名詞
-      const faults = ["seismic_sds", "fault_zone_pct"].flatMap((k) => ((town.asp?.[k]?.x as { faults?: string[] } | undefined)?.faults ?? [])).sort((a, b) => b.length - a.length);
+      const faults = ["seismic_sds", "fault_zone_pct"].flatMap((k) => ((town.asp?.[k]?.x as { faults?: string[] } | undefined)?.faults ?? [])).concat((town.asp?.fault_dist_km?.x as { fault?: string } | undefined)?.fault ?? []).sort((a, b) => b.length - a.length);
       return out.map((s) => faults.reduce((acc, f) => acc.split(f).join("").split("、").join(""), s));
     };
 

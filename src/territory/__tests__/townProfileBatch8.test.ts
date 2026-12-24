@@ -21,6 +21,7 @@ const SHILIN = "63000110", PULI = "10008020", MAILIAO = "10009130", NANGAN = "09
 const KIDS = ["kids_0_1", "kids_3_5", "elem_students", "elem_chg", "elem_schools", "nanny_ratio_cty", "kids_0_2", "elem_class_size", "remote_schools", "cram_density", "family_center"];
 const CULTURE = ["landmark", "attr_n", "herit_n", "museum", "trail_km", "camping_n"];
 const DAILY = ["net_mobile", "net_fixed", "water_pct", "gas_pct", "pharmacy_10k", "atm_10k", "ev_n"];
+const KIDS_ALL = [...KIDS, "daycare_cap_100u2", "daycare_n", "daycare_public_pct", "kg_cap_100", "kg_pubnp_pct", "kg_quasi_pct", "clinic_peds", "green_m2", "dist_elem", "st_pir_std", "daycare_cap", "kg_n", "kg_cap"];
 const NEW = [...KIDS, ...CULTURE, ...DAILY];
 
 describe("鄉鎮檔案設定：第 8 批放哪一段", () => {
@@ -31,7 +32,7 @@ describe("鄉鎮檔案設定：第 8 批放哪一段", () => {
     expect(order.slice(0, 4)).toEqual(["population", "flow", "kids", "care"]);
     expect(order[order.indexOf("work") + 1]).toBe("culture");
     expect(order[order.indexOf("hazard") - 1]).toBe("climate");
-    expect([...def("kids").main, ...def("kids").more]).toEqual(KIDS);
+    expect([...def("kids").main, ...def("kids").more].sort()).toEqual([...KIDS_ALL].sort());
     expect([...def("culture").main, ...def("culture").more]).toEqual(CULTURE);
     expect(def("care").more.slice(-DAILY.length)).toEqual(DAILY);
     expect(def("care").moreGroup!.ids).toEqual(DAILY);
