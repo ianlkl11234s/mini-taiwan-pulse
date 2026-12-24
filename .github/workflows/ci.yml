@@ -239,15 +239,23 @@ jobs:
             git fetch --no-tags --depth=1 origin +refs/heads/master:refs/remotes/origin/master
             echo "ASSET_BASE_REF=origin/master" >> "$GITHUB_ENV"
           fi
-      # S3 唯讀金鑰只給這一步；fork PR 拿不到 secret（空字串），R2 缺的新檔會紅並印出原因
+      # S3 唯讀金鑰只給這一步，而且這一步只準備檔案、不跑 src/ 的程式（ciCheckParity.test.ts 會檢查）；
+      # fork PR 拿不到 secret（空字串），R2 缺的新檔會紅並印出原因
       # CI-11：同一步先 HEAD 核對 lock 相對基準新增／變更的每一筆 r2 條目（公開空間或 S3 有同大小的檔），缺檔就紅
-      - name: Asset tests (R2 sha256 + content contracts)
+      - name: Fetch assets (R2/S3 sha256)
         env:
           S3_ACCESS_KEY: ${{ secrets.PULSE_SYNC_S3_ACCESS_KEY }}
           S3_SECRET_KEY: ${{ secrets.PULSE_SYNC_S3_SECRET_KEY }}
           S3_REGION: ${{ secrets.S3_REGION }}
           S3_BUCKET: ${{ secrets.S3_BUCKET }}
-        run: npm run check:assets
+        run: npm run check:assets -- --download-only
+      # 測試會載入這個 PR 的 src/，所以放進容器：看不到 runner 的程序和金鑰，也連不到網路；只掛工作資料夾，.git 唯讀
+      - name: Asset tests (content contracts)
+        run: >-
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges
+          --user "$(id -u):$(id -g)" --env HOME=/tmp
+          --volume "$PWD:/repo" --volume "$PWD/.git:/repo/.git:ro" --workdir /repo
+          node:22-slim npx vitest run -c vitest.assets.config.ts
 
   ci-ok:
     if: always()
