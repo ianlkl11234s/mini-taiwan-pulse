@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場用 `npm run resume -- <ID 或主題>` 定位，需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-24（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-24 v2.77.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
+> 最後盤點：2026-12-24（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-24 v2.77.1。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
