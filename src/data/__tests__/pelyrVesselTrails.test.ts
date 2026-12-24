@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  PELYR_GAP_SEC, PELYR_HOLD_SEC, buildPelyrSegments, countReportedShips, createPelyrDay, mergePelyrTrails, pelyrVesselInfo,
+  PELYR_HOLD_SEC, countReportedShips, createPelyrDay, mergePelyrTrails, pelyrPath, pelyrVesselInfo,
 } from "../pelyrVesselTrails";
 import { filterGpsAnomalies } from "../shipTrails";
 import type { TrailPoint } from "../../types";
@@ -50,13 +50,15 @@ describe("日本周邊船舶航跡", () => {
     expect(day.ships).toBe(same);
   });
 
-  it("訊號中斷超過門檻就拆段；停留不超過 60 分鐘，也不會和下一段重疊", () => {
-    const p = (dt: number, lat: number): TrailPoint => [lat, 139.7, 0, T0 + dt];
-    expect(buildPelyrSegments("799999001", 70, [p(0, 35), p(PELYR_GAP_SEC, 35.05)])).toHaveLength(1);
-    const segs = buildPelyrSegments("799999001", 70, [p(0, 35), p(PELYR_GAP_SEC + 1, 35.05), p(PELYR_GAP_SEC + 20_000, 35.1)]);
-    expect(segs.map((s) => s.path.length)).toEqual([1, 1, 1]);
-    expect(segs[0]!.holdUntil).toBeLessThan(segs[1]!.path[0]![3]);
-    expect(segs[1]!.holdUntil).toBe(T0 + PELYR_GAP_SEC + 1 + PELYR_HOLD_SEC);
+  it("同台灣船舶：訊號中斷不拆段；只有仍在回報的船會停在最後位置等下一輪", () => {
+    const day = createPelyrDay("2026-12-24");
+    const at = (t: number, lat: number) => round(t, [[799999001, lat, 13970000, 0, 50, 0]]);
+    mergePelyrTrails(day, { rounds: [at(T0, 3500000), at(T0 + 7200, 3510000)] });
+    expect(day.ships).toHaveLength(1);
+    expect(day.ships[0]!.path).toHaveLength(2);
+    expect(day.ships[0]!.holdUntil).toBe(T0 + 7200 + PELYR_HOLD_SEC);
+    mergePelyrTrails(day, { rounds: [round(T0 + 18_000, [[799999002, 3400000, 13500000, 0, 0, 0]])] });
+    expect(day.ships.map((s) => s.holdUntil)).toEqual([undefined, T0 + 18_000 + PELYR_HOLD_SEC]);
   });
 
   it("圖例船數只算 60 分鐘內有回報的", () => {
@@ -84,10 +86,10 @@ describe("GPS 異常過濾的緯度換算", () => {
     expect(filterGpsAnomalies(east(45, 35), { lngScaleByLatitude: true })).toHaveLength(3);
   });
   it("日本圖層保留 45 節水翼船，仍濾掉座標亂跳", () => {
-    expect(buildPelyrSegments("799999001", 40, east(38, 45))[0]!.path).toHaveLength(3);
+    expect(pelyrPath(east(38, 45))).toHaveLength(3);
     const jump = east(35, 10);
     jump.splice(1, 0, [36, 141, 0, T0 + 300]);
-    expect(buildPelyrSegments("799999001", 70, jump)[0]!.path).toHaveLength(3);
+    expect(pelyrPath(jump)).toHaveLength(3);
   });
   it("台灣船舶不帶選項：門檻與換算維持原公式", () => {
     const old = (path: TrailPoint[]) => path.reduce<TrailPoint[]>((out, cur) => {

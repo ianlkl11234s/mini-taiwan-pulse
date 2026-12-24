@@ -39,7 +39,7 @@
   "legend.maritime.pelyrDayCount": "{date} に航跡のある船舶 {total} 隻",
   "legend.maritime.pelyrDayEmpty": "{date} の航跡データはありません",
   "legend.maritime.pelyrDayRange": "再生できる期間 {from}〜{to}",
-  "legend.maritime.pelyrTrailNote": "タイムラインに合わせて移動し、尾は直前1時間の航跡です。船は最後に報告された位置にとどまり、60分以上新しい信号がなければ消えます。35分以上の途切れは線で結びません。",
+  "legend.maritime.pelyrTrailNote": "タイムラインに合わせて移動し、尾は直前30分の航跡です。新しいデータが届くまで、船は最後に報告された位置にとどまります。",
   "legend.maritime.pelyrPointsOnly": "最新の船位のみで、タイムラインには連動しません。",
   "legend.maritime.presTitle": "GFW 旧版の日次船舶",
   "legend.maritime.presRow": "船舶プレゼンス点（現在データなし）",

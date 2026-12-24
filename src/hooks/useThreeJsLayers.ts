@@ -31,7 +31,7 @@ import { layerParamsStore } from "../state/layerParamsStore";
 import { layerVisibilityStore } from "../state/layerVisibilityStore";
 import { drawnVisibility } from "../state/compareStore";
 import { subscribeThreeRepaint } from "../state/threeRepaintSignal";
-import { PELYR_3D_LAYER_ID, PELYR_TRAIL_SEC, PELYR_TRAIL_STEP_SEC, currentPelyrCatchUp, pelyrTrails } from "../state/pelyrTrails";
+import { PELYR_3D_LAYER_ID, PELYR_TRAIL_STEP_SEC, currentPelyrCatchUp, pelyrTrails } from "../state/pelyrTrails";
 import { createFlatMovingController } from "../map/flatMovingController";
 
 // ── C1：three.js 相關 chunk 按需載入 ──
@@ -282,14 +282,12 @@ export function useThreeJsLayers({
     map.addLayer(bundle.createShipLayer({
       id: PELYR_3D_LAYER_ID,
       loadingLabel: "日本周邊船舶航跡 渲染中",
-      sceneOptions: { trailDurationSec: PELYR_TRAIL_SEC, trailStepSec: PELYR_TRAIL_STEP_SEC, exactOrbColor: true },
+      sceneOptions: { trailStepSec: PELYR_TRAIL_STEP_SEC },
       getCurrentTime: () => timeRef.current,
       getShips: () => pelyrTrails.ships,
       getIsDarkTheme: () => isDarkThemeRef.current,
-      // 固定螢幕大小（同點圖層）：px → mercator；1.15 是 ShipScene 內建的放大倍率
-      getOrbScale: () => pelyrTrails.radiusPx / (512 * 2 ** map.getZoom() * 1.15),
-      getOrbOpacity: () => pelyrTrails.opacity,
-      getTrailOpacity: () => pelyrTrails.opacity * 0.6,
+      getOrbScale: () => paramRefs.pelyrOrbScale.current,
+      getTrailOpacity: () => paramRefs.pelyrTrailOpacity.current,
       getFishingLights: () => false,
       getCatchUp: () => currentPelyrCatchUp(performance.now()),
       getIsVisible: () => pelyrTrails.active && layerVisibilityRef.current.pelyrVessels,

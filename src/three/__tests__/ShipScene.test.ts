@@ -46,7 +46,7 @@ describe("ShipScene 時間行為", () => {
   });
 
   it("接續：新船位到達時從原位置沿航跡走過去，不跳也不倒退", () => {
-    const { s, at } = scene({ trailDurationSec: 3600, trailStepSec: 90 });
+    const { s, at } = scene({ trailStepSec: 45 });
     const now = T0 + 900;
     s.update([ship({ holdUntil: T0 + 4200 })], now);
     expect(at()[0]!.lat).toBe(35.1);

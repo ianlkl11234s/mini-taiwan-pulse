@@ -180,7 +180,6 @@ export interface ShipLayerOptions {
   id?: string;
   loadingLabel?: string;
   sceneOptions?: ShipSceneOptions;
-  getOrbOpacity?: () => number;
   getCatchUp?: () => ShipCatchUp | null;
 }
 
@@ -243,7 +242,6 @@ export function createShipLayer(opts: ShipLayerOptions): CustomLayerInterface {
       shipScene.setOrbScale(opts.getOrbScale());
       shipScene.setTrailOpacity(opts.getTrailOpacity());
       shipScene.setFishingLights(opts.getFishingLights());
-      if (opts.getOrbOpacity) shipScene.setOrbOpacity(opts.getOrbOpacity());
       const catchUp = opts.getCatchUp?.() ?? null;
       shipScene.setCatchUp(catchUp);
       shipScene.setViewBounds(opts.getMapBounds());

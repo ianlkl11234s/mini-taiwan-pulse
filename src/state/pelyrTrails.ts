@@ -8,9 +8,8 @@ import type { ShipScene } from "../three/ShipScene";
 export const PELYR_3D_LAYER_ID = "pelyr-vessels-3d";
 /** 新船位到達後，船從原本停的位置沿航跡走到現在位置所用的時間 */
 export const PELYR_CATCH_UP_MS = 6_000;
-/** 拖尾長度與取樣：收集器 10 分鐘一輪，1 小時約 6 個船位；90 秒取樣讓 2,500 艘同畫面仍在頂點上限內 */
-export const PELYR_TRAIL_SEC = 3600;
-export const PELYR_TRAIL_STEP_SEC = 90;
+/** 拖尾取樣：長度沿用台灣船舶；船位間是直線，取樣放大不影響外觀，2,000 艘以上同畫面才不會超過頂點上限 */
+export const PELYR_TRAIL_STEP_SEC = 45;
 
 /** 新資料到達時的接續：from＝每艘船原本停住的時間點，progress 0→1 */
 export interface ShipCatchUp { from: ReadonlyMap<string, number>; progress: number }
@@ -19,9 +18,6 @@ interface PelyrTrailRuntime {
   /** false＝航跡函式還沒部署或沒開圖層，改由點圖層顯示 */
   active: boolean;
   ships: Ship[];
-  opacity: number;
-  /** 船點半徑（螢幕 px） */
-  radiusPx: number;
   catchUp: { from: ReadonlyMap<string, number>; startedAt: number } | null;
   scene: ShipScene | null;
   /** 點船時取資訊卡內容 */
@@ -29,7 +25,7 @@ interface PelyrTrailRuntime {
 }
 
 export const pelyrTrails: PelyrTrailRuntime = {
-  active: false, ships: [], opacity: 0.9, radiusPx: 3, catchUp: null, scene: null, getInfo: null,
+  active: false, ships: [], catchUp: null, scene: null, getInfo: null,
 };
 
 /** 目前的接續進度；走完就清掉並回 null。 */

@@ -108,12 +108,8 @@ const TRAIL_STEP = 10; // 拖尾取樣間距（秒）
 const MAX_TRAIL_VERTICES = 200000; // LineSegments 頂點上限
 
 export interface ShipSceneOptions {
-  /** 拖尾長度（秒），預設 0.5 小時 */
-  trailDurationSec?: number;
   /** 拖尾取樣間距（秒），預設 10；同畫面船多、船位稀疏時放大才不會超過頂點上限 */
   trailStepSec?: number;
-  /** 船點直接用船種色票。預設 false：材質底色（青藍）會再乘上船種色，點色和圖例有落差（台灣船舶現況） */
-  exactOrbColor?: boolean;
 }
 
 /**
@@ -160,14 +156,10 @@ export class ShipScene {
   private globe: GlobeProjector | null = null;
   private lastGlobeKey: number[] | null = null;
 
-  private readonly trailDuration: number;
   private readonly trailStep: number;
-  private readonly exactOrbColor: boolean;
 
   constructor(opts: ShipSceneOptions = {}) {
-    this.trailDuration = opts.trailDurationSec ?? TRAIL_DURATION;
     this.trailStep = opts.trailStepSec ?? TRAIL_STEP;
-    this.exactOrbColor = opts.exactOrbColor ?? false;
     this.scene = new THREE.Scene();
     this.camera = new THREE.Camera();
   }
@@ -184,7 +176,7 @@ export class ShipScene {
 
     // 主船舶點：2D 圓點（比球體在俯視/球面視角更清楚）
     const mat = new THREE.MeshBasicMaterial({
-      color: this.exactOrbColor ? 0xffffff : SHIP_COLOR_DARK,
+      color: SHIP_COLOR_DARK,
       transparent: true,
       opacity: 0.92,
       blending: THREE.AdditiveBlending,
@@ -228,7 +220,7 @@ export class ShipScene {
     this.forceRebuild = true;
     if (this.instancedMesh) {
       const mat = this.instancedMesh.material as THREE.MeshBasicMaterial;
-      if (!this.exactOrbColor) mat.color.copy(isDark ? SHIP_COLOR_DARK : SHIP_COLOR_LIGHT);
+      mat.color.copy(isDark ? SHIP_COLOR_DARK : SHIP_COLOR_LIGHT);
       mat.blending = isDark ? THREE.AdditiveBlending : THREE.NormalBlending;
       mat.opacity = isDark ? 0.85 : 0.7;
     }
@@ -291,11 +283,6 @@ export class ShipScene {
     if (!this.trailLine) return;
     const mat = this.trailLine.material as THREE.LineBasicMaterial;
     mat.opacity = opacity;
-  }
-
-  /** 船點透明度（不呼叫＝沿用主題預設；要排在 setTheme 之後） */
-  setOrbOpacity(opacity: number) {
-    if (this.instancedMesh) (this.instancedMesh.material as THREE.MeshBasicMaterial).opacity = opacity;
   }
 
   /** 新資料到達時，讓船從原本停住的時間點沿實際航跡走到目前時間，不直接跳過去；null＝沒有接續 */
@@ -450,7 +437,7 @@ export class ShipScene {
       }
 
       // 拖尾線段
-      const trail = getTrailUpToTime(ship.path, shipTime, this.trailDuration, this.trailStep);
+      const trail = getTrailUpToTime(ship.path, shipTime, TRAIL_DURATION, this.trailStep);
       if (trail.length >= 2 && vi < MAX_TRAIL_VERTICES - trail.length * 2) {
         for (let i = 0; i < trail.length - 1; i++) {
           const ptA = trail[i]!;

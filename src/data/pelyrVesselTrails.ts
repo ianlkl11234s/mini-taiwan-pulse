@@ -1,18 +1,13 @@
 /**
  * 日本周邊船舶航跡：RPC 的「每輪一列陣列」→ 每船航跡 → ShipScene 吃的 `Ship[]`（純函式，gis-platform mig 598）。
- * GPS 異常過濾、船種分桶、插值與拖尾都沿用台灣船舶的共用件，這裡只處理本層特有的三件事：
- *   1. 訊號中斷：兩筆間隔超過 PELYR_GAP_SEC 就拆成兩段，不畫直線硬連。
- *   2. 停在最後船位：斷訊或還沒有新資料時，船停在最後回報位置最多 PELYR_HOLD_SEC，不外推。
- *   3. 增量：今天的新輪次接在尾巴，只重算有變的船。
+ * GPS 異常過濾、船種分桶、插值與拖尾都沿用台灣船舶的共用件，這裡只處理本層特有的兩件事：
+ *   1. 等下一輪：10 分鐘才有新船位，仍在回報的船先停在最後位置（最多 PELYR_HOLD_SEC），不外推。
+ *   2. 增量：今天的新輪次接在尾巴，只重算有變的船。
+ * 訊號中斷的處理同台灣船舶：不拆段，兩筆之間直線插值；最後一筆之後就不顯示。
  */
 import type { Ship, TrailPoint } from "../types";
 import { filterGpsAnomalies } from "./shipTrails";
 
-/**
- * 收集器每 10 分鐘一輪；35 分鐘＝容許漏兩輪再加幾分鐘的回報時間誤差。
- * 再久就不連：15 節的船 35 分鐘走約 16 公里，更長的直線在瀨戶內海或東京灣很容易穿過陸地。
- */
-export const PELYR_GAP_SEC = 35 * 60;
 /** 與「最近 60 分鐘有回報」的點圖層同一口徑 */
 export const PELYR_HOLD_SEC = 60 * 60;
 /** 日本有 45 節左右的水翼船航線，沿用台灣的 40 節會把整段濾掉 */
@@ -35,7 +30,7 @@ interface Track {
   lng: number[];
   sog: (number | null)[];
   cog: (number | null)[];
-  segments: Ship[];
+  ship: Ship | null;
 }
 
 export interface PelyrDay {
@@ -56,23 +51,9 @@ export function createPelyrDay(date: string): PelyrDay {
 
 const isNumArray = (v: unknown): v is (number | null)[] => Array.isArray(v);
 
-/** 一艘船的船位 → 依訊號中斷拆段。每段的 holdUntil 不會超過下一段開頭，同一艘船不會同時出現兩個點。 */
-export function buildPelyrSegments(mmsi: string, vesselType: number, raw: TrailPoint[]): Ship[] {
-  const path = filterGpsAnomalies(raw, { maxSpeedKnots: PELYR_MAX_SPEED_KNOTS, lngScaleByLatitude: true });
-  const out: Ship[] = [];
-  let start = 0;
-  for (let i = 1; i <= path.length; i++) {
-    const next = path[i];
-    const last = path[i - 1]!;
-    if (next && next[3] - last[3] <= PELYR_GAP_SEC) continue;
-    const hold = last[3] + PELYR_HOLD_SEC;
-    out.push({
-      mmsi, vessel_type: vesselType, path: path.slice(start, i),
-      holdUntil: next ? Math.min(hold, next[3] - 0.001) : hold,
-    });
-    start = i;
-  }
-  return out;
+/** 一艘船的原始船位 → 航跡（只濾掉座標亂跳） */
+export function pelyrPath(raw: TrailPoint[]): TrailPoint[] {
+  return filterGpsAnomalies(raw, { maxSpeedKnots: PELYR_MAX_SPEED_KNOTS, lngScaleByLatitude: true });
 }
 
 /**
@@ -103,7 +84,7 @@ export function mergePelyrTrails(day: PelyrDay, raw: unknown): Map<string, numbe
       const mmsi = String(ids[i]);
       const ts = collected - a;
       let t = day.tracks.get(mmsi);
-      if (!t) day.tracks.set(mmsi, (t = { ts: [], lat: [], lng: [], sog: [], cog: [], segments: [] }));
+      if (!t) day.tracks.set(mmsi, (t = { ts: [], lat: [], lng: [], sog: [], cog: [], ship: null }));
       const end = t.ts[t.ts.length - 1];
       if (end !== undefined && ts <= end) continue; // 重複或倒退的船位
       if (end !== undefined && !previousEnd.has(mmsi)) previousEnd.set(mmsi, end);
@@ -127,13 +108,19 @@ export function mergePelyrTrails(day: PelyrDay, raw: unknown): Map<string, numbe
     const t = day.tracks.get(mmsi);
     if (!t) continue;
     changed = true;
-    t.segments = buildPelyrSegments(
-      mmsi,
-      day.profiles.get(mmsi)?.ship_type ?? 0,
-      t.ts.map((ts, i): TrailPoint => [t.lat[i]!, t.lng[i]!, 0, ts]),
-    );
+    const path = pelyrPath(t.ts.map((ts, i): TrailPoint => [t.lat[i]!, t.lng[i]!, 0, ts]));
+    t.ship = { mmsi, vessel_type: day.profiles.get(mmsi)?.ship_type ?? 0, path };
   }
-  if (changed) day.ships = [...day.tracks.values()].flatMap((t) => t.segments); // 換新 reference，ShipScene 才會重算
+  if (changed) {
+    const activeSince = (day.latestTs ?? 0) - PELYR_HOLD_SEC;
+    // 換新 reference，ShipScene 才會重算
+    day.ships = [...day.tracks.values()].flatMap(({ ship }) => {
+      if (!ship) return [];
+      const last = ship.path[ship.path.length - 1]![3];
+      ship.holdUntil = last >= activeSince ? last + PELYR_HOLD_SEC : undefined;
+      return [ship];
+    });
+  }
   return previousEnd;
 }
 

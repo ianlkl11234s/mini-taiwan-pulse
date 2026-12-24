@@ -39,7 +39,7 @@
   "legend.maritime.pelyrDayCount": "{total} vessels with tracks on {date}",
   "legend.maritime.pelyrDayEmpty": "No tracks on {date}",
   "legend.maritime.pelyrDayRange": "Playback available {from}–{to}",
-  "legend.maritime.pelyrTrailNote": "Follows the timeline; tails show the previous hour. A vessel stays at its last reported position and disappears after 60 minutes without a new signal. Gaps over 35 minutes are not joined.",
+  "legend.maritime.pelyrTrailNote": "Follows the timeline; tails show the previous 30 minutes. A vessel stays at its last reported position until new data arrives.",
   "legend.maritime.pelyrPointsOnly": "Latest positions only; does not follow the timeline.",
   "legend.maritime.presTitle": "GFW daily vessels (legacy)",
   "legend.maritime.presRow": "Vessel presence point (no data yet)",

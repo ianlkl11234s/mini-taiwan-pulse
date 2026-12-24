@@ -35,10 +35,14 @@ let cache: PelyrVessels | null = null;
 let generation = 0;
 let missingRpcLogged = false;
 
-function paint(isDark: boolean, scale: number, o: number) {
+/** 點圖層只是退路，大小與透明度固定；控制項是給航跡版的 */
+const POINT_OPACITY = 0.9;
+
+function paint(isDark: boolean) {
+  const o = POINT_OPACITY;
   const c = isDark ? SHIP_TYPE_COLORS_DARK : SHIP_TYPE_COLORS_LIGHT;
   return {
-    "circle-radius": pointRadius("S", scale),
+    "circle-radius": pointRadius("S", 1),
     "circle-color": ["match", ["get", "bucket"],
       "passenger", c.passenger, "cargo", c.cargo, "tanker", c.tanker, "fishing", c.fishing, "special", c.special,
       c.other] as unknown as ExpressionSpecification,
@@ -47,14 +51,10 @@ function paint(isDark: boolean, scale: number, o: number) {
   };
 }
 
-export interface PelyrVesselsOptions { opacity: number; scale: number; isDark: boolean }
-
-export function usePelyrVesselsLayer(mapRef: React.RefObject<MapboxMap | null>, visible: boolean, opts: PelyrVesselsOptions) {
-  const { scale, isDark } = opts;
-  const opacity = Math.max(0, Math.min(1, opts.opacity));
+export function usePelyrVesselsLayer(mapRef: React.RefObject<MapboxMap | null>, visible: boolean, isDark: boolean) {
   const mapTick = useMapReadyTick(mapRef, visible);
-  const styleRef = useRef({ opacity, scale, isDark });
-  styleRef.current = { opacity, scale, isDark };
+  const isDarkRef = useRef(isDark);
+  isDarkRef.current = isDark;
   const [raw, setRaw] = useState<PelyrVessels | null>(cache);
   const [mode, setMode] = useState<"pending" | "trails" | "points">("pending");
   const shown = mode === "trails" ? NO_POINTS : raw;
@@ -79,10 +79,8 @@ export function usePelyrVesselsLayer(mapRef: React.RefObject<MapboxMap | null>, 
 
   useEffect(() => {
     pelyrTrails.active = mode === "trails";
-    pelyrTrails.opacity = opacity;
-    pelyrTrails.radiusPx = pointRadius("S", scale);
     requestThreeRepaint();
-  }, [mode, opacity, scale]);
+  }, [mode]);
 
   useEffect(() => {
     if (!visible || mode !== "points") return;
@@ -123,8 +121,7 @@ export function usePelyrVesselsLayer(mapRef: React.RefObject<MapboxMap | null>, 
       if (src) src.setData(shown.fc);
       else map.addSource(SRC, { type: "geojson", data: shown.fc, attribution: `${PELYR_ATTRIBUTION}; ${PUBLIC_AIS_ATTRIBUTION}` });
       if (!map.getLayer(PELYR_LAYER_POINT)) {
-        const s = styleRef.current;
-        map.addLayer({ id: PELYR_LAYER_POINT, type: "circle", source: SRC, paint: paint(s.isDark, s.scale, s.opacity) } as CircleLayer);
+        map.addLayer({ id: PELYR_LAYER_POINT, type: "circle", source: SRC, paint: paint(isDarkRef.current) } as CircleLayer);
       }
       map.setLayoutProperty(PELYR_LAYER_POINT, "visibility", "visible");
     };
@@ -141,6 +138,6 @@ export function usePelyrVesselsLayer(mapRef: React.RefObject<MapboxMap | null>, 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !visible || !map.getLayer(PELYR_LAYER_POINT)) return;
-    for (const [k, v] of Object.entries(paint(isDark, scale, opacity))) map.setPaintProperty(PELYR_LAYER_POINT, k as never, v as never);
-  }, [mapRef, mapTick, visible, shown, opacity, scale, isDark]);
+    for (const [k, v] of Object.entries(paint(isDark))) map.setPaintProperty(PELYR_LAYER_POINT, k as never, v as never);
+  }, [mapRef, mapTick, visible, shown, isDark]);
 }

@@ -39,7 +39,7 @@
   "legend.maritime.pelyrDayCount": "{date} 有航跡的船 {total} 艘",
   "legend.maritime.pelyrDayEmpty": "{date} 沒有航跡資料",
   "legend.maritime.pelyrDayRange": "可回放 {from}–{to}",
-  "legend.maritime.pelyrTrailNote": "跟著時間軸移動，尾巴是前 1 小時的航跡。船停在最後回報位置，超過 60 分鐘沒有新訊號就消失；中斷 35 分鐘以上不連線。",
+  "legend.maritime.pelyrTrailNote": "跟著時間軸移動，尾巴是前 30 分鐘的航跡。還沒有新資料時，船停在最後回報位置。",
   "legend.maritime.pelyrPointsOnly": "目前只有最新船位，不跟時間軸。",
   "legend.maritime.presTitle": "GFW 舊版每日船舶",
   "legend.maritime.presRow": "船舶 presence 點（目前無資料）",
