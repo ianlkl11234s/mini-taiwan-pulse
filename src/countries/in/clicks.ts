@@ -21,6 +21,7 @@ export const IN_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["in-waste-facilities-plants-circle", "in-waste-facilities-dumpsites-circle"], type: "inWasteFacilities" },
   { layers: ["in-protected-areas-centroids-circle"], type: "inProtectedAreas" },
   { layers: ["in-wetlands-centroids-circle"], type: "inWetlands" },
+  { layers: ["in-tunnels-circle"], type: "inTunnels" },
   { layers: ["in-places-circle"], type: "inPlaces" },
   { layers: ["in-earthquakes-circle"], type: "inEarthquakes" },
   { layers: ["in-dams-circle"], type: "inDams" },

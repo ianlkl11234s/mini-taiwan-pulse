@@ -312,6 +312,12 @@
     },
     "inTunnels": {
       "layers": [
+        "in-tunnels-circle"
+      ],
+      "type": "inTunnels"
+    },
+    "inTunnels#2": {
+      "layers": [
         "in-tunnels-line"
       ],
       "type": "inTunnels"
@@ -2440,6 +2446,15 @@
         "step": 0.05,
         "value": 0.95,
         "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "inUrbanRail": [

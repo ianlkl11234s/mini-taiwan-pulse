@@ -353,6 +353,7 @@ const FOREST_CATS: readonly PhCat[] = [
   idc("wilderness_hut", CYAN, "山屋", "Wilderness hut", "避難小屋"),
   idc("ranger_station", ORANGE, "林務／巡護站", "Ranger station", "森林管理事務所"),
 ];
+/* 分段圖磚每個層級只含一種解析度；globe 投影取圖磚層級會四捨五入，故各段縮放範圍刻意重疊半級，不會重畫。 */
 const TRAIL_HEX_PARTS = ["in-trails-r4-fill", "in-trails-r5-fill"] as const;
 const TRAIL_LINE_PARTS = ["in-trails-line"] as const;
 const AMOUNT5 = [["很少", "Very few", "ごく少ない"], ["少", "Few", "少ない"], ["中等", "Moderate", "中程度"], ["多", "Many", "多い"], ["很多", "Very many", "非常に多い"]] as const;
@@ -381,9 +382,9 @@ const WETLAND_CATS: readonly PhCat[] = [
 const SPECIES_CATS: readonly PhCat[] = AMOUNT5.map(([zh, en, ja], i) => idc(HEX_R4_IDS[i]!, SEQ5[i]!, `紀錄${zh}`, `${en} records`, `記録：${ja}`));
 /** 代表點（拉遠）＋面（放大）兩段式。 */
 const areaParts = (slug: string): PhPart[] => [
-  point(`in-${slug}-centroids-circle`, "centroids", 2, raw("kind"), { maxzoom: 8, small: true, lowZoomPoint: { zoom: [4, 8], radius: 0.65, opacity: 0.95, stroke: 0 } }),
-  fill(`in-${slug}-fill`, "areas", 8, raw("kind"), { fillOpacity: 0.5 }),
-  line(`in-${slug}-line`, "areas", 8, raw("kind")),
+  point(`in-${slug}-centroids-circle`, "centroids", 2, raw("kind"), { maxzoom: 8.5, small: true, lowZoomPoint: { zoom: [4, 8], radius: 0.8, opacity: 0.95, stroke: 0 } }),
+  fill(`in-${slug}-fill`, "areas", 7.5, raw("kind"), { fillOpacity: 0.5 }),
+  line(`in-${slug}-line`, "areas", 7.5, raw("kind")),
 ];
 const osmPoints = (key: InDataKey, ds: string, slug: string, layer: string, count: number, color: string, cats: readonly PhCat[], title: L3, note: L3, ld: ReturnType<typeof loading>, radius = 0.6, fields: readonly PhField[] = []) =>
   D(key, ds, slug, {
@@ -702,12 +703,15 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
     popupNotes: [], ...OSM, opacity: 0.8, loading: loading("橋梁", "bridges", "橋"),
   }),
   D("inTunnels", "tunnels", "tunnels", {
-    srcMinzoom: 3, srcMaxzoom: 12, color: AMBER, count: 18_342,
-    parts: [line("in-tunnels-line", "tunnels", 3, raw("kind"), { lineWidth: { road: [2, 3.5], rail: [2, 3.5], path: [1.5, 2.5] }, lowZoomLine: { zoom: 4, width: 1.6, opacity: 1 } })],
+    srcMinzoom: 2, srcMaxzoom: 12, color: AMBER, count: 18_342,
+    parts: [
+      point("in-tunnels-circle", "centroids", 2, raw("kind"), { maxzoom: 9.5, lowZoomPoint: { zoom: [4, 8], radius: 0.6, opacity: 0.95, stroke: 0 } }),
+      line("in-tunnels-line", "tunnels", 8.5, raw("kind"), { lineWidth: { road: [2, 3.5], rail: [2, 3.5], path: [1.5, 2.5] } }),
+    ],
     cats: TUNNEL_CATS,
     title: { props: ["name", "ref"], fallback: l3("隧道", "Tunnel", "トンネル") },
     fields: [NUM("length_m", "長度", "Length", "延長", { unit: "m" }), KIND(TUNNEL_CATS), TXT("ref", "路線編號", "Route number", "路線番号"), STATE, OSM_ID],
-    legendNotes: [l3("18,342 段隧道路段；涵洞不含", "18,342 tunnel segments; culverts are excluded", "トンネル 18,342 区間。暗渠は含まない"), OSM_LINE_NOTE],
+    legendNotes: [l3("18,342 段隧道路段；涵洞不含", "18,342 tunnel segments; culverts are excluded", "トンネル 18,342 区間。暗渠は含まない"), l3("拉遠時每段只畫中點，放大後才畫線", "Zoomed out each segment is a midpoint; lines appear when zoomed in", "広域では区間ごとに中点を表示。線は拡大すると表示"), OSM_LINE_NOTE],
     popupNotes: [], ...OSM, opacity: 0.95, loading: loading("隧道", "tunnels", "トンネル"),
   }),
   D("inTrafficSignals", "traffic_signals", "traffic-signals", {
@@ -957,9 +961,9 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
     title: { props: [], fallback: l3("邦道路事故", "State road accidents", "州の交通事故") },
     fields: [
       NUM("died", "死亡（2024）", "Deaths (2024)", "死者（2024）"), NUM("injured", "受傷（2024）", "Injured (2024)", "負傷者（2024）"), NUM("cases", "事故件數（2024）", "Accidents (2024)", "事故件数（2024）"),
-      ...[2023, 2022, 2021, 2020, 2019, 2018].map((y) => NUM(`died_${y}`, `死亡（${y}）`, `Deaths (${y})`, `死者（${y}）`)), STATE,
+      ...[2022, 2021, 2020, 2019, 2018].map((y) => NUM(`died_${y}`, `死亡（${y}）`, `Deaths (${y})`, `死者（${y}）`)), STATE,
     ],
-    legendNotes: [l3("邦級，最新 2024 年；沒有事故地點，人數未除以人口", "State level, latest 2024; no accident locations, counts are not per capita", "州単位で最新は 2024 年。事故地点はなく、人口あたりではない"), DRAWN_NOTE],
+    legendNotes: [l3("邦級，最新 2024 年；沒有事故地點，人數未除以人口", "State level, latest 2024; no accident locations, counts are not per capita", "州単位で最新は 2024 年。事故地点はなく、人口あたりではない"), l3("歷年死亡數不列 2023 年：來源該欄約為前後年的三倍，疑為欄位錯置", "2023 deaths are omitted: the source column is about three times the neighbouring years and appears to be wrong", "2023 年の死者数は省略：出典の値が前後の年の約 3 倍で、誤りとみられる"), DRAWN_NOTE],
     popupNotes: [], sourceOrg: l3("MoRTH／NCRB 道路事故統計，India Data Portal", "MoRTH / NCRB road accident statistics via India Data Portal", "MoRTH／NCRB 交通事故統計、India Data Portal 経由"), sourceUrl: "https://ckandev.indiadataportal.com/", license: ODC_BY, opacity: 0.7, loading: loading("交通事故", "road accidents", "交通事故"),
   }),
   osmPoints("inBorderControl", "border_control", "border-control", "posts", 164, ORANGE, BORDER_CATS, l3("邊境檢查機關", "Border post", "国境検査機関"),
@@ -981,9 +985,9 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
   D("inTrails", "trails", "trails", {
     srcMinzoom: 2, srcMaxzoom: 13, color: GREEN, count: 114_350,
     parts: [
-      fill("in-trails-r4-fill", "hex_r4", 2, bandGetter("count", [3, 10, 30, 150], HEX_R4_IDS), { maxzoom: 6 }),
-      fill("in-trails-r5-fill", "hex_r5", 6, bandGetter("count", [2, 4, 10, 40], HEX_R4_IDS), { maxzoom: 9 }),
-      line("in-trails-line", "trails", 9, raw("kind"), { lineWidth: { path: [1.2, 2.2], hiking_route: [2, 3.5] } }),
+      fill("in-trails-r4-fill", "hex_r4", 2, bandGetter("count", [3, 10, 30, 150], HEX_R4_IDS), { maxzoom: 6.5 }),
+      fill("in-trails-r5-fill", "hex_r5", 5.5, bandGetter("count", [2, 4, 10, 40], HEX_R4_IDS), { maxzoom: 9.5 }),
+      line("in-trails-line", "trails", 8.5, raw("kind"), { lineWidth: { path: [1.2, 2.2], hiking_route: [2, 3.5] } }),
     ],
     cats: TRAIL_CATS,
     title: { props: [], fallback: l3("步道", "Trail", "歩道") },
@@ -1015,9 +1019,9 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
   D("inSpeciesRecords", "species_records", "species-records", {
     srcMinzoom: 2, srcMaxzoom: 9, color: "#e75264", count: 13_486,
     parts: [
-      fill("in-species-r3-fill", "hex_r3", 2, bandGetter("records", [100, 3000, 30000, 200000], HEX_R4_IDS), { maxzoom: 4 }),
-      fill("in-species-r4-fill", "hex_r4", 4, bandGetter("records", [20, 500, 3000, 20000], HEX_R4_IDS), { maxzoom: 7 }),
-      fill("in-species-r5-fill", "hex_r5", 7, bandGetter("records", [10, 100, 1000, 10000], HEX_R4_IDS)),
+      fill("in-species-r3-fill", "hex_r3", 2, bandGetter("records", [100, 3000, 30000, 200000], HEX_R4_IDS), { maxzoom: 4.5 }),
+      fill("in-species-r4-fill", "hex_r4", 3.5, bandGetter("records", [20, 500, 3000, 20000], HEX_R4_IDS), { maxzoom: 7.5 }),
+      fill("in-species-r5-fill", "hex_r5", 6.5, bandGetter("records", [10, 100, 1000, 10000], HEX_R4_IDS)),
     ],
     cats: SPECIES_CATS,
     title: { props: [], fallback: l3("物種紀錄六角格", "Species record hexagon", "生物記録メッシュ（六角形）") },
