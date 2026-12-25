@@ -12801,8 +12801,8 @@
   },
   {
    "path": "public/world/in_admin_boundaries.pmtiles",
-   "bytes": 12765567,
-   "sha256": "1e30939083a97b65fb45b6457bc92f47d5a857b4086e1d53b9418ea740f72e38",
+   "bytes": 12761644,
+   "sha256": "86e9b2930a698e13191eeac8245df17e08881944a1967a9c4b017a84c7c71635",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/in_admin_boundaries.pmtiles"
   },
@@ -12850,8 +12850,8 @@
   },
   {
    "path": "public/world/in_population_district.pmtiles",
-   "bytes": 8738838,
-   "sha256": "6c5475f4fdbe6d03439135f7619f97fcdbb3a4f680aa5d381c469983aff78306",
+   "bytes": 8736714,
+   "sha256": "6ff773ee1d499003e8058ee6dfeea49c1164d4a249cbfde1af8bab16f2f86241",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/in_population_district.pmtiles"
   },
