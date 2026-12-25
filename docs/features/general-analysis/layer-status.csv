@@ -3391,6 +3391,19 @@ myWeatherStationsIsd,氣象站（NOAA ISD） Weather Stations (NOAA ISD),MY,馬�
 myWetlandsOsm,濕地（OSM） Wetlands (OSM),MY,馬來西亞,自然保育,custom,verified,my_wetlands_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"馬來西亞OSM natural=wetland 1,542 面（紅樹林 894、沼澤 78、草澤 36、潮灘 32 等）；類型 447 筆未填"
 myWorshipOsm,宗教場所（OSM） Places of Worship (OSM),MY,馬來西亞,宗教,custom,verified,my_worship_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"馬來西亞OSM 宗教場所 10,788 處（伊斯蘭 6,919、基督教 986、道教 830、印度教 715、佛教 667、民間信仰 111、錫克教 70）；宗教欄 476 筆未填"
 myFloods2021Eos,2021 淹水判讀（衛星雷達） 2021 floods (satellite radar),MY,馬來西亞,災害,custom,verified,my_floods_2021_eos,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,馬來西亞衛星雷達（Sentinel-1）對兩次事件的判讀，是單一影像日的「可能淹水」，不是完整淹水範圍，未經現地驗證；都市與植被區較不可靠
+inAdminBoundaries,行政區界（邦、縣） Administrative Boundaries,IN,印度,底圖,custom,verified,in_admin_boundaries,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 36 個邦與中央直轄區、734 縣（2021 年版）的行政界線，依實際管轄繪製
+inPopulation,人口分布（六角格推估） Population Grid (estimate),IN,印度,人口社經,custom,verified,in_population,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度人口分布六角格，推估值，不是普查
+inPopulationDistrict,縣人口密度（推估） District Population Density (estimate),IN,印度,人口社經,custom,verified,in_population_district,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度各縣人口密度，推估值，不是普查
+inStations,鐵路車站 Railway Stations,IN,印度,交通,custom,verified,in_stations,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度鐵路車站與招呼站位置
+inRailways,鐵路路線 Railways,IN,印度,交通,custom,verified,in_railways,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度鐵路與窄軌鐵路路線
+inUrbanRail,捷運車站與出入口 Metro Stations & Entrances,IN,印度,交通,custom,verified,in_urban_rail,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度捷運與輕軌車站、地鐵出入口
+inBusStops,公車站 Bus Stops,IN,印度,交通,custom,verified,in_bus_stops,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度公車站牌與轉運站，涵蓋很不完整
+inMajorRoads,高速公路與國道 Motorways & Trunk Roads,IN,印度,交通,custom,verified,in_major_roads,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度高速公路與國道級幹道
+inAirports,機場與直升機坪 Airports & Heliports,IN,印度,交通,custom,verified,in_airports,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度機場、跑道與直升機坪
+inPowerPlants,電廠 Power Plants,IN,印度,能源,custom,verified,in_power_plants,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 1 MW 以上併網電廠，依燃料分類，資料停在 2021 年
+inPowerGrid,輸電線與變電所 Power Lines & Substations,IN,印度,能源,custom,verified,in_power_grid,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度輸電線與變電所，依電壓分類
+inFuelStations,加油站 Fuel Stations,IN,印度,能源,custom,verified,in_fuel_stations,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度加油站，依品牌分類
+inOilGas,油氣管線與設施 Oil & Gas Assets,IN,印度,能源,custom,verified,in_oil_gas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度油氣管線與設施，資料稀疏
 statsParkGreenspaceAreaTownship,公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsParkGreenspacePerResidentTownship,每人公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsLandUseClassAreaTownship,國土利用一級用地面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）

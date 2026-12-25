@@ -12800,6 +12800,97 @@
    "s3_key": "deploy-assets/world/ie_zoning_points.pmtiles"
   },
   {
+   "path": "public/world/in_admin_boundaries.pmtiles",
+   "bytes": 12780158,
+   "sha256": "e95879a6e77b54dc64d75a4a1b0746e1ab49b8a986601aa139cb41b1bb5c28c4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_admin_boundaries.pmtiles"
+  },
+  {
+   "path": "public/world/in_airports.pmtiles",
+   "bytes": 1008448,
+   "sha256": "03936345783f0701d60bfe703938759f27d7d369d05f76a5effe5503919c4095",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_airports.pmtiles"
+  },
+  {
+   "path": "public/world/in_bus_stops.pmtiles",
+   "bytes": 12008574,
+   "sha256": "f024eaf5f0fd2d1177f4ffe035d1bbcbc582fc6f0b778dc75287e50be92db761",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_bus_stops.pmtiles"
+  },
+  {
+   "path": "public/world/in_fuel_stations.pmtiles",
+   "bytes": 7491160,
+   "sha256": "d7d60fd91e078e4f37213894f136ab07dec40f681dc5529c2ed3ee50639afcbf",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_fuel_stations.pmtiles"
+  },
+  {
+   "path": "public/world/in_major_roads.pmtiles",
+   "bytes": 33710777,
+   "sha256": "05a150bdc0c3d11e44d3a2ccdee028ac29820f1262d299acd76aae87c732cbdb",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_major_roads.pmtiles"
+  },
+  {
+   "path": "public/world/in_oil_gas.pmtiles",
+   "bytes": 513593,
+   "sha256": "fcf4500fb9ab40fc38ff9da2655e2d98a12d239b777dc672814060f4d684f282",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_oil_gas.pmtiles"
+  },
+  {
+   "path": "public/world/in_population.pmtiles",
+   "bytes": 12237513,
+   "sha256": "b28d3fc0a2c2780ddfd07de1409a5529bb8579ec6addf1b96fdcf9d5ead1b18f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_population.pmtiles"
+  },
+  {
+   "path": "public/world/in_population_district.pmtiles",
+   "bytes": 8738838,
+   "sha256": "6c5475f4fdbe6d03439135f7619f97fcdbb3a4f680aa5d381c469983aff78306",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_population_district.pmtiles"
+  },
+  {
+   "path": "public/world/in_power_grid.pmtiles",
+   "bytes": 30475466,
+   "sha256": "8e73296923c52915de72711f8bb821fb9d2ba6db802207d933e7791e55909a71",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_power_grid.pmtiles"
+  },
+  {
+   "path": "public/world/in_power_plants.pmtiles",
+   "bytes": 1814949,
+   "sha256": "8a1e6cbb8e8482a087265c69567d51998ac7370af288faf14f8a6cae0dfde0a9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_power_plants.pmtiles"
+  },
+  {
+   "path": "public/world/in_railways.pmtiles",
+   "bytes": 12718621,
+   "sha256": "f9c20de665c4bb089f30eb1020c988f0c5d848b335186882481f16037d9451db",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_railways.pmtiles"
+  },
+  {
+   "path": "public/world/in_stations.pmtiles",
+   "bytes": 6956056,
+   "sha256": "a58683705fee9d035076a7801b88aeebf60b9475acfaa4a1a84eecb57bad2451",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_stations.pmtiles"
+  },
+  {
+   "path": "public/world/in_urban_rail.pmtiles",
+   "bytes": 762964,
+   "sha256": "c89ba9604003529c595a83a0515dc74fc3f5532c1985f578b5f30ea6cb6b6b82",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/in_urban_rail.pmtiles"
+  },
+  {
    "path": "public/world/jp_admin_boundaries.pmtiles",
    "bytes": 6311097,
    "sha256": "bb9fb9177f429e2933e952ed1504d835541e611739b682908a44aabc9fd901b7",
