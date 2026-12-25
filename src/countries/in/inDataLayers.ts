@@ -207,7 +207,7 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
       fill("in-population-r5-fill", "hex_r5", 2, bandGetter("density_per_km2", HEX_BREAKS, POP_IDS), { maxzoom: 6 }),
       fill("in-population-r6-fill", "hex_r6", 6, bandGetter("density_per_km2", HEX_BREAKS, POP_IDS)),
     ],
-    cats: HEX_CATS, legendTitleNote: l3("人口密度（人／km²，六角格）", "Population density (people per km², hexagons)", "人口密度（km² あたり、六角格子）"),
+    cats: HEX_CATS, legendTitleNote: l3("人／km²", "people per km²", "人/km²"),
     title: { props: [], fallback: l3("人口六角格", "Population hexagon", "人口メッシュ（六角形）") },
     fields: [
       NUM("population", "人口（推估）", "Population (estimate)", "人口（推計）"),
@@ -220,7 +220,7 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
   D("inPopulationDistrict", "population_district", "population-district", {
     srcMinzoom: 3, srcMaxzoom: 11, color: "#e75264", count: 734,
     parts: [fill("in-population-district-fill", "district", 3, bandGetter("density_per_km2", DISTRICT_BREAKS, POP_IDS))],
-    cats: DISTRICT_CATS, legendTitleNote: l3("人口密度（人／km²，縣）", "Population density (people per km², districts)", "人口密度（km² あたり、県）"),
+    cats: DISTRICT_CATS, legendTitleNote: l3("人／km²", "people per km²", "人/km²"),
     title: { props: ["district_name"], fallback: l3("縣人口", "District population", "県の人口") },
     fields: [
       NUM("population", "人口（推估）", "Population (estimate)", "人口（推計）"),
