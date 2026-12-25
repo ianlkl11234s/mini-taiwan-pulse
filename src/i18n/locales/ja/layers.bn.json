@@ -52,5 +52,8 @@
   "layer.bnTreesOsm": "樹木（OSM）",
   "layer.bnWasteOsm": "廃棄物施設（OSM）",
   "layer.bnWaterReservoirs": "貯水施設",
-  "layer.bnWaterwayTransportOsm": "フェリー航路と水上の橋（OSM）"
+  "layer.bnWaterwayTransportOsm": "フェリー航路と水上の橋（OSM）",
+  "layer.bnTerrainHillshade": "陰影起伏",
+  "layer.bnTerrainRelief": "段彩標高",
+  "layer.bnLstModis2024": "地表面温度（衛星、2024）"
 }

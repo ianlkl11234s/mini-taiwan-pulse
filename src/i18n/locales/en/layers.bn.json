@@ -52,5 +52,8 @@
   "layer.bnTreesOsm": "Trees (OSM)",
   "layer.bnWasteOsm": "Waste Facilities (OSM)",
   "layer.bnWaterReservoirs": "Water Reservoirs",
-  "layer.bnWaterwayTransportOsm": "Ferry Routes & Bridges (OSM)"
+  "layer.bnWaterwayTransportOsm": "Ferry Routes & Bridges (OSM)",
+  "layer.bnTerrainHillshade": "Hillshade",
+  "layer.bnTerrainRelief": "Elevation Tint",
+  "layer.bnLstModis2024": "Land Surface Temperature (2024)"
 }

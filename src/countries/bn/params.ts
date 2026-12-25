@@ -1,6 +1,8 @@
 // 汶萊國家包：params.ts（2026-12-18；比照奧地利國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
-import type { BnDataKey } from "./keys";
+import type { BnLayerKey } from "./keys";
+import { BN_GRID_SPECS, BN_RASTER_SPECS } from "../../data/seaGridSpecs";
+import { seaGridParams, seaRasterParams } from "../../data/seaGridPack";
 import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, heatmapPalette, opacitySlider, scaleSlider, serializeMultiSelectValues } from "../../data/layerParamsSpec";
 import { densePointOpacity } from "../../map/mapStyleScale";
@@ -18,5 +20,7 @@ export const BN_PACK_PARAMS = {
       ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
     ]];
   })),
+  ...seaGridParams(BN_GRID_SPECS),
+  ...seaRasterParams(BN_RASTER_SPECS),
   // <codemod:append BN_PACK_PARAMS>
-} satisfies Partial<Record<BnDataKey, LayerParamSpec[]>>;
+} satisfies Partial<Record<BnLayerKey, LayerParamSpec[]>>;

@@ -1,13 +1,17 @@
 // 汶萊國家包：manifest.ts（2026-12-18；比照丹麥國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
-import type { BnDataKey } from "./keys";
+import type { BnDataKey, BnLayerKey, BnRasterKey } from "./keys";
+import { BN_GRID_SPECS } from "../../data/seaGridSpecs";
+import { BN_RASTER_SPECS } from "../../data/seaGridSpecs";
+import { seaGridManifest, seaRasterManifest } from "../../data/seaGridPack";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { BN_DATA_SPECS, phText } from "./bnDataLayers";
-import { Activity, Anchor, Banknote, BookOpen, Bug, Building, Building2, Bus, Cable, Camera, Church, Container, Droplet, Droplets, Dumbbell, Factory, Fish, Flame, Flower, Footprints, Fuel, Grid3x3, Hospital, Landmark, Layers, LayoutGrid, Map, Mountain, ParkingSquare, Pickaxe, Pipette, Plane, Recycle, Route, School, Shell, Shield, ShieldCheck, Ship, Siren, Sprout, Sun, TrafficCone, Trash2, TreePine, TriangleAlert, Users, Utensils, Waypoints, Wind, Zap, type LucideIcon } from "lucide-react";
+import { Thermometer, Activity, Anchor, Banknote, BookOpen, Bug, Building, Building2, Bus, Cable, Camera, Church, Container, Droplet, Droplets, Dumbbell, Factory, Fish, Flame, Flower, Footprints, Fuel, Grid3x3, Hospital, Landmark, Layers, LayoutGrid, Map, Mountain, ParkingSquare, Pickaxe, Pipette, Plane, Recycle, Route, School, Shell, Shield, ShieldCheck, Ship, Siren, Sprout, Sun, TrafficCone, Trash2, TreePine, TriangleAlert, Users, Utensils, Waypoints, Wind, Zap, type LucideIcon } from "lucide-react";
 
 /** 汶萊第 0–10 波 54 層（2026-12-18）：規格在 bnDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：汶萊本土與 Temburong，4 daerah、39 mukim。 */
 const BN_DATA_ENTRY_META: Record<BnDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[] }> = {
+  bnLstModis2024: { theme: "環境氣候", group: "地表溫度", zh: "地表溫度（衛星，2024）", alt: "Land Surface Temperature (2024)", icon: Thermometer, topics: ["汶萊", "地表溫度", "熱島", "MODIS", "LST"] },
   bnAdminBoundaries: { theme: "底圖", group: "行政邊界", zh: "行政區界", alt: "Administrative Boundaries", icon: Map, topics: ["汶萊", "行政區", "邊界", "daerah", "mukim", "kampung"] },
   bnPopulation: { theme: "人口社經", group: "人口分布", zh: "人口密度", alt: "Population Density", icon: Users, topics: ["汶萊", "人口", "人口密度", "GHSL"] },
   bnCadastre: { theme: "底圖", group: "地籍", zh: "地籍地塊", alt: "Cadastral Lots", icon: Grid3x3, topics: ["汶萊", "地籍", "地塊", "CADAS", "測量局"] },
@@ -92,5 +96,7 @@ const BN_DATA_MANIFEST_ENTRIES = Object.fromEntries(BN_DATA_SPECS.map((spec) => 
 export const BN_PACK_MANIFEST = {
   // 🇲🇹 汶萊 Malta（2026-12-18 第 0–10 波；全部由 BN_DATA_MANIFEST_ENTRIES 派生）
   ...BN_DATA_MANIFEST_ENTRIES,
+  ...seaGridManifest(BN_DATA_MANIFEST_ENTRIES, BN_GRID_SPECS),
+  ...seaRasterManifest<BnRasterKey>("BN", "汶萊", BN_RASTER_SPECS),
   // <codemod:append BN_PACK_MANIFEST>
-} satisfies Record<BnDataKey, LayerManifestEntry>;
+} satisfies Record<BnLayerKey, LayerManifestEntry>;

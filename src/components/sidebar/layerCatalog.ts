@@ -5496,6 +5496,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "行政邊界", layers: [fromManifest("sgAdminBoundaries")] },
       { title: "地名", layers: [fromManifest("sgPlacesGeonames")] },
+      { title: "地形", layers: [fromManifest("sgTerrainHillshade"), fromManifest("sgTerrainRelief")] },
     ],
   },
   {
@@ -5948,7 +5949,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "戰史紀錄", layers: [fromManifest("khBombing19651975")] },
       { title: "未爆彈", layers: [fromManifest("khErwBaseline"), fromManifest("khErwCasualtiesKhet")] },
-      { title: "洪水", layers: [fromManifest("khFloodDisastersKhet"), fromManifest("khFloodExtentWfp")] },
+      { title: "洪水", layers: [fromManifest("khFloodDisastersKhet"), fromManifest("khFloodExtentWfp"), fromManifest("khFloodProne2013")] },
     ],
   },
   {
@@ -5967,7 +5968,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "保護區", layers: [fromManifest("khBiodiversityCorridorsOdc"), fromManifest("khProtectedAreasOdc")] },
       { title: "物種紀錄", layers: [fromManifest("khIrrawaddyDolphinGbif")] },
-      { title: "濕地與紅樹林", layers: [fromManifest("khMangrovesOdc"), fromManifest("khWetlandsOdc"), fromManifest("khWetlandsOsm")] },
+      { title: "濕地與紅樹林", layers: [fromManifest("khMangrovesOdc"), fromManifest("khWetlandsOdc"), fromManifest("khWetlandsOsm"), fromManifest("khMangrovesGmw")] },
     ],
   },
   {
@@ -6097,6 +6098,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "行政邊界", layers: [fromManifest("tlAdminBoundaries")] },
       { title: "地名", layers: [fromManifest("tlPlaces")] },
+      { title: "地形", layers: [fromManifest("tlTerrainHillshade"), fromManifest("tlTerrainRelief")] },
     ],
   },
   {
@@ -6170,6 +6172,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "植被", layers: [fromManifest("tlNdviPost")] },
       { title: "樹木", layers: [fromManifest("tlUrbanTrees")] },
+      { title: "地表溫度", layers: [fromManifest("tlLstModis2024")] },
     ],
   },
   {
@@ -6264,6 +6267,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "行政邊界", layers: [fromManifest("bnAdminBoundaries")] },
       { title: "地籍", layers: [fromManifest("bnCadastre")] },
       { title: "等高線", layers: [fromManifest("bnContours")] },
+      { title: "地形", layers: [fromManifest("bnTerrainHillshade"), fromManifest("bnTerrainRelief")] },
     ],
   },
   {
@@ -6365,6 +6369,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "溫室氣體", layers: [fromManifest("bnEmissionSources")] },
+      { title: "地表溫度", layers: [fromManifest("bnLstModis2024")] },
     ],
   },
   {
@@ -6524,7 +6529,7 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "避難", layers: [fromManifest("mySheltersOsm")] },
       { title: "地震", layers: [fromManifest("myEarthquakesUsgs")] },
-      { title: "淹水", layers: [fromManifest("myFloodsSelangor")] },
+      { title: "淹水", layers: [fromManifest("myFloodsSelangor"), fromManifest("myFloods2021Eos")] },
       { title: "海平面", layers: [fromManifest("myTideGaugesPsmsl")] },
     ],
   },

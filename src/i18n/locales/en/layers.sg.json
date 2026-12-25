@@ -88,6 +88,8 @@
   "layer.sgSportsgCentres": "SportSG Centres",
   "layer.sgStudentCareCentres": "Student Care Centres (MSF)",
   "layer.sgTaxiStops": "Taxi Stops (LTA)",
+  "layer.sgTerrainHillshade": "Hillshade",
+  "layer.sgTerrainRelief": "Elevation Tint",
   "layer.sgTheatresNac": "Performing Venues (NAC)",
   "layer.sgTouristAttractions": "Tourist Attractions (STB)",
   "layer.sgTreeConservationAreas": "Tree Conservation Areas",

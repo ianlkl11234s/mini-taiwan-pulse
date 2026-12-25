@@ -1,6 +1,8 @@
 // 馬來西亞國家包：params.ts（2026-12-18；比照馬爾他國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { MyDataKey } from "./keys";
+import { MY_GRID_SPECS } from "../../data/seaGridSpecs";
+import { seaGridParams } from "../../data/seaGridPack";
 import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, heatmapPalette, opacitySlider, scaleSlider, serializeMultiSelectValues } from "../../data/layerParamsSpec";
 import { densePointOpacity } from "../../map/mapStyleScale";
@@ -18,5 +20,6 @@ export const MY_PACK_PARAMS = {
       ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
     ]];
   })),
+  ...seaGridParams(MY_GRID_SPECS),
   // <codemod:append MY_PACK_PARAMS>
 } satisfies Partial<Record<MyDataKey, LayerParamSpec[]>>;

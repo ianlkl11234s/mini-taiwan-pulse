@@ -1,13 +1,17 @@
 // 東帝汶國家包：manifest.ts（2026-12-18；比照馬爾他國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
-import type { TlDataKey } from "./keys";
+import type { TlDataKey, TlLayerKey, TlRasterKey } from "./keys";
+import { TL_GRID_SPECS } from "../../data/seaGridSpecs";
+import { TL_RASTER_SPECS } from "../../data/seaGridSpecs";
+import { seaGridManifest, seaRasterManifest } from "../../data/seaGridPack";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { TL_DATA_SPECS, phText } from "./tlDataLayers";
-import { Activity, Anchor, Banknote, Bird, Building2, Cable, Castle, Church, Clock, Droplet, Droplets, Dumbbell, Factory, Flame, Footprints, Fuel, Gift, GraduationCap, HardHat, Hospital, Landmark, Layers, Leaf, Library, Map, MapPin, Mountain, Plane, Route, School, ShieldCheck, Ship, SquareParking, Store, TreePine, Trees, TrendingDown, TriangleAlert, Users, Utensils, Waves, Waypoints, Wheat, Wind, type LucideIcon } from "lucide-react";
+import { Thermometer, Activity, Anchor, Banknote, Bird, Building2, Cable, Castle, Church, Clock, Droplet, Droplets, Dumbbell, Factory, Flame, Footprints, Fuel, Gift, GraduationCap, HardHat, Hospital, Landmark, Layers, Leaf, Library, Map, MapPin, Mountain, Plane, Route, School, ShieldCheck, Ship, SquareParking, Store, TreePine, Trees, TrendingDown, TriangleAlert, Users, Utensils, Waves, Waypoints, Wheat, Wind, type LucideIcon } from "lucide-react";
 
 /** 東帝汶第 0–8 波 48 層（2026-12-18）：規格在 tlDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：東帝汶全境（14 municipality、65 administrative post、442 suco）。 */
 const TL_DATA_ENTRY_META: Record<TlDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[] }> = {
+  tlLstModis2024: { theme: "環境氣候", group: "地表溫度", zh: "地表溫度（衛星，2024）", alt: "Land Surface Temperature (2024)", icon: Thermometer, topics: ["東帝汶", "地表溫度", "熱島", "MODIS", "LST"] },
   tlAdminBoundaries: { theme: "底圖", group: "行政邊界", zh: "行政區界", alt: "Administrative Boundaries", icon: Map, topics: ["東帝汶", "行政區", "邊界", "municipality", "post"] },
   tlPopulation: { theme: "人口社經", group: "人口分布", zh: "人口密度（post）", alt: "Population Density (post)", icon: Users, topics: ["東帝汶", "人口", "人口密度", "普查"] },
   tlPopulationSuco: { theme: "人口社經", group: "人口分布", zh: "村（suco）人口", alt: "Suco Population", icon: Users, topics: ["東帝汶", "人口", "suco", "普查"] },
@@ -86,5 +90,7 @@ const TL_DATA_MANIFEST_ENTRIES = Object.fromEntries(TL_DATA_SPECS.map((spec) => 
 export const TL_PACK_MANIFEST = {
   // 🇹🇱 東帝汶 Timor-Leste（2026-12-18 第 0–8 波；全部由 TL_DATA_MANIFEST_ENTRIES 派生）
   ...TL_DATA_MANIFEST_ENTRIES,
+  ...seaGridManifest(TL_DATA_MANIFEST_ENTRIES, TL_GRID_SPECS),
+  ...seaRasterManifest<TlRasterKey>("TL", "東帝汶", TL_RASTER_SPECS),
   // <codemod:append TL_PACK_MANIFEST>
-} satisfies Record<TlDataKey, LayerManifestEntry>;
+} satisfies Record<TlLayerKey, LayerManifestEntry>;

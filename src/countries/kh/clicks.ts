@@ -80,6 +80,8 @@ export const KH_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["kh-poverty-odc-khet-fill", "kh-poverty-odc-district-fill"], type: "khPovertyOdc" },
   { layers: ["kh-population-khet-fill"], type: "khPopulation" },
   { layers: ["kh-population-kontur-fill"], type: "khPopulationKontur" },
+  { layers: ["kh-mangroves-gmw-fill"], type: "khMangrovesGmw" },
+  { layers: ["kh-flood-prone-2013-fill"], type: "khFloodProne2013" },
   { layers: ["kh-admin-khum-line", "kh-admin-district-line", "kh-admin-khet-line", "kh-admin-country-line", "kh-admin-khum-fill", "kh-admin-district-fill", "kh-admin-khet-fill"], type: "khAdminBoundaries" },
   ],
   // <codemod:append KH_PACK_CLICK_SLOTS>

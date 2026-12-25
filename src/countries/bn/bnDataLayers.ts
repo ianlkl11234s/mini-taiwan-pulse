@@ -9,6 +9,7 @@
 import { l3Option, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "../../data/intlLayerShared";
 import type { BnDataKey } from "./keys";
+import { BN_GRID_SPECS } from "../../data/seaGridSpecs";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
 
 export type { L3 } from "../../data/intlLayerShared";
@@ -163,7 +164,7 @@ const l3Map = (m: Record<string, L3>): Readonly<Record<string, L3>> => m;
 
 // ═════════════════════════ 規格 ═════════════════════════
 
-export const BN_DATA_SPECS: readonly BnLayerSpec[] = [
+export const BN_DATA_SPECS: readonly BnLayerSpec[] = [...BN_GRID_SPECS, 
   {
     key: "bnAdminBoundaries", file: "bn_admin_boundaries.pmtiles", sourceId: "bn-admin-boundaries", srcMinzoom: 2, srcMaxzoom: 14, color: "#9ca3af", count: 539,
     parts: [
@@ -1037,6 +1038,6 @@ export const BN_SPEC_BY_KEY: Readonly<Record<BnDataKey, BnLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 汶萊各層來源表；sourceInfo.ts 展開進國家包。 */
 export const BN_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(BN_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: BN_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));

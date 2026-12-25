@@ -53,6 +53,7 @@ export const TL_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["tl-flood-exposure-fill"], type: "tlFloodExposure" },
   { layers: ["tl-heigit-access-fill"], type: "tlHeigitAccess" },
   { layers: ["tl-population-post-fill"], type: "tlPopulation" },
+  { layers: ["tl-lst-day-fill", "tl-lst-night-fill"], type: "tlLstModis2024" },
   { layers: ["tl-admin-post-line", "tl-admin-municipality-line", "tl-admin-country-line", "tl-admin-post-fill"], type: "tlAdminBoundaries" },
   ],
   // <codemod:append TL_PACK_CLICK_SLOTS>

@@ -88,6 +88,8 @@
   "layer.sgSportsgCentres": "SportSG スポーツセンター",
   "layer.sgStudentCareCentres": "学童保育センター（MSF）",
   "layer.sgTaxiStops": "タクシー乗り場（LTA）",
+  "layer.sgTerrainHillshade": "陰影起伏",
+  "layer.sgTerrainRelief": "段彩標高",
   "layer.sgTheatresNac": "公演会場（NAC）",
   "layer.sgTouristAttractions": "観光スポット（STB）",
   "layer.sgTreeConservationAreas": "樹木保全地区",

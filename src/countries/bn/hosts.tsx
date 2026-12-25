@@ -2,10 +2,14 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
 import { BnAdminBoundariesHost, BnAirportsHost, BnAquacultureHost, BnBanksOsmHost, BnBridgesHost, BnBuildingsHost, BnBusStopsHost, BnCadastreHost, BnCemeteriesOsmHost, BnCivicBuildingsHost, BnContoursHost, BnCoralReefsHost, BnDistplanHost, BnDrainageStructuresHost, BnEarthquakesHost, BnEmissionSourcesHost, BnFireStationsHost, BnFuelOsmHost, BnGbifOccurrencesHost, BnGeologyHost, BnHealthFacilitiesHost, BnHeritageOsmHost, BnHubsOsmHost, BnHydroHost, BnLandCoverHost, BnMarineProtectedHost, BnMuseumsOsmHost, BnOffshoreOilHost, BnParkingOsmHost, BnPoliceStationsHost, BnPopulationHost, BnPowerGridHost, BnPowerOsmHost, BnPowerPlantsHost, BnRecyclingOsmHost, BnReligiousSitesHost, BnRoadAccidentsHost, BnRoadFacilitiesHost, BnRoadsHost, BnSchoolBuildingsHost, BnSchoolsHost, BnSewerFacilitiesHost, BnSoilBoringsHost, BnSoilPropertiesHost, BnSolarOsmHost, BnSportsOsmHost, BnStayEatOsmHost, BnTourismOsmHost, BnTracksOsmHost, BnTreesOsmHost, BnWasteOsmHost, BnWaterReservoirsHost, BnWaterVillageFiresHost, BnWaterwayTransportOsmHost } from "./bruneiHosts";
+import { makeSeaGridSelectHost, makeSeaRasterHost } from "../../hooks/seaGridHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("BN", n)。 */
 export const BN_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
   1: [
+  { id: "useBnLstModis2024Layer", keys: ["bnLstModis2024"], Host: makeSeaGridSelectHost("bnLstModis2024") },
+  { id: "useBnTerrainHillshadeLayer", keys: ["bnTerrainHillshade"], Host: makeSeaRasterHost("bnTerrainHillshade") },
+  { id: "useBnTerrainReliefLayer", keys: ["bnTerrainRelief"], Host: makeSeaRasterHost("bnTerrainRelief") },
   // 汶萊（2026-12-18 第 0–10 波，規格驅動）
   { id: "useBnAdminBoundariesLayer", keys: ["bnAdminBoundaries"], Host: BnAdminBoundariesHost },
   { id: "useBnPopulationLayer", keys: ["bnPopulation"], Host: BnPopulationHost },

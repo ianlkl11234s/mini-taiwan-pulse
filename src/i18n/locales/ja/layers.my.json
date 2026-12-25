@@ -27,6 +27,7 @@
   "layer.myFerryOsm": "フェリー乗り場と離島航路（OSM）",
   "layer.myFinanceOsm": "銀行と ATM（OSM）",
   "layer.myFireOsm": "消防署と消火栓（OSM）",
+  "layer.myFloods2021Eos": "2021 年浸水判読（衛星レーダー）",
   "layer.myFloodsSelangor": "セランゴール州の過去の浸水地点",
   "layer.myForestLandOsm": "林地（OSM）",
   "layer.myForestPointsOsm": "森林の道標・避難小屋・キャンプ場・管理事務所（OSM）",
