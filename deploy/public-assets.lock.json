@@ -12920,8 +12920,8 @@
   },
   {
    "path": "public/world/in_farm_tracks.pmtiles",
-   "bytes": 58969350,
-   "sha256": "0b34837f6f4c67412e87b3ea6f525cf403ce85fd69843d449677bd3b30aab4a9",
+   "bytes": 58969379,
+   "sha256": "b8b45f58b2eaa706cbbfb8c14357cbe41427bd43d3778ae21dd7b44b15baa608",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/in_farm_tracks.pmtiles"
   },
@@ -12990,8 +12990,8 @@
   },
   {
    "path": "public/world/in_irrigation_canals.pmtiles",
-   "bytes": 12449433,
-   "sha256": "151fc864d9165a0dbc30e8328a5dd7a1de8bb78500318ea713eb83bef2188f89",
+   "bytes": 12449632,
+   "sha256": "5c4029ae880c7a47ad17c1ca3f42bbd1eddb55c497614a6c9f13fab955889914",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/in_irrigation_canals.pmtiles"
   },
