@@ -12801,8 +12801,8 @@
   },
   {
    "path": "public/world/in_admin_boundaries.pmtiles",
-   "bytes": 12780158,
-   "sha256": "e95879a6e77b54dc64d75a4a1b0746e1ab49b8a986601aa139cb41b1bb5c28c4",
+   "bytes": 12765567,
+   "sha256": "1e30939083a97b65fb45b6457bc92f47d5a857b4086e1d53b9418ea740f72e38",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/in_admin_boundaries.pmtiles"
   },
