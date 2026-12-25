@@ -1,5 +1,6 @@
 import { fetchPelyrDates, fetchPelyrTrails, setPelyrSnapshot, type PelyrSnapshot } from "../data/pelyrVesselsLoader";
-import { countReportedShips, createPelyrDay, mergePelyrTrails, pelyrVesselInfo, type PelyrDay } from "../data/pelyrVesselTrails";
+import { applyPelyrRoutes, countReportedShips, createPelyrDay, mergePelyrTrails, pelyrVesselInfo, takeUnrouted, type PelyrDay } from "../data/pelyrVesselTrails";
+import { routeOverSea, stopSeaRoute } from "../data/pelyrSeaRouteClient";
 import { isMissingRpc } from "../data/liveIncidentsLoader";
 import { isAccessDenied } from "../lib/layerGates";
 import { DEFAULT_TIME_ZONE, zonedDateKey, zonedMidnightMs } from "../lib/zonedTime";
@@ -23,6 +24,7 @@ export function clearPelyrTrails(): void {
   generation += 1;
   cache.clear();
   availableDates = [];
+  stopSeaRoute();
   pelyrTrails.ships = [];
   pelyrTrails.catchUp = null;
   pelyrTrails.getInfo = null;
@@ -86,6 +88,10 @@ export function startPelyrTrails(cb: PelyrTrailsCallbacks, pollMs: number): () =
       if (!alive()) return;
       const day = hit?.day ?? createPelyrDay(date);
       const previousEnd = mergePelyrTrails(day, raw);
+      // 先算好海上路線再顯示，畫面上不會閃過穿越陸地的航跡
+      const routed = await routeOverSea(takeUnrouted(day));
+      if (!alive()) return;
+      if (routed) applyPelyrRoutes(day, routed);
       cache.delete(date);
       cache.set(date, { day, fetchedAt });
       for (const key of cache.keys()) {

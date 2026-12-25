@@ -41,6 +41,7 @@
   "legend.maritime.pelyrDayRange": "可回放 {from}–{to}",
   "legend.maritime.pelyrTrailNote": "跟著時間軸移動，尾巴是前 30 分鐘的航跡。還沒有新資料時，船停在最後回報位置。",
   "legend.maritime.pelyrPointsOnly": "目前只有最新船位，不跟時間軸。",
+  "legend.maritime.pelyrRouteNote": "船位之間的直線會穿過陸地時，改沿船多的海面繞行，這段是推算路線（參考：日本国土数値情報、World Bank／IMF 船舶密度）。",
   "legend.maritime.presTitle": "GFW 舊版每日船舶",
   "legend.maritime.presRow": "船舶 presence 點（目前無資料）",
   "legend.maritime.presNote": "舊版每日收集器待授權、尚未啟用，目前沒有資料；最新船舶請看小時 Grid／Tracks／SAR。本層非即時 AIS。",

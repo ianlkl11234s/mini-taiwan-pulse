@@ -41,6 +41,7 @@
   "legend.maritime.pelyrDayRange": "Playback available {from}–{to}",
   "legend.maritime.pelyrTrailNote": "Follows the timeline; tails show the previous 30 minutes. A vessel stays at its last reported position until new data arrives.",
   "legend.maritime.pelyrPointsOnly": "Latest positions only; does not follow the timeline.",
+  "legend.maritime.pelyrRouteNote": "Where a straight line between two positions would cross land, the vessel is routed over water along busy lanes. That part is estimated (based on MLIT National Land Numerical Information and World Bank/IMF ship density).",
   "legend.maritime.presTitle": "GFW daily vessels (legacy)",
   "legend.maritime.presRow": "Vessel presence point (no data yet)",
   "legend.maritime.presNote": "The legacy daily collector is awaiting license approval and has not run, so this layer has no data yet; use the hourly Grid / Tracks / SAR layers for current vessels. Not live AIS.",

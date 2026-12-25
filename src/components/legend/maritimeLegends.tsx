@@ -311,6 +311,7 @@ export function PelyrVesselsLegend() {
       {latest && snap?.mode !== "history" && <LegendNote>{t("legend.maritime.pelyrLatest", { time: formatDateTime(latest, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) })}</LegendNote>}
       {snap?.truncated && <LegendNote>{t("legend.liveIncidents.truncated")}</LegendNote>}
       {snap && <LegendNote>{t(snap.mode === "points" ? "legend.maritime.pelyrPointsOnly" : "legend.maritime.pelyrTrailNote")}</LegendNote>}
+      {snap && snap.mode !== "points" && <LegendNote>{t("legend.maritime.pelyrRouteNote")}</LegendNote>}
       <LegendNote>{t("legend.maritime.pelyrNote")}</LegendNote>
       <LegendNote>{PELYR_ATTRIBUTION}; {PUBLIC_AIS_ATTRIBUTION}</LegendNote>
     </div>

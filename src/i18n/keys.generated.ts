@@ -2483,6 +2483,7 @@ export type GeneratedStaticKey =
   | "legend.maritime.pelyrLatest"
   | "legend.maritime.pelyrNote"
   | "legend.maritime.pelyrPointsOnly"
+  | "legend.maritime.pelyrRouteNote"
   | "legend.maritime.pelyrTitle"
   | "legend.maritime.pelyrTrailNote"
   | "legend.maritime.plaNote1"

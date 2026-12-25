@@ -6,6 +6,8 @@ const mocks = vi.hoisted(() => ({
   trails: vi.fn(),
   dates: vi.fn(async () => ["2026-12-24"]),
   snapshot: vi.fn(),
+  route: vi.fn(async (_p: unknown): Promise<Map<string, unknown> | null> => new Map()),
+  stopRoute: vi.fn(),
 }));
 vi.mock("../../state/timeStore", () => ({
   timeStore: {
@@ -16,6 +18,8 @@ vi.mock("../../state/timeStore", () => ({
 vi.mock("../../data/pelyrVesselsLoader", () => ({
   fetchPelyrTrails: mocks.trails, fetchPelyrDates: mocks.dates, setPelyrSnapshot: mocks.snapshot,
 }));
+
+vi.mock("../../data/pelyrSeaRouteClient", () => ({ routeOverSea: mocks.route, stopSeaRoute: mocks.stopRoute }));
 
 import { clearPelyrTrails, startPelyrTrails } from "../pelyrTrailsController";
 import { pelyrTrails } from "../../state/pelyrTrails";
@@ -56,6 +60,31 @@ describe("航跡載入控制", () => {
     expect(pelyrTrails.ships[0]!.path).toHaveLength(2);
     expect(pelyrTrails.catchUp?.from.get("799999001")).toBe(Date.parse("2026-12-24T03:40:00Z") / 1000);
     expect(mocks.snapshot.mock.lastCall![0]).toMatchObject({ mode: "today", total: 1 });
+    stop();
+  });
+
+  it("撤權：關掉算路線的 Worker（快取含船位）；算到一半撤權，結果不會再顯示", async () => {
+    let finish!: (v: Map<string, unknown>) => void;
+    mocks.route.mockImplementationOnce(() => new Promise((r) => { finish = r; }));
+    mocks.trails.mockResolvedValue(payload("2026-12-24T03:40:00Z", 3510000));
+    const stop = startPelyrTrails(cb(), 1000);
+    await flush();
+    expect(pelyrTrails.ships).toHaveLength(0); // 路線還沒算好，不先顯示
+    mocks.stopRoute.mockClear();
+    clearPelyrTrails();
+    expect(mocks.stopRoute).toHaveBeenCalledTimes(1);
+    finish(new Map());
+    await flush();
+    expect(pelyrTrails.ships).toHaveLength(0);
+    stop();
+  });
+
+  it("算路線失敗時照樣以直線顯示", async () => {
+    mocks.route.mockResolvedValueOnce(null);
+    mocks.trails.mockResolvedValue(payload("2026-12-24T03:40:00Z", 3510000));
+    const stop = startPelyrTrails(cb(), 1000);
+    await flush();
+    expect(pelyrTrails.ships).toHaveLength(1);
     stop();
   });
 

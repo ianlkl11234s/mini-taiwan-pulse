@@ -3,7 +3,7 @@
  * GPS 異常過濾、船種分桶、插值與拖尾都沿用台灣船舶的共用件，這裡只處理本層特有的兩件事：
  *   1. 等下一輪：10 分鐘才有新船位，仍在回報的船先停在最後位置（最多 PELYR_HOLD_SEC），不外推。
  *   2. 增量：今天的新輪次接在尾巴，只重算有變的船。
- * 訊號中斷的處理同台灣船舶：不拆段，兩筆之間直線插值；最後一筆之後就不顯示。
+ * 兩筆之間直線插值；直線會穿過陸地的那段改沿海面走，找不到合理海路就切開不顯示（applyPelyrRoutes）。
  */
 import type { Ship, TrailPoint } from "../types";
 import { filterGpsAnomalies } from "./shipTrails";
@@ -31,6 +31,8 @@ interface Track {
   sog: (number | null)[];
   cog: (number | null)[];
   ship: Ship | null;
+  /** 繞行後的航段；null＝直線沒穿過陸地，直接用 ship */
+  pieces: Ship[] | null;
 }
 
 export interface PelyrDay {
@@ -43,10 +45,12 @@ export interface PelyrDay {
   latestTs: number | null;
   truncated: boolean;
   ships: Ship[];
+  /** 航跡有變、還沒檢查是否穿過陸地的船 */
+  unrouted: Set<string>;
 }
 
 export function createPelyrDay(date: string): PelyrDay {
-  return { date, tracks: new Map(), profiles: new Map(), cursor: null, latestTs: null, truncated: false, ships: [] };
+  return { date, tracks: new Map(), profiles: new Map(), cursor: null, latestTs: null, truncated: false, ships: [], unrouted: new Set() };
 }
 
 const isNumArray = (v: unknown): v is (number | null)[] => Array.isArray(v);
@@ -84,7 +88,7 @@ export function mergePelyrTrails(day: PelyrDay, raw: unknown): Map<string, numbe
       const mmsi = String(ids[i]);
       const ts = collected - a;
       let t = day.tracks.get(mmsi);
-      if (!t) day.tracks.set(mmsi, (t = { ts: [], lat: [], lng: [], sog: [], cog: [], ship: null }));
+      if (!t) day.tracks.set(mmsi, (t = { ts: [], lat: [], lng: [], sog: [], cog: [], ship: null, pieces: null }));
       const end = t.ts[t.ts.length - 1];
       if (end !== undefined && ts <= end) continue; // 重複或倒退的船位
       if (end !== undefined && !previousEnd.has(mmsi)) previousEnd.set(mmsi, end);
@@ -110,18 +114,43 @@ export function mergePelyrTrails(day: PelyrDay, raw: unknown): Map<string, numbe
     changed = true;
     const path = pelyrPath(t.ts.map((ts, i): TrailPoint => [t.lat[i]!, t.lng[i]!, 0, ts]));
     t.ship = { mmsi, vessel_type: day.profiles.get(mmsi)?.ship_type ?? 0, path };
+    t.pieces = null;
+    day.unrouted.add(mmsi);
   }
-  if (changed) {
-    const activeSince = (day.latestTs ?? 0) - PELYR_HOLD_SEC;
-    // 換新 reference，ShipScene 才會重算
-    day.ships = [...day.tracks.values()].flatMap(({ ship }) => {
-      if (!ship) return [];
-      const last = ship.path[ship.path.length - 1]![3];
-      ship.holdUntil = last >= activeSince ? last + PELYR_HOLD_SEC : undefined;
-      return [ship];
-    });
-  }
+  if (changed) rebuildShips(day);
   return previousEnd;
+}
+
+/** 換新 reference，ShipScene 才會重算 */
+function rebuildShips(day: PelyrDay): void {
+  const activeSince = (day.latestTs ?? 0) - PELYR_HOLD_SEC;
+  day.ships = [...day.tracks.values()].flatMap(({ ship, pieces }) => {
+    if (!ship) return [];
+    const list = pieces ?? [ship];
+    const tail = list[list.length - 1]!;
+    const last = tail.path[tail.path.length - 1]![3];
+    tail.holdUntil = last >= activeSince ? last + PELYR_HOLD_SEC : undefined;
+    return list;
+  });
+}
+
+/** 取出還沒檢查的船（取走就清空） */
+export function takeUnrouted(day: PelyrDay): [string, TrailPoint[]][] {
+  const out = [...day.unrouted].flatMap((mmsi): [string, TrailPoint[]][] => {
+    const path = day.tracks.get(mmsi)?.ship?.path;
+    return path && path.length > 1 ? [[mmsi, path]] : [];
+  });
+  day.unrouted.clear();
+  return out;
+}
+
+/** 套用繞行結果。同一艘船被切開時會有多個同 mmsi 的航段，時間不重疊。 */
+export function applyPelyrRoutes(day: PelyrDay, routed: ReadonlyMap<string, TrailPoint[][]>): void {
+  for (const [mmsi, pieces] of routed) {
+    const t = day.tracks.get(mmsi);
+    if (t?.ship) t.pieces = pieces.map((path) => ({ mmsi, vessel_type: t.ship!.vessel_type, path }));
+  }
+  if (routed.size) rebuildShips(day);
 }
 
 /** 某時刻往前 PELYR_HOLD_SEC 內有回報的船數（圖例用） */
