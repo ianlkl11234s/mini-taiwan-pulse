@@ -12822,8 +12822,8 @@
   },
   {
    "path": "public/world/in_bridges.pmtiles",
-   "bytes": 74250104,
-   "sha256": "ae22278e05b927ae98a2a19cc0bb0fc80852a6397eb24cda3e30ccedefd44b95",
+   "bytes": 74250033,
+   "sha256": "cd20a82ad43f6522e8089b564fc6e216679bd83936bcdfa0e71e3279deb26c68",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/in_bridges.pmtiles"
   },
@@ -12983,8 +12983,8 @@
   },
   {
    "path": "public/world/in_police.pmtiles",
-   "bytes": 2889134,
-   "sha256": "698b6d29619c56de6a7813aed225955e1c654753834fa27144c2a9fbd3567904",
+   "bytes": 2888546,
+   "sha256": "9ecb206fcff8a2afd1402b6f0bdd63dbcdcf4e6384b2116dbd1b31d384a8833d",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/in_police.pmtiles"
   },
@@ -13032,8 +13032,8 @@
   },
   {
    "path": "public/world/in_protected_areas.pmtiles",
-   "bytes": 5180118,
-   "sha256": "8910dcdfc557bcab680efb0b78d0e730ede09fe9ef0d522eda19fa2487a43e54",
+   "bytes": 5082996,
+   "sha256": "6d232e50ef9f795dd397edde0f9891e48902542fa4243dd82920cb823ceffd3e",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/in_protected_areas.pmtiles"
   },
@@ -13060,8 +13060,8 @@
   },
   {
    "path": "public/world/in_road_facilities.pmtiles",
-   "bytes": 9761132,
-   "sha256": "c771748facd56af083aa92dde8c5fd8950ce71402295ead14e78a946f2c5229d",
+   "bytes": 9760640,
+   "sha256": "78aac0a30c0b356563278eb60266100856cfa3a5dd4f122b1613ab0032d14a92",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/in_road_facilities.pmtiles"
   },
@@ -13186,8 +13186,8 @@
   },
   {
    "path": "public/world/in_wetlands.pmtiles",
-   "bytes": 7062723,
-   "sha256": "6ebe7351b5f3c923f41476cd1b74d2bbd09c32eff202afbb5a5275bb93e41054",
+   "bytes": 7046107,
+   "sha256": "0a1f9859f76cf35f2c56d03564efe70574fa4534db7602302b04ff565d9634d0",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/in_wetlands.pmtiles"
   },

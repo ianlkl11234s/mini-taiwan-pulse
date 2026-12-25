@@ -3413,7 +3413,7 @@ inBridges,橋梁 Bridges,IN,印度,交通,custom,verified,in_bridges,,,,,,yes,no
 inTunnels,隧道 Tunnels,IN,印度,交通,custom,verified,in_tunnels,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度18,342 段隧道路段；涵洞不含"
 inTrafficSignals,交通號誌 Traffic Signals,IN,印度,交通,custom,verified,in_traffic_signals,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度9,192 處，集中在少數大城市"
 inParking,停車場 Car Parks,IN,印度,交通,custom,verified,in_parking,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度12,950 處，其中 8,156 處沒有標示型式"
-inRoadFacilities,平交道、服務區與測速照相 Road Facilities,IN,印度,交通,custom,verified,in_road_facilities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度平交道 33,892、計程車招呼站 2,164、服務區 933、測速照相 516、休息區 328"
+inRoadFacilities,平交道、服務區與測速照相 Road Facilities,IN,印度,交通,custom,verified,in_road_facilities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度平交道 33,892、計程車招呼站 2,164、服務區 933、測速照相 516、休息區 327"
 inTollPlazas,收費站 Toll Plazas,IN,印度,交通,custom,verified,in_toll_plazas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度收費站 1,566、電子收費門架 73；相距 200 公尺內併為一處"
 inIndustrial,工業用地與工廠 Industrial Sites,IN,印度,基礎建設,custom,verified,in_industrial,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度放大前是每處的代表點，放大後（z9 起）才畫出範圍
 inMaritime,領海與經濟海域 Territorial Sea & EEZ,IN,印度,海洋,custom,verified,in_maritime,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度不代表任何立場，爭議重疊未畫
