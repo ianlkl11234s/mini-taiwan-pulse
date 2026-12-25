@@ -7236,10 +7236,45 @@
   ]
  },
  {
+  "key": "inBridges",
+  "country": "IN",
+  "datasets": [
+   "in_bridges"
+  ]
+ },
+ {
+  "key": "inBuiltSurface",
+  "country": "IN",
+  "datasets": [
+   "in_built_surface"
+  ]
+ },
+ {
   "key": "inBusStops",
   "country": "IN",
   "datasets": [
    "in_bus_stops"
+  ]
+ },
+ {
+  "key": "inConstituencies",
+  "country": "IN",
+  "datasets": [
+   "in_constituencies"
+  ]
+ },
+ {
+  "key": "inDams",
+  "country": "IN",
+  "datasets": [
+   "in_dams"
+  ]
+ },
+ {
+  "key": "inEarthquakes",
+  "country": "IN",
+  "datasets": [
+   "in_earthquakes"
   ]
  },
  {
@@ -7250,6 +7285,27 @@
   ]
  },
  {
+  "key": "inGroundwater",
+  "country": "IN",
+  "datasets": [
+   "in_groundwater"
+  ]
+ },
+ {
+  "key": "inIndustrial",
+  "country": "IN",
+  "datasets": [
+   "in_industrial"
+  ]
+ },
+ {
+  "key": "inLandslide",
+  "country": "IN",
+  "datasets": [
+   "in_landslide"
+  ]
+ },
+ {
   "key": "inMajorRoads",
   "country": "IN",
   "datasets": [
@@ -7257,10 +7313,31 @@
   ]
  },
  {
+  "key": "inMaritime",
+  "country": "IN",
+  "datasets": [
+   "in_maritime"
+  ]
+ },
+ {
   "key": "inOilGas",
   "country": "IN",
   "datasets": [
    "in_oil_gas"
+  ]
+ },
+ {
+  "key": "inParking",
+  "country": "IN",
+  "datasets": [
+   "in_parking"
+  ]
+ },
+ {
+  "key": "inPlaces",
+  "country": "IN",
+  "datasets": [
+   "in_places"
   ]
  },
  {
@@ -7275,6 +7352,13 @@
   "country": "IN",
   "datasets": [
    "in_population_district"
+  ]
+ },
+ {
+  "key": "inPoverty",
+  "country": "IN",
+  "datasets": [
+   "in_poverty"
   ]
  },
  {
@@ -7299,6 +7383,20 @@
   ]
  },
  {
+  "key": "inRivers",
+  "country": "IN",
+  "datasets": [
+   "in_rivers"
+  ]
+ },
+ {
+  "key": "inRoadFacilities",
+  "country": "IN",
+  "datasets": [
+   "in_road_facilities"
+  ]
+ },
+ {
   "key": "inStations",
   "country": "IN",
   "datasets": [
@@ -7306,10 +7404,60 @@
   ]
  },
  {
+  "key": "inSubdistricts",
+  "country": "IN",
+  "datasets": [
+   "in_subdistricts"
+  ]
+ },
+ {
+  "key": "inTerrain",
+  "country": "IN",
+  "datasets": [
+   "in_terrain_relief",
+   "in_terrain_hillshade"
+  ]
+ },
+ {
+  "key": "inTollPlazas",
+  "country": "IN",
+  "datasets": [
+   "in_toll_plazas"
+  ]
+ },
+ {
+  "key": "inTrafficSignals",
+  "country": "IN",
+  "datasets": [
+   "in_traffic_signals"
+  ]
+ },
+ {
+  "key": "inTunnels",
+  "country": "IN",
+  "datasets": [
+   "in_tunnels"
+  ]
+ },
+ {
   "key": "inUrbanRail",
   "country": "IN",
   "datasets": [
    "in_urban_rail"
+  ]
+ },
+ {
+  "key": "inWaterFacilities",
+  "country": "IN",
+  "datasets": [
+   "in_water_facilities"
+  ]
+ },
+ {
+  "key": "inWatersheds",
+  "country": "IN",
+  "datasets": [
+   "in_watersheds"
   ]
  },
  {

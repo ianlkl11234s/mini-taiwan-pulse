@@ -1,10 +1,12 @@
 // 印度國家包：sourceInfo.ts。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
-import type { InDataKey } from "./keys";
+import type { InLayerKey } from "./keys";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
 import { IN_SOURCE_INFO } from "./inDataLayers";
 
 export const IN_PACK_SOURCE_INFO = {
   ...IN_SOURCE_INFO,
+  inTerrain: { org: "Copernicus DEM GLO-90（© DLR／Airbus，ESA／EU，AWS Open Data）", license: "Copernicus DEM（免費開放，要署名）", url: "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM", asOf: "2026-12-26", from: "popup" },
+  inLandslide: { org: "India Landslide Susceptibility Map ILSM（IIT Delhi，Zenodo 10.5281/zenodo.10085272）", license: "CC BY 4.0", url: "https://zenodo.org/records/10085272", asOf: "2026-12-26", from: "popup" },
   // <codemod:append IN_PACK_SOURCE_INFO>
-} satisfies Partial<Record<InDataKey, LayerSourceInfo>>;
+} satisfies Partial<Record<InLayerKey, LayerSourceInfo>>;

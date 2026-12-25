@@ -41,7 +41,7 @@ export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
     nameZh: "印度",
     dedicated: [],
     rename: {},
-    keyType: "InDataKey",
+    keyType: "InLayerKey",
   },
   CN: {
     dir: "cn",

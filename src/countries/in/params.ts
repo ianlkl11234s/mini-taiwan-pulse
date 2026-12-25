@@ -1,10 +1,11 @@
 // 印度國家包：params.ts（比照東帝汶國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
-import type { InDataKey } from "./keys";
+import type { InLayerKey } from "./keys";
 import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, opacitySlider, scaleSlider } from "../../data/layerParamsSpec";
 import { densePointOpacity } from "../../map/mapStyleScale";
 import { IN_DATA_SPECS, inCatOptions } from "./inDataLayers";
+import { IN_RASTER_SPECS } from "./inRaster";
 
 export const IN_PACK_PARAMS = {
   // 規格驅動：類別多選＋透明度＋（有點）大小
@@ -17,5 +18,7 @@ export const IN_PACK_PARAMS = {
       ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
     ]];
   })),
+  // raster 只有透明度
+  ...Object.fromEntries(IN_RASTER_SPECS.map((spec) => [spec.key, [opacitySlider(`${spec.key}Opacity`, spec.opacity)]])),
   // <codemod:append IN_PACK_PARAMS>
-} satisfies Partial<Record<InDataKey, LayerParamSpec[]>>;
+} satisfies Partial<Record<InLayerKey, LayerParamSpec[]>>;

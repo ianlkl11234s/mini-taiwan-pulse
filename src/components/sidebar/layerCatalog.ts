@@ -822,11 +822,15 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "水資源",
   ],
   IN: [
-    // 印度（第 0–1 波；title 沿用台灣主題中文短名）
+    // 印度（title 沿用台灣主題中文短名）
     "底圖",
     "人口社經",
     "交通",
     "能源",
+    "基礎建設",
+    "海洋",
+    "水資源",
+    "災害",
   ],
   MY: [
     // 馬來西亞（2026-12-18 第 0–12 波；title 沿用台灣主題中文短名，比照泰國、馬爾他）
@@ -6462,14 +6466,16 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇮🇳 印度（第 0–1 波，13 層；36 邦與中央直轄區、734 縣，依實際管轄）
+  // 🇮🇳 印度（第 0–4 波，34 層；36 邦與中央直轄區、734 縣，依實際管轄）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
     country: "IN",
     defaultCollapsed: true,
     groups: [
-      { title: "行政邊界", layers: [fromManifest("inAdminBoundaries")] },
+      { title: "行政邊界", layers: [fromManifest("inAdminBoundaries"), fromManifest("inSubdistricts")] },
+      { title: "地名", layers: [fromManifest("inPlaces")] },
+      { title: "地形", layers: [fromManifest("inTerrain")] },
     ],
   },
   {
@@ -6478,6 +6484,9 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "人口分布", layers: [fromManifest("inPopulation"), fromManifest("inPopulationDistrict")] },
+      { title: "建物", layers: [fromManifest("inBuiltSurface")] },
+      { title: "貧窮", layers: [fromManifest("inPoverty")] },
+      { title: "選區", layers: [fromManifest("inConstituencies")] },
     ],
   },
   {
@@ -6489,6 +6498,9 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "捷運", layers: [fromManifest("inUrbanRail")] },
       { title: "公車", layers: [fromManifest("inBusStops")] },
       { title: "公路", layers: [fromManifest("inMajorRoads")] },
+      { title: "橋梁與隧道", layers: [fromManifest("inBridges"), fromManifest("inTunnels")] },
+      { title: "道路設施", layers: [fromManifest("inTrafficSignals"), fromManifest("inRoadFacilities"), fromManifest("inTollPlazas")] },
+      { title: "停車", layers: [fromManifest("inParking")] },
       { title: "機場", layers: [fromManifest("inAirports")] },
     ],
   },
@@ -6501,6 +6513,43 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "電網", layers: [fromManifest("inPowerGrid")] },
       { title: "加油站", layers: [fromManifest("inFuelStations")] },
       { title: "油氣", layers: [fromManifest("inOilGas")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "工業", layers: [fromManifest("inIndustrial")] },
+    ],
+  },
+  {
+    title: "海洋",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "海域", layers: [fromManifest("inMaritime")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "河川", layers: [fromManifest("inRivers")] },
+      { title: "流域", layers: [fromManifest("inWatersheds")] },
+      { title: "水壩與水庫", layers: [fromManifest("inDams")] },
+      { title: "水利設施", layers: [fromManifest("inWaterFacilities")] },
+      { title: "觀測站", layers: [fromManifest("inGroundwater")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "地震", layers: [fromManifest("inEarthquakes")] },
+      { title: "崩塌", layers: [fromManifest("inLandslide")] },
     ],
   },
 
@@ -8824,6 +8873,10 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "人口社經": "city",
     "交通": "city",
     "能源": "environment",
+    "基礎建設": "city",
+    "海洋": "environment",
+    "水資源": "environment",
+    "災害": "safety",
   },
   MY: {
     // 馬來西亞主題 title＝台灣主題中文短名，大分類同台灣對應主題（2026-12-18）。
@@ -9554,6 +9607,10 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "人口社經": { zh: "人口社經", sub: "People" },
     "交通": { zh: "交通", sub: "Transport" },
     "能源": { zh: "能源", sub: "Energy" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "海洋": { zh: "海洋", sub: "Marine" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "災害": { zh: "災害", sub: "Hazards" },
   },
   MY: {
     // 馬來西亞主題副標用英文（比照馬爾他、泰國）

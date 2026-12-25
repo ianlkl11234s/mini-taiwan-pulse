@@ -1,5 +1,5 @@
 /**
- * 印度第 0–1 波 13 層圖層規格 SSOT：hook paint、圖例、popup、參數規格共用。重用菲律賓規格引擎（`PhLayerSpec`＋`usePhDataLayer`），比照東帝汶國家包。
+ * 印度第 0–4 波向量圖層規格 SSOT：hook paint、圖例、popup、參數規格共用。重用菲律賓規格引擎（`PhLayerSpec`＋`usePhDataLayer`），比照東帝汶國家包。
  * 範圍：依印度實際管轄（36 邦與中央直轄區、734 縣；2021 年版縣界），不畫主張線。
  * 資料、處理、授權見 taipei-gis-analytics `pipelines/base_map/in` 與各 `_manifest.json`；筆數照 2026-12-26 的 manifest 與 processed GeoJSON。
  * 類別色取共用類別色盤 C-5，中性灰＝其他、未知。缺值顯示「無資料」，不畫成 0。
@@ -58,6 +58,9 @@ const OSM_URL = "https://download.geofabrik.de/asia/india.html";
 const OSM_NOTE = l3("資料取自 OpenStreetMap，用來補官方缺口；沒有點不代表沒有設施", "Data from OpenStreetMap, used to fill gaps in official sources; a missing point does not mean there is no facility", "データは OpenStreetMap 由来で、公式データの不足を補うもの。点がないことは施設がないことを意味しない");
 const OSM_LINE_NOTE = l3("資料取自 OpenStreetMap，用來補官方缺口；沒有畫出來不代表沒有設施", "Data from OpenStreetMap, used to fill gaps in official sources; a missing feature does not mean there is no facility", "データは OpenStreetMap 由来で、公式データの不足を補うもの。描かれていないことは施設がないことを意味しない");
 
+const DRAWN_NOTE = l3("依印度實際管轄繪製，不代表任何立場", "Drawn by actual Indian administration and implies no position", "インドの実効支配に基づいて描き、いかなる立場も示さない");
+const HYDRO_LIC = l3("HydroSHEDS 授權（可商用，須標出處）", "HydroSHEDS licence (commercial use allowed with attribution)", "HydroSHEDS ライセンス（出典表示のうえ商用利用可）");
+const MARITIME_AREAS: Readonly<Record<string, L3>> = { "本土與拉克沙群島": l3("本土與拉克沙群島", "Mainland and Lakshadweep", "本土とラクシャドウィープ"), "安達曼與尼科巴群島": l3("安達曼與尼科巴群島", "Andaman and Nicobar Islands", "アンダマン・ニコバル諸島") };
 const NUM = (prop: string, zh: string, en: string, ja: string, o: Partial<PhField> = {}): PhField => ({ prop, label: l3(zh, en, ja), kind: "num", showMissing: true, ...o });
 const TXT = (prop: string, zh: string, en: string, ja: string, o: Partial<PhField> = {}): PhField => ({ prop, label: l3(zh, en, ja), ...o });
 const STATE: PhField = TXT("state_code", "邦／直轄區", "State / UT", "州・連邦直轄領", { map: IN_STATE_NAMES });
@@ -169,6 +172,107 @@ const POP_NOTE = l3("推估值，不是普查（Kontur 2026-12-01 版）", "Esti
 const DISTRICT_NOTE = l3("縣界為 2021 年版 734 個，不是現行約 790 縣；依印度實際管轄繪製，不代表任何立場", "District boundaries are the 2021 set of 734, not the current 790 or so; drawn by actual Indian administration and implies no position", "県境は 2021 年版の 734 で、現行の約 790 県ではない。インドの実効支配に基づいて描き、いかなる立場も示さない");
 const KONTUR = { sourceOrg: l3("Kontur Population（HDX；輸入資料含 © OpenStreetMap contributors）", "Kontur Population (HDX; inputs include © OpenStreetMap contributors)", "Kontur Population（HDX、入力データに © OpenStreetMap contributors を含む）"), sourceUrl: "https://data.humdata.org/dataset/kontur-population-india", license: CCBY4 };
 const OSM = { sourceOrg: OSM_ORG, sourceUrl: OSM_URL, license: ODBL };
+
+// ───────── 第 2–4 波類別 ─────────
+/** 五段序列色（六角格彙總、比率分級共用）。 */
+const SEQ5 = ["#3b0f70", "#7b2382", "#b73779", "#e75264", "#feca8d"] as const;
+const one = (id: string, color: string, zh: string, en: string, ja: string) => [idc(id, color, zh, en, ja)];
+const MARITIME_CATS: readonly PhCat[] = [
+  idc("12nm", CYAN, "領海（12 浬）", "Territorial sea (12 nm)", "領海（12 海里）"),
+  idc("200nm", BLUE, "專屬經濟海域（200 浬）", "Exclusive economic zone (200 nm)", "排他的経済水域（200 海里）"),
+];
+const PLACE_CATS: readonly PhCat[] = [
+  idc("level1", ORANGE, "首都、邦首府或百萬以上城市", "Capitals and cities over 1 million", "首都・州都・人口 100 万以上の都市", { radius: 6 }),
+  idc("level2", AMBER, "十萬以上城市或縣治", "Cities over 100,000 and district seats", "人口 10 万以上の都市・県庁所在地", { radius: 4.5 }),
+  idc("level3", CYAN, "兩萬以上市鎮", "Towns over 20,000", "人口 2 万以上の町", { radius: 3.5 }),
+  idc("level4", BLUE, "五千以上市鎮或次縣治", "Towns over 5,000 and sub-district seats", "人口 5 千以上の町・郡の中心地", { radius: 3 }),
+  idc("level5", GREY, "村落與其他聚落", "Villages and other settlements", "村落・その他の集落", { radius: 2 }),
+];
+const SEAT_CATS: readonly PhCat[] = [
+  idc("GEN", BLUE, "一般", "General", "一般"),
+  idc("SC", AMBER, "表列種姓保留", "Reserved for Scheduled Castes", "指定カースト留保"),
+  idc("ST", GREEN, "表列部落保留", "Reserved for Scheduled Tribes", "指定部族留保"),
+];
+const POVERTY_CATS: readonly PhCat[] = ["<5%", "5–10%", "10–15%", "15–25%", "≥25%"].map((l, i) => idc(`v${i}`, SEQ5[i]!, l, l, l));
+const BUILT_CATS: readonly PhCat[] = ["<1%", "1–3%", "3–8%", "8–20%", "≥20%"].map((l, i) => idc(`b${i}`, SEQ5[i]!, l, l, l));
+const HEX_R4_IDS = ["h0", "h1", "h2", "h3", "h4"] as const;
+const BRIDGE_HEX_PARTS = ["in-bridges-r4-fill", "in-bridges-r5-fill"] as const;
+const BRIDGE_LINE_PARTS = ["in-bridges-line"] as const;
+const BRIDGE_CATS: readonly PhCat[] = [
+  ...([["很少", "Very few", "ごく少ない"], ["少", "Few", "少ない"], ["中等", "Moderate", "中程度"], ["多", "Many", "多い"], ["很多", "Very many", "非常に多い"]] as const)
+    .map(([zh, en, ja], i) => idc(HEX_R4_IDS[i]!, SEQ5[i]!, `橋段數${zh}（拉遠時）`, `${en} bridge segments (zoomed out)`, `橋の区間数：${ja}（広域表示）`, { parts: BRIDGE_HEX_PARTS })),
+  idc("road", AMBER, "道路橋（放大後顯示）", "Road bridge (when zoomed in)", "道路橋（拡大すると表示）", { parts: BRIDGE_LINE_PARTS }),
+  idc("rail", BLUE, "鐵道／捷運橋（放大後顯示）", "Rail or metro bridge (when zoomed in)", "鉄道・地下鉄橋（拡大すると表示）", { parts: BRIDGE_LINE_PARTS }),
+  idc("path", GREEN, "人行／自行車橋（放大後顯示）", "Foot or cycle bridge (when zoomed in)", "歩道・自転車橋（拡大すると表示）", { parts: BRIDGE_LINE_PARTS }),
+];
+const TUNNEL_CATS: readonly PhCat[] = [
+  idc("road", AMBER, "道路隧道", "Road tunnel", "道路トンネル"),
+  idc("rail", BLUE, "鐵道／捷運隧道", "Rail or metro tunnel", "鉄道・地下鉄トンネル"),
+  idc("path", GREEN, "人行／自行車隧道", "Foot or cycle tunnel", "歩行者・自転車トンネル"),
+];
+const PARKING_CATS: readonly PhCat[] = [
+  idc("surface", BLUE, "平面停車場", "Surface car park", "平面駐車場"),
+  idc("street_side", CYAN, "路邊停車", "Street-side parking", "路上駐車帯"),
+  idc("multi-storey", AMBER, "立體停車場", "Multi-storey car park", "立体駐車場"),
+  idc("underground", VIOLET, "地下停車場", "Underground car park", "地下駐車場"),
+  idc("rooftop", MAGENTA, "屋頂停車", "Rooftop parking", "屋上駐車場"),
+  idc("other", TEAL, "其他型式", "Other type", "その他の形式"),
+  idc("unknown", GREY, "型式未標示", "Type not tagged", "形式の記載なし"),
+];
+const ROADFAC_CATS: readonly PhCat[] = [
+  idc("services", ORANGE, "高速公路服務區", "Motorway service area", "サービスエリア", { radius: 5 }),
+  idc("rest_area", AMBER, "休息區", "Rest area", "休憩所", { radius: 4.5 }),
+  idc("speed_camera", MAGENTA, "測速照相", "Speed camera", "速度取締カメラ", { radius: 3 }),
+  idc("taxi", CYAN, "計程車招呼站", "Taxi stand", "タクシー乗り場", { radius: 3 }),
+  idc("level_crossing", GREY, "鐵路平交道", "Level crossing", "踏切", { radius: 2.2 }),
+];
+const TOLL_CATS: readonly PhCat[] = [
+  idc("toll_booth", AMBER, "收費站", "Toll plaza", "料金所"),
+  idc("toll_gantry", CYAN, "電子收費門架", "Electronic toll gantry", "電子料金収受ゲート"),
+];
+const INDUSTRY_CATS: readonly PhCat[] = [
+  idc("industrial_area", VIOLET, "工業用地", "Industrial land", "工業用地"),
+  idc("works", AMBER, "工廠", "Works", "工場"),
+];
+const WELL_CATS: readonly PhCat[] = [
+  idc("0_2", "#feca8d", "水面深 0–2 m", "0–2 m to water", "地下水面まで 0–2 m"),
+  idc("2_5", "#f9895f", "2–5 m", "2–5 m", "2–5 m"),
+  idc("5_10", "#e75264", "5–10 m", "5–10 m", "5–10 m"),
+  idc("10_20", "#b73779", "10–20 m", "10–20 m", "10–20 m"),
+  idc("20_40", "#8c4bd6", "20–40 m", "20–40 m", "20–40 m"),
+  idc("40_up", "#5b6ee8", "40 m 以上", "40 m and deeper", "40 m 以上"),
+];
+const RIVER_CATS: readonly PhCat[] = [
+  idc("major", "#a5f3fc", "集水面積 2 萬 km² 以上", "Catchment 20,000 km² and above", "集水面積 2 万 km² 以上"),
+  idc("large", "#22d3ee", "5,000–20,000 km²", "5,000–20,000 km²", "5,000–20,000 km²"),
+  idc("medium", "#38bdf8", "1,000–5,000 km²", "1,000–5,000 km²", "1,000–5,000 km²"),
+  idc("small", "#3b82f6", "100–1,000 km²", "100–1,000 km²", "100–1,000 km²"),
+  idc("stream", "#475fb8", "100 km² 以下（放大後顯示）", "Under 100 km² (when zoomed in)", "100 km² 未満（拡大すると表示）"),
+];
+const WATERFAC_CATS: readonly PhCat[] = [
+  idc("water_works", ORANGE, "淨水廠", "Water treatment works", "浄水場", { radius: 5 }),
+  idc("pumping_station", AMBER, "抽水站", "Pumping station", "ポンプ場", { radius: 4 }),
+  idc("water_tower", CYAN, "水塔", "Water tower", "給水塔", { radius: 2.5 }),
+];
+const DAM_CATS: readonly PhCat[] = [
+  idc("dam", ORANGE, "水壩", "Dam", "ダム"),
+  idc("low_head_dam", CYAN, "低水頭壩", "Low-head dam", "低落差堰"),
+  idc("partial_dam_1", AMBER, "部分阻隔壩（類型 1）", "Partial dam (type 1)", "部分締切ダム（タイプ 1）"),
+  idc("partial_dam_2", GREEN, "部分阻隔壩（類型 2）", "Partial dam (type 2)", "部分締切ダム（タイプ 2）"),
+  idc("channel_dam", VIOLET, "分流道壩", "Channel dam", "分流路ダム"),
+  idc("lock", MAGENTA, "船閘", "Lock", "閘門"),
+];
+const QUAKE_CATS: readonly PhCat[] = [
+  idc("m4", AMBER, "規模 4–5", "Magnitude 4–5", "M4–5", { radius: 2.5 }),
+  idc("m5", "#f9895f", "規模 5–6", "Magnitude 5–6", "M5–6", { radius: 4 }),
+  idc("m6", ORANGE, "規模 6–7", "Magnitude 6–7", "M6–7", { radius: 7 }),
+  idc("m7", MAGENTA, "規模 7 以上", "Magnitude 7 and above", "M7 以上", { radius: 10 }),
+];
+const kindMap = (cats: readonly PhCat[]) => Object.fromEntries(cats.map((c) => [c.id, c.label]));
+const KIND = (cats: readonly PhCat[], zh = "類型", en = "Type", ja = "種別") => mapped("kind", zh, en, ja, kindMap(cats));
+const NAME_LOCAL_HI: PhField = TXT("name_hi", "印地語名", "Name in Hindi", "ヒンディー語名");
+const KM2 = (prop: string, zh: string, en: string, ja: string, digits = 0): PhField => NUM(prop, zh, en, ja, { digits, unit: "km²" });
+const PCT = (prop: string, zh: string, en: string, ja: string): PhField => NUM(prop, zh, en, ja, { digits: 2, unit: "%" });
 
 export const IN_DATA_SPECS: readonly InLayerSpec[] = [
   // ───────── 底圖 ─────────
@@ -400,6 +504,226 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
     ],
     legendNotes: [l3("資料稀疏：管線 124 段、設施 495 處，遠少於實際數量", "Sparse data: 124 pipeline segments and 495 facilities, far fewer than actually exist", "データはまばら：パイプライン 124 区間、施設 495 で、実際より大幅に少ない"), OSM_LINE_NOTE],
     popupNotes: [], ...OSM, opacity: 0.95, loading: loading("油氣設施", "oil and gas", "石油・ガス施設"),
+  }),
+  // ═════════ 第 2–4 波 ═════════
+  D("inPlaces", "places", "places", {
+    srcMinzoom: 2, srcMaxzoom: 10, color: ORANGE, count: 549_007,
+    parts: [point("in-places-circle", "places", 2, raw("kind"), { lowZoomPoint: { zoom: [9, 12], radius: 0.6, radiusByCat: { level1: 1, level2: 1, level3: 1, level4: 1 }, opacity: 0.85, stroke: 0.3 } })],
+    cats: PLACE_CATS,
+    title: { props: ["name"], fallback: l3("聚落", "Settlement", "集落") },
+    fields: [NUM("population", "人口", "Population", "人口"), KIND(PLACE_CATS, "層級", "Level", "区分"), ...PLACE],
+    legendNotes: [l3("首都與大城 81、大城市 558、市鎮 2,400 與 3,586、村落 542,382；越小的聚落要放大越多才出現；多數聚落沒有人口數", "81 top-level places, 558 cities, 2,400 and 3,586 towns and 542,382 villages; smaller places appear only as you zoom in; most have no population figure", "主要都市 81、都市 558、町 2,400・3,586、村落 542,382。小さい集落は拡大すると表示。多くは人口の記載なし")],
+    popupNotes: [], sourceOrg: "GeoNames（geonames.org）", sourceUrl: "https://download.geonames.org/export/dump/", license: CCBY4, opacity: 0.9, loading: loading("地名", "place names", "地名"),
+  }),
+  D("inSubdistricts", "subdistricts", "subdistricts", {
+    srcMinzoom: 3, srcMaxzoom: 11, color: "#94a3b8", count: 6_820,
+    parts: [
+      line("in-subdistricts-line", "subdistricts", 3, constGetter("sub"), { lineWidth: { sub: [0.5, 1.2] }, lowZoomLine: { zoom: 4, width: 0.3, opacity: 0.7 } }),
+      fill("in-subdistricts-fill", "subdistricts", 3, constGetter("sub"), { fillOpacity: 0 }),
+    ],
+    cats: one("sub", "#94a3b8", "次縣界（6,820）", "Sub-district boundary (6,820)", "郡境界（6,820）"),
+    title: { props: ["name"], fallback: l3("次縣行政區", "Sub-district", "郡") },
+    fields: [...PLACE],
+    legendNotes: [l3("2018 年版；是縣以下一級的行政區，不是現行最新界線", "2018 boundaries, one level below district; not the latest lines", "2018 年版。県の下の行政区画で、最新の境界ではない"), DRAWN_NOTE],
+    popupNotes: [], sourceOrg: "geoBoundaries（IND ADM3）", sourceUrl: "https://www.geoboundaries.org/", license: ODBL, opacity: 0.8, loading: loading("次縣界", "sub-districts", "郡境界"),
+  }),
+  D("inBuiltSurface", "built_surface", "built-surface", {
+    srcMinzoom: 2, srcMaxzoom: 9, color: "#e75264", count: 80_044,
+    parts: [
+      fill("in-built-r5-fill", "hex_r5", 2, bandGetter("built_pct", [1, 3, 8, 20], ["b0", "b1", "b2", "b3", "b4"]), { maxzoom: 6 }),
+      fill("in-built-r6-fill", "hex_r6", 6, bandGetter("built_pct", [1, 3, 8, 20], ["b0", "b1", "b2", "b3", "b4"])),
+    ],
+    cats: BUILT_CATS, legendTitleNote: l3("建物占地比例", "share of land built on", "建物が占める割合"),
+    title: { props: [], fallback: l3("建成地表六角格", "Built-up surface hexagon", "市街地メッシュ（六角形）") },
+    fields: [PCT("built_pct", "建物占地比例", "Built share", "建物の割合"), NUM("built_m2", "建物占地面積", "Built area", "建物面積", { unit: "m²" }), ...PLACE],
+    legendNotes: [l3("2025 年推估值（衛星影像判讀），不是實測", "2025 estimates from satellite imagery, not surveyed", "衛星画像にもとづく 2025 年の推計値で、実測ではない"), l3("有些地區沒有格子，空白不代表沒有建物", "Some areas have no cells; blank does not mean nothing is built there", "一部の地域はマスがない。空白は建物がないことを意味しない")],
+    popupNotes: [], sourceOrg: "GHS-BUILT-S R2023A（European Commission, JRC），HDX", sourceUrl: "https://data.humdata.org/dataset/b93f8372-aca1-4632-b6ad-5d09626e263b", license: CCBY4, opacity: 0.7, loading: loading("建成地表", "built-up surface", "市街地"),
+  }),
+  D("inPoverty", "poverty", "poverty", {
+    srcMinzoom: 2, srcMaxzoom: 10, color: "#b73779", count: 36,
+    parts: [fill("in-poverty-fill", "state", 2, bandGetter("headcount_pct", [5, 10, 15, 25], ["v0", "v1", "v2", "v3", "v4"]))],
+    cats: POVERTY_CATS, legendTitleNote: l3("貧窮人口比率", "share of people who are poor", "貧困人口の割合"),
+    title: { props: [], fallback: l3("邦級貧窮指數", "State poverty index", "州別の貧困指数") },
+    fields: [
+      PCT("headcount_pct", "貧窮人口比率", "Poor population", "貧困人口の割合"), PCT("intensity_pct", "貧窮強度", "Intensity", "貧困の深刻度"),
+      NUM("mpi", "多面向貧窮指數", "MPI", "多次元貧困指数", { digits: 3 }), PCT("vulnerable_pct", "瀕臨貧窮比率", "Vulnerable", "貧困に陥りやすい割合"),
+      PCT("severe_pct", "嚴重貧窮比率", "Severe poverty", "深刻な貧困の割合"), TXT("survey_period", "調查期間", "Survey period", "調査期間"), STATE,
+    ],
+    legendNotes: [l3("2019–21 年調查，邦級", "2019–21 survey, state level", "2019–21 年の調査、州単位"), DRAWN_NOTE],
+    popupNotes: [], sourceOrg: "OPHI Global Multidimensional Poverty Index", sourceUrl: "https://data.humdata.org/dataset/ind-mpi", license: l3("CC0 1.0（公有領域）", "CC0 1.0 (public domain)", "CC0 1.0（パブリックドメイン）"), opacity: 0.7, loading: loading("貧窮指數", "poverty index", "貧困指数"),
+  }),
+  D("inConstituencies", "constituencies", "constituencies", {
+    srcMinzoom: 2, srcMaxzoom: 10, color: BLUE, count: 543,
+    parts: [
+      fill("in-constituencies-fill", "pc", 2, raw("category"), { fillOpacity: 0.35 }),
+      line("in-constituencies-line", "pc", 2, raw("category"), { lineWidth: { GEN: [0.8, 1.6], SC: [0.8, 1.6], ST: [0.8, 1.6] }, lowZoomLine: { zoom: 4, width: 0.5, opacity: 0.9 } }),
+    ],
+    cats: SEAT_CATS,
+    title: { props: ["name"], fallback: l3("國會選區", "Parliamentary constituency", "下院選挙区") },
+    fields: [TXT("pc_no", "選區編號", "Constituency number", "選挙区番号", { kind: "code" }), mapped("category", "席次類別", "Seat type", "議席区分", kindMap(SEAT_CATS)), NAME_LOCAL_HI, STATE],
+    legendNotes: [l3("2019 年國會選舉用的 543 個選區；界線為簡化版", "The 543 constituencies used for the 2019 general election; simplified lines", "2019 年の下院選挙で使われた 543 選挙区。境界は簡略版"), DRAWN_NOTE],
+    popupNotes: [], sourceOrg: "DataMeet（datameet.org）", sourceUrl: "https://github.com/datameet/maps", license: PD, opacity: 0.85, loading: loading("國會選區", "constituencies", "選挙区"),
+  }),
+  D("inBridges", "bridges", "bridges", {
+    srcMinzoom: 2, srcMaxzoom: 13, color: AMBER, count: 422_788,
+    parts: [
+      fill("in-bridges-r4-fill", "hex_r4", 2, bandGetter("count", [50, 150, 500, 1000], HEX_R4_IDS), { maxzoom: 6 }),
+      fill("in-bridges-r5-fill", "hex_r5", 6, bandGetter("count", [10, 30, 100, 250], HEX_R4_IDS), { maxzoom: 9 }),
+      line("in-bridges-line", "bridges", 9, raw("kind"), { lineWidth: { road: [2, 3.5], rail: [2, 3.5], path: [1.5, 2.5] } }),
+    ],
+    cats: BRIDGE_CATS,
+    title: { props: ["name", "ref"], fallback: l3("橋梁", "Bridge", "橋") },
+    fields: [
+      NUM("count", "格內橋段數", "Bridge segments in cell", "マス内の橋の区間数", { showMissing: false }), KM2("length_km", "格內橋梁總長", "Total length in cell", "マス内の総延長", 2),
+      NUM("length_m", "橋段長度", "Segment length", "区間の長さ", { unit: "m", showMissing: false }), TXT("kind", "類型", "Type", "種別", { map: kindMap(BRIDGE_CATS) }),
+      TXT("ref", "路線編號", "Route number", "路線番号"), STATE, OSM_ID,
+    ],
+    legendNotes: [l3("拉遠時是六角格彙總，放大後才是單座橋的線段", "Zoomed out this shows hexagon totals; individual bridge segments appear when zoomed in", "広域では六角形の集計。個々の橋の線は拡大すると表示"), l3("共 422,788 段橋梁路段；一座橋常分成多段，不等於橋的座數", "422,788 bridge segments; one bridge is often split into several, so this is not a count of bridges", "橋の区間 422,788。1 つの橋が複数に分かれることがあり、橋の数ではない"), OSM_LINE_NOTE],
+    popupNotes: [], ...OSM, opacity: 0.8, loading: loading("橋梁", "bridges", "橋"),
+  }),
+  D("inTunnels", "tunnels", "tunnels", {
+    srcMinzoom: 3, srcMaxzoom: 12, color: AMBER, count: 18_342,
+    parts: [line("in-tunnels-line", "tunnels", 3, raw("kind"), { lineWidth: { road: [2, 3.5], rail: [2, 3.5], path: [1.5, 2.5] }, lowZoomLine: { zoom: 4, width: 1.6, opacity: 1 } })],
+    cats: TUNNEL_CATS,
+    title: { props: ["name", "ref"], fallback: l3("隧道", "Tunnel", "トンネル") },
+    fields: [NUM("length_m", "長度", "Length", "延長", { unit: "m" }), KIND(TUNNEL_CATS), TXT("ref", "路線編號", "Route number", "路線番号"), STATE, OSM_ID],
+    legendNotes: [l3("18,342 段隧道路段；涵洞不含", "18,342 tunnel segments; culverts are excluded", "トンネル 18,342 区間。暗渠は含まない"), OSM_LINE_NOTE],
+    popupNotes: [], ...OSM, opacity: 0.95, loading: loading("隧道", "tunnels", "トンネル"),
+  }),
+  D("inTrafficSignals", "traffic_signals", "traffic-signals", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: GREEN, count: 9_192,
+    parts: [point("in-traffic-signals-circle", "signals", 2, raw("kind"), { small: true, lowZoomPoint: { zoom: [5, 10], radius: 0.6, opacity: 0.9, stroke: 0 } })],
+    cats: one("traffic_signals", GREEN, "交通號誌", "Traffic signal", "信号機"),
+    title: { props: ["name"], fallback: l3("交通號誌", "Traffic signal", "信号機") },
+    fields: [...PLACE, OSM_ID],
+    legendNotes: [l3("9,192 處，集中在少數大城市", "9,192 signals, concentrated in a few large cities", "9,192 か所。少数の大都市に集中"), OSM_NOTE],
+    popupNotes: [], ...OSM, loading: loading("交通號誌", "traffic signals", "信号機"),
+  }),
+  D("inParking", "parking", "parking", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: BLUE, count: 12_950,
+    parts: [point("in-parking-circle", "parking", 2, raw("kind"), { small: true, lowZoomPoint: { zoom: [5, 10], radius: 0.55, opacity: 0.85, stroke: 0 } })],
+    cats: PARKING_CATS,
+    title: { props: ["name"], fallback: l3("停車場", "Car park", "駐車場") },
+    fields: [
+      KIND(PARKING_CATS, "型式", "Type", "形式"),
+      mapped("access", "開放對象", "Access", "利用条件", { yes: l3("公開", "Public", "一般"), private: l3("私人", "Private", "私用"), customers: l3("限顧客", "Customers only", "利用客専用"), permissive: l3("允許使用", "Permissive", "通行可"), permit: l3("需許可", "Permit required", "許可制"), no: l3("不開放", "No access", "立入不可") }),
+      mapped("fee", "收費", "Fee", "料金", { yes: l3("收費", "Paid", "有料"), no: l3("免費", "Free", "無料") }),
+      ...PLACE, OSM_ID,
+    ],
+    legendNotes: [l3("12,950 處，其中 8,156 處沒有標示型式", "12,950 car parks, of which 8,156 have no type tag", "駐車場 12,950、うち 8,156 は形式の記載なし"), OSM_NOTE],
+    popupNotes: [], ...OSM, loading: loading("停車場", "car parks", "駐車場"),
+  }),
+  D("inRoadFacilities", "road_facilities", "road-facilities", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: ORANGE, count: 37_833,
+    parts: [point("in-road-facilities-circle", "facilities", 2, raw("kind"), { lowZoomPoint: { zoom: [5, 10], radius: 0.5, opacity: 0.85, stroke: 0 } })],
+    cats: ROADFAC_CATS,
+    title: { props: ["name"], fallback: l3("道路設施", "Road facility", "道路施設") },
+    fields: [KIND(ROADFAC_CATS), ...PLACE, OSM_ID],
+    legendNotes: [l3("平交道 33,892、計程車招呼站 2,164、服務區 933、測速照相 516、休息區 328", "33,892 level crossings, 2,164 taxi stands, 933 service areas, 516 speed cameras, 328 rest areas", "踏切 33,892、タクシー乗り場 2,164、サービスエリア 933、速度取締カメラ 516、休憩所 328"), OSM_NOTE],
+    popupNotes: [], ...OSM, loading: loading("道路設施", "road facilities", "道路施設"),
+  }),
+  D("inTollPlazas", "toll_plazas", "toll-plazas", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: AMBER, count: 1_639,
+    parts: [point("in-toll-plazas-circle", "tolls", 2, raw("kind"), { lowZoomPoint: { zoom: [4, 8], radius: 0.7, opacity: 0.95, stroke: 0.3 } })],
+    cats: TOLL_CATS,
+    title: { props: ["name"], fallback: l3("收費站", "Toll plaza", "料金所") },
+    fields: [KIND(TOLL_CATS), ...PLACE, OSM_ID],
+    legendNotes: [l3("收費站 1,566、電子收費門架 73；相距 200 公尺內併為一處", "1,566 toll plazas and 73 electronic gantries; points within 200 m are merged", "料金所 1,566、電子ゲート 73。200 m 以内はまとめた"), OSM_NOTE],
+    popupNotes: [], ...OSM, opacity: 0.95, loading: loading("收費站", "toll plazas", "料金所"),
+  }),
+  D("inIndustrial", "industrial", "industrial", {
+    srcMinzoom: 2, srcMaxzoom: 13, color: VIOLET, count: 33_695,
+    parts: [
+      point("in-industrial-centroids-circle", "centroids", 2, raw("kind"), { maxzoom: 9, small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.55, opacity: 0.85, stroke: 0 } }),
+      fill("in-industrial-fill", "areas", 9, raw("kind"), { fillOpacity: 0.55, filter: ["!=", ["geometry-type"], "Point"] }),
+      point("in-industrial-circle", "areas", 9, raw("kind"), { filter: ["==", ["geometry-type"], "Point"] }),
+    ],
+    cats: INDUSTRY_CATS,
+    title: { props: ["name"], fallback: l3("工業用地或工廠", "Industrial land or works", "工業用地・工場") },
+    fields: [NUM("area_ha", "面積", "Area", "面積", { digits: 2, unit: l3("公頃", "ha", "ha") }), KIND(INDUSTRY_CATS), ...PLACE, OSM_ID],
+    legendNotes: [l3("拉遠時是每處的代表點，放大後才畫出範圍", "Zoomed out each site is a single point; outlines appear when zoomed in", "広域では代表点。範囲は拡大すると表示"), l3("工業用地 27,661、工廠 6,034；工廠常落在工業用地內，面積不可相加", "27,661 industrial areas and 6,034 works; works often lie inside industrial land, so areas must not be added up", "工業用地 27,661、工場 6,034。工場は工業用地内にあることが多く、面積は合算できない"), OSM_LINE_NOTE],
+    popupNotes: [], ...OSM, opacity: 0.85, loading: loading("工業用地", "industrial sites", "工業用地"),
+  }),
+  D("inMaritime", "maritime", "maritime", {
+    srcMinzoom: 2, srcMaxzoom: 9, color: BLUE, count: 4,
+    parts: [
+      fill("in-maritime-200nm-fill", "eez_200nm", 2, constGetter("200nm"), { fillOpacity: 0.1 }),
+      fill("in-maritime-12nm-fill", "eez_12nm", 2, constGetter("12nm"), { fillOpacity: 0.25 }),
+      line("in-maritime-200nm-line", "eez_200nm", 2, constGetter("200nm"), { lineWidth: { "200nm": [1, 1.8] }, lowZoomLine: { zoom: 4, width: 0.9, opacity: 0.9 } }),
+      line("in-maritime-12nm-line", "eez_12nm", 2, constGetter("12nm"), { lineWidth: { "12nm": [0.9, 1.5] }, lowZoomLine: { zoom: 4, width: 0.7, opacity: 0.9 } }),
+    ],
+    cats: MARITIME_CATS, dashLabel: null,
+    title: { props: [], fallback: l3("印度海域", "Indian waters", "インドの海域") },
+    fields: [KM2("area_km2_source", "面積", "Area", "面積"), KIND(MARITIME_CATS, "海域類別", "Zone", "区分"), TXT("area_zh", "範圍", "Coverage", "範囲", { map: MARITIME_AREAS })],
+    legendNotes: [l3("不代表任何立場，爭議重疊未畫", "Implies no position; disputed overlaps are not drawn", "いかなる立場も示さない。係争のある重複域は描いていない"), l3("Marine Regions 的海域資料，不是官方法定界線", "Marine Regions data, not an official legal boundary", "Marine Regions のデータで、法定の公式境界ではない")],
+    popupNotes: [], sourceOrg: "Marine Regions（Flanders Marine Institute）", sourceUrl: "https://www.marineregions.org/", license: CCBY4, opacity: 0.85, loading: loading("海域", "waters", "海域"),
+  }),
+  D("inGroundwater", "groundwater", "groundwater", {
+    srcMinzoom: 2, srcMaxzoom: 11, color: "#e75264", count: 24_238,
+    parts: [point("in-groundwater-circle", "wells", 2, raw("kind"), { small: true, lowZoomPoint: { zoom: [5, 9], radius: 0.55, opacity: 0.85, stroke: 0 } })],
+    cats: WELL_CATS,
+    title: { props: ["name"], fallback: l3("地下水觀測井", "Groundwater observation well", "地下水観測井") },
+    fields: [
+      NUM("depth_to_water_m", "地下水面深度", "Depth to water", "地下水面までの深さ", { digits: 2, unit: "m" }),
+      TXT("latest_date", "最新一筆日期", "Latest reading", "最新の観測日"), NUM("n_observations", "觀測筆數", "Readings", "観測回数"),
+      TXT("basin", "流域", "Basin", "流域"), ...PLACE,
+    ],
+    legendNotes: [l3("每口井最新一筆，多數停在 2021 年，不是即時", "The latest reading for each well, mostly from 2021; not live", "各井戸の最新値で、多くは 2021 年のもの。リアルタイムではない"), l3("24,238 口觀測井", "24,238 observation wells", "観測井 24,238")],
+    popupNotes: [], sourceOrg: l3("印度中央地下水局（CGWB），India Data Portal", "Central Ground Water Board (CGWB) via India Data Portal", "中央地下水局（CGWB）、India Data Portal 経由"), sourceUrl: "https://ckandev.indiadataportal.com/dataset/8ceb3cea-a8a9-4624-af75-fc92429d8fa5", license: l3("ODC-By（須標出處）", "ODC-By (attribution required)", "ODC-By（出典表示必須）"), opacity: 0.9, loading: loading("地下水井", "wells", "井戸"),
+  }),
+  D("inRivers", "rivers", "rivers", {
+    srcMinzoom: 2, srcMaxzoom: 10, color: "#38bdf8", count: 256_673,
+    parts: [line("in-rivers-line", "rivers", 2, raw("kind"), { lineWidth: { major: [1.6, 3.5], large: [1.2, 2.6], medium: [0.9, 2], small: [0.7, 1.5], stream: [0.4, 1] }, lowZoomLine: { zoom: 4, width: 0.7, opacity: 0.9 } })],
+    cats: RIVER_CATS,
+    title: { props: [], fallback: l3("河段", "River reach", "河川区間") },
+    fields: [KM2("upland_km2", "上游集水面積", "Catchment area", "集水面積", 1), NUM("discharge_cms", "年均流量（推估）", "Mean discharge (modelled)", "平均流量（推計）", { digits: 3, unit: "m³/s" }), NUM("strahler", "河川級序", "Stream order", "河川次数"), STATE],
+    legendNotes: [l3("依地形推算的河網，沒有河名；流量是模式推估值", "A river network derived from terrain, without names; discharge is modelled", "地形から算出した河川網で、河川名はない。流量はモデルによる推計"), l3("越小的河要放大越多才出現", "Smaller rivers appear only as you zoom in", "小さい川は拡大すると表示")],
+    popupNotes: [], sourceOrg: "HydroRIVERS v1.0（HydroSHEDS）", sourceUrl: "https://www.hydrosheds.org/products/hydrorivers", license: HYDRO_LIC, opacity: 0.85, loading: loading("河網", "rivers", "河川"),
+  }),
+  D("inWatersheds", "watersheds", "watersheds", {
+    srcMinzoom: 2, srcMaxzoom: 10, color: TEAL, count: 420,
+    parts: [
+      line("in-watersheds-line", "basins", 2, constGetter("basin"), { lineWidth: { basin: [0.9, 1.6] }, lowZoomLine: { zoom: 4, width: 0.7, opacity: 0.9 } }),
+      fill("in-watersheds-fill", "basins", 2, constGetter("basin"), { fillOpacity: 0 }),
+    ],
+    cats: one("basin", TEAL, "流域界（420）", "Watershed boundary (420)", "流域境界（420）"),
+    title: { props: [], fallback: l3("流域", "Watershed", "流域") },
+    fields: [KM2("sub_area_km2", "本流域面積", "Sub-basin area", "この流域の面積", 1), KM2("upstream_area_km2", "含上游面積", "Area including upstream", "上流を含む面積", 1), STATE],
+    legendNotes: [l3("依地形劃分的第 6 級流域，不是官方的集水區界", "Level 6 basins derived from terrain, not official catchment boundaries", "地形から区分したレベル 6 の流域で、公式の集水区ではない")],
+    popupNotes: [], sourceOrg: "HydroBASINS（HydroSHEDS）", sourceUrl: "https://www.hydrosheds.org/products/hydrobasins", license: HYDRO_LIC, opacity: 0.85, loading: loading("流域", "watersheds", "流域"),
+  }),
+  D("inWaterFacilities", "water_facilities", "water-facilities", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: CYAN, count: 11_155,
+    parts: [point("in-water-facilities-circle", "facilities", 2, raw("kind"), { lowZoomPoint: { zoom: [5, 10], radius: 0.55, opacity: 0.85, stroke: 0 } })],
+    cats: WATERFAC_CATS,
+    title: { props: ["name"], fallback: l3("自來水設施", "Water facility", "水道施設") },
+    fields: [KIND(WATERFAC_CATS), ...PLACE, OSM_ID],
+    legendNotes: [l3("水塔 9,601、淨水廠 1,091、抽水站 463", "9,601 water towers, 1,091 treatment works, 463 pumping stations", "給水塔 9,601、浄水場 1,091、ポンプ場 463"), OSM_NOTE],
+    popupNotes: [], ...OSM, loading: loading("自來水設施", "water facilities", "水道施設"),
+  }),
+  D("inDams", "dams", "dams", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: ORANGE, count: 3_821,
+    parts: [point("in-dams-circle", "dams", 2, raw("kind"), { lowZoomPoint: { zoom: [4, 8], radius: 0.6, opacity: 0.9, stroke: 0.2 } })],
+    cats: DAM_CATS,
+    title: { props: [], fallback: l3("水壩與攔河設施", "Dam or barrier", "ダム・河川横断施設") },
+    fields: [KIND(DAM_CATS), ...PLACE, TXT("grod_id", "來源編號", "Source ID", "ソース ID", { kind: "code" })],
+    legendNotes: [l3("2021 年版；由衛星影像判讀，沒有名稱", "2021 release, identified from satellite imagery; no names", "2021 年版。衛星画像の判読によるもので、名称はない"), l3("3,821 處", "3,821 structures", "3,821 か所")],
+    popupNotes: [], sourceOrg: "Global River Obstruction Database（GROD）", sourceUrl: "https://zenodo.org/records/5793918", license: CCBY4, opacity: 0.95, loading: loading("水壩", "dams", "ダム"),
+  }),
+  D("inEarthquakes", "earthquakes", "earthquakes", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: ORANGE, count: 2_030,
+    parts: [point("in-earthquakes-circle", "quakes", 2, raw("kind"), { lowZoomPoint: { zoom: [3, 7], radius: 0.8, opacity: 0.8, stroke: 0.3 } })],
+    cats: QUAKE_CATS,
+    title: { props: [], fallback: l3("地震", "Earthquake", "地震") },
+    fields: [
+      NUM("magnitude", "規模", "Magnitude", "マグニチュード", { digits: 2 }), NUM("depth_km", "深度", "Depth", "深さ", { digits: 1, unit: "km" }),
+      { prop: "time_utc", label: l3("時間（世界時）", "Time (UTC)", "日時（UTC）"), showMissing: true, format: (v) => v.replace("T", " ").replace("Z", "") },
+      // 上游少數地名的特殊字母已變成問號，寧可不顯示
+      { prop: "name", label: l3("位置描述", "Location", "場所"), format: (v) => (v.includes("?") ? "" : v) },
+      STATE,
+    ],
+    legendNotes: [l3("規模 4 以上，1905 年起，共 2,030 筆", "Magnitude 4 and above since 1905, 2,030 events", "M4 以上、1905 年以降の 2,030 件"), l3("範圍只含印度實際管轄內；早年紀錄較不完整", "Only events within India as actually administered; early records are less complete", "インドの実効支配域内のみ。古い記録ほど不完全")],
+    popupNotes: [], sourceOrg: "USGS Earthquake Hazards Program", sourceUrl: "https://earthquake.usgs.gov/earthquakes/search/", license: PD, opacity: 0.85, loading: loading("地震", "earthquakes", "地震"),
   }),
 ];
 

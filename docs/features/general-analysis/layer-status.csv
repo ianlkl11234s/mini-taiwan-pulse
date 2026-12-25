@@ -3404,6 +3404,27 @@ inPowerPlants,電廠 Power Plants,IN,印度,能源,custom,verified,in_power_plan
 inPowerGrid,輸電線與變電所 Power Lines & Substations,IN,印度,能源,custom,verified,in_power_grid,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度輸電線與變電所，依電壓分類
 inFuelStations,加油站 Fuel Stations,IN,印度,能源,custom,verified,in_fuel_stations,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度加油站，依品牌分類
 inOilGas,油氣管線與設施 Oil & Gas Assets,IN,印度,能源,custom,verified,in_oil_gas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度油氣管線與設施，資料稀疏
+inPlaces,地名（首都到村落） Place Names,IN,印度,底圖,custom,verified,in_places,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度首都與大城 81、大城市 558、市鎮 2,400 與 3,586、村落 542,382；越小的聚落要放大越多才出現；多數聚落沒有人口數"
+inSubdistricts,次縣界 Sub-district Boundaries,IN,印度,底圖,custom,verified,in_subdistricts,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2018 年版；是縣以下一級的行政區，不是現行最新界線
+inBuiltSurface,建成地表（六角格推估） Built-up Surface (estimate),IN,印度,人口社經,custom,verified,in_built_surface,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2025 年推估值（衛星影像判讀），不是實測
+inPoverty,邦級貧窮指數 State Poverty Index,IN,印度,人口社經,custom,verified,in_poverty,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2019–21 年調查，邦級
+inConstituencies,國會選區 Parliamentary Constituencies,IN,印度,人口社經,custom,verified,in_constituencies,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2019 年國會選舉用的 543 個選區；界線為簡化版
+inBridges,橋梁 Bridges,IN,印度,交通,custom,verified,in_bridges,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度放大前是六角格彙總，放大後（z9 起）才是單座橋的線段
+inTunnels,隧道 Tunnels,IN,印度,交通,custom,verified,in_tunnels,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度18,342 段隧道路段；涵洞不含"
+inTrafficSignals,交通號誌 Traffic Signals,IN,印度,交通,custom,verified,in_traffic_signals,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度9,192 處，集中在少數大城市"
+inParking,停車場 Car Parks,IN,印度,交通,custom,verified,in_parking,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度12,950 處，其中 8,156 處沒有標示型式"
+inRoadFacilities,平交道、服務區與測速照相 Road Facilities,IN,印度,交通,custom,verified,in_road_facilities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度平交道 33,892、計程車招呼站 2,164、服務區 933、測速照相 516、休息區 328"
+inTollPlazas,收費站 Toll Plazas,IN,印度,交通,custom,verified,in_toll_plazas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度收費站 1,566、電子收費門架 73；相距 200 公尺內併為一處"
+inIndustrial,工業用地與工廠 Industrial Sites,IN,印度,基礎建設,custom,verified,in_industrial,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度放大前是每處的代表點，放大後（z9 起）才畫出範圍
+inMaritime,領海與經濟海域 Territorial Sea & EEZ,IN,印度,海洋,custom,verified,in_maritime,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度不代表任何立場，爭議重疊未畫
+inGroundwater,地下水位觀測井 Groundwater Wells,IN,印度,水資源,custom,verified,in_groundwater,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度每口井最新一筆，多數停在 2021 年，不是即時
+inRivers,河網 River Network,IN,印度,水資源,custom,verified,in_rivers,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度依地形推算的河網，沒有河名；流量是模式推估值
+inWatersheds,流域界 Watersheds,IN,印度,水資源,custom,verified,in_watersheds,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度依地形劃分的第 6 級流域，不是官方的集水區界
+inWaterFacilities,自來水設施 Water Facilities,IN,印度,水資源,custom,verified,in_water_facilities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度水塔 9,601、淨水廠 1,091、抽水站 463"
+inDams,水壩與攔河設施 Dams & Barriers,IN,印度,水資源,custom,verified,in_dams,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2021 年版；由衛星影像判讀，沒有名稱
+inEarthquakes,歷史地震 Earthquakes,IN,印度,災害,custom,verified,in_earthquakes,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度規模 4 以上，1905 年起，共 2,030 筆"
+inTerrain,地形（標高與陰影） Terrain,IN,印度,底圖,custom,verified,in_terrain,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度色別標高疊山體陰影（Copernicus DEM，約 90 m）
+inLandslide,崩塌敏感度（模型推估） Landslide Susceptibility,IN,印度,災害,custom,verified,in_landslide,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度模型推估的敏感度，不是實際崩塌紀錄
 statsParkGreenspaceAreaTownship,公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsParkGreenspacePerResidentTownship,每人公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsLandUseClassAreaTownship,國土利用一級用地面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
