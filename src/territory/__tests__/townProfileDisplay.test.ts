@@ -14,7 +14,7 @@ import { COMPLAINT_TYPES, CROPS, MISSING_REASONS, NOTES } from "../townProfileGl
 import { rowsOf, buildSections, hiLoRows, leadSentence, rowValueText, similarTowns, townTitle, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const DATA = join(root, "public/geo/h3_territory/town_profiles_20261222.json");
+const DATA = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CODES = { 臺北中山: "63000040", 埔里: "10008020", 烏坵: "09020060", 瑪家: "10013280", 池上: "10014060" };
@@ -67,7 +67,8 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
         // 所有顯示值清單（含名次）：舊版所有有值列，新版一個不少
         const flat = (rows: { id: string; value: string | null; rank: string | null }[]) => rows.filter((r) => r.value !== null && r.id !== "bus" && r.id !== "stop").map((r) => `${r.id}|${r.value}|${r.rank ?? ""}`).sort();
         const oldIds = new Set(base.sections.flatMap((s) => s.rows.map((r) => r.id)));
-        expect(flat(now.flatMap((s) => rowsOf(s).filter((r) => oldIds.has(r.id)).map((r) => ({ id: r.id, value: rowValueText(r), rank: r.rank }))))).toEqual(flat(base.sections.flatMap((s) => s.rows)));
+        // 孩子段的育兒條件會重列別段的題（公園綠地、房價年數、到國小距離），不重複計
+        expect(flat(now.filter((s) => s.id !== "kids").flatMap((s) => rowsOf(s).filter((r) => oldIds.has(r.id)).map((r) => ({ id: r.id, value: rowValueText(r), rank: r.rank }))))).toEqual(flat(base.sections.flatMap((s) => s.rows)));
       });
     }
   }
@@ -124,7 +125,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       expect(rowValueText(rz)).toBe("0 次");
       expect(rz.rank).toBeNull();
       const sec = buildSections(file.towns["63000040"]!, mk()).find((s) => s.id === "hazard")!;
-      expect(sec.rows.find((r) => r.id === "debris_red")!.missing).toBe("不適用");
+      expect(sec.more.find((r) => r.id === "debris_red")!.missing).toBe("不適用");
       expect(row("10015120", "debris_red")!.rank).toMatch(/第 \d+ 高/);
     });
     it("政治只放投票率、附開票當晚統計註記、不排名；族群與政治不進前三後三與相似鄉鎮欄", () => {
@@ -145,7 +146,7 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       expect(lan.missing).toBeTruthy();
     });
     it("沒有資料的段落整段隱藏：中山沒有農漁牧；有資料的段落依序出現", () => {
-      expect(ids("63000040")).toEqual(["population", "flow", "care", "transport", "work", "agri", "housing", "hazard", "pollution", "ethnic", "politics"]);
+      expect(ids("63000040")).toEqual(["population", "flow", "kids", "care", "transport", "work", "culture", "agri", "housing", "climate", "hazard", "pollution", "ethnic", "politics"]);
       expect(ids("10014060")).toContain("agri");
     });
     it("三語都不出現 key 字串、undefined、NaN", () => {
@@ -172,9 +173,13 @@ describe.skipIf(!HAS_DATA)("鄉鎮檔案：十一段改版前後的顯示值", (
       for (const sec of buildSections(town, ctx)) {
         out.push(sec.heading, sec.intro ?? "", ...sec.notes);
         for (const b of [...sec.blocks, ...sec.moreBlocks]) out.push(b.title, b.year ?? "", b.caption ?? "", b.hint ?? "");
-        for (const r of rowsOf(sec)) out.push(r.name, r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
+        // 清單型的名稱是專有名詞（保留中文），只檢查名稱下的說明行
+        for (const r of rowsOf(sec)) out.push(...(r.list ?? []).map((i) => i.sub ?? ""), r.sub ?? "", r.name, r.list ? "" : r.value ?? "", r.unit, r.year ?? "", r.missing ?? "", r.rank ?? "", r.rankTitle ?? "", r.hint ?? "", ...r.notes);
       }
-      return out;
+      // 斷層名同清單名稱：專有名詞
+      // 斷層名英文走資料端對照（不剝除），日文維持中文
+      const faults = (ctx.lang === "en" ? [] as string[] : ["seismic_sds", "fault_zone_pct"].flatMap((k) => ((town.asp?.[k]?.x as { faults?: string[] } | undefined)?.faults ?? [])).concat((town.asp?.fault_dist_km?.x as { fault?: string } | undefined)?.fault ?? [])).concat((town.asp?.hot35_station_days?.x as { station?: string } | undefined)?.station ?? []).sort((a, b) => b.length - a.length);
+      return out.map((s) => faults.reduce((acc, f) => acc.split(f).join("").split("、").join(""), s));
     };
 
     it("20261215 實際出現的每個缺值原因、註記、作物、陳情類型都有翻譯表", () => {

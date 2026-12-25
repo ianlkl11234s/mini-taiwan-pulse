@@ -27,12 +27,7 @@ export const GlobalMaritimeHost: LayerHostComponent = ({ deps }) => {
 /** 日本周邊即時船舶（站主限定，owner-only RPC） */
 export const PelyrVesselsHost: LayerHostComponent = ({ deps }) => {
   bumpHostRender("usePelyrVesselsLayer");
-  const values = useLayerParams("pelyrVessels");
-  usePelyrVesselsLayer(deps.mapRef, deps.layerVisibility.pelyrVessels, {
-    opacity: paramNum(values, "pelyrVessels", "pelyrVesselsOpacity"),
-    scale: paramNum(values, "pelyrVessels", "pelyrVesselsScale"),
-    isDark: deps.isDarkTheme,
-  });
+  usePelyrVesselsLayer(deps.mapRef, deps.layerVisibility.pelyrVessels, deps.isDarkTheme);
   return null;
 };
 

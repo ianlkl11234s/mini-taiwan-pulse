@@ -34,9 +34,16 @@ const MAX_SPEED_KNOTS = 40;
 const KM_PER_DEG_LAT = 111.0;
 const KM_PER_DEG_LNG = 101.0; // ~25°N 近似值
 
-/** 濾掉相對前一個保留點速度 >40 節的跳點（AIS 常見的座標亂碼）。 */
-export function filterGpsAnomalies(path: TrailPoint[]): TrailPoint[] {
+export interface GpsFilterOptions {
+  maxSpeedKnots?: number;
+  /** 經度換算公里時依緯度縮放；預設沿用 25°N 固定值，北緯 35 度以上會把東西向船速高估一成以上 */
+  lngScaleByLatitude?: boolean;
+}
+
+/** 濾掉相對前一個保留點速度過快（預設 >40 節）的跳點（AIS 常見的座標亂碼）。 */
+export function filterGpsAnomalies(path: TrailPoint[], opts: GpsFilterOptions = {}): TrailPoint[] {
   if (path.length < 2) return path;
+  const maxSpeedKnots = opts.maxSpeedKnots ?? MAX_SPEED_KNOTS;
   const filtered: TrailPoint[] = [path[0]!];
   for (let i = 1; i < path.length; i++) {
     const prev = filtered[filtered.length - 1]!;
@@ -44,10 +51,13 @@ export function filterGpsAnomalies(path: TrailPoint[]): TrailPoint[] {
     const dtHours = (cur[3] - prev[3]) / 3600;
     if (dtHours > 0) {
       const dLat = (cur[0] - prev[0]) * KM_PER_DEG_LAT;
-      const dLon = (cur[1] - prev[1]) * KM_PER_DEG_LNG;
+      const kmPerDegLng = opts.lngScaleByLatitude
+        ? 111.32 * Math.cos(((cur[0] + prev[0]) / 2) * (Math.PI / 180))
+        : KM_PER_DEG_LNG;
+      const dLon = (cur[1] - prev[1]) * kmPerDegLng;
       const distKm = Math.sqrt(dLat * dLat + dLon * dLon);
       const speedKnots = distKm / dtHours / 1.852;
-      if (speedKnots > MAX_SPEED_KNOTS) continue;
+      if (speedKnots > maxSpeedKnots) continue;
     }
     filtered.push(cur);
   }

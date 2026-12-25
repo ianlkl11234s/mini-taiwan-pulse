@@ -3325,18 +3325,18 @@ const STATIC_LAYER_MANIFEST = {
     upstream: {
       status: "catalog_missing",
       datasets: [],
-      processing: "data-collectors pelyr_vessels（pulse-host，每 10 分鐘）：Pelyr HTTPS API 免費方案，北緯 30–46、東經 128.5–146 分格抓取，超過單次上限就再切細 → Supabase live.pelyr_vessels_current（mig 597，每艘只留最新一筆）；歷史在 S3。前端只經 owner-only RPC 讀取。",
+      processing: "data-collectors pelyr_vessels（pulse-host，每 10 分鐘）：Pelyr HTTPS API 免費方案，北緯 30–46、東經 128.5–146 分格抓取，超過單次上限就再切細 → Supabase live.pelyr_vessels_current（mig 597，每艘只留最新一筆），資料庫觸發器同時把有更新的船位存進 live.pelyr_vessel_rounds（mig 598，最近 7 天航跡）；更早的在 S3。前端只經 owner-only RPC 讀取。",
       note: "站主限定：Pelyr Data Licence 2.0 限非商用、需署名，且不得以檔案或會回傳船位的公開介面提供給第三人。不進 embed／分析倉庫／MCP。岸台訊號為主，沖繩到九州之間與外海幾乎收不到，沒有點不代表沒有船；範圍邊緣會帶到韓國東南岸。",
     },
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "usePelyrVesselsLayer 自建 geojson source＋circle：開著時每 2 分鐘重抓 get_pelyr_vessels_live（最近 60 分鐘），不接時間軸。無靜態檔要部署。",
+      note: "航跡：get_pelyr_vessel_trails 依時間軸日期載單日，當天每 2 分鐘只補新輪次，與台灣船舶共用 ShipScene（custom layer pelyr-vessels-3d）。航跡函式未部署時退回 usePelyrVesselsLayer 的 circle 圖層（get_pelyr_vessels_live，最近 60 分鐘，不接時間軸）。兩個船位的直線會穿過陸地時，依 world/jp_sea_routing/sea_grid.v1.bin.gz（国土数値情報 N03＋World Bank Global Shipping Traffic Density，皆 CC BY 4.0）改沿海面走；該段為推算，非實際航跡。",
     },
     legend: "pelyrVessels",
     popup: "pelyrVessel",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "站主限定。日本本土沿岸最近 60 分鐘有回報的船舶，依船種上色；資料每 10 分鐘更新。沖繩到九州之間收不到訊號。",
+    description: "站主限定。日本本土沿岸船舶的航跡，跟著時間軸移動，可回放最近 7 天；依船種上色，資料每 10 分鐘更新。沖繩到九州之間收不到訊號。",
     topics: ["世界", "日本", "海事", "船舶", "即時", "OWNER_ONLY"],
   },
 
