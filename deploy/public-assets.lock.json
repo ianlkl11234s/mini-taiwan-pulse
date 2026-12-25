@@ -13059,6 +13059,13 @@
    "s3_key": "deploy-assets/world/jp_schools_lt2.pmtiles"
   },
   {
+   "path": "public/world/jp_sea_routing/sea_grid.v1.bin.gz",
+   "bytes": 981540,
+   "sha256": "8656410a55f71a90de73d492ee8b06169691c2f4a4d23134e093ae077d5d619e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/jp_sea_routing/sea_grid.v1.bin.gz"
+  },
+  {
    "path": "public/world/jp_shared_bikes.pmtiles",
    "bytes": 4196781,
    "sha256": "96b0a7ae6f095be98293a9b680653b5cb348c25f762de9ccd1e2ac80e4f8c287",

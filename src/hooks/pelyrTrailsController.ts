@@ -1,6 +1,6 @@
 import { fetchPelyrDates, fetchPelyrTrails, setPelyrSnapshot, type PelyrSnapshot } from "../data/pelyrVesselsLoader";
 import { applyPelyrRoutes, countReportedShips, createPelyrDay, mergePelyrTrails, pelyrVesselInfo, takeUnrouted, type PelyrDay } from "../data/pelyrVesselTrails";
-import { routeOverSea } from "../data/pelyrSeaRouteClient";
+import { routeOverSea, stopSeaRoute } from "../data/pelyrSeaRouteClient";
 import { isMissingRpc } from "../data/liveIncidentsLoader";
 import { isAccessDenied } from "../lib/layerGates";
 import { DEFAULT_TIME_ZONE, zonedDateKey, zonedMidnightMs } from "../lib/zonedTime";
@@ -24,6 +24,7 @@ export function clearPelyrTrails(): void {
   generation += 1;
   cache.clear();
   availableDates = [];
+  stopSeaRoute();
   pelyrTrails.ships = [];
   pelyrTrails.catchUp = null;
   pelyrTrails.getInfo = null;

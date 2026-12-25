@@ -13,13 +13,16 @@ function getWorker(): Worker {
   if (worker) return worker;
   worker = new Worker(new URL("./pelyrSeaRouteWorker.ts", import.meta.url), { type: "module" });
   worker.onmessage = (e: MessageEvent<SeaRouteReply>) => { waiting.get(e.data.id)?.(e.data); waiting.delete(e.data.id); };
-  worker.onerror = () => {
-    for (const [id, done] of waiting) done({ id, error: "worker failed" });
-    waiting.clear();
-    worker?.terminate();
-    worker = null;
-  };
+  worker.onerror = () => stopSeaRoute("worker failed");
   return worker;
+}
+
+/** 關掉 Worker：它的路線快取含船位，站主撤權時要一起清掉 */
+export function stopSeaRoute(reason = "stopped"): void {
+  worker?.terminate();
+  worker = null;
+  for (const [id, done] of waiting) done({ id, error: reason });
+  waiting.clear();
 }
 
 /** 算出需要改走海面的船；失敗回 null，呼叫端維持直線 */
