@@ -39,6 +39,8 @@ export const COUNTRY_HIGHLIGHTS: Readonly<Partial<Record<CountryCode, readonly C
   TH: [{ key: "thHighlandVillages" }, { key: "thFloodHistory", camera: at(101.15, 13.7, 6.5) }, { key: "thCrops", camera: at(101.5, 15.5, 6.5) }],
   // 馬來西亞（2026-12-18）：三層都是全國範圍，縮小就看得到（人口格網、紅樹林、礦區）
   MY: [{ key: "myPopulationGhs" }, { key: "myMangrovesGmw" }, { key: "myMiningMaus" }],
+  // 印度：三層在預設鏡頭都看得到全國
+  IN: [{ key: "inPowerPlants" }, { key: "inAirports" }, { key: "inPopulationDistrict" }],
   // IKN：layerCoverage ikn 框中心、z5；雅加達下陷：jakarta 框中心、z8
   ID: [{ key: "idIkn", camera: at(116.9, -0.875, 5.5) }, { key: "idSubsidence", camera: at(106.825, -6.25, 8.5) }, { key: "idFaults" }],
   // 快黏土、山屋：檔頭 center、z6 起

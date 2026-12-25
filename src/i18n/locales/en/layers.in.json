@@ -1,0 +1,15 @@
+{
+  "layer.inAdminBoundaries": "Administrative Boundaries (State, District)",
+  "layer.inAirports": "Airports & Heliports",
+  "layer.inBusStops": "Bus Stops",
+  "layer.inFuelStations": "Fuel Stations",
+  "layer.inMajorRoads": "Expressways & National Highways",
+  "layer.inOilGas": "Oil & Gas Pipelines and Facilities",
+  "layer.inPopulation": "Population Grid (estimate)",
+  "layer.inPopulationDistrict": "District Population Density (estimate)",
+  "layer.inPowerGrid": "Transmission Lines & Substations",
+  "layer.inPowerPlants": "Power Plants",
+  "layer.inRailways": "Railway Lines",
+  "layer.inStations": "Railway Stations",
+  "layer.inUrbanRail": "Metro Stations & Entrances"
+}

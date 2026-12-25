@@ -7222,6 +7222,97 @@
   "datasets": []
  },
  {
+  "key": "inAdminBoundaries",
+  "country": "IN",
+  "datasets": [
+   "in_admin_boundaries"
+  ]
+ },
+ {
+  "key": "inAirports",
+  "country": "IN",
+  "datasets": [
+   "in_airports"
+  ]
+ },
+ {
+  "key": "inBusStops",
+  "country": "IN",
+  "datasets": [
+   "in_bus_stops"
+  ]
+ },
+ {
+  "key": "inFuelStations",
+  "country": "IN",
+  "datasets": [
+   "in_fuel_stations"
+  ]
+ },
+ {
+  "key": "inMajorRoads",
+  "country": "IN",
+  "datasets": [
+   "in_major_roads"
+  ]
+ },
+ {
+  "key": "inOilGas",
+  "country": "IN",
+  "datasets": [
+   "in_oil_gas"
+  ]
+ },
+ {
+  "key": "inPopulation",
+  "country": "IN",
+  "datasets": [
+   "in_population"
+  ]
+ },
+ {
+  "key": "inPopulationDistrict",
+  "country": "IN",
+  "datasets": [
+   "in_population_district"
+  ]
+ },
+ {
+  "key": "inPowerGrid",
+  "country": "IN",
+  "datasets": [
+   "in_power_grid"
+  ]
+ },
+ {
+  "key": "inPowerPlants",
+  "country": "IN",
+  "datasets": [
+   "in_power_plants"
+  ]
+ },
+ {
+  "key": "inRailways",
+  "country": "IN",
+  "datasets": [
+   "in_railways"
+  ]
+ },
+ {
+  "key": "inStations",
+  "country": "IN",
+  "datasets": [
+   "in_stations"
+  ]
+ },
+ {
+  "key": "inUrbanRail",
+  "country": "IN",
+  "datasets": [
+   "in_urban_rail"
+  ]
+ },
+ {
   "key": "incineratorEmissions",
   "country": "TW",
   "datasets": [

@@ -821,6 +821,13 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "廢棄物",
     "水資源",
   ],
+  IN: [
+    // 印度（第 0–1 波；title 沿用台灣主題中文短名）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+  ],
   MY: [
     // 馬來西亞（2026-12-18 第 0–12 波；title 沿用台灣主題中文短名，比照泰國、馬爾他）
     "底圖",
@@ -6455,6 +6462,49 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇮🇳 印度（第 0–1 波，13 層；36 邦與中央直轄區、734 縣，依實際管轄）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("inAdminBoundaries")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("inPopulation"), fromManifest("inPopulationDistrict")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "鐵路", layers: [fromManifest("inStations"), fromManifest("inRailways")] },
+      { title: "捷運", layers: [fromManifest("inUrbanRail")] },
+      { title: "公車", layers: [fromManifest("inBusStops")] },
+      { title: "公路", layers: [fromManifest("inMajorRoads")] },
+      { title: "機場", layers: [fromManifest("inAirports")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "電廠", layers: [fromManifest("inPowerPlants")] },
+      { title: "電網", layers: [fromManifest("inPowerGrid")] },
+      { title: "加油站", layers: [fromManifest("inFuelStations")] },
+      { title: "油氣", layers: [fromManifest("inOilGas")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇲🇾 馬來西亞（2026-12-18 第 0–12 波，85 層；16 州、160 district、1,858 mukim）
   // ───────────────────────────────────────────────────────────────
   {
@@ -8768,6 +8818,13 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "廢棄物": "environment",
     "水資源": "environment",
   },
+  IN: {
+    // 印度主題 title＝台灣主題中文短名，大分類同東帝汶。
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+  },
   MY: {
     // 馬來西亞主題 title＝台灣主題中文短名，大分類同台灣對應主題（2026-12-18）。
     "底圖": "baseline",
@@ -9490,6 +9547,13 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "自然保育": { zh: "自然保育", sub: "Nature" },
     "廢棄物": { zh: "廢棄物", sub: "Waste" },
     "水資源": { zh: "水資源", sub: "Water" },
+  },
+  IN: {
+    // 印度主題副標用英文（比照東帝汶）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
   },
   MY: {
     // 馬來西亞主題副標用英文（比照馬爾他、泰國）

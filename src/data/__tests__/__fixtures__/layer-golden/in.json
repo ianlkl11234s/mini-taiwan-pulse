@@ -1,0 +1,704 @@
+{
+  "count": 13,
+  "gisLayers": {
+    "inAdminBoundaries": {
+      "layers": [
+        "in-admin-district-line",
+        "in-admin-state-line",
+        "in-admin-country-line",
+        "in-admin-district-fill",
+        "in-admin-state-fill"
+      ],
+      "type": "inAdminBoundaries"
+    },
+    "inAirports": {
+      "layers": [
+        "in-airports-circle",
+        "in-airports-heliport-circle"
+      ],
+      "type": "inAirports"
+    },
+    "inBusStops": {
+      "layers": [
+        "in-bus-stops-circle"
+      ],
+      "type": "inBusStops"
+    },
+    "inFuelStations": {
+      "layers": [
+        "in-fuel-stations-circle"
+      ],
+      "type": "inFuelStations"
+    },
+    "inMajorRoads": {
+      "layers": [
+        "in-major-roads-line"
+      ],
+      "type": "inMajorRoads"
+    },
+    "inOilGas": {
+      "layers": [
+        "in-oil-gas-facilities-circle",
+        "in-oil-gas-pipelines-line"
+      ],
+      "type": "inOilGas"
+    },
+    "inPopulation": {
+      "layers": [
+        "in-population-r6-fill",
+        "in-population-r5-fill"
+      ],
+      "type": "inPopulation"
+    },
+    "inPopulationDistrict": {
+      "layers": [
+        "in-population-district-fill"
+      ],
+      "type": "inPopulationDistrict"
+    },
+    "inPowerGrid": {
+      "layers": [
+        "in-power-grid-substations-circle",
+        "in-power-grid-lines-line"
+      ],
+      "type": "inPowerGrid"
+    },
+    "inPowerPlants": {
+      "layers": [
+        "in-power-plants-circle"
+      ],
+      "type": "inPowerPlants"
+    },
+    "inRailways": {
+      "layers": [
+        "in-railways-line"
+      ],
+      "type": "inRailways"
+    },
+    "inStations": {
+      "layers": [
+        "in-stations-circle"
+      ],
+      "type": "inStations"
+    },
+    "inUrbanRail": {
+      "layers": [
+        "in-urban-rail-stations-circle",
+        "in-urban-rail-entrances-circle"
+      ],
+      "type": "inUrbanRail"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "inAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國界",
+            "value": "country"
+          },
+          {
+            "label": "邦與中央直轄區界（36）",
+            "value": "state"
+          },
+          {
+            "label": "縣界（734，放大後顯示）",
+            "value": "district"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country",
+          "state",
+          "district"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "inAirports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "大型機場",
+            "value": "large"
+          },
+          {
+            "label": "中型機場",
+            "value": "medium"
+          },
+          {
+            "label": "小型機場／跑道",
+            "value": "small"
+          },
+          {
+            "label": "水上飛機起降點",
+            "value": "seaplane"
+          },
+          {
+            "label": "直升機坪（空心圈）",
+            "value": "heliport"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "large",
+          "medium",
+          "small",
+          "seaplane",
+          "heliport"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inBusStops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公車總站／轉運站",
+            "value": "bus_station"
+          },
+          {
+            "label": "公車站牌",
+            "value": "bus_stop"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bus_station",
+          "bus_stop"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inFuelStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "Indian Oil",
+            "value": "indian_oil"
+          },
+          {
+            "label": "Hindustan Petroleum",
+            "value": "hindustan"
+          },
+          {
+            "label": "Bharat Petroleum",
+            "value": "bharat"
+          },
+          {
+            "label": "Nayara（原 Essar）",
+            "value": "nayara"
+          },
+          {
+            "label": "Reliance／Jio-bp",
+            "value": "reliance_jio_bp"
+          },
+          {
+            "label": "Shell",
+            "value": "shell"
+          },
+          {
+            "label": "其他品牌",
+            "value": "other"
+          },
+          {
+            "label": "品牌未標示",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "indian_oil",
+          "hindustan",
+          "bharat",
+          "nayara",
+          "reliance_jio_bp",
+          "shell",
+          "other",
+          "unknown"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inMajorRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "高速公路",
+            "value": "motorway"
+          },
+          {
+            "label": "國道級幹道",
+            "value": "trunk"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "motorway",
+          "trunk"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "inOilGas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "天然氣管線",
+            "value": "pipe_gas"
+          },
+          {
+            "label": "油管線",
+            "value": "pipe_oil"
+          },
+          {
+            "label": "煉油廠用地",
+            "value": "refinery"
+          },
+          {
+            "label": "油氣儲槽",
+            "value": "tank"
+          },
+          {
+            "label": "油氣井",
+            "value": "well"
+          },
+          {
+            "label": "油氣工業用地",
+            "value": "site"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pipe_gas",
+          "pipe_oil",
+          "refinery",
+          "tank",
+          "well",
+          "site"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inPopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<50 人／km²",
+            "value": "p0"
+          },
+          {
+            "label": "50–199",
+            "value": "p1"
+          },
+          {
+            "label": "200–399",
+            "value": "p2"
+          },
+          {
+            "label": "400–799",
+            "value": "p3"
+          },
+          {
+            "label": "800–1,999",
+            "value": "p4"
+          },
+          {
+            "label": "≥2,000",
+            "value": "p5"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "inPopulationDistrict": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<150 人／km²",
+            "value": "p0"
+          },
+          {
+            "label": "150–299",
+            "value": "p1"
+          },
+          {
+            "label": "300–499",
+            "value": "p2"
+          },
+          {
+            "label": "500–999",
+            "value": "p3"
+          },
+          {
+            "label": "1,000–1,999",
+            "value": "p4"
+          },
+          {
+            "label": "≥2,000",
+            "value": "p5"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "inPowerGrid": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "765 kV 以上",
+            "value": "765kv"
+          },
+          {
+            "label": "400 kV 級",
+            "value": "400kv"
+          },
+          {
+            "label": "220 kV 級",
+            "value": "220kv"
+          },
+          {
+            "label": "110–132 kV",
+            "value": "110_132kv"
+          },
+          {
+            "label": "未滿 110 kV",
+            "value": "under_110kv"
+          },
+          {
+            "label": "電壓未標示",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "765kv",
+          "400kv",
+          "220kv",
+          "110_132kv",
+          "under_110kv",
+          "unknown"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inPowerPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "太陽能（再生能源）",
+            "value": "solar"
+          },
+          {
+            "label": "風力（再生能源）",
+            "value": "wind"
+          },
+          {
+            "label": "水力（再生能源）",
+            "value": "hydro"
+          },
+          {
+            "label": "生質能（再生能源）",
+            "value": "biomass"
+          },
+          {
+            "label": "燃煤",
+            "value": "coal"
+          },
+          {
+            "label": "天然氣",
+            "value": "gas"
+          },
+          {
+            "label": "燃油",
+            "value": "oil"
+          },
+          {
+            "label": "核能",
+            "value": "nuclear"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "solar",
+          "wind",
+          "hydro",
+          "biomass",
+          "coal",
+          "gas",
+          "oil",
+          "nuclear"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inRailways": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "鐵路",
+            "value": "rail"
+          },
+          {
+            "label": "窄軌鐵路",
+            "value": "narrow_gauge"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "rail",
+          "narrow_gauge"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "inStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "車站",
+            "value": "station"
+          },
+          {
+            "label": "招呼站",
+            "value": "halt"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station",
+          "halt"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inUrbanRail": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "捷運／輕軌車站",
+            "value": "station"
+          },
+          {
+            "label": "地鐵出入口（放大後顯示）",
+            "value": "entrance"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "station",
+          "entrance"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ]
+  }
+}

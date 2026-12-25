@@ -1,0 +1,15 @@
+{
+  "layer.inAdminBoundaries": "行政境界（州・県）",
+  "layer.inAirports": "空港とヘリポート",
+  "layer.inBusStops": "バス停",
+  "layer.inFuelStations": "ガソリンスタンド",
+  "layer.inMajorRoads": "高速道路と国道",
+  "layer.inOilGas": "石油・ガスのパイプラインと施設",
+  "layer.inPopulation": "人口分布（六角形グリッド・推計）",
+  "layer.inPopulationDistrict": "県の人口密度（推計）",
+  "layer.inPowerGrid": "送電線と変電所",
+  "layer.inPowerPlants": "発電所",
+  "layer.inRailways": "鉄道路線",
+  "layer.inStations": "鉄道駅",
+  "layer.inUrbanRail": "地下鉄の駅と出入口"
+}
