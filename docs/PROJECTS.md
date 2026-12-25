@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場用 `npm run resume -- <ID 或主題>` 定位，需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-25（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-25 v2.78.1。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
+> 最後盤點：2026-12-26（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-26 v2.79.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -111,7 +111,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
 | 待決：D1 站上 AI 的技術路線 | 🔵 | 北極星:AI | **要決定什麼**：站主 11-23 定了範圍（3–4 個參數化工具、自備金鑰、先只開站主），但沒寫明走哪條技術路線、服務放哪台。**不決定會怎樣**：SAI-1 無法開工，做了也不能上正式站 | 甲（D1-a，推薦）確認走伺服器查詢服務，先在本機量記憶體與磁碟再選主機（只動本機與文件，worker 寫新 ADR 草稿）／乙 直接放 pulse-host（不多花錢，但跟收集器、Valhalla 搶 4GB 記憶體）／丙 另開一台（較穩，每月多主機費，價錢未查證）／丁 改走 MCP App 或瀏覽器 DuckDB-WASM（工作量較大）。**可以回**：「D1-a」。細節 `~/Downloads/pulse-30h-plan/ai-vision-features.md` §4 | BACKLOG SAI-1；[`features/site-ai-warehouse/DESIGN.md`](./features/site-ai-warehouse/DESIGN.md) | 2026-11-24 |
-| 發版 | 🔵 | 北極星:好用 | 最近發版 v2.78.1（12-25，見 CHANGELOG／STATUS） | 下一版先核對 origin/master..origin/develop 與實際站版號，時機由站主拍板；保留道路挖掘與 Skimap 撤權目視待核 | BACKLOG REL-NEXT | 2026-12-24 |
+| 發版 | 🔵 | 北極星:好用 | 最近發版 v2.79.0（12-26，見 CHANGELOG／STATUS） | 下一版先核對 origin/master..origin/develop 與實際站版號，時機由站主拍板；保留道路挖掘與 Skimap 撤權目視待核 | BACKLOG REL-NEXT | 2026-12-24 |
 | 地方輪廓（原名全台 H3 領土格） | 🟡 | 北極星:好用 | v2.50.0 10 大類＋6 軸雷達（#1274、analytics #486）；v2.47.0 首版；v2.48.0 改版（res6／5 大格、格子／鄉鎮／村里、全台／縣市內／同類型、四標籤 S–D＋雷達卡、繁榮度、特產）；v2.49.0 格子大小可固定（全台 200 公尺，欄位包 H3COL1）、產業 8 組配色（mini #1259、#1265、#1268、#1269；analytics #472、#477、#481） ；**「狀態」大類五題已隨 v2.53.0 上線**（人口增減、30 坪房子要幾年所得、在地工作量、室內避難收容量、本地發電÷本地用電；算在鄉鎮、格子與村里顯示鄉鎮值；資料 20261201 已在 R2；mini #1337、analytics #516；拉遠到大格 res6／5 刻意沒有值，站主 12-02 選只改提示「請放大，或切到鄉鎮檢視」#1343）；12-14 老人照顧床位、公共運輸服務與鄉鎮檔案隨 v2.63.0 發版（#1478，資料 20261214，analytics #582）；v2.67.0 鄉鎮簡介、特色六角格與房價五年變化（#1510、#1512、#1516） | **2026-12-22**：正式站面板正常開啟；修正 #1494（點地圖會清掉選取）、#1520（距離表缺年份、來源漏列）未合；接著 TERR-11 目視、TERR-14 房價筆數、TERR-13。 **2026-12-24** 鄉鎮檔案改抓索引＋縣市切片（#1655）隨 v2.76.0 發版；第 8 批（氣候、教育、育兒、觀光、商家、災害補充，資料 20261224）與「打開預設鄉鎮」隨 v2.77.0 發版（#1686）。TERR-1 其餘題目（健康、糧食、空屋率、族群組成）；TERR-11 狀態卡畫面待修；TERR-2 小島 DEM；缺口資料線 TERR-7～9 | BACKLOG TERR-1、TERR-2、TERR-7～TERR-9、TERR-11、TERR-13、TERR-14；`../.gis-agent-system/projects/2026-11-27-h3-territory-grid/`（state-questions、gap-sources 20261201） | 2026-12-24 |
 | 長期時間條 | 🟡 | 北極星:好用 | 1a #1121、1b #1127 已隨 v2.43.0 發布（站主 11-20 拍板，標準見 `features/longterm-time/STANDARD.md`） | LTT-1 查證共機架次、全球事件涵蓋期間 | BACKLOG LTT-1；[`features/longterm-time/STANDARD.md`](./features/longterm-time/STANDARD.md) | 2026-11-21 |
 | 缺口修補（gap-fixes） | 🟡 | 北極星:好用 | 2026-11-20 晚～11-21 跨夜任務已回寫（PR 皆已隨 v2.43.0 發布） | 見 `../.gis-agent-system/projects/2026-11-20-pulse-gap-fixes/HANDOFF.md` | 同左 | 2026-11-21 |
@@ -163,7 +163,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
-| 海外圖層補齊（已上線國家缺口＋印度、寮國、澳門、香港） | 🟡 | 北極星:好用 | 美國第 2 波 23 層隨 v2.76.0 發版並入倉；**2026-12-24** 美國第 3～8 波 54 層（mini#1678、#1682）與波多黎各、關島第 2～8 波 137 層（mini#1682）隨 v2.77.0 發版，圖磚與資料包已發布，倉庫未組裝 | SEA5-RASTER-1 第一批 8 份 → KRH-1（只剩文件）→ OVS-NEXT4；東南亞剩餘大檔與 OVS-FR-W7 站主 2026-12-24 決定先停。⚠️ 第 3–8 波成品只在本機 analytics `.worktrees/us-wave2-8`，不可刪 | BACKLOG US-W34-FE、US-W5、US-W6、US-W78、US-DROUGHT、US-HOLD、OVS-PRGU、OVS-FR-W7、OVS-NEXT4；pulse-board #128 | 2026-12-24 |
+| 海外圖層補齊（已上線國家缺口＋印度、寮國、澳門、香港） | 🟡 | 北極星:好用 | 美國第 2 波 23 層隨 v2.76.0 發版並入倉；**2026-12-24** 美國第 3～8 波 54 層（mini#1678、#1682）與波多黎各、關島第 2～8 波 137 層（mini#1682）隨 v2.77.0 發版，圖磚與資料包已發布，倉庫未組裝 | 東南亞第一批 11 層隨 v2.79.0 發版（mini#1702）；接著 KRH-1（只剩文件）→ OVS-NEXT4（印度先）；東南亞剩餘大檔與 OVS-FR-W7 站主 2026-12-24 決定先停。⚠️ 第 3–8 波成品只在本機 analytics `.worktrees/us-wave2-8`，不可刪 | BACKLOG US-W34-FE、US-W5、US-W6、US-W78、US-DROUGHT、US-HOLD、OVS-PRGU、OVS-FR-W7、OVS-NEXT4；pulse-board #128 | 2026-12-24 |
 | 34 國開放資料盤點（南亞、澳紐、中亞、西亞與高加索、太平洋島國、中南歐、中美洲） | ⏸️ | 北極星:好用 | 2026-12-23 盤點與主機檢查完成，34 個 PR 全部合進 analytics master，30 題站主都照建議。只有盤點文件，沒有資料、圖層或倉庫表 | 等站主挑國家與順序（預設排在 OVS-NEXT4 之後） | BACKLOG OVS-NEXT34；`../taipei-gis-analytics/docs/topic-research/<國>_opendata/system-inventory.md` | 2026-12-23 |
 | 南韓後續 | 🟡 | 北極星:好用 | 第 0–7 波＋統計已上線；第 8 波 8 層（#983）、第 9 波 3 層（#987）、每萬人火災／交通事故（#978）隨 v2.35.0 上線；第 0–9 波 52 層已在倉庫 20261110T084641Z；第 10 波 11 層資料與 registry 已合（analytics #371、#373、#374、#380；pulse-data #111），前端 mini #1042、首爾用途地域站主限定 #1050（10 個圖磚已上 S3、10 包已發 R2 pulse-data #114、私有圖磚已在私有 bucket）已隨 v2.38.0 發布（11-17）；站主已決定名稱、過期許可、偏移座標照現況保留並加註 | KRW-6：v2.38.0 發版後正式站目視、第 10 波已入倉（11-17）；第 11 波等 data.go.kr key；KRH-1、C086 尚無實作 PR | BACKLOG KRW-6／KRH-1；`../.gis-agent-system/projects/2026-11-multi-country-night/PLAN.md` | 2026-11-16 |
 | 日本後續 | 🔵 | 北極星:好用 | P1 第 1–4 波隨 v2.15.0；第二輪隨 v2.24.0；交通事故 2025、DID z5 隨 v2.25.0；市町村道 jpMunicipalRoads（#988，6 地區分檔）、事故期間口徑改字（#986）隨 v2.35.0 上線；11-14 JPACC-1（見 VIS-PACK-1） 查證：本票＝當年計入統計口徑（與警察庁年度件數一致），圖例改字 mini #1040 隨 v2.37.0 發版（待正式站驗證） | JPACC-1（見 VIS-PACK-1） v2.37.0 上線後正式站目視再結案；JPW4-1（見 EXT-WATCH） 等填 WAM NET 表單；第二輪重掃待選落地波次 | BACKLOG VIS-PACK-1／EXT-WATCH；`../taipei-gis-analytics/docs/topic-research/japan_opendata/_status.md` | 2026-11-16 |
