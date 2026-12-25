@@ -36,6 +36,13 @@ export interface CountryPackConfig {
 }
 
 export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
+  IN: {
+    dir: "in",
+    nameZh: "印度",
+    dedicated: [],
+    rename: {},
+    keyType: "InDataKey",
+  },
   CN: {
     dir: "cn",
     nameZh: "中國",
