@@ -1,5 +1,5 @@
 {
-  "count": 96,
+  "count": 98,
   "gisLayers": {
     "sgAbcWatersCompleted": {
       "layers": [
@@ -4185,6 +4185,28 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "sgTerrainHillshade": [
+      {
+        "label": "透明度 0.50",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.5,
+        "valueText": "0.50"
+      }
+    ],
+    "sgTerrainRelief": [
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
       }
     ],
     "sgTheatresNac": [

@@ -1,6 +1,8 @@
 // 東帝汶國家包：params.ts（2026-12-18；比照馬爾他國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
-import type { TlDataKey } from "./keys";
+import type { TlLayerKey } from "./keys";
+import { TL_GRID_SPECS, TL_RASTER_SPECS } from "../../data/seaGridSpecs";
+import { seaGridParams, seaRasterParams } from "../../data/seaGridPack";
 import type { LayerParamSpec } from "../../data/layerParamsSpec";
 import { categoryMultiSelect, heatmapPalette, opacitySlider, scaleSlider, serializeMultiSelectValues } from "../../data/layerParamsSpec";
 import { densePointOpacity } from "../../map/mapStyleScale";
@@ -18,5 +20,7 @@ export const TL_PACK_PARAMS = {
       ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
     ]];
   })),
+  ...seaGridParams(TL_GRID_SPECS),
+  ...seaRasterParams(TL_RASTER_SPECS),
   // <codemod:append TL_PACK_PARAMS>
-} satisfies Partial<Record<TlDataKey, LayerParamSpec[]>>;
+} satisfies Partial<Record<TlLayerKey, LayerParamSpec[]>>;

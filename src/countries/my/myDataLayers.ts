@@ -10,6 +10,7 @@
 import { l3Option, PH_CAT_OTHER_ID } from "../../data/intlLayerShared";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { MyDataKey } from "./keys";
+import { MY_GRID_SPECS } from "../../data/seaGridSpecs";
 import type { LayerSourceInfo } from "../../data/layerSourceInfo";
 
 export type { L3 } from "../../data/intlLayerShared";
@@ -75,7 +76,7 @@ const LOC_FIELDS: readonly PhField[] = [
 const NEAREST: PhNote = { text: l3("位置落在 district 界外（海岸、港區），district 取最近者", "Feature lies outside district polygons (coast or harbour); nearest district used", "ディストリクトの境界外（海岸・港湾）にあり、最寄りのディストリクトを採用"), when: (p) => str(p.dt_method) === "nearest" };
 const OFFSHORE: PhNote = { text: l3("海上要素，不歸屬任何 district", "Offshore feature, not assigned to a district", "海上の要素で、ディストリクトには属さない"), when: (p) => str(p.dt_method) === "outside" };
 
-export const MY_DATA_SPECS: readonly MyLayerSpec[] = [
+export const MY_DATA_SPECS: readonly MyLayerSpec[] = [...MY_GRID_SPECS, 
   {
     key: "myAdminBoundaries", file: "my_admin_boundaries.pmtiles", sourceId: "my-admin-boundaries", srcMinzoom: 2, srcMaxzoom: 14, color: "#9ca3af", count: 2_035,
     parts: [
@@ -1620,6 +1621,6 @@ export const MY_SPEC_BY_KEY: Readonly<Record<MyDataKey, MyLayerSpec>> = Object.f
 const st = (t: string | L3) => (typeof t === "string" ? t : { "zh-TW": t.zh, en: t.en, ja: t.ja });
 /** 馬來西亞各層來源表；sourceInfo.ts 展開進國家包。 */
 export const MY_SOURCE_INFO: Record<string, LayerSourceInfo> = Object.fromEntries(MY_DATA_SPECS.map((sp) => [sp.key, {
-  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: MY_FETCHED_AT,
+  org: st(sp.sourceOrg), license: st(sp.license), url: sp.sourceUrl, asOf: sp.fetchedAt,
   ...(sp.sourceNotes?.length ? { notes: sp.sourceNotes.map((n) => st(n) as never) } : {}), from: "popup",
 } satisfies LayerSourceInfo]));

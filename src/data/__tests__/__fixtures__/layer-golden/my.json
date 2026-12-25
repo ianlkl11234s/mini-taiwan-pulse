@@ -1,5 +1,5 @@
 {
-  "count": 85,
+  "count": 86,
   "gisLayers": {
     "myAdminBoundaries": {
       "layers": [
@@ -177,6 +177,14 @@
         "my-fire-osm-fire-circle"
       ],
       "type": "myFireOsm"
+    },
+    "myFloods2021Eos": {
+      "layers": [
+        "my-floods-flood-fill",
+        "my-floods-footprint-line",
+        "my-floods-footprint-fill"
+      ],
+      "type": "myFloods2021Eos"
     },
     "myFloodsSelangor": {
       "layers": [
@@ -1695,6 +1703,36 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "myFloods2021Eos": [
+      {
+        "label": "期別",
+        "options": [
+          {
+            "label": "兩期一起",
+            "value": "all"
+          },
+          {
+            "label": "2021 年 1 月（彭亨州一帶）",
+            "value": "2021-01"
+          },
+          {
+            "label": "2021 年 12 月（半島北部與中部）",
+            "value": "2021-12"
+          }
+        ],
+        "type": "select",
+        "value": "all"
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       }
     ],
     "myFloodsSelangor": [

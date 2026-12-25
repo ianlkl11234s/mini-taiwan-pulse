@@ -2,10 +2,12 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
 import { MyAdminBoundariesHost, MyAirportsHost, MyAnimalOsmHost, MyAquacultureOsmHost, MyBorderOsmHost, MyBridgesOsmHost, MyCampusesOsmHost, MyCemeteriesOsmHost, MyChildcareOsmHost, MyCoastalStructuresOsmHost, MyCommTowersOsmHost, MyConstituenciesDunHost, MyConstituenciesParlimenHost, MyCultureOsmHost, MyCyclewaysOsmHost, MyDistrictAmenitiesHost, MyDistrictCrimeHost, MyDistrictCropsHost, MyDistrictSocioeconomicsHost, MyEarthquakesUsgsHost, MyEducationOsmHost, MyEmissionSourcesCtHost, MyEvChargingOsmHost, MyFactoriesOsmHost, MyFarmlandOsmHost, MyFerryOsmHost, MyFinanceOsmHost, MyFireOsmHost, MyFloodsSelangorHost, MyForestLandOsmHost, MyForestPointsOsmHost, MyFuelOsmHost, MyFuneralOsmHost, MyHalalOsmHost, MyHealthOsmHost, MyHeritageOsmHost, MyHubsOsmHost, MyIndustrialLandOsmHost, MyJusticeOsmHost, MyLivestockOsmHost, MyMangrovesGmwHost, MyMarineProtectedWdpcaHost, MyMiningMausHost, MyOilGasOsmHost, MyParkingOsmHost, MyParksOsmHost, MyPlacesGeonamesHost, MyPlacesOsmHost, MyPlantsWriHost, MyPoliceOsmHost, MyPopulationGhsHost, MyPopulationHost, MyPortsPortwatchHost, MyPowerOsmHost, MyProtectedAreasOsmHost, MyPublicFacilitiesOsmHost, MyQuarriesOsmHost, MyRailOsmHost, MyRailShapesGtfsHost, MyRenewablesOsmHost, MyReservoirsOsmHost, MyRoadFacilitiesOsmHost, MyRoadsOsmHost, MyServicesOsmHost, MySheltersOsmHost, MySocialOsmHost, MySportsOsmHost, MyStateAquacultureHost, MyStayEatOsmHost, MyTideGaugesPsmslHost, MyTollOsmHost, MyTourismOsmHost, MyTracksOsmHost, MyTrailsOsmHost, MyTransitStopsGtfsHost, MyTransitStopsOsmHost, MyTreesOsmHost, MyWasteOsmHost, MyWaterBodiesOsmHost, MyWaterInfraOsmHost, MyWaterRecreationOsmHost, MyWaterwaysOsmHost, MyWeatherStationsIsdHost, MyWetlandsOsmHost, MyWorshipOsmHost } from "./malaysiaHosts";
+import { makeSeaGridSelectHost } from "../../hooks/seaGridHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("MY", n)。 */
 export const MY_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
   1: [
+  { id: "useMyFloods2021EosLayer", keys: ["myFloods2021Eos"], Host: makeSeaGridSelectHost("myFloods2021Eos") },
   // 馬來西亞（2026-12-18 第 0–12 波，規格驅動）
   { id: "useMyAdminBoundariesLayer", keys: ["myAdminBoundaries"], Host: MyAdminBoundariesHost },
   { id: "useMyPopulationLayer", keys: ["myPopulation"], Host: MyPopulationHost },

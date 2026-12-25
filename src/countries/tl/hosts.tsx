@@ -2,10 +2,14 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
 import { TlAdminBoundariesHost, TlAirportsOurairportsHost, TlAnpOilGasFieldsHost, TlBanksAtmHost, TlBridgesTunnelsHost, TlBuildingsHost, TlCemeteriesHost, TlCensusSocioeconomicHost, TlCulturalVenuesHost, TlEarthquakesHost, TlFerryRoutesHost, TlFloodExposureHost, TlFuelStationsHost, TlGar15ExposureHost, TlGmwMangrovesHost, TlHazardEventsHost, TlHealthFacilitiesHost, TlHeigitAccessHost, TlHeritageSitesHost, TlIatiAidLocationsHost, TlLandCoverHost, TlMarineEezHost, TlMpiPovertyHost, TlNatureAttractionsHost, TlNdviPostHost, TlOilGasFacilitiesHost, TlParkingHost, TlPlacesHost, TlPopulationHost, TlPopulationSucoHost, TlPortsAirportsHost, TlPostalServicesHost, TlPowerGenerationHost, TlPowerGridHost, TlProtectedAreasHost, TlPublicWorksProjectsHost, TlRoadsHost, TlSchoolGroundsHost, TlSchoolsHost, TlSpeciesOccurrencesHost, TlSportsVenuesHost, TlStayEatHost, TlTrailsTracksHost, TlUrbanTreesHost, TlWaterFacilitiesOsmHost, TlWaterNetworkHost, TlWfpMarketsHost, TlWorshipPlacesHost } from "./timorLesteHosts";
+import { makeSeaGridSelectHost, makeSeaRasterHost } from "../../hooks/seaGridHosts";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("TL", n)。 */
 export const TL_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
   1: [
+  { id: "useTlLstModis2024Layer", keys: ["tlLstModis2024"], Host: makeSeaGridSelectHost("tlLstModis2024") },
+  { id: "useTlTerrainHillshadeLayer", keys: ["tlTerrainHillshade"], Host: makeSeaRasterHost("tlTerrainHillshade") },
+  { id: "useTlTerrainReliefLayer", keys: ["tlTerrainRelief"], Host: makeSeaRasterHost("tlTerrainRelief") },
   // 東帝汶（2026-12-18 第 0–8 波，規格驅動）
   { id: "useTlAdminBoundariesLayer", keys: ["tlAdminBoundaries"], Host: TlAdminBoundariesHost },
   { id: "useTlPopulationLayer", keys: ["tlPopulation"], Host: TlPopulationHost },

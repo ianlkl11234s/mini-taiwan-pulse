@@ -90,6 +90,7 @@ export const MY_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["my-forest-land-osm-forest-fill"], type: "myForestLandOsm" },
   { layers: ["my-water-bodies-osm-water-fill"], type: "myWaterBodiesOsm" },
   { layers: ["my-population-district-fill"], type: "myPopulation" },
+  { layers: ["my-floods-flood-fill", "my-floods-footprint-line", "my-floods-footprint-fill"], type: "myFloods2021Eos" },
   { layers: ["my-admin-boundaries-country-line", "my-admin-boundaries-state-line", "my-admin-boundaries-district-line", "my-admin-boundaries-mukim-line", "my-admin-boundaries-district-hit-fill"], type: "myAdminBoundaries" },
   ],
   // <codemod:append MY_PACK_CLICK_SLOTS>

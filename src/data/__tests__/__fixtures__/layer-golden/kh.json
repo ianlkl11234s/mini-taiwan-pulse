@@ -1,5 +1,5 @@
 {
-  "count": 77,
+  "count": 79,
   "gisLayers": {
     "khAdminBoundaries": {
       "layers": [
@@ -154,6 +154,12 @@
       ],
       "type": "khFloodExtentWfp"
     },
+    "khFloodProne2013": {
+      "layers": [
+        "kh-flood-prone-2013-fill"
+      ],
+      "type": "khFloodProne2013"
+    },
     "khFuelOsm": {
       "layers": [
         "kh-fuel-osm-pipelines-line",
@@ -240,6 +246,12 @@
         "kh-livestock-2011-fill"
       ],
       "type": "khLivestock2011"
+    },
+    "khMangrovesGmw": {
+      "layers": [
+        "kh-mangroves-gmw-fill"
+      ],
+      "type": "khMangrovesGmw"
     },
     "khMangrovesOdc": {
       "layers": [
@@ -1552,6 +1564,35 @@
         "valueText": "0.80"
       }
     ],
+    "khFloodProne2013": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "季節性淹水（暫時性水面）",
+            "value": "seasonal"
+          },
+          {
+            "label": "常年水域",
+            "value": "permanent"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "seasonal",
+          "permanent"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      }
+    ],
     "khFuelOsm": [
       {
         "label": "類別",
@@ -2126,6 +2167,30 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      }
+    ],
+    "khMangrovesGmw": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "紅樹林（2025）",
+            "value": "all"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "all"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       }
     ],
     "khMangrovesOdc": [

@@ -1,6 +1,8 @@
 // 馬來西亞國家包：manifest.ts（2026-12-18；比照馬爾他國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { MyDataKey } from "./keys";
+import { MY_GRID_SPECS } from "../../data/seaGridSpecs";
+import { seaGridManifest } from "../../data/seaGridPack";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { MY_DATA_SPECS, phText } from "./myDataLayers";
@@ -8,6 +10,7 @@ import { Activity, Anchor, Antenna, Baby, Banknote, BatteryCharging, Beef, Bike,
 
 /** 馬來西亞第 0–12 波 85 層（2026-12-18）：規格在 myDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明取規格圖例第一句。範圍：16 州、160 district、1,858 mukim。 */
 const MY_DATA_ENTRY_META: Record<MyDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[] }> = {
+  myFloods2021Eos: { theme: "災害", group: "淹水", zh: "2021 淹水判讀（衛星雷達）", alt: "2021 floods (satellite radar)", icon: Waves, topics: ["馬來西亞", "淹水", "洪水", "雷達", "Sentinel-1"] },
   myAdminBoundaries: { theme: "底圖", group: "行政邊界", zh: "行政邊界（州、district、mukim）", alt: "Administrative Boundaries", icon: Map, topics: ["馬來西亞", "行政區", "州", "district", "mukim"] },
   myPopulation: { theme: "人口社經", group: "人口分布", zh: "人口密度（district）", alt: "Population Density", icon: Users, topics: ["馬來西亞", "人口", "人口密度", "DOSM"] },
   myPlacesGeonames: { theme: "底圖", group: "地名", zh: "地名（GeoNames）", alt: "Place Names (GeoNames)", icon: MapPin, topics: ["馬來西亞", "地名", "聚落", "GeoNames"] },
@@ -123,5 +126,6 @@ const MY_DATA_MANIFEST_ENTRIES = Object.fromEntries(MY_DATA_SPECS.map((spec) => 
 export const MY_PACK_MANIFEST = {
   // 🇲🇾 馬來西亞 Malaysia（2026-12-18 第 0–12 波；全部由 MY_DATA_MANIFEST_ENTRIES 派生）
   ...MY_DATA_MANIFEST_ENTRIES,
+  ...seaGridManifest(MY_DATA_MANIFEST_ENTRIES, MY_GRID_SPECS),
   // <codemod:append MY_PACK_MANIFEST>
 } satisfies Record<MyDataKey, LayerManifestEntry>;

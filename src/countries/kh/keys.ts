@@ -75,6 +75,8 @@ export const KH_DATA_KEYS = [
   "khRiversOdc",
   "khWaterFacilitiesOsm",
   "khWeatherStationsIsd",
+  "khFloodProne2013",
+  "khMangrovesGmw",
 ] as const;
 export type KhDataKey = (typeof KH_DATA_KEYS)[number];
 

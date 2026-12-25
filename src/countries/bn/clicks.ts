@@ -59,6 +59,7 @@ export const BN_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["bn-soil-properties-fill"], type: "bnSoilProperties" },
   { layers: ["bn-marine-protected-fill"], type: "bnMarineProtected" },
   { layers: ["bn-population-mukim-fill"], type: "bnPopulation" },
+  { layers: ["bn-lst-day-fill", "bn-lst-night-fill"], type: "bnLstModis2024" },
   { layers: ["bn-admin-boundaries-municipal-line", "bn-admin-boundaries-kampung-line", "bn-admin-boundaries-mukim-line", "bn-admin-boundaries-daerah-line", "bn-admin-boundaries-country-line", "bn-admin-boundaries-mukim-fill", "bn-admin-boundaries-kampung-fill"], type: "bnAdminBoundaries" },
   ],
   // <codemod:append BN_PACK_CLICK_SLOTS>

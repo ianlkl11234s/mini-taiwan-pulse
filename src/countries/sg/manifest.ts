@@ -1,6 +1,8 @@
 // 新加坡國家包：manifest.ts（2026-12-18；比照丹麥國家包）。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
-import type { SgDataKey } from "./keys";
+import type { SgDataKey, SgLayerKey, SgRasterKey } from "./keys";
+import { SG_RASTER_SPECS } from "../../data/seaGridSpecs";
+import { seaRasterManifest } from "../../data/seaGridPack";
 import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { SG_DATA_SPECS, phText } from "./sgDataLayers";
@@ -134,5 +136,6 @@ const SG_DATA_MANIFEST_ENTRIES = Object.fromEntries(SG_DATA_SPECS.map((spec) => 
 export const SG_PACK_MANIFEST = {
   // 🇸🇬 新加坡 Singapore（2026-12-18 第 0–10 波；全部由 SG_DATA_MANIFEST_ENTRIES 派生）
   ...SG_DATA_MANIFEST_ENTRIES,
+  ...seaRasterManifest<SgRasterKey>("SG", "新加坡", SG_RASTER_SPECS),
   // <codemod:append SG_PACK_MANIFEST>
-} satisfies Record<SgDataKey, LayerManifestEntry>;
+} satisfies Record<SgLayerKey, LayerManifestEntry>;

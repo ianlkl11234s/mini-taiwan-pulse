@@ -898,6 +898,13 @@
   ]
  },
  {
+  "key": "bnLstModis2024",
+  "country": "BN",
+  "datasets": [
+   "bn_lst_modis_2024"
+  ]
+ },
+ {
   "key": "bnMarineProtected",
   "country": "BN",
   "datasets": [
@@ -1049,6 +1056,20 @@
   "country": "BN",
   "datasets": [
    "bn_stay_eat_osm"
+  ]
+ },
+ {
+  "key": "bnTerrainHillshade",
+  "country": "BN",
+  "datasets": [
+   "bn_terrain"
+  ]
+ },
+ {
+  "key": "bnTerrainRelief",
+  "country": "BN",
+  "datasets": [
+   "bn_terrain"
   ]
  },
  {
@@ -8260,6 +8281,13 @@
   ]
  },
  {
+  "key": "khFloodProne2013",
+  "country": "KH",
+  "datasets": [
+   "kh_flood_prone_2013"
+  ]
+ },
+ {
   "key": "khFuelOsm",
   "country": "KH",
   "datasets": [
@@ -8348,6 +8376,13 @@
   "country": "KH",
   "datasets": [
    "kh_livestock_2011"
+  ]
+ },
+ {
+  "key": "khMangrovesGmw",
+  "country": "KH",
+  "datasets": [
+   "kh_mangroves_gmw"
   ]
  },
  {
@@ -10849,6 +10884,13 @@
   "country": "MY",
   "datasets": [
    "my_fire_osm"
+  ]
+ },
+ {
+  "key": "myFloods2021Eos",
+  "country": "MY",
+  "datasets": [
+   "my_floods_2021_eos"
   ]
  },
  {
@@ -14494,6 +14536,20 @@
   "country": "SG",
   "datasets": [
    "sg_taxi_stops"
+  ]
+ },
+ {
+  "key": "sgTerrainHillshade",
+  "country": "SG",
+  "datasets": [
+   "sg_terrain"
+  ]
+ },
+ {
+  "key": "sgTerrainRelief",
+  "country": "SG",
+  "datasets": [
+   "sg_terrain"
   ]
  },
  {
@@ -22540,6 +22596,13 @@
   ]
  },
  {
+  "key": "tlLstModis2024",
+  "country": "TL",
+  "datasets": [
+   "tl_lst_modis_2024"
+  ]
+ },
+ {
   "key": "tlMarineEez",
   "country": "TL",
   "datasets": [
@@ -22684,6 +22747,20 @@
   "country": "TL",
   "datasets": [
    "tl_stay_eat"
+  ]
+ },
+ {
+  "key": "tlTerrainHillshade",
+  "country": "TL",
+  "datasets": [
+   "tl_terrain"
+  ]
+ },
+ {
+  "key": "tlTerrainRelief",
+  "country": "TL",
+  "datasets": [
+   "tl_terrain"
   ]
  },
  {

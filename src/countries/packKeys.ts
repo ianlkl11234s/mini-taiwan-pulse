@@ -24,10 +24,10 @@ import type { AtDataKey } from "./at/keys";
 import type { FiDataKey } from "./fi/keys";
 import type { DkDataKey } from "./dk/keys";
 import type { MtDataKey } from "./mt/keys";
-import type { SgDataKey } from "./sg/keys";
+import type { SgLayerKey } from "./sg/keys";
 import type { KhLayerKey } from "./kh/keys";
-import type { TlDataKey } from "./tl/keys";
-import type { BnDataKey } from "./bn/keys";
+import type { TlLayerKey } from "./tl/keys";
+import type { BnLayerKey } from "./bn/keys";
 import type { MyDataKey } from "./my/keys";
 import type { FrLayerKey } from "./fr/keys";
 export type PackLayerKey =
@@ -52,10 +52,10 @@ export type PackLayerKey =
   | FiDataKey
   | DkDataKey
   | MtDataKey
-  | SgDataKey
+  | SgLayerKey
   | KhLayerKey
-  | TlDataKey
-  | BnDataKey
+  | TlLayerKey
+  | BnLayerKey
   | MyDataKey;
 
 import type { CnPopupType } from "./cn/popupTypes";

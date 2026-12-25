@@ -54,5 +54,11 @@ export const BN_DATA_KEYS = [
   "bnHydro",
   "bnSewerFacilities",
   "bnWaterReservoirs",
+  "bnLstModis2024",
 ] as const;
 export type BnDataKey = (typeof BN_DATA_KEYS)[number];
+
+/** 汶萊地形 raster 2 層（PNG PMTiles，無 feature 屬性與 popup）。 */
+export const BN_RASTER_KEYS = ["bnTerrainHillshade", "bnTerrainRelief"] as const;
+export type BnRasterKey = (typeof BN_RASTER_KEYS)[number];
+export type BnLayerKey = BnDataKey | BnRasterKey;
