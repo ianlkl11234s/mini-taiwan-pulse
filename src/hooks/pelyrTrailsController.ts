@@ -11,8 +11,8 @@ import { timeStore } from "../state/timeStore";
 
 /** 一天約 20 萬個船位，只留最近看過的幾天 */
 const CACHE_DAYS = 3;
-/** RPC 的一天＝當天 00:00 到隔天 02:00（跨日緩衝）；過了這個時間資料就不會再變 */
-const DAY_CLOSED_MS = 26 * 3600_000;
+/** RPC 的一天＝當天前 3 小時到隔天 03:00（觀測時間可偏差 ±3 小時）；過了這個時間資料就不會再變 */
+const DAY_CLOSED_MS = 27 * 3600_000;
 
 const cache = new Map<string, { day: PelyrDay; fetchedAt: number }>();
 let availableDates: string[] = [];
@@ -26,6 +26,7 @@ export function clearPelyrTrails(): void {
   pelyrTrails.ships = [];
   pelyrTrails.catchUp = null;
   pelyrTrails.getInfo = null;
+  pelyrTrails.scene?.clearData(); // 圖層隱藏時不會重畫，場景裡的私有船位要主動清
   requestThreeRepaint();
 }
 

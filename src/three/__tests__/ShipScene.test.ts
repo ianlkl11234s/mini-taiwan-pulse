@@ -63,3 +63,21 @@ describe("ShipScene 時間行為", () => {
     expect(new Set(lats).size).toBeGreaterThan(3);
   });
 });
+
+describe("ShipScene.clearData", () => {
+  it("清掉船位與拖尾；之後 pickShip 不再命中，同一份資料再 update 會重建", () => {
+    const { s, at, trailVertices } = scene();
+    const ships = [ship({ holdUntil: T0 + 4200 })];
+    s.update(ships, T0 + 300);
+    expect(at()).toHaveLength(1);
+    expect(trailVertices()).toBeGreaterThan(0);
+    s.clearData();
+    expect(at()).toHaveLength(0);
+    expect(trailVertices()).toBe(0);
+    expect(s.getVisibleCount()).toBe(0);
+    (s as unknown as { lastMatrix: THREE.Matrix4 }).lastMatrix = new THREE.Matrix4();
+    expect(s.pickShip(0, 0, 100, 100)).toBeNull();
+    s.update(ships, T0 + 300); // lastShipsRef 已清，不會被快取跳過
+    expect(at()).toHaveLength(1);
+  });
+});

@@ -102,6 +102,30 @@ describe("航跡載入控制", () => {
     stop();
   });
 
+  it("撤權：連已載入 Three 場景裡的船位也清掉", () => {
+    const clearData = vi.fn();
+    pelyrTrails.scene = { clearData } as never;
+    clearPelyrTrails();
+    expect(clearData).toHaveBeenCalledTimes(1);
+    pelyrTrails.scene = null;
+  });
+
+  it("前一天的日子要到隔天 03:00 才算結束（觀測時間可偏差 3 小時）", async () => {
+    mocks.dateKey = "2026-12-23";
+    vi.setSystemTime(Date.parse("2026-12-23T18:30:00Z")); // 台灣 12-24 02:30：過了 26h、未滿 27h
+    mocks.trails.mockResolvedValue(payload("2026-12-23T18:00:00Z", 3510000));
+    const stop = startPelyrTrails(cb(), 1000);
+    await flush();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(mocks.trails).toHaveBeenCalledTimes(2); // 還沒結束，繼續補
+    vi.setSystemTime(Date.parse("2026-12-23T19:30:00Z")); // 台灣 03:30
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(mocks.trails).toHaveBeenCalledTimes(3); // 03:30 的輪詢還會抓一次（上一次在 02:30）
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(mocks.trails).toHaveBeenCalledTimes(3); // 03:30 抓的已是結束後，不再抓
+    stop();
+  });
+
   it("一般錯誤：警告但保留輪詢，下次成功就恢復", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     mocks.trails.mockRejectedValueOnce(new Error("timeout")).mockResolvedValue(payload("2026-12-24T03:40:00Z", 3510000));
