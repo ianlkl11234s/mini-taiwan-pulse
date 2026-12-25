@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CircleLayer, ExpressionSpecification, GeoJSONSource, Map as MapboxMap } from "mapbox-gl";
 import { useMapReadyTick } from "./useMapReadyTick";
 import { isAccessDenied } from "../lib/layerGates";
+import { reapplyOnStyleLoad } from "../lib/styleLoadReapply";
 import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
 import { pointRadius, pointStrokePaint } from "../map/mapStyleScale";
@@ -116,7 +117,9 @@ export function usePelyrVesselsLayer(mapRef: React.RefObject<MapboxMap | null>, 
       return;
     }
     if (!shown) return;
+    const gen = generation;
     const apply = () => {
+      if (gen !== generation) return; // 撤權後不可把舊船位重新加回地圖
       const src = map.getSource(SRC) as GeoJSONSource | undefined;
       if (src) src.setData(shown.fc);
       else map.addSource(SRC, { type: "geojson", data: shown.fc, attribution: `${PELYR_ATTRIBUTION}; ${PUBLIC_AIS_ATTRIBUTION}` });
@@ -130,9 +133,7 @@ export function usePelyrVesselsLayer(mapRef: React.RefObject<MapboxMap | null>, 
       setPelyrSnapshot({ mode, date: null, total: shown.fc.features.length, truncated: shown.truncated, latestObservedAt: shown.latestObservedAt, availableDates: [] });
       keepLoadingUntilMapIdle(map, "pelyr:render", "日本周邊即時船舶 渲染中", SRC);
     }
-    const onStyleLoad = () => { setTimeout(apply, 0); };
-    map.on("style.load", onStyleLoad);
-    return () => { map.off("style.load", onStyleLoad); };
+    return reapplyOnStyleLoad(map, apply);
   }, [mapRef, mapTick, visible, shown, mode]);
 
   useEffect(() => {
