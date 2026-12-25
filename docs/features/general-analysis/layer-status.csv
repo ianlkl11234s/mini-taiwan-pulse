@@ -3406,7 +3406,7 @@ inFuelStations,加油站 Fuel Stations,IN,印度,能源,custom,verified,in_fuel_
 inOilGas,油氣管線與設施 Oil & Gas Assets,IN,印度,能源,custom,verified,in_oil_gas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度油氣管線與設施，資料稀疏
 inPlaces,地名（首都到村落） Place Names,IN,印度,底圖,custom,verified,in_places,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度首都與大城 81、大城市 558、市鎮 2,400 與 3,586、村落 542,382；越小的聚落要放大越多才出現；多數聚落沒有人口數"
 inSubdistricts,次縣界 Sub-district Boundaries,IN,印度,底圖,custom,verified,in_subdistricts,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2018 年版；是縣以下一級的行政區，不是現行最新界線
-inBuiltSurface,建成地表（六角格推估） Built-up Surface (estimate),IN,印度,人口社經,custom,verified,in_built_surface,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2025 年推估值（衛星影像判讀），不是實測
+inBuiltSurface,建成地表（推估） Built-up Surface (estimate),IN,印度,人口社經,custom,verified,in_built_surface,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2025 年推估值（衛星影像判讀），不是實測
 inPoverty,邦級貧窮指數 State Poverty Index,IN,印度,人口社經,custom,verified,in_poverty,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2019–21 年調查，邦級
 inConstituencies,國會選區 Parliamentary Constituencies,IN,印度,人口社經,custom,verified,in_constituencies,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2019 年國會選舉用的 543 個選區；界線為簡化版
 inBridges,橋梁 Bridges,IN,印度,交通,custom,verified,in_bridges,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度放大前是六角格彙總，放大後（z9 起）才是單座橋的線段

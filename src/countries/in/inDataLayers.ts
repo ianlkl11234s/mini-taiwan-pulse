@@ -243,11 +243,11 @@ const WELL_CATS: readonly PhCat[] = [
   idc("40_up", "#5b6ee8", "40 m 以上", "40 m and deeper", "40 m 以上"),
 ];
 const RIVER_CATS: readonly PhCat[] = [
-  idc("major", "#a5f3fc", "集水面積 2 萬 km² 以上", "Catchment 20,000 km² and above", "集水面積 2 万 km² 以上"),
-  idc("large", "#22d3ee", "5,000–20,000 km²", "5,000–20,000 km²", "5,000–20,000 km²"),
-  idc("medium", "#38bdf8", "1,000–5,000 km²", "1,000–5,000 km²", "1,000–5,000 km²"),
-  idc("small", "#3b82f6", "100–1,000 km²", "100–1,000 km²", "100–1,000 km²"),
-  idc("stream", "#475fb8", "100 km² 以下（放大後顯示）", "Under 100 km² (when zoomed in)", "100 km² 未満（拡大すると表示）"),
+  idc("major", "#22b5f0", "集水面積 2 萬 km² 以上", "Catchment 20,000 km² and above", "集水面積 2 万 km² 以上"),
+  idc("large", "#0ea5e9", "5,000–20,000 km²", "5,000–20,000 km²", "5,000–20,000 km²"),
+  idc("medium", "#2589d8", "1,000–5,000 km²", "1,000–5,000 km²", "1,000–5,000 km²"),
+  idc("small", "#3b74cc", "100–1,000 km²", "100–1,000 km²", "100–1,000 km²"),
+  idc("stream", "#5563ad", "100 km² 以下（放大後顯示）", "Under 100 km² (when zoomed in)", "100 km² 未満（拡大すると表示）"),
 ];
 const WATERFAC_CATS: readonly PhCat[] = [
   idc("water_works", ORANGE, "淨水廠", "Water treatment works", "浄水場", { radius: 5 }),
@@ -533,10 +533,10 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
       fill("in-built-r5-fill", "hex_r5", 2, bandGetter("built_pct", [1, 3, 8, 20], ["b0", "b1", "b2", "b3", "b4"]), { maxzoom: 6 }),
       fill("in-built-r6-fill", "hex_r6", 6, bandGetter("built_pct", [1, 3, 8, 20], ["b0", "b1", "b2", "b3", "b4"])),
     ],
-    cats: BUILT_CATS, legendTitleNote: l3("建物占地比例", "share of land built on", "建物が占める割合"),
+    cats: BUILT_CATS,
     title: { props: [], fallback: l3("建成地表六角格", "Built-up surface hexagon", "市街地メッシュ（六角形）") },
     fields: [PCT("built_pct", "建物占地比例", "Built share", "建物の割合"), NUM("built_m2", "建物占地面積", "Built area", "建物面積", { unit: "m²" }), ...PLACE],
-    legendNotes: [l3("2025 年推估值（衛星影像判讀），不是實測", "2025 estimates from satellite imagery, not surveyed", "衛星画像にもとづく 2025 年の推計値で、実測ではない"), l3("有些地區沒有格子，空白不代表沒有建物", "Some areas have no cells; blank does not mean nothing is built there", "一部の地域はマスがない。空白は建物がないことを意味しない")],
+    legendNotes: [l3("顏色是每格裡建物占地的比例", "Colour shows the share of each cell covered by buildings", "色は各マスで建物が占める割合"), l3("2025 年推估值（衛星影像判讀），不是實測", "2025 estimates from satellite imagery, not surveyed", "衛星画像にもとづく 2025 年の推計値で、実測ではない"), l3("有些地區沒有格子，空白不代表沒有建物", "Some areas have no cells; blank does not mean nothing is built there", "一部の地域はマスがない。空白は建物がないことを意味しない")],
     popupNotes: [], sourceOrg: "GHS-BUILT-S R2023A（European Commission, JRC），HDX", sourceUrl: "https://data.humdata.org/dataset/b93f8372-aca1-4632-b6ad-5d09626e263b", license: CCBY4, opacity: 0.7, loading: loading("建成地表", "built-up surface", "市街地"),
   }),
   D("inPoverty", "poverty", "poverty", {
@@ -574,8 +574,8 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
     cats: BRIDGE_CATS,
     title: { props: ["name", "ref"], fallback: l3("橋梁", "Bridge", "橋") },
     fields: [
-      NUM("count", "格內橋段數", "Bridge segments in cell", "マス内の橋の区間数", { showMissing: false }), KM2("length_km", "格內橋梁總長", "Total length in cell", "マス内の総延長", 2),
-      NUM("length_m", "橋段長度", "Segment length", "区間の長さ", { unit: "m", showMissing: false }), TXT("kind", "類型", "Type", "種別", { map: kindMap(BRIDGE_CATS) }),
+      NUM("count", "格內橋段數", "Bridge segments in cell", "マス内の橋の区間数", { showMissing: false }), { ...KM2("length_km", "", "", "", 2), label: l3("格內橋梁總長", "Total length in cell", "マス内の総延長"), unit: "km", showMissing: false },
+      NUM("length_m", "橋段長度", "Segment length", "区間の長さ", { unit: "m", showMissing: false }), TXT("kind", "類型", "Type", "種別", { map: { road: l3("道路橋", "Road bridge", "道路橋"), rail: l3("鐵道／捷運橋", "Rail or metro bridge", "鉄道・地下鉄橋"), path: l3("人行／自行車橋", "Foot or cycle bridge", "歩道・自転車橋") } }),
       TXT("ref", "路線編號", "Route number", "路線番号"), STATE, OSM_ID,
     ],
     legendNotes: [l3("拉遠時是六角格彙總，放大後才是單座橋的線段", "Zoomed out this shows hexagon totals; individual bridge segments appear when zoomed in", "広域では六角形の集計。個々の橋の線は拡大すると表示"), l3("共 422,788 段橋梁路段；一座橋常分成多段，不等於橋的座數", "422,788 bridge segments; one bridge is often split into several, so this is not a count of bridges", "橋の区間 422,788。1 つの橋が複数に分かれることがあり、橋の数ではない"), OSM_LINE_NOTE],
@@ -672,7 +672,7 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
     popupNotes: [], sourceOrg: l3("印度中央地下水局（CGWB），India Data Portal", "Central Ground Water Board (CGWB) via India Data Portal", "中央地下水局（CGWB）、India Data Portal 経由"), sourceUrl: "https://ckandev.indiadataportal.com/dataset/8ceb3cea-a8a9-4624-af75-fc92429d8fa5", license: l3("ODC-By（須標出處）", "ODC-By (attribution required)", "ODC-By（出典表示必須）"), opacity: 0.9, loading: loading("地下水井", "wells", "井戸"),
   }),
   D("inRivers", "rivers", "rivers", {
-    srcMinzoom: 2, srcMaxzoom: 10, color: "#38bdf8", count: 256_673,
+    srcMinzoom: 2, srcMaxzoom: 10, color: "#22b5f0", count: 256_673,
     parts: [line("in-rivers-line", "rivers", 2, raw("kind"), { lineWidth: { major: [1.6, 3.5], large: [1.2, 2.6], medium: [0.9, 2], small: [0.7, 1.5], stream: [0.4, 1] }, lowZoomLine: { zoom: 4, width: 0.7, opacity: 0.9 } })],
     cats: RIVER_CATS,
     title: { props: [], fallback: l3("河段", "River reach", "河川区間") },
@@ -711,7 +711,7 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
     popupNotes: [], sourceOrg: "Global River Obstruction Database（GROD）", sourceUrl: "https://zenodo.org/records/5793918", license: CCBY4, opacity: 0.95, loading: loading("水壩", "dams", "ダム"),
   }),
   D("inEarthquakes", "earthquakes", "earthquakes", {
-    srcMinzoom: 2, srcMaxzoom: 12, color: ORANGE, count: 2_030,
+    srcMinzoom: 2, srcMaxzoom: 12, color: ORANGE, count: 7_285,
     parts: [point("in-earthquakes-circle", "quakes", 2, raw("kind"), { lowZoomPoint: { zoom: [3, 7], radius: 0.8, opacity: 0.8, stroke: 0.3 } })],
     cats: QUAKE_CATS,
     title: { props: [], fallback: l3("地震", "Earthquake", "地震") },
@@ -722,7 +722,7 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
       { prop: "name", label: l3("位置描述", "Location", "場所"), format: (v) => (v.includes("?") ? "" : v) },
       STATE,
     ],
-    legendNotes: [l3("規模 4 以上，1905 年起，共 2,030 筆", "Magnitude 4 and above since 1905, 2,030 events", "M4 以上、1905 年以降の 2,030 件"), l3("範圍只含印度實際管轄內；早年紀錄較不完整", "Only events within India as actually administered; early records are less complete", "インドの実効支配域内のみ。古い記録ほど不完全")],
+    legendNotes: [l3("規模 4 以上，1905 年起，共 7,285 筆", "Magnitude 4 and above since 1905, 7,285 events", "M4 以上、1905 年以降の 7,285 件"), l3("範圍含印度實際管轄的陸域與專屬經濟海域；早年紀錄較不完整", "Covers India as actually administered and its exclusive economic zone; early records are less complete", "インドの実効支配域と排他的経済水域が対象。古い記録ほど不完全")],
     popupNotes: [], sourceOrg: "USGS Earthquake Hazards Program", sourceUrl: "https://earthquake.usgs.gov/earthquakes/search/", license: PD, opacity: 0.85, loading: loading("地震", "earthquakes", "地震"),
   }),
 ];

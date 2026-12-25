@@ -25,7 +25,7 @@ const IN_DATA_ENTRY_META: Record<InDataKey, { theme: string; group: string; zh: 
   inOilGas: { theme: "能源", group: "油氣", zh: "油氣管線與設施", alt: "Oil & Gas Assets", icon: Flame, topics: ["印度", "油氣", "管線", "煉油廠"], desc: "印度油氣管線與設施，資料稀疏" },
   inPlaces: { theme: "底圖", group: "地名", zh: "地名（首都到村落）", alt: "Place Names", icon: MapPin, topics: ["印度", "地名", "城市", "村落"], desc: "印度首都、城市、市鎮與村落地名" },
   inSubdistricts: { theme: "底圖", group: "行政邊界", zh: "次縣界", alt: "Sub-district Boundaries", icon: Map, topics: ["印度", "行政區", "次縣"], desc: "印度縣以下一級行政區界，2018 年版" },
-  inBuiltSurface: { theme: "人口社經", group: "建物", zh: "建成地表（六角格推估）", alt: "Built-up Surface (estimate)", icon: Building2, topics: ["印度", "建物", "都市化"], desc: "印度建物占地比例六角格，2025 年推估" },
+  inBuiltSurface: { theme: "人口社經", group: "建物", zh: "建成地表（推估）", alt: "Built-up Surface (estimate)", icon: Building2, topics: ["印度", "建物", "都市化"], desc: "印度建物占地比例六角格，2025 年推估" },
   inPoverty: { theme: "人口社經", group: "貧窮", zh: "邦級貧窮指數", alt: "State Poverty Index", icon: Percent, topics: ["印度", "貧窮", "多面向貧窮"], desc: "印度各邦多面向貧窮指數，2019–21 年調查" },
   inConstituencies: { theme: "人口社經", group: "選區", zh: "國會選區", alt: "Parliamentary Constituencies", icon: Landmark, topics: ["印度", "選舉", "選區", "國會"], desc: "印度 2019 年國會選舉 543 個選區" },
   inBridges: { theme: "交通", group: "橋梁與隧道", zh: "橋梁", alt: "Bridges", icon: Waypoints, topics: ["印度", "橋梁", "高架橋"], desc: "印度橋梁路段，拉遠時為六角格彙總" },
