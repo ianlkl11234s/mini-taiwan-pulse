@@ -60,7 +60,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-24（19:00 以後；原 2026-12-23） | 分析倉庫舊版清理：12-23 晚又換了新版 `20261223T094249Z`，要等切換滿 24 小時。先看 dry-run，再跑 `pulse-secret-run warehouse-archive --worktree <pulse-data worktree> --execute`。跑完 R2 只剩 `20261223T094249Z`，S3 封存留這版加 `20261222T060000Z` | Claude | WH-NEXT、CHK-1223 |
 | 2027-01-20 | Agent 金鑰 30 天到期（12-23 產生，約 2027-01-22 失效），過期後 AI 地圖工具全部連不上：站主到主地圖機器人面板「連線設定」重新產生，再到 mini-pulse-gis-mcp 跑 `pbpaste \| npm run token:save` | 站主 | AI-LOGIN-1 |
 | 2026-12-23 | 收集器隔天複查：(1) 船舶 aisstream 是否又有台灣到日本西南的船位（12-22 來源只送歐洲），`collector` log 的「沒有訊息，重新連線」次數（**〔(1) 12-24 結案：上游停止服務，不再等恢復，12-31 下架〕**）；(2) 急診刷新改交易鎖（mig 592）後，每小時排程都成功 | Claude | COL-AIS-1、SBE-5、CHK-1223 |
-| 2026-12-25 | 日本船位收集器隔天複查：S3 `pelyr_vessels/archives/` 有 12-24 歸檔並補用量到 AWS_INVENTORY、清理排程 `cleanup-pelyr-vessels-current` 成功、`collector_status` 連續錯誤 0；另量 `live.pelyr_vessels_current` 的資料庫寫入量（推算每天約 24 萬筆更新，影響未量過）。〔部分結果 2026-12-25：歸檔已產生（4.6 MB），航跡已隨 v2.78.0 上線；其餘複查項未做〕 | Claude | PELYR-1 |
+| 2026-12-26（原 12-25，和補缺口同一天做） | 日本船位收集器隔天複查：S3 `pelyr_vessels/archives/` 有 12-24 歸檔並補用量到 AWS_INVENTORY、清理排程 `cleanup-pelyr-vessels-current` 成功、`collector_status` 連續錯誤 0；另量 `live.pelyr_vessels_current` 的資料庫寫入量（推算每天約 24 萬筆更新，影響未量過）。〔部分結果 2026-12-25：歸檔已產生（4.6 MB），航跡已隨 v2.78.0 上線；其餘要讀正式資料庫，改 12-26 用滿一整天的數字一次看〕 | Claude | PELYR-1 |
 | 2026-12-26 | 日本船舶航跡補 12-25 00:00～04:20 的缺口：確認 S3 `pelyr_vessels/archives/2026-12-25.tar.gz` 已產生，請站主用 `!` 執行 `GIS/_handoff/pelyr-backfill.sh 2026-12-25`；最晚 2027-01-01（保留 8 天） | Claude＋站主 | PELYR-1 |
 | 2026-12-31 | 下架「AISStream 船舶」圖層（站主 2026-12-24 決定）：前端移除圖層、pulse-host 停掉串流收集器、同步登記簿與來源標示；資料表是否刪除另問站主 | Claude 執行，發布與停機照授權 | COL-AIS-1 |
 | 2026-12-28 | 每週自動更新第三輪：確認有跑、有通知；analytics #662 已合併，看易成孤島地區與藝文活動兩份是否通過，再請站主放行 | Claude＋站主 | AUTOUPD-1 |
