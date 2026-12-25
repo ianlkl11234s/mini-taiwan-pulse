@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場用 `npm run resume -- <ID 或主題>` 定位，需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-25（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-25 v2.78.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
+> 最後盤點：2026-12-25（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-25 v2.78.1。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -111,7 +111,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
 | 待決：D1 站上 AI 的技術路線 | 🔵 | 北極星:AI | **要決定什麼**：站主 11-23 定了範圍（3–4 個參數化工具、自備金鑰、先只開站主），但沒寫明走哪條技術路線、服務放哪台。**不決定會怎樣**：SAI-1 無法開工，做了也不能上正式站 | 甲（D1-a，推薦）確認走伺服器查詢服務，先在本機量記憶體與磁碟再選主機（只動本機與文件，worker 寫新 ADR 草稿）／乙 直接放 pulse-host（不多花錢，但跟收集器、Valhalla 搶 4GB 記憶體）／丙 另開一台（較穩，每月多主機費，價錢未查證）／丁 改走 MCP App 或瀏覽器 DuckDB-WASM（工作量較大）。**可以回**：「D1-a」。細節 `~/Downloads/pulse-30h-plan/ai-vision-features.md` §4 | BACKLOG SAI-1；[`features/site-ai-warehouse/DESIGN.md`](./features/site-ai-warehouse/DESIGN.md) | 2026-11-24 |
-| 發版 | 🔵 | 北極星:好用 | 最近發版 v2.78.0（12-25，見 CHANGELOG／STATUS） | 下一版先核對 origin/master..origin/develop 與實際站版號，時機由站主拍板；保留道路挖掘與 Skimap 撤權目視待核 | BACKLOG REL-NEXT | 2026-12-24 |
+| 發版 | 🔵 | 北極星:好用 | 最近發版 v2.78.1（12-25，見 CHANGELOG／STATUS） | 下一版先核對 origin/master..origin/develop 與實際站版號，時機由站主拍板；保留道路挖掘與 Skimap 撤權目視待核 | BACKLOG REL-NEXT | 2026-12-24 |
 | 地方輪廓（原名全台 H3 領土格） | 🟡 | 北極星:好用 | v2.50.0 10 大類＋6 軸雷達（#1274、analytics #486）；v2.47.0 首版；v2.48.0 改版（res6／5 大格、格子／鄉鎮／村里、全台／縣市內／同類型、四標籤 S–D＋雷達卡、繁榮度、特產）；v2.49.0 格子大小可固定（全台 200 公尺，欄位包 H3COL1）、產業 8 組配色（mini #1259、#1265、#1268、#1269；analytics #472、#477、#481） ；**「狀態」大類五題已隨 v2.53.0 上線**（人口增減、30 坪房子要幾年所得、在地工作量、室內避難收容量、本地發電÷本地用電；算在鄉鎮、格子與村里顯示鄉鎮值；資料 20261201 已在 R2；mini #1337、analytics #516；拉遠到大格 res6／5 刻意沒有值，站主 12-02 選只改提示「請放大，或切到鄉鎮檢視」#1343）；12-14 老人照顧床位、公共運輸服務與鄉鎮檔案隨 v2.63.0 發版（#1478，資料 20261214，analytics #582）；v2.67.0 鄉鎮簡介、特色六角格與房價五年變化（#1510、#1512、#1516） | **2026-12-22**：正式站面板正常開啟；修正 #1494（點地圖會清掉選取）、#1520（距離表缺年份、來源漏列）未合；接著 TERR-11 目視、TERR-14 房價筆數、TERR-13。 **2026-12-24** 鄉鎮檔案改抓索引＋縣市切片（#1655）隨 v2.76.0 發版；第 8 批（氣候、教育、育兒、觀光、商家、災害補充，資料 20261224）與「打開預設鄉鎮」隨 v2.77.0 發版（#1686）。TERR-1 其餘題目（健康、糧食、空屋率、族群組成）；TERR-11 狀態卡畫面待修；TERR-2 小島 DEM；缺口資料線 TERR-7～9 | BACKLOG TERR-1、TERR-2、TERR-7～TERR-9、TERR-11、TERR-13、TERR-14；`../.gis-agent-system/projects/2026-11-27-h3-territory-grid/`（state-questions、gap-sources 20261201） | 2026-12-24 |
 | 長期時間條 | 🟡 | 北極星:好用 | 1a #1121、1b #1127 已隨 v2.43.0 發布（站主 11-20 拍板，標準見 `features/longterm-time/STANDARD.md`） | LTT-1 查證共機架次、全球事件涵蓋期間 | BACKLOG LTT-1；[`features/longterm-time/STANDARD.md`](./features/longterm-time/STANDARD.md) | 2026-11-21 |
 | 缺口修補（gap-fixes） | 🟡 | 北極星:好用 | 2026-11-20 晚～11-21 跨夜任務已回寫（PR 皆已隨 v2.43.0 發布） | 見 `../.gis-agent-system/projects/2026-11-20-pulse-gap-fixes/HANDOFF.md` | 同左 | 2026-11-21 |
