@@ -830,7 +830,12 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "基礎建設",
     "海洋",
     "水資源",
+    "廢棄物",
     "災害",
+    "環境氣候",
+    "自然保育",
+    "執法治安",
+    "運動休閒",
   ],
   MY: [
     // 馬來西亞（2026-12-18 第 0–12 波；title 沿用台灣主題中文短名，比照泰國、馬爾他）
@@ -6466,7 +6471,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇮🇳 印度（第 0–4 波，34 層；36 邦與中央直轄區、734 縣，依實際管轄）
+  // 🇮🇳 印度（第 0–7 波，55 層；36 邦與中央直轄區、734 縣，依實際管轄）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -6497,7 +6502,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "鐵路", layers: [fromManifest("inStations"), fromManifest("inRailways")] },
       { title: "捷運", layers: [fromManifest("inUrbanRail")] },
       { title: "公車", layers: [fromManifest("inBusStops")] },
-      { title: "公路", layers: [fromManifest("inMajorRoads")] },
+      { title: "公路", layers: [fromManifest("inMajorRoads"), fromManifest("inRoadAccidents")] },
       { title: "橋梁與隧道", layers: [fromManifest("inBridges"), fromManifest("inTunnels")] },
       { title: "道路設施", layers: [fromManifest("inTrafficSignals"), fromManifest("inRoadFacilities"), fromManifest("inTollPlazas")] },
       { title: "停車", layers: [fromManifest("inParking")] },
@@ -6509,7 +6514,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "IN",
     defaultCollapsed: true,
     groups: [
-      { title: "電廠", layers: [fromManifest("inPowerPlants")] },
+      { title: "電廠", layers: [fromManifest("inPowerPlants"), fromManifest("inNuclear")] },
       { title: "電網", layers: [fromManifest("inPowerGrid")] },
       { title: "加油站", layers: [fromManifest("inFuelStations")] },
       { title: "油氣", layers: [fromManifest("inOilGas")] },
@@ -6521,6 +6526,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "工業", layers: [fromManifest("inIndustrial")] },
+      { title: "礦業", layers: [fromManifest("inCoalMines")] },
     ],
   },
   {
@@ -6528,7 +6534,7 @@ const THEME_CATALOG: ThemeDef[] = [
     country: "IN",
     defaultCollapsed: true,
     groups: [
-      { title: "海域", layers: [fromManifest("inMaritime")] },
+      { title: "海域", layers: [fromManifest("inMaritime"), fromManifest("inSeaLevel"), fromManifest("inMarineHeat")] },
     ],
   },
   {
@@ -6539,8 +6545,16 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "河川", layers: [fromManifest("inRivers")] },
       { title: "流域", layers: [fromManifest("inWatersheds")] },
       { title: "水壩與水庫", layers: [fromManifest("inDams")] },
-      { title: "水利設施", layers: [fromManifest("inWaterFacilities")] },
+      { title: "水利設施", layers: [fromManifest("inWaterFacilities"), fromManifest("inSewage")] },
       { title: "觀測站", layers: [fromManifest("inGroundwater")] },
+    ],
+  },
+  {
+    title: "廢棄物",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "回收與廢棄物", layers: [fromManifest("inWasteFacilities"), fromManifest("inWasteDropoff")] },
     ],
   },
   {
@@ -6550,6 +6564,46 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "地震", layers: [fromManifest("inEarthquakes")] },
       { title: "崩塌", layers: [fromManifest("inLandslide")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "氣象", layers: [fromManifest("inDrought"), fromManifest("inWeatherStations")] },
+      { title: "排放", layers: [fromManifest("inPollution")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "林地", layers: [fromManifest("inForestPoints")] },
+      { title: "保護區", layers: [fromManifest("inProtectedAreas")] },
+      { title: "濕地", layers: [fromManifest("inWetlands")] },
+      { title: "物種", layers: [fromManifest("inSpeciesRecords")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "消防", layers: [fromManifest("inFireStations")] },
+      { title: "警政", layers: [fromManifest("inPolice")] },
+      { title: "司法矯正", layers: [fromManifest("inJustice")] },
+      { title: "犯罪", layers: [fromManifest("inCrime")] },
+      { title: "邊境", layers: [fromManifest("inBorderControl")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "步道", layers: [fromManifest("inTrails")] },
     ],
   },
 
@@ -8877,6 +8931,11 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "海洋": "environment",
     "水資源": "environment",
     "災害": "safety",
+    "廢棄物": "environment",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "執法治安": "safety",
+    "運動休閒": "publicLife",
   },
   MY: {
     // 馬來西亞主題 title＝台灣主題中文短名，大分類同台灣對應主題（2026-12-18）。
@@ -9611,6 +9670,11 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "海洋": { zh: "海洋", sub: "Marine" },
     "水資源": { zh: "水資源", sub: "Water" },
     "災害": { zh: "災害", sub: "Hazards" },
+    "廢棄物": { zh: "廢棄物", sub: "Waste" },
+    "環境氣候": { zh: "環境氣候", sub: "Climate" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
+    "執法治安": { zh: "執法治安", sub: "Law & Order" },
+    "運動休閒": { zh: "運動休閒", sub: "Recreation" },
   },
   MY: {
     // 馬來西亞主題副標用英文（比照馬爾他、泰國）

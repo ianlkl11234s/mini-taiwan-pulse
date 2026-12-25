@@ -1,5 +1,5 @@
 /**
- * 印度第 0–4 波向量圖層規格 SSOT：hook paint、圖例、popup、參數規格共用。重用菲律賓規格引擎（`PhLayerSpec`＋`usePhDataLayer`），比照東帝汶國家包。
+ * 印度第 0–7 波向量圖層規格 SSOT：hook paint、圖例、popup、參數規格共用。重用菲律賓規格引擎（`PhLayerSpec`＋`usePhDataLayer`），比照東帝汶國家包。
  * 範圍：依印度實際管轄（36 邦與中央直轄區、734 縣；2021 年版縣界），不畫主張線。
  * 資料、處理、授權見 taipei-gis-analytics `pipelines/base_map/in` 與各 `_manifest.json`；筆數照 2026-12-26 的 manifest 與 processed GeoJSON。
  * 類別色取共用類別色盤 C-5，中性灰＝其他、未知。缺值顯示「無資料」，不畫成 0。
@@ -61,6 +61,7 @@ const OSM_LINE_NOTE = l3("資料取自 OpenStreetMap，用來補官方缺口；�
 const DRAWN_NOTE = l3("依印度實際管轄繪製，不代表任何立場", "Drawn by actual Indian administration and implies no position", "インドの実効支配に基づいて描き、いかなる立場も示さない");
 const HYDRO_LIC = l3("HydroSHEDS 授權（可商用，須標出處）", "HydroSHEDS licence (commercial use allowed with attribution)", "HydroSHEDS ライセンス（出典表示のうえ商用利用可）");
 const MARITIME_AREAS: Readonly<Record<string, L3>> = { "本土與拉克沙群島": l3("本土與拉克沙群島", "Mainland and Lakshadweep", "本土とラクシャドウィープ"), "安達曼與尼科巴群島": l3("安達曼與尼科巴群島", "Andaman and Nicobar Islands", "アンダマン・ニコバル諸島") };
+const ODC_BY = l3("ODC-By 1.0（須標出處）", "ODC-By 1.0 (attribution required)", "ODC-By 1.0（出典表示必須）");
 const NUM = (prop: string, zh: string, en: string, ja: string, o: Partial<PhField> = {}): PhField => ({ prop, label: l3(zh, en, ja), kind: "num", showMissing: true, ...o });
 const TXT = (prop: string, zh: string, en: string, ja: string, o: Partial<PhField> = {}): PhField => ({ prop, label: l3(zh, en, ja), ...o });
 const STATE: PhField = TXT("state_code", "邦／直轄區", "State / UT", "州・連邦直轄領", { map: IN_STATE_NAMES });
@@ -273,6 +274,125 @@ const KIND = (cats: readonly PhCat[], zh = "類型", en = "Type", ja = "種別")
 const NAME_LOCAL_HI: PhField = TXT("name_hi", "印地語名", "Name in Hindi", "ヒンディー語名");
 const KM2 = (prop: string, zh: string, en: string, ja: string, digits = 0): PhField => NUM(prop, zh, en, ja, { digits, unit: "km²" });
 const PCT = (prop: string, zh: string, en: string, ja: string): PhField => NUM(prop, zh, en, ja, { digits: 2, unit: "%" });
+
+// ───────── 第 5–7 波類別 ─────────
+const NODATA_GREY = "#64748b";
+const DROUGHT_CATS: readonly PhCat[] = [
+  idc("extreme", "#a50026", "極端乾旱（-2 以下）", "Extreme drought (≤ -2)", "極端な干ばつ（-2 以下）"),
+  idc("severe", "#e8602c", "嚴重乾旱（-2～-1.5）", "Severe drought (-2 to -1.5)", "深刻な干ばつ（-2～-1.5）"),
+  idc("moderate", "#fdae61", "中度乾旱（-1.5～-1）", "Moderate drought (-1.5 to -1)", "中程度の干ばつ（-1.5～-1）"),
+  idc("normal", "#8a8f98", "接近常態（-1～1）", "Near normal (-1 to 1)", "平年並み（-1～1）"),
+  idc("wet", "#4393c3", "偏濕（1 以上）", "Wetter than normal (≥ 1)", "湿潤（1 以上）"),
+];
+const DROPOFF_CATS: readonly PhCat[] = [
+  idc("recycling", GREEN, "資源回收點", "Recycling point", "資源回収拠点"),
+  idc("waste_disposal", AMBER, "垃圾投放點", "Waste disposal point", "ごみ投入場所"),
+];
+const WASTE_CATS: readonly PhCat[] = [
+  idc("compost", GREEN, "堆肥廠", "Composting plant", "堆肥施設", { radius: 3.5 }),
+  idc("mrf", CYAN, "資源回收分選場", "Material recovery facility", "資源選別施設", { radius: 3.5 }),
+  idc("cnd", AMBER, "營建廢棄物處理場", "Construction waste plant", "建設廃棄物処理施設", { radius: 3.5 }),
+  idc("wte", ORANGE, "廢棄物能源化設施", "Waste-to-energy plant", "廃棄物発電施設", { radius: 5 }),
+  idc("hazardous", MAGENTA, "家戶有害／衛生廢棄物處理", "Household hazardous waste unit", "家庭有害廃棄物処理", { radius: 4 }),
+  idc("mixed", VIOLET, "混合廢棄物處理廠", "Mixed waste plant", "混合廃棄物処理施設", { radius: 4 }),
+  idc("slrm", TEAL, "固液資源管理中心", "Solid and liquid resource centre", "固液資源管理センター", { radius: 3.5 }),
+  idc("legacy_dumpsite", "#a8907a", "舊廢棄物傾倒場", "Legacy dumpsite", "旧ごみ投棄場", { radius: 3.5 }),
+];
+const WEATHER_CATS: readonly PhCat[] = [
+  idc("recent", CYAN, "2025 年後有紀錄", "Reporting in 2025 or later", "2025 年以降も記録あり"),
+  idc("inactive", GREY, "停報（2025 年前）", "Stopped before 2025", "2025 年より前に停止"),
+];
+const SEWAGE_CATS: readonly PhCat[] = [
+  idc("stp", BLUE, "污水處理廠", "Sewage treatment plant", "下水処理場"),
+  idc("fstp", AMBER, "糞泥處理廠", "Faecal sludge treatment plant", "し尿汚泥処理場"),
+];
+const POLLUTION_CATS: readonly PhCat[] = [
+  idc("manufacturing", VIOLET, "製造業", "Manufacturing", "製造業"),
+  idc("power", ORANGE, "發電", "Power generation", "発電"),
+  idc("mineral_extraction", AMBER, "礦物開採", "Mineral extraction", "鉱物採掘"),
+  idc("transportation", CYAN, "運輸（機場、港口等）", "Transport (airports, ports)", "運輸（空港・港湾など）"),
+];
+const SEALEVEL_CATS: readonly PhCat[] = [
+  idc("ioc", CYAN, "IOC 即時海平面站", "IOC real-time sea level station", "IOC 即時潮位局"),
+  idc("psmsl", AMBER, "PSMSL 長期驗潮站", "PSMSL long-term tide gauge", "PSMSL 長期検潮所"),
+];
+const NUCLEAR_CATS: readonly PhCat[] = [
+  idc("operating", GREEN, "運轉中", "Operating", "運転中", { radius: 8 }),
+  idc("construction", ORANGE, "興建中", "Under construction", "建設中", { radius: 8 }),
+  idc("planned", AMBER, "規劃中", "Planned", "計画中", { radius: 7 }),
+  idc("proposed", VIOLET, "提議中", "Proposed", "提案中", { radius: 7 }),
+  idc("cancelled", GREY, "已取消", "Cancelled", "中止", { radius: 6 }),
+];
+const FIRE_CATS: readonly PhCat[] = [
+  idc("fire_station", ORANGE, "消防站", "Fire station", "消防署", { radius: 4 }),
+  idc("fire_hydrant", CYAN, "消防栓", "Fire hydrant", "消火栓", { radius: 2.5 }),
+];
+const JUSTICE_CATS: readonly PhCat[] = [
+  idc("courthouse", BLUE, "法院", "Courthouse", "裁判所"),
+  idc("prison", MAGENTA, "監獄", "Prison", "刑務所"),
+];
+const CRIME_IDS = ["c0", "c1", "c2", "c3", "c4"] as const;
+const CRIME_CATS: readonly PhCat[] = [
+  ...["<1,000 件", "1,000–2,499", "2,500–3,999", "4,000–6,999", "≥7,000"].map((l, i) => idc(CRIME_IDS[i]!, SEQ5[i]!, l, l.replace(" 件", ""), l)),
+  idc("nodata", NODATA_GREY, "無資料", "No data", "データなし"),
+];
+const DEATH_IDS = ["d0", "d1", "d2", "d3", "d4"] as const;
+const DEATH_CATS: readonly PhCat[] = ["<500 人", "500–1,999", "2,000–5,999", "6,000–11,999", "≥12,000"].map((l, i) => idc(DEATH_IDS[i]!, SEQ5[i]!, l, l.replace(" 人", ""), l));
+const BORDER_CATS: readonly PhCat[] = [
+  idc("border_control", ORANGE, "邊境檢查站", "Border checkpoint", "国境検問所"),
+  idc("customs", AMBER, "海關", "Customs", "税関"),
+  idc("immigration", CYAN, "移民機關", "Immigration office", "出入国管理"),
+];
+const COAL_CATS: readonly PhCat[] = [
+  idc("surface", AMBER, "露天煤礦／採掘面", "Open-cast mine or face", "露天掘り・採掘面"),
+  idc("shaft", MAGENTA, "礦井口（豎井、平硐）", "Mine shaft or adit", "坑口（立坑・横坑）"),
+];
+const FOREST_CATS: readonly PhCat[] = [
+  idc("camp_site", GREEN, "營地", "Camp site", "キャンプ場"),
+  idc("guidepost", AMBER, "指路牌", "Guidepost", "道標"),
+  idc("wilderness_hut", CYAN, "山屋", "Wilderness hut", "避難小屋"),
+  idc("ranger_station", ORANGE, "林務／巡護站", "Ranger station", "森林管理事務所"),
+];
+const TRAIL_HEX_PARTS = ["in-trails-r4-fill", "in-trails-r5-fill"] as const;
+const TRAIL_LINE_PARTS = ["in-trails-line"] as const;
+const AMOUNT5 = [["很少", "Very few", "ごく少ない"], ["少", "Few", "少ない"], ["中等", "Moderate", "中程度"], ["多", "Many", "多い"], ["很多", "Very many", "非常に多い"]] as const;
+const TRAIL_CATS: readonly PhCat[] = [
+  ...AMOUNT5.map(([zh, en, ja], i) => idc(HEX_R4_IDS[i]!, SEQ5[i]!, `路段數${zh}（拉遠時）`, `${en} trail segments (zoomed out)`, `歩道の区間数：${ja}（広域表示）`, { parts: TRAIL_HEX_PARTS })),
+  idc("path", GREEN, "小徑（放大後顯示）", "Path (when zoomed in)", "小道（拡大すると表示）", { parts: TRAIL_LINE_PARTS }),
+  idc("hiking_route", AMBER, "健行路線（放大後顯示）", "Hiking route (when zoomed in)", "ハイキングルート（拡大すると表示）", { parts: TRAIL_LINE_PARTS }),
+];
+const PROTECTED_CATS: readonly PhCat[] = [
+  idc("national_park", GREEN, "國家公園", "National park", "国立公園"),
+  idc("tiger_reserve", ORANGE, "老虎保護區", "Tiger reserve", "トラ保護区"),
+  idc("wildlife_sanctuary", TEAL, "野生動物保護區", "Wildlife sanctuary", "野生生物保護区"),
+  idc("bird_sanctuary", CYAN, "鳥類保護區", "Bird sanctuary", "鳥類保護区"),
+  idc("forest_reserve", AMBER, "保留林／保護林", "Reserved or protected forest", "保存林・保護林"),
+  idc("eco_sensitive_zone", VIOLET, "生態敏感區（緩衝帶）", "Eco-sensitive zone (buffer)", "生態系保全地区（緩衝帯）"),
+  idc("other", GREY, "其他保護區／自然保留區", "Other protected area", "その他の保護区"),
+];
+const WETLAND_CATS: readonly PhCat[] = [
+  idc("mangrove", GREEN, "紅樹林", "Mangrove", "マングローブ"),
+  cat("marsh", ["marsh", "wet_meadow", "reedbed"], CYAN, "草澤、濕草地、蘆葦叢", "Marsh, wet meadow, reedbed", "湿原・湿草地・ヨシ原"),
+  cat("swamp", ["swamp", "bog"], TEAL, "林澤、泥炭沼澤", "Swamp and bog", "沼沢林・泥炭地"),
+  cat("tidal", ["saltmarsh", "tidalflat", "saltern"], AMBER, "鹽沼、潮間灘地、鹽田", "Salt marsh, tidal flat, salt pan", "塩性湿地・干潟・塩田"),
+  idc("other", VIOLET, "其他濕地", "Other wetland", "その他の湿地"),
+  idc("unspecified", GREY, "型式未標示", "Type not tagged", "形式の記載なし"),
+];
+const SPECIES_CATS: readonly PhCat[] = AMOUNT5.map(([zh, en, ja], i) => idc(HEX_R4_IDS[i]!, SEQ5[i]!, `紀錄${zh}`, `${en} records`, `記録：${ja}`));
+/** 代表點（拉遠）＋面（放大）兩段式。 */
+const areaParts = (slug: string): PhPart[] => [
+  point(`in-${slug}-centroids-circle`, "centroids", 2, raw("kind"), { maxzoom: 8, small: true, lowZoomPoint: { zoom: [4, 8], radius: 0.65, opacity: 0.95, stroke: 0 } }),
+  fill(`in-${slug}-fill`, "areas", 8, raw("kind"), { fillOpacity: 0.5 }),
+  line(`in-${slug}-line`, "areas", 8, raw("kind")),
+];
+const osmPoints = (key: InDataKey, ds: string, slug: string, layer: string, count: number, color: string, cats: readonly PhCat[], title: L3, note: L3, ld: ReturnType<typeof loading>, radius = 0.6, fields: readonly PhField[] = []) =>
+  D(key, ds, slug, {
+    srcMinzoom: 2, srcMaxzoom: 12, color, count,
+    parts: [point(`in-${slug}-circle`, layer, 2, raw("kind"), { lowZoomPoint: { zoom: [4, 9], radius, opacity: 0.95, stroke: 0 } })],
+    cats, title: { props: ["name"], fallback: title },
+    fields: [...(cats.length > 1 ? [KIND(cats)] : []), ...fields, ...PLACE, OSM_ID],
+    legendNotes: [note, OSM_NOTE], popupNotes: [], sourceOrg: OSM_ORG, sourceUrl: OSM_URL, license: ODBL, loading: ld,
+  });
 
 export const IN_DATA_SPECS: readonly InLayerSpec[] = [
   // ───────── 底圖 ─────────
@@ -724,6 +844,186 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
     ],
     legendNotes: [l3("規模 4 以上，1905 年起，共 7,285 筆", "Magnitude 4 and above since 1905, 7,285 events", "M4 以上、1905 年以降の 7,285 件"), l3("範圍含印度實際管轄的陸域與專屬經濟海域；早年紀錄較不完整", "Covers India as actually administered and its exclusive economic zone; early records are less complete", "インドの実効支配域と排他的経済水域が対象。古い記録ほど不完全")],
     popupNotes: [], sourceOrg: "USGS Earthquake Hazards Program", sourceUrl: "https://earthquake.usgs.gov/earthquakes/search/", license: PD, opacity: 0.85, loading: loading("地震", "earthquakes", "地震"),
+  }),
+  // ═════════ 第 5–7 波 ═════════
+  D("inDrought", "drought", "drought", {
+    srcMinzoom: 2, srcMaxzoom: 8, color: "#e8602c", count: 1_277,
+    parts: [fill("in-drought-fill", "grid", 2, raw("kind"))],
+    cats: DROUGHT_CATS, legendTitleNote: l3("三個月乾旱指數", "3-month drought index", "3 か月干ばつ指数"),
+    title: { props: [], fallback: l3("乾旱指數網格", "Drought index cell", "干ばつ指数メッシュ") },
+    fields: [NUM("spei3", "2024 年 12 月指數", "Index, December 2024", "2024 年 12 月の指数", { digits: 2 }), NUM("spei3_monsoon", "2024 年季風期指數（6–9 月）", "Index, 2024 monsoon (Jun–Sep)", "2024 年モンスーン期の指数（6–9 月）", { digits: 2 }), STATE],
+    legendNotes: [l3("2024 年 12 月的三個月乾旱指數，不是現況", "The 3-month drought index for December 2024, not current conditions", "2024 年 12 月時点の 3 か月干ばつ指数で、現在の状況ではない"), l3("全球模型推算，格寬約 55 公里，不是印度官方乾旱公告", "A global model on a grid about 55 km wide, not an official drought declaration", "全球モデルによる約 55 km 格子の推計で、公式の干ばつ発表ではない")],
+    popupNotes: [], sourceOrg: "SPEIbase v2.11（CSIC）", sourceUrl: "https://spei.csic.es/database.html", license: l3("ODbL 1.0（相同方式分享）", "ODbL 1.0 (share-alike)", "ODbL 1.0（継承）"), opacity: 0.65, loading: loading("乾旱指數", "drought index", "干ばつ指数"),
+  }),
+  osmPoints("inWasteDropoff", "waste_dropoff", "waste-dropoff", "dropoff", 717, GREEN, DROPOFF_CATS, l3("回收或垃圾投放點", "Recycling or disposal point", "回収・投入場所"),
+    l3("資源回收點 416、垃圾投放點 301；路邊垃圾桶不含", "416 recycling points and 301 disposal points; street bins are not included", "資源回収拠点 416、投入場所 301。路上のごみ箱は含まない"), loading("回收投放點", "drop-off points", "回収拠点"), 0.65),
+  D("inWasteFacilities", "waste_facilities", "waste-facilities", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: GREEN, count: 6_243,
+    parts: [
+      point("in-waste-facilities-dumpsites-circle", "dumpsites", 2, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 9], radius: 0.6, opacity: 0.85, stroke: 0 } }),
+      point("in-waste-facilities-plants-circle", "plants", 2, raw("kind"), { small: true, lowZoomPoint: { zoom: [4, 9], radius: 0.6, opacity: 0.9, stroke: 0 } }),
+    ],
+    cats: WASTE_CATS,
+    title: { props: ["name"], fallback: l3("廢棄物處理設施", "Waste facility", "廃棄物処理施設") },
+    fields: [
+      NUM("design_capacity", "設計處理量（來源未註明單位）", "Design capacity (unit not stated by source)", "設計処理能力（出典に単位の記載なし）", { digits: 1, showMissing: false }),
+      NUM("area_ha", "面積", "Area", "面積", { digits: 2, unit: l3("公頃", "ha", "ha"), showMissing: false }),
+      NUM("legacy_waste_t", "堆置量", "Legacy waste", "堆積量", { unit: l3("公噸", "t", "t"), showMissing: false }),
+      NUM("remediated_t", "已清除量", "Remediated", "処理済み量", { unit: l3("公噸", "t", "t"), showMissing: false }),
+      TXT("remediation_status", "整治狀態", "Remediation status", "修復状況", { map: { "Completed": l3("完成", "Completed", "完了"), "On-Going": l3("進行中", "On-going", "実施中"), "Approved By Centre": l3("中央已核定", "Approved by central government", "中央政府が承認"), "Remediation Not Proposed": l3("未提整治", "Not proposed", "計画なし"), "Taken Up By State Funding": l3("由邦出資辦理", "State-funded", "州の資金で実施") } }),
+      KIND(WASTE_CATS), ...PLACE,
+    ],
+    legendNotes: [l3("都市地區名冊，只涵蓋部分邦：處理廠 4,218、舊傾倒場 2,025；名稱是所屬都市地方政府", "Urban register covering only some states: 4,218 plants and 2,025 legacy dumpsites; names are the urban local body", "都市部の台帳で一部の州のみ：処理施設 4,218、旧投棄場 2,025。名称は都市自治体名")],
+    popupNotes: [], sourceOrg: l3("SBM-Urban 固體廢棄物設施名冊（MoHUA），India Data Portal", "SBM-Urban solid waste facility register (MoHUA) via India Data Portal", "SBM-Urban 固形廃棄物施設台帳（MoHUA）、India Data Portal 経由"), sourceUrl: "https://ckandev.indiadataportal.com/", license: ODC_BY, opacity: 0.9, loading: loading("廢棄物設施", "waste facilities", "廃棄物施設"),
+  }),
+  D("inWeatherStations", "weather_stations", "weather-stations", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: CYAN, count: 533,
+    parts: [point("in-weather-stations-circle", "stations", 2, raw("kind"), { lowZoomPoint: { zoom: [4, 8], radius: 0.8, opacity: 0.95, stroke: 0.3 } })],
+    cats: WEATHER_CATS,
+    title: { props: ["name"], fallback: l3("氣象測站", "Weather station", "気象観測所") },
+    fields: [NUM("elevation_m", "海拔", "Elevation", "標高", { unit: "m" }), TXT("first_date", "紀錄起", "Records from", "記録開始", { kind: "code" }), TXT("last_date", "紀錄迄", "Records to", "記録終了", { kind: "code" }), KIND(WEATHER_CATS, "狀態", "Status", "状態"), ...PLACE],
+    legendNotes: [l3("2025 年後有紀錄 378 站、停報 155 站；只有站位，沒有觀測值", "378 stations reporting in 2025 or later and 155 stopped; locations only, no readings", "2025 年以降も記録 378、停止 155。位置のみで観測値はない"), l3("以機場與綜觀站為主，不是印度氣象局的完整站網", "Mostly airport and synoptic stations, not the full India Meteorological Department network", "空港・総観観測点が中心で、インド気象局の全観測網ではない")],
+    popupNotes: [], sourceOrg: "NOAA NCEI Integrated Surface Database", sourceUrl: "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database", license: l3("NOAA 公開資料（授權未明示）", "NOAA public data (licence not stated)", "NOAA 公開データ（ライセンス未記載）"), opacity: 0.95, loading: loading("氣象站", "weather stations", "気象観測所"),
+  }),
+  D("inSewage", "sewage", "sewage", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: BLUE, count: 781,
+    parts: [point("in-sewage-circle", "sewage", 2, raw("kind"), { lowZoomPoint: { zoom: [4, 8], radius: 0.75, opacity: 0.95, stroke: 0.3 } })],
+    cats: SEWAGE_CATS,
+    title: { props: ["name"], fallback: l3("污水處理廠", "Sewage plant", "下水処理場") },
+    fields: [NUM("design_capacity", "設計處理量（來源未註明單位）", "Design capacity (unit not stated by source)", "設計処理能力（出典に単位の記載なし）", { digits: 1, showMissing: false }), KIND(SEWAGE_CATS), ...PLACE],
+    legendNotes: [l3("只涵蓋部分邦：污水處理廠 420、糞泥處理廠 361；名稱是所屬都市地方政府", "Only some states are covered: 420 sewage and 361 faecal sludge plants; names are the urban local body", "一部の州のみ：下水処理場 420、し尿汚泥処理場 361。名称は都市自治体名")],
+    popupNotes: [], sourceOrg: l3("SBM-Urban 液態廢棄物處理廠名冊（MoHUA），India Data Portal", "SBM-Urban liquid waste plant register (MoHUA) via India Data Portal", "SBM-Urban 下水処理施設台帳（MoHUA）、India Data Portal 経由"), sourceUrl: "https://ckandev.indiadataportal.com/", license: ODC_BY, opacity: 0.95, loading: loading("污水處理廠", "sewage plants", "下水処理場"),
+  }),
+  D("inPollution", "pollution", "pollution", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: VIOLET, count: 3_454,
+    parts: [point("in-pollution-circle", "sources", 2, raw("kind"), { lowZoomPoint: { zoom: [4, 8], radius: 0.6, opacity: 0.9, stroke: 0 } })],
+    cats: POLLUTION_CATS,
+    title: { props: ["name"], fallback: l3("細懸浮微粒排放源", "PM2.5 emission source", "PM2.5 排出源") },
+    fields: [NUM("pm25_t_2025", "PM2.5 年排放量（推估）", "PM2.5 per year (estimate)", "PM2.5 年間排出量（推計）", { digits: 2, unit: l3("公噸", "t", "t") }), KIND(POLLUTION_CATS, "部門", "Sector", "部門"), ...PLACE],
+    legendNotes: [l3("Climate TRACE 2025 年推估值，不是實測，也不是裁處紀錄", "Climate TRACE estimates for 2025, not measurements or enforcement records", "Climate TRACE による 2025 年の推計値で、実測や行政処分の記録ではない"), l3("只含點源 3,454 處", "3,454 point sources only", "点排出源 3,454 のみ")],
+    popupNotes: [], sourceOrg: "Climate TRACE（HDX）", sourceUrl: "https://climatetrace.org/", license: CCBY4, opacity: 0.9, loading: loading("排放源", "emission sources", "排出源"),
+  }),
+  D("inSeaLevel", "sea_level", "sea-level", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: CYAN, count: 42,
+    parts: [point("in-sea-level-circle", "stations", 2, raw("kind"))],
+    cats: SEALEVEL_CATS,
+    title: { props: ["name"], fallback: l3("海平面測站", "Sea level station", "潮位観測点") },
+    fields: [TXT("last_data", "最後資料日期", "Last data", "最終データ日", { showMissing: true }), KIND(SEALEVEL_CATS, "網絡", "Network", "観測網"), ...PLACE],
+    legendNotes: [l3("只有站位，沒有水位", "Station locations only, no water levels", "観測点の位置のみで潮位値はない"), l3("IOC 13 站、PSMSL 29 站；同一地點可能兩邊都有。PSMSL 多數站多年未更新", "13 IOC and 29 PSMSL stations; the same site may appear in both. Most PSMSL stations have not updated for years", "IOC 13、PSMSL 29。同じ地点が両方にある場合がある。PSMSL の多くは長年更新なし")],
+    popupNotes: [], sourceOrg: "IOC Sea Level Station Monitoring Facility／PSMSL", sourceUrl: "https://psmsl.org/data/obtaining/", license: l3("授權未明示（使用須致謝）", "Licence not stated (acknowledgement required)", "ライセンス未記載（謝辞が必要）"), opacity: 0.95, loading: loading("海平面測站", "sea level stations", "潮位観測点"),
+  }),
+  D("inNuclear", "nuclear", "nuclear", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: GREEN, count: 17,
+    parts: [point("in-nuclear-circle", "sites", 2, raw("kind"))],
+    cats: NUCLEAR_CATS,
+    title: { props: ["name"], fallback: l3("核電廠址", "Nuclear power site", "原子力発電所用地") },
+    fields: [
+      NUM("units_total", "機組總數", "Units in total", "総基数", { showMissing: false }), NUM("units_planned", "規劃機組", "Planned units", "計画基数", { showMissing: false }),
+      NUM("mw_planned", "規劃容量", "Planned capacity", "計画容量", { unit: "MW", showMissing: false }), NUM("units_proposed", "提議機組", "Proposed units", "提案基数", { showMissing: false }),
+      NUM("mw_proposed", "提議容量", "Proposed capacity", "提案容量", { unit: "MW", showMissing: false }), KIND(NUCLEAR_CATS, "狀態", "Status", "状態"), TXT("owner", "業主", "Owner", "所有者"), ...PLACE,
+    ],
+    legendNotes: [l3("2022 年版，含規劃與取消廠址，共 17 處", "2022 release, including planned and cancelled sites, 17 in total", "2022 年版。計画中・中止の用地を含む 17 か所"), l3("沒有輻射監測資料", "No radiation monitoring data", "放射線監視データはない")],
+    popupNotes: [], sourceOrg: "KAPSARC Data Portal（NPCIL）", sourceUrl: "https://data.kapsarc.org/explore/dataset/nuclear-power-plants-india/", license: PD, opacity: 0.95, loading: loading("核電廠址", "nuclear sites", "原子力施設"),
+  }),
+  osmPoints("inFireStations", "fire_stations", "fire-stations", "fire", 1_286, ORANGE, FIRE_CATS, l3("消防站或消防栓", "Fire station or hydrant", "消防署・消火栓"),
+    l3("消防站 738、消防栓 548；消防栓只有少數城市有畫", "738 fire stations and 548 hydrants; hydrants are mapped in a few cities only", "消防署 738、消火栓 548。消火栓は一部の都市のみ登録"), loading("消防站", "fire stations", "消防署"), 0.65),
+  D("inPolice", "police", "police", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: BLUE, count: 4_598,
+    parts: [point("in-police-circle", "police", 2, raw("kind"), { lowZoomPoint: { zoom: [4, 9], radius: 0.55, opacity: 0.9, stroke: 0 } })],
+    cats: one("police", BLUE, "警察局／據點", "Police station or post", "警察署・詰所"),
+    title: { props: ["name"], fallback: l3("警察局", "Police station", "警察署") },
+    fields: [...PLACE, OSM_ID],
+    legendNotes: [l3("警察局與崗哨 4,598 處", "4,598 police stations and posts", "警察署・詰所 4,598"), OSM_NOTE],
+    popupNotes: [], ...OSM, loading: loading("警察據點", "police stations", "警察署"),
+  }),
+  osmPoints("inJustice", "justice", "justice", "justice", 1_241, BLUE, JUSTICE_CATS, l3("法院或監獄", "Courthouse or prison", "裁判所・刑務所"),
+    l3("法院 814、監獄 427；沒有管轄區界", "814 courthouses and 427 prisons; no jurisdiction boundaries", "裁判所 814、刑務所 427。管轄区域は含まない"), loading("法院與監獄", "courts and prisons", "裁判所・刑務所"), 0.65),
+  D("inCrime", "crime", "crime", {
+    srcMinzoom: 2, srcMaxzoom: 10, color: "#b73779", count: 734,
+    parts: [fill("in-crime-fill", "districts", 2, bandGetter("ipc_total", [1000, 2500, 4000, 7000], CRIME_IDS))],
+    cats: CRIME_CATS, legendTitleNote: l3("通報件數", "reported cases", "届出件数"),
+    title: { props: ["district_name"], fallback: l3("縣刑案件數", "District crime count", "県の犯罪件数") },
+    fields: [
+      NUM("ipc_total", "刑法案件總數（2016）", "Penal code cases (2016)", "刑法犯の総数（2016）"), NUM("murder", "殺人", "Murder", "殺人"), NUM("rape", "性侵", "Rape", "性的暴行"), NUM("kidnapping", "綁架", "Kidnapping", "誘拐"),
+      NUM("robbery", "強盜", "Robbery", "強盗"), NUM("burglary", "侵入竊盜", "Burglary", "侵入窃盗"), NUM("theft", "竊盜", "Theft", "窃盗"), NUM("riots", "暴動", "Riots", "騒乱"), NUM("cheating", "詐欺", "Cheating", "詐欺"), STATE,
+    ],
+    legendNotes: [l3("2016 年各縣通報件數，不是發生率；人口多的縣件數自然較高；87 縣無資料", "Cases reported per district in 2016, not a rate; populous districts naturally have more; 87 districts have no data", "2016 年の県別届出件数で発生率ではない。人口の多い県ほど件数が多くなる。87 県はデータなし"), DRAWN_NOTE],
+    popupNotes: [], sourceOrg: l3("NCRB Crime in India 2016，India Data Portal", "NCRB Crime in India 2016 via India Data Portal", "NCRB Crime in India 2016、India Data Portal 経由"), sourceUrl: "https://ckandev.indiadataportal.com/dataset/e311a510-ce48-4f4c-baf6-0ec5f9278285", license: l3("授權未明示", "Licence not stated", "ライセンス未記載"), opacity: 0.7, loading: loading("治安統計", "crime statistics", "犯罪統計"),
+  }),
+  D("inRoadAccidents", "road_accidents", "road-accidents", {
+    srcMinzoom: 2, srcMaxzoom: 10, color: "#b73779", count: 36,
+    parts: [fill("in-road-accidents-fill", "states", 2, bandGetter("died", [500, 2000, 6000, 12000], DEATH_IDS))],
+    cats: DEATH_CATS, legendTitleNote: l3("2024 年死亡人數", "deaths in 2024", "2024 年の死者数"),
+    title: { props: [], fallback: l3("邦道路事故", "State road accidents", "州の交通事故") },
+    fields: [
+      NUM("died", "死亡（2024）", "Deaths (2024)", "死者（2024）"), NUM("injured", "受傷（2024）", "Injured (2024)", "負傷者（2024）"), NUM("cases", "事故件數（2024）", "Accidents (2024)", "事故件数（2024）"),
+      ...[2023, 2022, 2021, 2020, 2019, 2018].map((y) => NUM(`died_${y}`, `死亡（${y}）`, `Deaths (${y})`, `死者（${y}）`)), STATE,
+    ],
+    legendNotes: [l3("邦級，最新 2024 年；沒有事故地點，人數未除以人口", "State level, latest 2024; no accident locations, counts are not per capita", "州単位で最新は 2024 年。事故地点はなく、人口あたりではない"), DRAWN_NOTE],
+    popupNotes: [], sourceOrg: l3("MoRTH／NCRB 道路事故統計，India Data Portal", "MoRTH / NCRB road accident statistics via India Data Portal", "MoRTH／NCRB 交通事故統計、India Data Portal 経由"), sourceUrl: "https://ckandev.indiadataportal.com/", license: ODC_BY, opacity: 0.7, loading: loading("交通事故", "road accidents", "交通事故"),
+  }),
+  osmPoints("inBorderControl", "border_control", "border-control", "posts", 164, ORANGE, BORDER_CATS, l3("邊境檢查機關", "Border post", "国境検査機関"),
+    l3("邊境檢查站 145、海關 17、移民機關 2；不含海巡據點", "145 border checkpoints, 17 customs offices, 2 immigration offices; coast guard posts are not included", "国境検問所 145、税関 17、出入国管理 2。沿岸警備拠点は含まない"), loading("邊境檢查站", "border posts", "国境検問所"), 0.8),
+  D("inCoalMines", "coal_mines", "coal-mines", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: AMBER, count: 921,
+    parts: [
+      fill("in-coal-mines-fill", "areas", 8, raw("kind"), { fillOpacity: 0.4 }),
+      point("in-coal-mines-circle", "mines", 2, raw("kind"), { lowZoomPoint: { zoom: [4, 9], radius: 0.7, opacity: 0.95, stroke: 0 } }),
+    ],
+    cats: COAL_CATS,
+    title: { props: ["name"], fallback: l3("煤礦", "Coal mine", "炭鉱") },
+    fields: [KIND(COAL_CATS), ...PLACE, OSM_ID],
+    legendNotes: [l3("OSM 標註，梅加拉亞邦佔約四分之三，反映標註密度，不是產量", "As tagged in OpenStreetMap; about three quarters are in Meghalaya, reflecting mapping density, not output", "OpenStreetMap の登録分で、約 4 分の 3 がメーガーラヤ州。登録密度の反映で生産量ではない"), l3("921 個點；一個礦區常有多個井口，不等於礦場數", "921 points; one mining area often has several openings, so this is not a count of mines", "921 地点。1 つの鉱区に複数の坑口があることが多く、鉱山数ではない"), OSM_NOTE],
+    popupNotes: [], ...OSM, opacity: 0.95, loading: loading("煤礦", "coal mines", "炭鉱"),
+  }),
+  osmPoints("inForestPoints", "forest_points", "forest-points", "points", 2_433, GREEN, FOREST_CATS, l3("林業與戶外據點", "Outdoor point", "アウトドア拠点"),
+    l3("營地 2,057、指路牌 283、山屋 82、巡護站 11；營地含商業露營地", "2,057 camp sites, 283 guideposts, 82 huts, 11 ranger stations; camp sites include commercial ones", "キャンプ場 2,057、道標 283、避難小屋 82、管理事務所 11。営利キャンプ場を含む"), loading("戶外據點", "outdoor points", "アウトドア拠点"), 0.6),
+  D("inTrails", "trails", "trails", {
+    srcMinzoom: 2, srcMaxzoom: 13, color: GREEN, count: 114_350,
+    parts: [
+      fill("in-trails-r4-fill", "hex_r4", 2, bandGetter("count", [3, 10, 30, 150], HEX_R4_IDS), { maxzoom: 6 }),
+      fill("in-trails-r5-fill", "hex_r5", 6, bandGetter("count", [2, 4, 10, 40], HEX_R4_IDS), { maxzoom: 9 }),
+      line("in-trails-line", "trails", 9, raw("kind"), { lineWidth: { path: [1.2, 2.2], hiking_route: [2, 3.5] } }),
+    ],
+    cats: TRAIL_CATS,
+    title: { props: [], fallback: l3("步道", "Trail", "歩道") },
+    fields: [
+      NUM("count", "格內路段數", "Trail segments in cell", "マス内の区間数", { showMissing: false }), NUM("length_km", "格內總長", "Total length in cell", "マス内の総延長", { digits: 2, unit: "km", showMissing: false }),
+      NUM("length_m", "路段長度", "Segment length", "区間の長さ", { unit: "m", showMissing: false }), TXT("kind", "類型", "Type", "種別", { map: { path: l3("小徑", "Path", "小道"), hiking_route: l3("健行路線", "Hiking route", "ハイキングルート") } }), STATE, OSM_ID,
+    ],
+    legendNotes: [l3("拉遠時是六角格彙總，放大後才是路線", "Zoomed out this shows hexagon totals; lines appear when zoomed in", "広域では六角形の集計。線は拡大すると表示"), l3("健行路線與小徑會重疊，長度不可相加", "Hiking routes overlap paths, so lengths must not be added up", "ハイキングルートと小道は重なるため、延長は合算できない"), OSM_LINE_NOTE],
+    popupNotes: [], ...OSM, opacity: 0.85, loading: loading("步道", "trails", "歩道"),
+  }),
+  D("inProtectedAreas", "protected_areas", "protected-areas", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: GREEN, count: 937,
+    parts: areaParts("protected-areas"),
+    cats: PROTECTED_CATS,
+    title: { props: ["name"], fallback: l3("保護區", "Protected area", "保護区") },
+    fields: [NUM("area_ha", "面積", "Area", "面積", { digits: 1, unit: l3("公頃", "ha", "ha") }), KIND(PROTECTED_CATS), STATE, OSM_ID],
+    legendNotes: [l3("不是官方範圍，彼此可能重疊，面積不可相加", "Not official boundaries; areas may overlap, so their sizes must not be added up", "公式の区域ではなく、重複があるため面積は合算できない"), l3("拉遠時是代表點，放大後才畫範圍；共 937 處，類別依名稱與標籤推斷", "Zoomed out these are single points; outlines appear when zoomed in. 937 areas, with types inferred from names and tags", "広域では代表点、拡大すると区域を表示。937 か所、区分は名称とタグから推定"), OSM_LINE_NOTE],
+    popupNotes: [], ...OSM, opacity: 0.85, loading: loading("保護區", "protected areas", "保護区"),
+  }),
+  D("inWetlands", "wetlands", "wetlands", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: CYAN, count: 16_522,
+    parts: areaParts("wetlands"),
+    cats: WETLAND_CATS,
+    title: { props: [], fallback: l3("濕地", "Wetland", "湿地") },
+    fields: [NUM("area_ha", "面積", "Area", "面積", { digits: 2, unit: l3("公頃", "ha", "ha") }), TXT("kind", "型式", "Type", "形式", { map: { mangrove: l3("紅樹林", "Mangrove", "マングローブ"), unspecified: l3("型式未標示", "Not tagged", "記載なし"), saltmarsh: l3("鹽沼", "Salt marsh", "塩性湿地"), marsh: l3("草澤", "Marsh", "湿原"), tidalflat: l3("潮間灘地", "Tidal flat", "干潟"), saltern: l3("鹽田", "Salt pan", "塩田"), swamp: l3("林澤", "Swamp", "沼沢林"), reedbed: l3("蘆葦叢", "Reedbed", "ヨシ原"), wet_meadow: l3("濕草地", "Wet meadow", "湿草地"), bog: l3("泥炭沼澤", "Bog", "泥炭地"), other: l3("其他濕地", "Other wetland", "その他の湿地") } }), STATE, OSM_ID],
+    legendNotes: [l3("不是官方名錄，也不是拉姆薩濕地清單", "Not an official register or the Ramsar list", "公式の台帳やラムサール条約湿地の一覧ではない"), l3("拉遠時是代表點，放大後才畫範圍；共 16,522 處", "Zoomed out these are single points; outlines appear when zoomed in. 16,522 wetlands", "広域では代表点、拡大すると区域を表示。16,522 か所"), OSM_LINE_NOTE],
+    popupNotes: [], ...OSM, opacity: 0.85, loading: loading("濕地", "wetlands", "湿地"),
+  }),
+  D("inSpeciesRecords", "species_records", "species-records", {
+    srcMinzoom: 2, srcMaxzoom: 9, color: "#e75264", count: 13_486,
+    parts: [
+      fill("in-species-r3-fill", "hex_r3", 2, bandGetter("records", [100, 3000, 30000, 200000], HEX_R4_IDS), { maxzoom: 4 }),
+      fill("in-species-r4-fill", "hex_r4", 4, bandGetter("records", [20, 500, 3000, 20000], HEX_R4_IDS), { maxzoom: 7 }),
+      fill("in-species-r5-fill", "hex_r5", 7, bandGetter("records", [10, 100, 1000, 10000], HEX_R4_IDS)),
+    ],
+    cats: SPECIES_CATS,
+    title: { props: [], fallback: l3("物種紀錄六角格", "Species record hexagon", "生物記録メッシュ（六角形）") },
+    fields: [NUM("records", "紀錄筆數", "Records", "記録件数")],
+    legendNotes: [l3("只是紀錄筆數，反映調查多寡，不代表物種多寡", "Record counts only; they reflect survey effort, not species richness", "記録件数のみで、調査の多さを反映し、種の豊富さではない"), l3("沒有格子不代表沒有生物；不同縮放的格子大小不同，顏色分級各自計算", "A missing cell does not mean no wildlife; cell size changes with zoom and each size has its own colour scale", "マスがなくても生物がいないわけではない。拡大率でマスの大きさが変わり、色分けも別々")],
+    popupNotes: [], sourceOrg: "GBIF.org（CC0／CC BY 4.0）", sourceUrl: "https://www.gbif.org/", license: CCBY4, opacity: 0.7, loading: loading("物種紀錄", "species records", "生物記録"),
   }),
 ];
 

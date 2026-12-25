@@ -1,8 +1,8 @@
 // 印度國家包：hosts.tsx。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { InAdminBoundariesHost, InPopulationHost, InPopulationDistrictHost, InStationsHost, InRailwaysHost, InUrbanRailHost, InBusStopsHost, InMajorRoadsHost, InAirportsHost, InPowerPlantsHost, InPowerGridHost, InFuelStationsHost, InOilGasHost, InPlacesHost, InSubdistrictsHost, InBuiltSurfaceHost, InPovertyHost, InConstituenciesHost, InBridgesHost, InTunnelsHost, InTrafficSignalsHost, InParkingHost, InRoadFacilitiesHost, InTollPlazasHost, InIndustrialHost, InMaritimeHost, InGroundwaterHost, InRiversHost, InWatershedsHost, InWaterFacilitiesHost, InDamsHost, InEarthquakesHost } from "./indiaHosts";
-import { InTerrainHost, InLandslideHost } from "./inRaster";
+import { InAdminBoundariesHost, InPopulationHost, InPopulationDistrictHost, InStationsHost, InRailwaysHost, InUrbanRailHost, InBusStopsHost, InMajorRoadsHost, InAirportsHost, InPowerPlantsHost, InPowerGridHost, InFuelStationsHost, InOilGasHost, InPlacesHost, InSubdistrictsHost, InBuiltSurfaceHost, InPovertyHost, InConstituenciesHost, InBridgesHost, InTunnelsHost, InTrafficSignalsHost, InParkingHost, InRoadFacilitiesHost, InTollPlazasHost, InIndustrialHost, InMaritimeHost, InGroundwaterHost, InRiversHost, InWatershedsHost, InWaterFacilitiesHost, InDamsHost, InEarthquakesHost, InDroughtHost, InWasteDropoffHost, InWasteFacilitiesHost, InWeatherStationsHost, InSewageHost, InPollutionHost, InSeaLevelHost, InNuclearHost, InFireStationsHost, InPoliceHost, InJusticeHost, InCrimeHost, InRoadAccidentsHost, InBorderControlHost, InCoalMinesHost, InForestPointsHost, InTrailsHost, InProtectedAreasHost, InWetlandsHost, InSpeciesRecordsHost } from "./indiaHosts";
+import { InTerrainHost, InLandslideHost, InMarineHeatHost } from "./inRaster";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("IN", n)。 */
 export const IN_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -41,6 +41,27 @@ export const IN_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useInEarthquakesLayer", keys: ["inEarthquakes"], Host: InEarthquakesHost },
   { id: "useInTerrainLayer", keys: ["inTerrain"], Host: InTerrainHost },
   { id: "useInLandslideLayer", keys: ["inLandslide"], Host: InLandslideHost },
+  { id: "useInDroughtLayer", keys: ["inDrought"], Host: InDroughtHost },
+  { id: "useInWasteDropoffLayer", keys: ["inWasteDropoff"], Host: InWasteDropoffHost },
+  { id: "useInWasteFacilitiesLayer", keys: ["inWasteFacilities"], Host: InWasteFacilitiesHost },
+  { id: "useInWeatherStationsLayer", keys: ["inWeatherStations"], Host: InWeatherStationsHost },
+  { id: "useInSewageLayer", keys: ["inSewage"], Host: InSewageHost },
+  { id: "useInPollutionLayer", keys: ["inPollution"], Host: InPollutionHost },
+  { id: "useInSeaLevelLayer", keys: ["inSeaLevel"], Host: InSeaLevelHost },
+  { id: "useInNuclearLayer", keys: ["inNuclear"], Host: InNuclearHost },
+  { id: "useInFireStationsLayer", keys: ["inFireStations"], Host: InFireStationsHost },
+  { id: "useInPoliceLayer", keys: ["inPolice"], Host: InPoliceHost },
+  { id: "useInJusticeLayer", keys: ["inJustice"], Host: InJusticeHost },
+  { id: "useInCrimeLayer", keys: ["inCrime"], Host: InCrimeHost },
+  { id: "useInRoadAccidentsLayer", keys: ["inRoadAccidents"], Host: InRoadAccidentsHost },
+  { id: "useInBorderControlLayer", keys: ["inBorderControl"], Host: InBorderControlHost },
+  { id: "useInCoalMinesLayer", keys: ["inCoalMines"], Host: InCoalMinesHost },
+  { id: "useInForestPointsLayer", keys: ["inForestPoints"], Host: InForestPointsHost },
+  { id: "useInTrailsLayer", keys: ["inTrails"], Host: InTrailsHost },
+  { id: "useInProtectedAreasLayer", keys: ["inProtectedAreas"], Host: InProtectedAreasHost },
+  { id: "useInWetlandsLayer", keys: ["inWetlands"], Host: InWetlandsHost },
+  { id: "useInSpeciesRecordsLayer", keys: ["inSpeciesRecords"], Host: InSpeciesRecordsHost },
+  { id: "useInMarineHeatLayer", keys: ["inMarineHeat"], Host: InMarineHeatHost },
   ],
   // <codemod:append IN_PACK_HOST_SLOTS>
 };

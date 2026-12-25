@@ -1,5 +1,5 @@
 {
-  "count": 34,
+  "count": 55,
   "gisLayers": {
     "inAdminBoundaries": {
       "layers": [
@@ -17,6 +17,12 @@
         "in-airports-heliport-circle"
       ],
       "type": "inAirports"
+    },
+    "inBorderControl": {
+      "layers": [
+        "in-border-control-circle"
+      ],
+      "type": "inBorderControl"
     },
     "inBridges": {
       "layers": [
@@ -44,6 +50,18 @@
       ],
       "type": "inBusStops"
     },
+    "inCoalMines": {
+      "layers": [
+        "in-coal-mines-circle"
+      ],
+      "type": "inCoalMines"
+    },
+    "inCoalMines#2": {
+      "layers": [
+        "in-coal-mines-fill"
+      ],
+      "type": "inCoalMines"
+    },
     "inConstituencies": {
       "layers": [
         "in-constituencies-line",
@@ -51,17 +69,41 @@
       ],
       "type": "inConstituencies"
     },
+    "inCrime": {
+      "layers": [
+        "in-crime-fill"
+      ],
+      "type": "inCrime"
+    },
     "inDams": {
       "layers": [
         "in-dams-circle"
       ],
       "type": "inDams"
     },
+    "inDrought": {
+      "layers": [
+        "in-drought-fill"
+      ],
+      "type": "inDrought"
+    },
     "inEarthquakes": {
       "layers": [
         "in-earthquakes-circle"
       ],
       "type": "inEarthquakes"
+    },
+    "inFireStations": {
+      "layers": [
+        "in-fire-stations-circle"
+      ],
+      "type": "inFireStations"
+    },
+    "inForestPoints": {
+      "layers": [
+        "in-forest-points-circle"
+      ],
+      "type": "inForestPoints"
     },
     "inFuelStations": {
       "layers": [
@@ -83,6 +125,12 @@
       ],
       "type": "inIndustrial"
     },
+    "inJustice": {
+      "layers": [
+        "in-justice-circle"
+      ],
+      "type": "inJustice"
+    },
     "inMajorRoads": {
       "layers": [
         "in-major-roads-line"
@@ -97,6 +145,12 @@
         "in-maritime-200nm-fill"
       ],
       "type": "inMaritime"
+    },
+    "inNuclear": {
+      "layers": [
+        "in-nuclear-circle"
+      ],
+      "type": "inNuclear"
     },
     "inOilGas": {
       "layers": [
@@ -116,6 +170,18 @@
         "in-places-circle"
       ],
       "type": "inPlaces"
+    },
+    "inPolice": {
+      "layers": [
+        "in-police-circle"
+      ],
+      "type": "inPolice"
+    },
+    "inPollution": {
+      "layers": [
+        "in-pollution-circle"
+      ],
+      "type": "inPollution"
     },
     "inPopulation": {
       "layers": [
@@ -149,6 +215,19 @@
       ],
       "type": "inPowerPlants"
     },
+    "inProtectedAreas": {
+      "layers": [
+        "in-protected-areas-centroids-circle"
+      ],
+      "type": "inProtectedAreas"
+    },
+    "inProtectedAreas#2": {
+      "layers": [
+        "in-protected-areas-line",
+        "in-protected-areas-fill"
+      ],
+      "type": "inProtectedAreas"
+    },
     "inRailways": {
       "layers": [
         "in-railways-line"
@@ -161,11 +240,37 @@
       ],
       "type": "inRivers"
     },
+    "inRoadAccidents": {
+      "layers": [
+        "in-road-accidents-fill"
+      ],
+      "type": "inRoadAccidents"
+    },
     "inRoadFacilities": {
       "layers": [
         "in-road-facilities-circle"
       ],
       "type": "inRoadFacilities"
+    },
+    "inSeaLevel": {
+      "layers": [
+        "in-sea-level-circle"
+      ],
+      "type": "inSeaLevel"
+    },
+    "inSewage": {
+      "layers": [
+        "in-sewage-circle"
+      ],
+      "type": "inSewage"
+    },
+    "inSpeciesRecords": {
+      "layers": [
+        "in-species-r5-fill",
+        "in-species-r4-fill",
+        "in-species-r3-fill"
+      ],
+      "type": "inSpeciesRecords"
     },
     "inStations": {
       "layers": [
@@ -192,6 +297,19 @@
       ],
       "type": "inTrafficSignals"
     },
+    "inTrails": {
+      "layers": [
+        "in-trails-line"
+      ],
+      "type": "inTrails"
+    },
+    "inTrails#2": {
+      "layers": [
+        "in-trails-r5-fill",
+        "in-trails-r4-fill"
+      ],
+      "type": "inTrails"
+    },
     "inTunnels": {
       "layers": [
         "in-tunnels-line"
@@ -205,6 +323,19 @@
       ],
       "type": "inUrbanRail"
     },
+    "inWasteDropoff": {
+      "layers": [
+        "in-waste-dropoff-circle"
+      ],
+      "type": "inWasteDropoff"
+    },
+    "inWasteFacilities": {
+      "layers": [
+        "in-waste-facilities-plants-circle",
+        "in-waste-facilities-dumpsites-circle"
+      ],
+      "type": "inWasteFacilities"
+    },
     "inWaterFacilities": {
       "layers": [
         "in-water-facilities-circle"
@@ -217,6 +348,25 @@
         "in-watersheds-fill"
       ],
       "type": "inWatersheds"
+    },
+    "inWeatherStations": {
+      "layers": [
+        "in-weather-stations-circle"
+      ],
+      "type": "inWeatherStations"
+    },
+    "inWetlands": {
+      "layers": [
+        "in-wetlands-centroids-circle"
+      ],
+      "type": "inWetlands"
+    },
+    "inWetlands#2": {
+      "layers": [
+        "in-wetlands-line",
+        "in-wetlands-fill"
+      ],
+      "type": "inWetlands"
     }
   },
   "overlays": {},
@@ -297,6 +447,49 @@
         "step": 0.05,
         "value": 0.95,
         "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inBorderControl": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "邊境檢查站",
+            "value": "border_control"
+          },
+          {
+            "label": "海關",
+            "value": "customs"
+          },
+          {
+            "label": "移民機關",
+            "value": "immigration"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "border_control",
+          "customs",
+          "immigration"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
       },
       {
         "label": "大小 1.0",
@@ -449,6 +642,44 @@
         "valueText": "1.0"
       }
     ],
+    "inCoalMines": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "露天煤礦／採掘面",
+            "value": "surface"
+          },
+          {
+            "label": "礦井口（豎井、平硐）",
+            "value": "shaft"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "surface",
+          "shaft"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "inConstituencies": [
       {
         "label": "類別",
@@ -481,6 +712,55 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "inCrime": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<1,000 件",
+            "value": "c0"
+          },
+          {
+            "label": "1,000–2,499",
+            "value": "c1"
+          },
+          {
+            "label": "2,500–3,999",
+            "value": "c2"
+          },
+          {
+            "label": "4,000–6,999",
+            "value": "c3"
+          },
+          {
+            "label": "≥7,000",
+            "value": "c4"
+          },
+          {
+            "label": "無資料",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "c0",
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
       }
     ],
     "inDams": [
@@ -541,6 +821,50 @@
         "valueText": "1.0"
       }
     ],
+    "inDrought": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "極端乾旱（-2 以下）",
+            "value": "extreme"
+          },
+          {
+            "label": "嚴重乾旱（-2～-1.5）",
+            "value": "severe"
+          },
+          {
+            "label": "中度乾旱（-1.5～-1）",
+            "value": "moderate"
+          },
+          {
+            "label": "接近常態（-1～1）",
+            "value": "normal"
+          },
+          {
+            "label": "偏濕（1 以上）",
+            "value": "wet"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "extreme",
+          "severe",
+          "moderate",
+          "normal",
+          "wet"
+        ]
+      },
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
+      }
+    ],
     "inEarthquakes": [
       {
         "label": "類別",
@@ -578,6 +902,92 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inFireStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "消防站",
+            "value": "fire_station"
+          },
+          {
+            "label": "消防栓",
+            "value": "fire_hydrant"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fire_station",
+          "fire_hydrant"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inForestPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "營地",
+            "value": "camp_site"
+          },
+          {
+            "label": "指路牌",
+            "value": "guidepost"
+          },
+          {
+            "label": "山屋",
+            "value": "wilderness_hut"
+          },
+          {
+            "label": "林務／巡護站",
+            "value": "ranger_station"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "camp_site",
+          "guidepost",
+          "wilderness_hut",
+          "ranger_station"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
       },
       {
         "label": "大小 1.0",
@@ -753,6 +1163,44 @@
         "valueText": "1.0"
       }
     ],
+    "inJustice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "法院",
+            "value": "courthouse"
+          },
+          {
+            "label": "監獄",
+            "value": "prison"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "courthouse",
+          "prison"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "inLandslide": [
       {
         "label": "透明度 0.75",
@@ -793,6 +1241,17 @@
         "valueText": "0.90"
       }
     ],
+    "inMarineHeat": [
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      }
+    ],
     "inMaritime": [
       {
         "label": "類別",
@@ -820,6 +1279,59 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "inNuclear": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "運轉中",
+            "value": "operating"
+          },
+          {
+            "label": "興建中",
+            "value": "construction"
+          },
+          {
+            "label": "規劃中",
+            "value": "planned"
+          },
+          {
+            "label": "提議中",
+            "value": "proposed"
+          },
+          {
+            "label": "已取消",
+            "value": "cancelled"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "operating",
+          "construction",
+          "planned",
+          "proposed",
+          "cancelled"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "inOilGas": [
@@ -975,6 +1487,87 @@
           "level3",
           "level4",
           "level5"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inPolice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "警察局／據點",
+            "value": "police"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "police"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inPollution": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "製造業",
+            "value": "manufacturing"
+          },
+          {
+            "label": "發電",
+            "value": "power"
+          },
+          {
+            "label": "礦物開採",
+            "value": "mineral_extraction"
+          },
+          {
+            "label": "運輸（機場、港口等）",
+            "value": "transportation"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "manufacturing",
+          "power",
+          "mineral_extraction",
+          "transportation"
         ]
       },
       {
@@ -1264,6 +1857,69 @@
         "valueText": "1.0"
       }
     ],
+    "inProtectedAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "國家公園",
+            "value": "national_park"
+          },
+          {
+            "label": "老虎保護區",
+            "value": "tiger_reserve"
+          },
+          {
+            "label": "野生動物保護區",
+            "value": "wildlife_sanctuary"
+          },
+          {
+            "label": "鳥類保護區",
+            "value": "bird_sanctuary"
+          },
+          {
+            "label": "保留林／保護林",
+            "value": "forest_reserve"
+          },
+          {
+            "label": "生態敏感區（緩衝帶）",
+            "value": "eco_sensitive_zone"
+          },
+          {
+            "label": "其他保護區／自然保留區",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "national_park",
+          "tiger_reserve",
+          "wildlife_sanctuary",
+          "bird_sanctuary",
+          "forest_reserve",
+          "eco_sensitive_zone",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "inRailways": [
       {
         "label": "類別",
@@ -1337,6 +1993,50 @@
         "valueText": "0.85"
       }
     ],
+    "inRoadAccidents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<500 人",
+            "value": "d0"
+          },
+          {
+            "label": "500–1,999",
+            "value": "d1"
+          },
+          {
+            "label": "2,000–5,999",
+            "value": "d2"
+          },
+          {
+            "label": "6,000–11,999",
+            "value": "d3"
+          },
+          {
+            "label": "≥12,000",
+            "value": "d4"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
     "inRoadFacilities": [
       {
         "label": "類別",
@@ -1388,6 +2088,126 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "inSeaLevel": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "IOC 即時海平面站",
+            "value": "ioc"
+          },
+          {
+            "label": "PSMSL 長期驗潮站",
+            "value": "psmsl"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ioc",
+          "psmsl"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inSewage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "污水處理廠",
+            "value": "stp"
+          },
+          {
+            "label": "糞泥處理廠",
+            "value": "fstp"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "stp",
+          "fstp"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inSpeciesRecords": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "紀錄很少",
+            "value": "h0"
+          },
+          {
+            "label": "紀錄少",
+            "value": "h1"
+          },
+          {
+            "label": "紀錄中等",
+            "value": "h2"
+          },
+          {
+            "label": "紀錄多",
+            "value": "h3"
+          },
+          {
+            "label": "紀錄很多",
+            "value": "h4"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "h0",
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
       }
     ],
     "inStations": [
@@ -1534,6 +2354,60 @@
         "valueText": "1.0"
       }
     ],
+    "inTrails": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "路段數很少（拉遠時）",
+            "value": "h0"
+          },
+          {
+            "label": "路段數少（拉遠時）",
+            "value": "h1"
+          },
+          {
+            "label": "路段數中等（拉遠時）",
+            "value": "h2"
+          },
+          {
+            "label": "路段數多（拉遠時）",
+            "value": "h3"
+          },
+          {
+            "label": "路段數很多（拉遠時）",
+            "value": "h4"
+          },
+          {
+            "label": "小徑（放大後顯示）",
+            "value": "path"
+          },
+          {
+            "label": "健行路線（放大後顯示）",
+            "value": "hiking_route"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "h0",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "path",
+          "hiking_route"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
     "inTunnels": [
       {
         "label": "類別",
@@ -1595,6 +2469,112 @@
         "step": 0.05,
         "value": 0.95,
         "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inWasteDropoff": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "資源回收點",
+            "value": "recycling"
+          },
+          {
+            "label": "垃圾投放點",
+            "value": "waste_disposal"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "recycling",
+          "waste_disposal"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inWasteFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "堆肥廠",
+            "value": "compost"
+          },
+          {
+            "label": "資源回收分選場",
+            "value": "mrf"
+          },
+          {
+            "label": "營建廢棄物處理場",
+            "value": "cnd"
+          },
+          {
+            "label": "廢棄物能源化設施",
+            "value": "wte"
+          },
+          {
+            "label": "家戶有害／衛生廢棄物處理",
+            "value": "hazardous"
+          },
+          {
+            "label": "混合廢棄物處理廠",
+            "value": "mixed"
+          },
+          {
+            "label": "固液資源管理中心",
+            "value": "slrm"
+          },
+          {
+            "label": "舊廢棄物傾倒場",
+            "value": "legacy_dumpsite"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "compost",
+          "mrf",
+          "cnd",
+          "wte",
+          "hazardous",
+          "mixed",
+          "slrm",
+          "legacy_dumpsite"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",
@@ -1671,6 +2651,102 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      }
+    ],
+    "inWeatherStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "2025 年後有紀錄",
+            "value": "recent"
+          },
+          {
+            "label": "停報（2025 年前）",
+            "value": "inactive"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "recent",
+          "inactive"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "inWetlands": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "紅樹林",
+            "value": "mangrove"
+          },
+          {
+            "label": "草澤、濕草地、蘆葦叢",
+            "value": "marsh"
+          },
+          {
+            "label": "林澤、泥炭沼澤",
+            "value": "swamp"
+          },
+          {
+            "label": "鹽沼、潮間灘地、鹽田",
+            "value": "tidal"
+          },
+          {
+            "label": "其他濕地",
+            "value": "other"
+          },
+          {
+            "label": "型式未標示",
+            "value": "unspecified"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "mangrove",
+          "marsh",
+          "swamp",
+          "tidal",
+          "other",
+          "unspecified"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ]
   }

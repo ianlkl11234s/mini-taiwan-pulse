@@ -1,4 +1,4 @@
-// 印度 Layer Host（第 0–4 波）。比照 countries/tl/timorLesteHosts.tsx：一個 key 一個 Host，全部重用 usePhDataLayer。
+// 印度 Layer Host（第 0–7 波）。比照 countries/tl/timorLesteHosts.tsx：一個 key 一個 Host，全部重用 usePhDataLayer。
 
 import { usePhDataLayer } from "../../hooks/intlPhSpecLayers";
 import { IN_SPEC_BY_KEY } from "./inDataLayers";
@@ -51,3 +51,23 @@ export const InWatershedsHost = makeInDataHost("inWatersheds");
 export const InWaterFacilitiesHost = makeInDataHost("inWaterFacilities");
 export const InDamsHost = makeInDataHost("inDams");
 export const InEarthquakesHost = makeInDataHost("inEarthquakes");
+export const InDroughtHost = makeInDataHost("inDrought");
+export const InWasteDropoffHost = makeInDataHost("inWasteDropoff");
+export const InWasteFacilitiesHost = makeInDataHost("inWasteFacilities");
+export const InWeatherStationsHost = makeInDataHost("inWeatherStations");
+export const InSewageHost = makeInDataHost("inSewage");
+export const InPollutionHost = makeInDataHost("inPollution");
+export const InSeaLevelHost = makeInDataHost("inSeaLevel");
+export const InNuclearHost = makeInDataHost("inNuclear");
+export const InFireStationsHost = makeInDataHost("inFireStations");
+export const InPoliceHost = makeInDataHost("inPolice");
+export const InJusticeHost = makeInDataHost("inJustice");
+export const InCrimeHost = makeInDataHost("inCrime");
+export const InRoadAccidentsHost = makeInDataHost("inRoadAccidents");
+export const InBorderControlHost = makeInDataHost("inBorderControl");
+export const InCoalMinesHost = makeInDataHost("inCoalMines");
+export const InForestPointsHost = makeInDataHost("inForestPoints");
+export const InTrailsHost = makeInDataHost("inTrails");
+export const InProtectedAreasHost = makeInDataHost("inProtectedAreas");
+export const InWetlandsHost = makeInDataHost("inWetlands");
+export const InSpeciesRecordsHost = makeInDataHost("inSpeciesRecords");

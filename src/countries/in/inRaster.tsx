@@ -1,4 +1,4 @@
-// 印度 raster 2 層：地形（色別標高＋山體陰影，Copernicus DEM GLO-90）、崩塌敏感度（ILSM）。PNG PMTiles，無 feature 屬性與 popup。
+// 印度 raster 3 層：海溫熱壓（NOAA CRW）、地形（色別標高＋山體陰影，Copernicus DEM GLO-90）、崩塌敏感度（ILSM）。PNG PMTiles，無 feature 屬性與 popup。
 // 比照 countries/kh/khRaster.tsx（插在底圖第一個 symbol 下）。
 import type { AnyLayer, Map as MapboxMap } from "mapbox-gl";
 import { LegendNote, LegendTitle, SwatchSteps } from "../../components/legend/legendKit";
@@ -64,6 +64,19 @@ export const IN_RASTER_SPECS: readonly InRasterSpec[] = [
     ],
     sourceShort: "India Landslide Susceptibility Map ILSM (IIT Delhi, Zenodo 10.5281/zenodo.10085272), CC BY 4.0", loading: l3("印度崩塌敏感度載入中", "Loading India landslide susceptibility", "インドの地すべり危険度を読み込み中"),
   },
+  {
+    key: "inMarineHeat", minzoom: 3, maxzoom: 6, opacity: 0.75,
+    tiles: [{ file: "in_marine_heat.pmtiles", sourceId: "in-marine-heat", layerId: "in-marine-heat-raster", factor: 1 }],
+    steps: [
+      { color: "#dbe9f6", label: num("0") }, { color: "#fee08b", label: num("<4") }, { color: "#fdae61", label: num("4–8") },
+      { color: "#d73027", label: num("8–12") }, { color: "#7f0026", label: num("≥12") },
+    ],
+    notes: [
+      l3("2025 年最大值；單位是累積熱壓週數（°C·週），4 以上珊瑚可能白化、8 以上嚴重白化", "Maximum for 2025, in degree heating weeks (°C-weeks): coral bleaching is possible from 4 and severe from 8", "2025 年の最大値。単位は積算高水温（°C・週）で、4 以上は白化の可能性、8 以上は深刻な白化"),
+      l3("衛星海溫推算的熱壓指標，不是實際白化觀測；只畫印度專屬經濟海域，不代表任何立場", "A heat stress index from satellite sea temperature, not observed bleaching; only India's exclusive economic zone is drawn and it implies no position", "衛星海面水温から算出した指標で、実際の白化観測ではない。インドの排他的経済水域のみを描き、いかなる立場も示さない"),
+    ],
+    sourceShort: "NOAA Coral Reef Watch v3.1", loading: l3("印度海溫熱壓載入中", "Loading India marine heat stress", "インドの海水温ストレスを読み込み中"),
+  },
 ];
 export const IN_RASTER_BY_KEY = Object.fromEntries(IN_RASTER_SPECS.map((s) => [s.key, s])) as Record<InRasterKey, InRasterSpec>;
 
@@ -100,6 +113,14 @@ export const InLandslideHost: LayerHostComponent = ({ deps }) => {
   const spec = IN_RASTER_BY_KEY.inLandslide;
   const p = useKeyOverlayParams("inLandslide");
   useInRasterTile(deps.mapRef, spec, spec.tiles[0]!, deps.layerVisibility.inLandslide, p.inLandslideOpacity ?? spec.opacity);
+  return null;
+};
+
+export const InMarineHeatHost: LayerHostComponent = ({ deps }) => {
+  bumpHostRender("useInMarineHeatLayer");
+  const spec = IN_RASTER_BY_KEY.inMarineHeat;
+  const p = useKeyOverlayParams("inMarineHeat");
+  useInRasterTile(deps.mapRef, spec, spec.tiles[0]!, deps.layerVisibility.inMarineHeat, p.inMarineHeatOpacity ?? spec.opacity);
   return null;
 };
 

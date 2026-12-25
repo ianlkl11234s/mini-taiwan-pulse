@@ -7236,6 +7236,13 @@
   ]
  },
  {
+  "key": "inBorderControl",
+  "country": "IN",
+  "datasets": [
+   "in_border_control"
+  ]
+ },
+ {
   "key": "inBridges",
   "country": "IN",
   "datasets": [
@@ -7257,10 +7264,24 @@
   ]
  },
  {
+  "key": "inCoalMines",
+  "country": "IN",
+  "datasets": [
+   "in_coal_mines"
+  ]
+ },
+ {
   "key": "inConstituencies",
   "country": "IN",
   "datasets": [
    "in_constituencies"
+  ]
+ },
+ {
+  "key": "inCrime",
+  "country": "IN",
+  "datasets": [
+   "in_crime"
   ]
  },
  {
@@ -7271,10 +7292,31 @@
   ]
  },
  {
+  "key": "inDrought",
+  "country": "IN",
+  "datasets": [
+   "in_drought"
+  ]
+ },
+ {
   "key": "inEarthquakes",
   "country": "IN",
   "datasets": [
    "in_earthquakes"
+  ]
+ },
+ {
+  "key": "inFireStations",
+  "country": "IN",
+  "datasets": [
+   "in_fire_stations"
+  ]
+ },
+ {
+  "key": "inForestPoints",
+  "country": "IN",
+  "datasets": [
+   "in_forest_points"
   ]
  },
  {
@@ -7299,6 +7341,13 @@
   ]
  },
  {
+  "key": "inJustice",
+  "country": "IN",
+  "datasets": [
+   "in_justice"
+  ]
+ },
+ {
   "key": "inLandslide",
   "country": "IN",
   "datasets": [
@@ -7313,10 +7362,24 @@
   ]
  },
  {
+  "key": "inMarineHeat",
+  "country": "IN",
+  "datasets": [
+   "in_marine_heat"
+  ]
+ },
+ {
   "key": "inMaritime",
   "country": "IN",
   "datasets": [
    "in_maritime"
+  ]
+ },
+ {
+  "key": "inNuclear",
+  "country": "IN",
+  "datasets": [
+   "in_nuclear"
   ]
  },
  {
@@ -7338,6 +7401,20 @@
   "country": "IN",
   "datasets": [
    "in_places"
+  ]
+ },
+ {
+  "key": "inPolice",
+  "country": "IN",
+  "datasets": [
+   "in_police"
+  ]
+ },
+ {
+  "key": "inPollution",
+  "country": "IN",
+  "datasets": [
+   "in_pollution"
   ]
  },
  {
@@ -7376,6 +7453,13 @@
   ]
  },
  {
+  "key": "inProtectedAreas",
+  "country": "IN",
+  "datasets": [
+   "in_protected_areas"
+  ]
+ },
+ {
   "key": "inRailways",
   "country": "IN",
   "datasets": [
@@ -7390,10 +7474,38 @@
   ]
  },
  {
+  "key": "inRoadAccidents",
+  "country": "IN",
+  "datasets": [
+   "in_road_accidents"
+  ]
+ },
+ {
   "key": "inRoadFacilities",
   "country": "IN",
   "datasets": [
    "in_road_facilities"
+  ]
+ },
+ {
+  "key": "inSeaLevel",
+  "country": "IN",
+  "datasets": [
+   "in_sea_level"
+  ]
+ },
+ {
+  "key": "inSewage",
+  "country": "IN",
+  "datasets": [
+   "in_sewage"
+  ]
+ },
+ {
+  "key": "inSpeciesRecords",
+  "country": "IN",
+  "datasets": [
+   "in_species_records"
   ]
  },
  {
@@ -7433,6 +7545,13 @@
   ]
  },
  {
+  "key": "inTrails",
+  "country": "IN",
+  "datasets": [
+   "in_trails"
+  ]
+ },
+ {
   "key": "inTunnels",
   "country": "IN",
   "datasets": [
@@ -7447,6 +7566,20 @@
   ]
  },
  {
+  "key": "inWasteDropoff",
+  "country": "IN",
+  "datasets": [
+   "in_waste_dropoff"
+  ]
+ },
+ {
+  "key": "inWasteFacilities",
+  "country": "IN",
+  "datasets": [
+   "in_waste_facilities"
+  ]
+ },
+ {
   "key": "inWaterFacilities",
   "country": "IN",
   "datasets": [
@@ -7458,6 +7591,20 @@
   "country": "IN",
   "datasets": [
    "in_watersheds"
+  ]
+ },
+ {
+  "key": "inWeatherStations",
+  "country": "IN",
+  "datasets": [
+   "in_weather_stations"
+  ]
+ },
+ {
+  "key": "inWetlands",
+  "country": "IN",
+  "datasets": [
+   "in_wetlands"
   ]
  },
  {
