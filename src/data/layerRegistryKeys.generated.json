@@ -7236,6 +7236,27 @@
   ]
  },
  {
+  "key": "inAquaculture",
+  "country": "IN",
+  "datasets": [
+   "in_aquaculture"
+  ]
+ },
+ {
+  "key": "inArtVenues",
+  "country": "IN",
+  "datasets": [
+   "in_art_venues"
+  ]
+ },
+ {
+  "key": "inAttractions",
+  "country": "IN",
+  "datasets": [
+   "in_attractions"
+  ]
+ },
+ {
   "key": "inBorderControl",
   "country": "IN",
   "datasets": [
@@ -7264,6 +7285,13 @@
   ]
  },
  {
+  "key": "inChildcare",
+  "country": "IN",
+  "datasets": [
+   "in_childcare"
+  ]
+ },
+ {
   "key": "inCoalMines",
   "country": "IN",
   "datasets": [
@@ -7282,6 +7310,13 @@
   "country": "IN",
   "datasets": [
    "in_crime"
+  ]
+ },
+ {
+  "key": "inCultureFacilities",
+  "country": "IN",
+  "datasets": [
+   "in_culture_facilities"
   ]
  },
  {
@@ -7306,6 +7341,20 @@
   ]
  },
  {
+  "key": "inFarmTracks",
+  "country": "IN",
+  "datasets": [
+   "in_farm_tracks"
+  ]
+ },
+ {
+  "key": "inFinancial",
+  "country": "IN",
+  "datasets": [
+   "in_financial"
+  ]
+ },
+ {
   "key": "inFireStations",
   "country": "IN",
   "datasets": [
@@ -7327,6 +7376,13 @@
   ]
  },
  {
+  "key": "inFuneral",
+  "country": "IN",
+  "datasets": [
+   "in_funeral"
+  ]
+ },
+ {
   "key": "inGroundwater",
   "country": "IN",
   "datasets": [
@@ -7334,10 +7390,31 @@
   ]
  },
  {
+  "key": "inHealth",
+  "country": "IN",
+  "datasets": [
+   "in_health"
+  ]
+ },
+ {
+  "key": "inHeritage",
+  "country": "IN",
+  "datasets": [
+   "in_heritage"
+  ]
+ },
+ {
   "key": "inIndustrial",
   "country": "IN",
   "datasets": [
    "in_industrial"
+  ]
+ },
+ {
+  "key": "inIrrigationCanals",
+  "country": "IN",
+  "datasets": [
+   "in_irrigation_canals"
   ]
  },
  {
@@ -7355,10 +7432,24 @@
   ]
  },
  {
+  "key": "inLodgingFood",
+  "country": "IN",
+  "datasets": [
+   "in_lodging_food"
+  ]
+ },
+ {
   "key": "inMajorRoads",
   "country": "IN",
   "datasets": [
    "in_major_roads"
+  ]
+ },
+ {
+  "key": "inMandiMarkets",
+  "country": "IN",
+  "datasets": [
+   "in_mandi_markets"
   ]
  },
  {
@@ -7373,6 +7464,13 @@
   "country": "IN",
   "datasets": [
    "in_maritime"
+  ]
+ },
+ {
+  "key": "inNatureSpots",
+  "country": "IN",
+  "datasets": [
+   "in_nature_spots"
   ]
  },
  {
@@ -7394,6 +7492,13 @@
   "country": "IN",
   "datasets": [
    "in_parking"
+  ]
+ },
+ {
+  "key": "inParks",
+  "country": "IN",
+  "datasets": [
+   "in_parks"
   ]
  },
  {
@@ -7432,6 +7537,13 @@
   ]
  },
  {
+  "key": "inPostal",
+  "country": "IN",
+  "datasets": [
+   "in_postal"
+  ]
+ },
+ {
   "key": "inPoverty",
   "country": "IN",
   "datasets": [
@@ -7457,6 +7569,13 @@
   "country": "IN",
   "datasets": [
    "in_protected_areas"
+  ]
+ },
+ {
+  "key": "inPublicAmenities",
+  "country": "IN",
+  "datasets": [
+   "in_public_amenities"
   ]
  },
  {
@@ -7488,6 +7607,13 @@
   ]
  },
  {
+  "key": "inSchools",
+  "country": "IN",
+  "datasets": [
+   "in_schools"
+  ]
+ },
+ {
   "key": "inSeaLevel",
   "country": "IN",
   "datasets": [
@@ -7502,10 +7628,25 @@
   ]
  },
  {
+  "key": "inSoil",
+  "country": "IN",
+  "datasets": [
+   "in_soil_ph",
+   "in_soil_soc"
+  ]
+ },
+ {
   "key": "inSpeciesRecords",
   "country": "IN",
   "datasets": [
    "in_species_records"
+  ]
+ },
+ {
+  "key": "inSports",
+  "country": "IN",
+  "datasets": [
+   "in_sports"
   ]
  },
  {
@@ -7566,6 +7707,13 @@
   ]
  },
  {
+  "key": "inVetPet",
+  "country": "IN",
+  "datasets": [
+   "in_vet_pet"
+  ]
+ },
+ {
   "key": "inWasteDropoff",
   "country": "IN",
   "datasets": [
@@ -7587,6 +7735,13 @@
   ]
  },
  {
+  "key": "inWaterRecreation",
+  "country": "IN",
+  "datasets": [
+   "in_water_recreation"
+  ]
+ },
+ {
   "key": "inWatersheds",
   "country": "IN",
   "datasets": [
@@ -7605,6 +7760,13 @@
   "country": "IN",
   "datasets": [
    "in_wetlands"
+  ]
+ },
+ {
+  "key": "inWorship",
+  "country": "IN",
+  "datasets": [
+   "in_worship"
   ]
  },
  {

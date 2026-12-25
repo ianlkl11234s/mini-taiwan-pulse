@@ -271,7 +271,7 @@ const NO_POPUP_LEDGER = new Set([
   // 柬埔寨 raster（2026-12-18）：Copernicus DEM 山體陰影、色別標高（PNG PMTiles，無 feature 屬性）
   "khTerrainHillshade", "khTerrainRelief",
   // 印度地形（標高＋陰影）與崩塌敏感度：PNG raster，沒有 feature 屬性可點（2026-12-26）
-  "inTerrain", "inLandslide", "inMarineHeat",
+  "inTerrain", "inLandslide", "inMarineHeat", "inSoil",
   // 東帝汶／新加坡／汶萊地形（2026-12-24）：PNG raster，沒有 feature 屬性可點
   "tlTerrainHillshade", "tlTerrainRelief", "sgTerrainHillshade", "sgTerrainRelief", "bnTerrainHillshade", "bnTerrainRelief",
   // 泰國 raster（2026-11-22）：山體陰影、色別標高（PNG PMTiles，無 feature 屬性）

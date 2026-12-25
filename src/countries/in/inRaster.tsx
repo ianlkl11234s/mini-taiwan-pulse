@@ -1,4 +1,4 @@
-// 印度 raster 3 層：海溫熱壓（NOAA CRW）、地形（色別標高＋山體陰影，Copernicus DEM GLO-90）、崩塌敏感度（ILSM）。PNG PMTiles，無 feature 屬性與 popup。
+// 印度 raster 4 層：土壤（SoilGrids pH／有機碳切換）、海溫熱壓（NOAA CRW）、地形（色別標高＋山體陰影，Copernicus DEM GLO-90）、崩塌敏感度（ILSM）。PNG PMTiles，無 feature 屬性與 popup。
 // 比照 countries/kh/khRaster.tsx（插在底圖第一個 symbol 下）。
 import type { AnyLayer, Map as MapboxMap } from "mapbox-gl";
 import { LegendNote, LegendTitle, SwatchSteps } from "../../components/legend/legendKit";
@@ -28,6 +28,8 @@ export interface InRasterSpec {
   maxzoom: number;
   opacity: number;
   steps: readonly { color: string; label: L3 }[];
+  /** 第二個指標的色階（有切換的圖層） */
+  altSteps?: readonly { color: string; label: L3 }[];
   notes: readonly L3[];
   sourceShort: string;
   loading: L3;
@@ -77,6 +79,26 @@ export const IN_RASTER_SPECS: readonly InRasterSpec[] = [
     ],
     sourceShort: "NOAA Coral Reef Watch v3.1", loading: l3("印度海溫熱壓載入中", "Loading India marine heat stress", "インドの海水温ストレスを読み込み中"),
   },
+  {
+    key: "inSoil", minzoom: 3, maxzoom: 7, opacity: 0.75,
+    tiles: [
+      { file: "in_soil_ph.pmtiles", sourceId: "in-soil-ph", layerId: "in-soil-ph-raster", factor: 1 },
+      { file: "in_soil_soc.pmtiles", sourceId: "in-soil-soc", layerId: "in-soil-soc-raster", factor: 1 },
+    ],
+    steps: [
+      { color: "#d7191c", label: num("<5.5") }, { color: "#fdae61", label: num("5.5–6.5") }, { color: "#ffffbf", label: num("6.5–7.3") },
+      { color: "#74add1", label: num("7.3–8.5") }, { color: "#313695", label: num("≥8.5") },
+    ],
+    altSteps: [
+      { color: "#f6e8c3", label: num("<8") }, { color: "#dfc27d", label: num("8–12") }, { color: "#bf812d", label: num("12–18") },
+      { color: "#8c510a", label: num("18–30") }, { color: "#543005", label: num("≥30 g/kg") },
+    ],
+    notes: [
+      l3("模型推估（SoilGrids），不是土壤調查或土壤健康卡實測", "Model estimates (SoilGrids), not soil survey or Soil Health Card measurements", "モデル推計（SoilGrids）で、土壌調査や土壌健康カードの実測値ではない"),
+      l3("表層 0–5 公分、約 1 公里解析度；在面板的「指標」切換酸鹼值 pH 與有機碳", "Topsoil 0–5 cm at about 1 km; switch between pH and organic carbon with “Variable” in the panel", "表層 0–5 cm、解像度約 1 km。パネルの「指標」で pH と有機炭素を切り替える"),
+    ],
+    sourceShort: "SoilGrids 2.0 (ISRIC), CC BY 4.0", loading: l3("印度土壤載入中", "Loading India soil", "インドの土壌を読み込み中"),
+  },
 ];
 export const IN_RASTER_BY_KEY = Object.fromEntries(IN_RASTER_SPECS.map((s) => [s.key, s])) as Record<InRasterKey, InRasterSpec>;
 
@@ -124,13 +146,29 @@ export const InMarineHeatHost: LayerHostComponent = ({ deps }) => {
   return null;
 };
 
+export const InSoilHost: LayerHostComponent = ({ deps }) => {
+  bumpHostRender("useInSoilLayer");
+  const spec = IN_RASTER_BY_KEY.inSoil;
+  const p = useKeyOverlayParams("inSoil");
+  const opacity = p.inSoilOpacity ?? spec.opacity;
+  const soc = (p.inSoilVariableIdx ?? 0) === 1;
+  useInRasterTile(deps.mapRef, spec, spec.tiles[0]!, deps.layerVisibility.inSoil && !soc, opacity);
+  useInRasterTile(deps.mapRef, spec, spec.tiles[1]!, deps.layerVisibility.inSoil && soc, opacity);
+  return null;
+};
+
 export function InRasterLegend({ layerKey }: { layerKey: InRasterKey }) {
   const { locale } = useLocale();
   const spec = IN_RASTER_BY_KEY[layerKey];
   const title = useLayerTitle(layerKey);
+  const p = useKeyOverlayParams(layerKey);
+  const alt = spec.altSteps && (p[`${layerKey}VariableIdx`] ?? 0) === 1;
+  const steps = alt ? spec.altSteps! : spec.steps;
+  const subtitle = spec.altSteps ? pickL3(alt ? l3("表土有機碳（g/kg）", "Topsoil organic carbon (g/kg)", "表土の有機炭素（g/kg）") : l3("表土酸鹼值 pH", "Topsoil pH", "表土の pH"), locale) : null;
   return <div>
     <LegendTitle zh={title} />
-    <SwatchSteps colors={spec.steps.map((x) => x.color)} breaks={spec.steps.map((x) => pickL3(x.label, locale))} />
+    {subtitle && <LegendNote>{subtitle}</LegendNote>}
+    <SwatchSteps colors={steps.map((x) => x.color)} breaks={steps.map((x) => pickL3(x.label, locale))} />
     {spec.notes.map((n, i) => <LegendNote key={i}>{pickL3(n, locale)}</LegendNote>)}
     <LegendNote>{spec.sourceShort}</LegendNote>
   </div>;

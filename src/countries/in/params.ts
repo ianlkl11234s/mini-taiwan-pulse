@@ -19,6 +19,9 @@ export const IN_PACK_PARAMS = {
     ]];
   })),
   // raster 只有透明度
-  ...Object.fromEntries(IN_RASTER_SPECS.map((spec) => [spec.key, [opacitySlider(`${spec.key}Opacity`, spec.opacity)]])),
+  ...Object.fromEntries(IN_RASTER_SPECS.map((spec) => [spec.key, [
+    ...(spec.altSteps ? [{ kind: "select", category: "data", name: `${spec.key}Variable`, label: "指標", default: "ph", options: [{ label: "酸鹼值 pH", value: "ph" }, { label: "有機碳", value: "soc" }], out: `${spec.key}VariableIdx`, encode: ["ph", "soc"] } satisfies LayerParamSpec] : []),
+    opacitySlider(`${spec.key}Opacity`, spec.opacity),
+  ]])),
   // <codemod:append IN_PACK_PARAMS>
 } satisfies Partial<Record<InLayerKey, LayerParamSpec[]>>;

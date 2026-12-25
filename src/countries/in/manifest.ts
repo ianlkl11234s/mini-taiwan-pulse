@@ -6,7 +6,7 @@ import type { LayerManifestEntry } from "../../data/layerManifest";
 import { layerName } from "../../data/layerManifest";
 import { phText } from "../../data/intlLayerShared";
 import { IN_DATA_SPECS } from "./inDataLayers";
-import { Activity, Atom, Bird, Building2, Bus, Cable, Droplet, Factory, Flame, Footprints, Fuel, Landmark, Map, MapPin, Mountain, Percent, Pickaxe, Plane, Recycle, Route, Scale, Shield, ShieldAlert, Signpost, SquareParking, Stamp, Tent, Thermometer, TrafficCone, TrainFront, TramFront, Trash2, Trees, TriangleAlert, Users, Waves, Waypoints, type LucideIcon } from "lucide-react";
+import { Activity, Atom, Baby, Bird, Building2, Bus, Cable, Castle, Church, Clapperboard, Droplet, Droplets, Dumbbell, Factory, FerrisWheel, Fish, Flame, Flower, Footprints, Fuel, GlassWater, Hospital, Landmark, Layers, Library, Mail, Map, MapPin, Mountain, PawPrint, Percent, Pickaxe, Plane, Recycle, Route, Scale, School, Shield, ShieldAlert, Signpost, SquareParking, Stamp, Store, Tent, Thermometer, Tractor, TrafficCone, TrainFront, TramFront, Trash2, TreePine, Trees, TriangleAlert, Users, Utensils, Waves, Waypoints, type LucideIcon } from "lucide-react";
 
 /** 印度第 0–4 波向量層：規格在 inDataLayers.ts，本表只放側欄分類、名稱、關鍵字；說明另寫一句。 */
 const IN_DATA_ENTRY_META: Record<InDataKey, { theme: string; group: string; zh: string; alt: string; icon: LucideIcon; topics: string[]; desc: string }> = {
@@ -62,6 +62,28 @@ const IN_DATA_ENTRY_META: Record<InDataKey, { theme: string; group: string; zh: 
   inWetlands: { theme: "自然保育", group: "濕地", zh: "濕地", alt: "Wetlands", icon: Waves, topics: ["印度", "濕地", "紅樹林"], desc: "印度濕地（OSM 繪製，不是官方名錄）" },
   inSpeciesRecords: { theme: "自然保育", group: "物種", zh: "物種紀錄密度", alt: "Species Record Density", icon: Bird, topics: ["印度", "物種", "生物多樣性"], desc: "印度 GBIF 物種出現紀錄筆數六角格，反映調查多寡" },
   inTrails: { theme: "運動休閒", group: "步道", zh: "步道與健行路線", alt: "Trails & Hiking Routes", icon: Footprints, topics: ["印度", "步道", "健行"], desc: "印度步道與健行路線" },
+  inMandiMarkets: { theme: "農業", group: "市場與設施", zh: "農產批發市場（mandi）", alt: "Produce Markets", icon: Store, topics: ["印度", "市場", "農產"], desc: "印度 APMC 農產市場與 WFP 價格監測市場位置，不含價格" },
+  inAquaculture: { theme: "農業", group: "養殖", zh: "養殖池聚落（衛星判釋）", alt: "Aquaculture Ponds", icon: Fish, topics: ["印度", "養殖", "魚塭"], desc: "印度 2020 年衛星判釋的養殖池聚落" },
+  inFarmTracks: { theme: "農業", group: "農地與農路", zh: "農路與產業道路", alt: "Farm Tracks", icon: Tractor, topics: ["印度", "農路", "產業道路"], desc: "印度農路與產業道路（OSM 繪製）" },
+  inVetPet: { theme: "農業", group: "獸醫", zh: "獸醫與寵物店", alt: "Vets & Pet Shops", icon: PawPrint, topics: ["印度", "獸醫", "寵物"], desc: "印度獸醫院、獸醫站與寵物店" },
+  inIrrigationCanals: { theme: "水資源", group: "灌溉", zh: "灌溉渠道", alt: "Irrigation Canals", icon: Droplets, topics: ["印度", "灌溉", "渠道"], desc: "印度灌溉渠與用途未標示的渠道" },
+  inPostal: { theme: "基礎建設", group: "郵政與便民", zh: "郵局與郵筒", alt: "Post Offices & Boxes", icon: Mail, topics: ["印度", "郵局"], desc: "印度郵局與郵筒位置" },
+  inPublicAmenities: { theme: "基礎建設", group: "公共生活", zh: "公廁與飲水點", alt: "Toilets & Drinking Water", icon: GlassWater, topics: ["印度", "公廁", "飲水"], desc: "印度公廁與飲水點" },
+  inFinancial: { theme: "基礎建設", group: "金融據點", zh: "銀行與 ATM", alt: "Banks & ATMs", icon: Landmark, topics: ["印度", "銀行", "ATM"], desc: "印度銀行與 ATM，拉遠為六角格筆數" },
+  inWorship: { theme: "宗教", group: "宗教場所", zh: "宗教場所", alt: "Places of Worship", icon: Church, topics: ["印度", "宗教", "寺廟"], desc: "印度宗教場所，依地圖標籤分類" },
+  inFuneral: { theme: "殯葬", group: "殯葬設施", zh: "墓地與火葬場", alt: "Cemeteries & Crematoria", icon: Flower, topics: ["印度", "墓地", "火葬"], desc: "印度墓地、火葬場與殯葬服務" },
+  inCultureFacilities: { theme: "文化", group: "文化設施", zh: "圖書館、社區中心與博物館", alt: "Libraries & Museums", icon: Library, topics: ["印度", "圖書館", "博物館"], desc: "印度圖書館、社區中心、博物館與美術館" },
+  inArtVenues: { theme: "文化", group: "文化場館", zh: "電影院與劇院", alt: "Cinemas & Theatres", icon: Clapperboard, topics: ["印度", "電影院", "劇院"], desc: "印度電影院、劇院與藝文中心" },
+  inHeritage: { theme: "文化", group: "古蹟遺址", zh: "堡壘、遺址與紀念物", alt: "Forts & Historic Sites", icon: Castle, topics: ["印度", "古蹟", "堡壘"], desc: "印度堡壘、遺址與紀念物（OSM 繪製，不是官方名冊）" },
+  inNatureSpots: { theme: "觀光", group: "自然景點", zh: "瀑布、觀景點與洞穴", alt: "Waterfalls & Viewpoints", icon: Mountain, topics: ["印度", "瀑布", "觀景點"], desc: "印度瀑布、觀景點、洞穴與溫泉" },
+  inAttractions: { theme: "觀光", group: "景點", zh: "景點、動物園與遊樂園", alt: "Attractions & Zoos", icon: FerrisWheel, topics: ["印度", "景點", "動物園"], desc: "印度景點、水族館、遊樂園與動物園" },
+  inLodgingFood: { theme: "觀光", group: "住宿", zh: "住宿與餐飲", alt: "Lodging & Food", icon: Utensils, topics: ["印度", "旅館", "餐廳"], desc: "印度住宿與餐飲店家，拉遠為六角格筆數" },
+  inSchools: { theme: "教育", group: "學校", zh: "學校與大學", alt: "Schools & Universities", icon: School, topics: ["印度", "學校", "大學"], desc: "印度學校、學院與大學，拉遠為六角格筆數" },
+  inChildcare: { theme: "教育", group: "幼兒", zh: "托育與幼兒園", alt: "Childcare & Kindergartens", icon: Baby, topics: ["印度", "托育", "幼兒園"], desc: "印度托育、幼兒園與社會照顧機構" },
+  inHealth: { theme: "醫療", group: "醫療院所", zh: "醫院、診所與藥局", alt: "Hospitals & Clinics", icon: Hospital, topics: ["印度", "醫院", "診所", "藥局"], desc: "印度醫院、衛生中心、診所與藥局" },
+  inSports: { theme: "運動休閒", group: "運動場館", zh: "球場、泳池與健身房", alt: "Sports Venues", icon: Dumbbell, topics: ["印度", "運動", "球場"], desc: "印度球場、泳池、健身房與體育場" },
+  inParks: { theme: "運動休閒", group: "公園", zh: "公園與遊戲場", alt: "Parks & Playgrounds", icon: TreePine, topics: ["印度", "公園", "遊戲場"], desc: "印度公園、遊戲場與花園" },
+  inWaterRecreation: { theme: "運動休閒", group: "水域遊憩", zh: "海灘與水上樂園", alt: "Beaches & Water Parks", icon: Waves, topics: ["印度", "海灘", "戲水"], desc: "印度海灘、水上樂園與游泳點" },
 };
 
 const IN_DATA_MANIFEST_ENTRIES = Object.fromEntries(IN_DATA_SPECS.map((spec) => {
@@ -96,6 +118,8 @@ const IN_RASTER_META: Record<InRasterKey, { theme: string; group: string; zh: st
     description: "印度崩塌敏感度五級，模型推估，不是實際崩塌紀錄", processing: "ILSM（IIT Delhi，Zenodo 10085272）→ 五級著色 → PNG raster PMTiles；analytics pipelines/base_map/in", note: "CC BY 4.0；沒有 feature 屬性與 popup" },
   inMarineHeat: { theme: "海洋", group: "海域", zh: "海溫熱壓（2025 最大值）", alt: "Marine Heat Stress", icon: Thermometer, datasets: ["in_marine_heat"], topics: ["印度", "海溫", "珊瑚白化"],
     description: "印度海域 2025 年最大海溫熱壓（NOAA Coral Reef Watch）", processing: "NOAA CRW 年度最大 DHW → 五級著色 → 印度專屬經濟海域裁切 → PNG raster PMTiles；analytics pipelines/base_map/in", note: "NOAA 公開資料（要引用）；沒有 feature 屬性與 popup" },
+  inSoil: { theme: "農業", group: "土壤", zh: "表土 pH 與有機碳（模型推估）", alt: "Topsoil pH & Organic Carbon", icon: Layers, datasets: ["in_soil_ph", "in_soil_soc"], topics: ["印度", "土壤", "pH", "有機碳"],
+    description: "印度表土酸鹼值與有機碳（SoilGrids 2.0 模型推估，可切換）", processing: "SoilGrids 0–5 cm 1 km → 各五級著色 → PNG raster PMTiles；analytics pipelines/base_map/in", note: "CC BY 4.0；沒有 feature 屬性與 popup" },
 };
 
 const IN_RASTER_MANIFEST_ENTRIES = Object.fromEntries(IN_RASTER_SPECS.map((spec) => {
@@ -112,14 +136,14 @@ const IN_RASTER_MANIFEST_ENTRIES = Object.fromEntries(IN_RASTER_SPECS.map((spec)
     source: { kind: "custom", note: `useInRasterTile 自建 mapbox-pmtiles raster source；minzoom=${spec.minzoom} maxzoom=${spec.maxzoom}，插在底圖第一個 symbol 下`, staticAssets: spec.tiles.map((t) => `./world/${t.file}`) },
     legend: spec.key,
     popup: null,
-    params: { count: 1, kinds: ["slider"] },
+    params: spec.altSteps ? { count: 2, kinds: ["select", "slider"] } : { count: 1, kinds: ["slider"] },
     description: m.description,
     topics: m.topics,
   }];
 })) as Record<InRasterKey, LayerManifestEntry>;
 
 export const IN_PACK_MANIFEST = {
-  // 🇮🇳 印度 India（第 0–4 波）
+  // 🇮🇳 印度 India（第 0–12 波）
   ...IN_DATA_MANIFEST_ENTRIES,
   ...IN_RASTER_MANIFEST_ENTRIES,
   // <codemod:append IN_PACK_MANIFEST>

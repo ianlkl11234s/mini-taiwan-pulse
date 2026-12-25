@@ -3446,6 +3446,29 @@ inProtectedAreas,保護區與保留林 Protected Areas,IN,印度,自然保育,cu
 inWetlands,濕地 Wetlands,IN,印度,自然保育,custom,verified,in_wetlands,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度濕地（OSM 繪製，不是官方名錄）
 inSpeciesRecords,物種紀錄密度 Species Record Density,IN,印度,自然保育,custom,verified,in_species_records,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 GBIF 物種出現紀錄筆數六角格，反映調查多寡
 inMarineHeat,海溫熱壓（2025 最大值） Marine Heat Stress,IN,印度,海洋,custom,verified,in_marine_heat,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度海域 2025 年最大海溫熱壓（NOAA Coral Reef Watch）
+inMandiMarkets,農產批發市場（mandi） Produce Markets,IN,印度,農業,custom,verified,in_mandi_markets,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 APMC 農產市場與 WFP 價格監測市場位置，不含價格
+inAquaculture,養殖池聚落（衛星判釋） Aquaculture Ponds,IN,印度,農業,custom,verified,in_aquaculture,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 2020 年衛星判釋的養殖池聚落
+inSoil,表土 pH 與有機碳（模型推估） Topsoil pH & Organic Carbon,IN,印度,農業,custom,verified,in_soil,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度表土酸鹼值與有機碳（SoilGrids 2.0 模型推估，可切換）
+inFarmTracks,農路與產業道路 Farm Tracks,IN,印度,農業,custom,verified,in_farm_tracks,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度農路與產業道路（OSM 繪製）
+inIrrigationCanals,灌溉渠道 Irrigation Canals,IN,印度,水資源,custom,verified,in_irrigation_canals,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度灌溉渠與用途未標示的渠道
+inPostal,郵局與郵筒 Post Offices & Boxes,IN,印度,基礎建設,custom,verified,in_postal,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度郵局與郵筒位置
+inPublicAmenities,公廁與飲水點 Toilets & Drinking Water,IN,印度,基礎建設,custom,verified,in_public_amenities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度公廁與飲水點
+inFinancial,銀行與 ATM Banks & ATMs,IN,印度,基礎建設,custom,verified,in_financial,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度銀行與 ATM，拉遠為六角格筆數
+inWorship,宗教場所 Places of Worship,IN,印度,宗教,custom,verified,in_worship,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度宗教場所，依地圖標籤分類
+inFuneral,墓地與火葬場 Cemeteries & Crematoria,IN,印度,殯葬,custom,verified,in_funeral,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度墓地、火葬場與殯葬服務
+inCultureFacilities,圖書館、社區中心與博物館 Libraries & Museums,IN,印度,文化,custom,verified,in_culture_facilities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度圖書館、社區中心、博物館與美術館
+inArtVenues,電影院與劇院 Cinemas & Theatres,IN,印度,文化,custom,verified,in_art_venues,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度電影院、劇院與藝文中心
+inNatureSpots,瀑布、觀景點與洞穴 Waterfalls & Viewpoints,IN,印度,觀光,custom,verified,in_nature_spots,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度瀑布、觀景點、洞穴與溫泉
+inHeritage,堡壘、遺址與紀念物 Forts & Historic Sites,IN,印度,文化,custom,verified,in_heritage,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度堡壘、遺址與紀念物（OSM 繪製，不是官方名冊）
+inAttractions,景點、動物園與遊樂園 Attractions & Zoos,IN,印度,觀光,custom,verified,in_attractions,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度景點、水族館、遊樂園與動物園
+inLodgingFood,住宿與餐飲 Lodging & Food,IN,印度,觀光,custom,verified,in_lodging_food,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度住宿與餐飲店家，拉遠為六角格筆數
+inSchools,學校與大學 Schools & Universities,IN,印度,教育,custom,verified,in_schools,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度學校、學院與大學，拉遠為六角格筆數
+inChildcare,托育與幼兒園 Childcare & Kindergartens,IN,印度,教育,custom,verified,in_childcare,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度托育、幼兒園與社會照顧機構
+inHealth,醫院、診所與藥局 Hospitals & Clinics,IN,印度,醫療,custom,verified,in_health,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度醫院、衛生中心、診所與藥局
+inSports,球場、泳池與健身房 Sports Venues,IN,印度,運動休閒,custom,verified,in_sports,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度球場、泳池、健身房與體育場
+inParks,公園與遊戲場 Parks & Playgrounds,IN,印度,運動休閒,custom,verified,in_parks,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度公園、遊戲場與花園
+inWaterRecreation,海灘與水上樂園 Beaches & Water Parks,IN,印度,運動休閒,custom,verified,in_water_recreation,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度海灘、水上樂園與游泳點
+inVetPet,獸醫與寵物店 Vets & Pet Shops,IN,印度,農業,custom,verified,in_vet_pet,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度獸醫院、獸醫站與寵物店
 statsParkGreenspaceAreaTownship,公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsParkGreenspacePerResidentTownship,每人公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsLandUseClassAreaTownship,國土利用一級用地面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）

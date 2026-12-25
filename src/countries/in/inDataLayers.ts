@@ -1,5 +1,5 @@
 /**
- * 印度第 0–7 波向量圖層規格 SSOT：hook paint、圖例、popup、參數規格共用。重用菲律賓規格引擎（`PhLayerSpec`＋`usePhDataLayer`），比照東帝汶國家包。
+ * 印度第 0–12 波向量圖層規格 SSOT：hook paint、圖例、popup、參數規格共用。重用菲律賓規格引擎（`PhLayerSpec`＋`usePhDataLayer`），比照東帝汶國家包。
  * 範圍：依印度實際管轄（36 邦與中央直轄區、734 縣；2021 年版縣界），不畫主張線。
  * 資料、處理、授權見 taipei-gis-analytics `pipelines/base_map/in` 與各 `_manifest.json`；筆數照 2026-12-26 的 manifest 與 processed GeoJSON。
  * 類別色取共用類別色盤 C-5，中性灰＝其他、未知。缺值顯示「無資料」，不畫成 0。
@@ -395,6 +395,100 @@ const osmPoints = (key: InDataKey, ds: string, slug: string, layer: string, coun
     legendNotes: [note, OSM_NOTE], popupNotes: [], sourceOrg: OSM_ORG, sourceUrl: OSM_URL, license: ODBL, loading: ld,
   });
 
+// ───────── 第 8–12 波類別 ─────────
+type Kind8 = readonly [string, string, string, string, string];
+const kinds8 = (rows: readonly Kind8[], parts?: readonly string[]): readonly PhCat[] => rows.map(([id, color, zh, en, ja]) => idc(id, color, zh, en, ja, parts ? { parts } : undefined));
+const kindMap8 = (rows: readonly Kind8[]) => Object.fromEntries(rows.map(([id, , zh, en, ja]) => [id, l3(zh, en, ja)]));
+/** 欄位缺值不列（彙總格與單點共用一張資訊卡）。 */
+const opt = (fields: readonly PhField[]): PhField[] => fields.map((f) => ({ ...f, showMissing: false }));
+
+const MANDI_KINDS: readonly Kind8[] = [["apmc", AMBER, "APMC 農產市場（mandi）", "APMC market (mandi)", "APMC 農産市場（mandi）"], ["wfp_price_market", CYAN, "WFP 價格監測市場", "WFP price monitoring market", "WFP 価格監視市場"]];
+const POSTAL_KINDS: readonly Kind8[] = [["post_office", ORANGE, "郵局", "Post office", "郵便局"], ["post_box", CYAN, "郵筒", "Post box", "郵便ポスト"]];
+const AMENITY_KINDS: readonly Kind8[] = [["toilets", AMBER, "公廁", "Public toilet", "公衆トイレ"], ["drinking_water", CYAN, "飲水點", "Drinking water", "給水場所"]];
+const FINANCE_KINDS: readonly Kind8[] = [["bank", BLUE, "銀行", "Bank", "銀行"], ["atm", GREEN, "ATM", "ATM", "ATM"]];
+const WORSHIP_KINDS: readonly Kind8[] = [
+  ["hindu", ORANGE, "印度教", "Hindu", "ヒンドゥー教"], ["christian", BLUE, "基督宗教", "Christian", "キリスト教"], ["muslim", GREEN, "伊斯蘭教", "Muslim", "イスラム教"], ["sikh", AMBER, "錫克教", "Sikh", "シク教"],
+  ["buddhist", MAGENTA, "佛教", "Buddhist", "仏教"], ["jain", VIOLET, "耆那教", "Jain", "ジャイナ教"], ["other", TEAL, "其他", "Other", "その他"], ["unspecified", GREY, "未標示", "Not tagged", "記載なし"],
+];
+const FUNERAL_KINDS: readonly Kind8[] = [["cemetery", VIOLET, "墓地", "Cemetery", "墓地"], ["crematorium", ORANGE, "火葬場", "Crematorium", "火葬場"], ["funeral_service", CYAN, "殯儀館／禮儀業", "Funeral service", "葬祭業"]];
+const CULTURE_KINDS: readonly Kind8[] = [["library", BLUE, "圖書館", "Library", "図書館"], ["community_centre", GREEN, "社區中心", "Community centre", "コミュニティセンター"], ["museum", AMBER, "博物館", "Museum", "博物館"], ["gallery", MAGENTA, "美術館／藝廊", "Gallery", "美術館・ギャラリー"]];
+const ART_KINDS: readonly Kind8[] = [["cinema", MAGENTA, "電影院", "Cinema", "映画館"], ["theatre", CYAN, "劇院", "Theatre", "劇場"], ["arts_centre", AMBER, "藝文中心", "Arts centre", "アートセンター"]];
+const NATURE_KINDS: readonly Kind8[] = [["viewpoint", AMBER, "觀景點", "Viewpoint", "展望地"], ["waterfall", CYAN, "瀑布", "Waterfall", "滝"], ["cave_entrance", VIOLET, "洞穴入口", "Cave entrance", "洞窟の入口"], ["hot_spring", ORANGE, "溫泉", "Hot spring", "温泉"]];
+const HERITAGE_KINDS: readonly Kind8[] = [
+  ["fort", ORANGE, "堡壘與城牆城門", "Forts, walls and gates", "砦・城壁・城門"], ["monument", AMBER, "紀念建築", "Monument", "記念建造物"], ["memorial", CYAN, "紀念碑物", "Memorial", "記念碑"], ["ruins", VIOLET, "遺址廢墟", "Ruins", "廃墟"],
+  ["building", BLUE, "歷史建物", "Historic building", "歴史的建造物"], ["archaeological", GREEN, "考古遺址", "Archaeological site", "考古遺跡"], ["tomb", MAGENTA, "陵墓", "Tomb", "陵墓"], ["religious", TEAL, "歷史宗教建物", "Historic religious structure", "歴史的な宗教建造物"], ["other", GREY, "其他歷史物件", "Other historic feature", "その他の史跡"],
+];
+const ATTRACTION_KINDS: readonly Kind8[] = [["attraction", AMBER, "景點", "Attraction", "観光名所"], ["aquarium", CYAN, "水族館", "Aquarium", "水族館"], ["theme_park", MAGENTA, "遊樂園", "Theme park", "テーマパーク"], ["zoo", GREEN, "動物園", "Zoo", "動物園"]];
+const LODGING_KINDS: readonly Kind8[] = [
+  ["restaurant", ORANGE, "餐廳", "Restaurant", "レストラン"], ["fast_food", AMBER, "速食", "Fast food", "ファストフード"], ["cafe", TEAL, "咖啡館", "Café", "カフェ"], ["hotel", BLUE, "旅館", "Hotel", "ホテル"],
+  ["hostel", VIOLET, "青年旅舍", "Hostel", "ホステル"], ["guest_house", GREEN, "民宿", "Guest house", "ゲストハウス"], ["motel", MAGENTA, "汽車旅館", "Motel", "モーテル"],
+];
+const SCHOOL_KINDS: readonly Kind8[] = [["school", BLUE, "中小學", "School", "小中高校"], ["college", AMBER, "學院", "College", "カレッジ"], ["university", MAGENTA, "大學", "University", "大学"], ["campus", GREEN, "教育用地", "Education land", "教育用地"]];
+const CHILDCARE_KINDS: readonly Kind8[] = [["childcare", CYAN, "托育／兒童照顧", "Childcare", "保育・児童ケア"], ["kindergarten", AMBER, "幼兒園", "Kindergarten", "幼稚園"], ["social_facility", VIOLET, "社會照顧機構", "Social care facility", "社会福祉施設"], ["prep_school", ORANGE, "補習班", "Prep school", "学習塾"]];
+const HEALTH_KINDS: readonly Kind8[] = [
+  ["hospital", ORANGE, "醫院", "Hospital", "病院"], ["health_centre", GREEN, "衛生中心／衛生站", "Health centre", "保健センター"], ["clinic", CYAN, "診所", "Clinic", "診療所"], ["doctors", BLUE, "醫師看診處", "Doctor's office", "医院"],
+  ["pharmacy", AMBER, "藥局", "Pharmacy", "薬局"], ["dentist", VIOLET, "牙醫", "Dentist", "歯科"], ["laboratory", MAGENTA, "檢驗所", "Laboratory", "検査所"], ["other", GREY, "其他醫療據點", "Other health facility", "その他の医療施設"],
+];
+const SPORT_KINDS: readonly Kind8[] = [["pitch", GREEN, "球場", "Pitch or court", "球技場"], ["swimming_pool", CYAN, "泳池", "Swimming pool", "プール"], ["fitness_centre", ORANGE, "健身房", "Fitness centre", "フィットネスジム"], ["sports_centre", BLUE, "運動中心", "Sports centre", "スポーツセンター"], ["stadium", AMBER, "體育場", "Stadium", "競技場"]];
+const PARK_KINDS: readonly Kind8[] = [["park", GREEN, "公園", "Park", "公園"], ["playground", AMBER, "遊戲場", "Playground", "遊び場"], ["garden", TEAL, "花園", "Garden", "庭園"]];
+const WATERREC_KINDS: readonly Kind8[] = [["beach", AMBER, "海灘", "Beach", "ビーチ"], ["water_park", BLUE, "水上樂園", "Water park", "ウォーターパーク"], ["swimming_spot", CYAN, "游泳點", "Swimming spot", "遊泳地点"], ["bathing_place", VIOLET, "戲水／沐浴處", "Bathing place", "水浴び場"]];
+const VET_KINDS: readonly Kind8[] = [["veterinary", GREEN, "獸醫院／獸醫站", "Veterinary clinic", "動物病院・獣医施設"], ["pet_shop", AMBER, "寵物店", "Pet shop", "ペットショップ"]];
+
+/* 六角格彙總＋單點：每個圖磚層級只含一種解析度，縮放範圍刻意重疊（globe 投影取圖磚層級會四捨五入），不會重畫。 */
+type Breaks = readonly [number, number, number, number];
+const hexCats = (parts: readonly string[], whatZh: string, whatEn: string, whatJa: string): readonly PhCat[] =>
+  AMOUNT5.map(([zh, en, ja], i) => idc(HEX_R4_IDS[i]!, SEQ5[i]!, `每格${whatZh}${zh}（拉遠時）`, `${en} ${whatEn} per cell (zoomed out)`, `マスあたりの${whatJa}：${ja}（広域表示）`, { parts }));
+const AGG_NOTE = l3("拉遠是每格筆數，放大後才是單點；不同大小的格子顏色分級各自計算", "Zoomed out this shows counts per hexagon; single points appear when zoomed in. Each cell size has its own colour scale", "広域ではマスごとの件数、拡大すると個別の地点を表示。色分けはマスの大きさごと");
+const agg = (key: InDataKey, ds: string, slug: string, count: number, color: string, rows: readonly Kind8[], what: L3, title: L3, note: L3, ld: ReturnType<typeof loading>, r3: Breaks, r4: Breaks, r5: Breaks, areas: boolean) => {
+  const hex = [`in-${slug}-r3-fill`, `in-${slug}-r4-fill`, `in-${slug}-r5-fill`];
+  const pts = [`in-${slug}-circle`, ...(areas ? [`in-${slug}-fill`] : [])];
+  return D(key, ds, slug, {
+    srcMinzoom: 2, srcMaxzoom: 13, color, count,
+    parts: [
+      fill(hex[0]!, "hex_r3", 2, bandGetter("count", r3, HEX_R4_IDS), { maxzoom: 4.5 }),
+      fill(hex[1]!, "hex_r4", 3.5, bandGetter("count", r4, HEX_R4_IDS), { maxzoom: 6.5 }),
+      fill(hex[2]!, "hex_r5", 5.5, bandGetter("count", r5, HEX_R4_IDS), { maxzoom: 8.5 }),
+      ...(areas ? [fill(`in-${slug}-fill`, "areas", 10, raw("kind"), { fillOpacity: 0.35 })] : []),
+      point(`in-${slug}-circle`, "points", 7.5, raw("kind"), { small: true, lowZoomPoint: { zoom: [8, 12], radius: 0.6, opacity: 0.95, stroke: 0 } }),
+    ],
+    cats: [...hexCats(hex, what.zh, what.en, what.ja), ...kinds8(rows, pts)],
+    title: { props: ["name"], fallback: title },
+    fields: opt([NUM("count", "格內筆數", "Records in cell", "マス内の件数"), TXT("kind", "類型", "Type", "種別", { map: kindMap8(rows) }), ...PLACE, OSM_ID]),
+    legendNotes: [AGG_NOTE, note, OSM_NOTE], popupNotes: [], sourceOrg: OSM_ORG, sourceUrl: OSM_URL, license: ODBL, opacity: 0.85, loading: ld,
+  });
+};
+/** 純點層（全部圖磚層級都有點）。 */
+const pts8 = (key: InDataKey, ds: string, slug: string, count: number, color: string, rows: readonly Kind8[], title: L3, note: L3, ld: ReturnType<typeof loading>, radius: number, areas = false) =>
+  D(key, ds, slug, {
+    srcMinzoom: 2, srcMaxzoom: 12, color, count,
+    parts: [
+      ...(areas ? [fill(`in-${slug}-fill`, "areas", 10, raw("kind"), { fillOpacity: 0.35 })] : []),
+      point(`in-${slug}-circle`, "points", 2, raw("kind"), { lowZoomPoint: { zoom: [4, 9], radius, opacity: 0.95, stroke: 0 } }),
+    ],
+    cats: kinds8(rows),
+    title: { props: ["name"], fallback: title },
+    fields: [TXT("kind", "類型", "Type", "種別", { map: kindMap8(rows) }), ...PLACE, OSM_ID],
+    legendNotes: [note, OSM_NOTE], popupNotes: [], sourceOrg: OSM_ORG, sourceUrl: OSM_URL, license: ODBL, opacity: 0.95, loading: ld,
+  });
+/** 六角格彙總＋路線。 */
+const lineAgg = (key: InDataKey, ds: string, slug: string, layer: string, count: number, color: string, rows: readonly Kind8[], title: L3, note: L3, ld: ReturnType<typeof loading>, r4: Breaks, r5: Breaks, lineFrom: number) => {
+  const hex = [`in-${slug}-r4-fill`, `in-${slug}-r5-fill`];
+  const ln = [`in-${slug}-line`];
+  return D(key, ds, slug, {
+    srcMinzoom: 2, srcMaxzoom: 12, color, count,
+    parts: [
+      fill(hex[0]!, "hex_r4", 2, bandGetter("count", r4, HEX_R4_IDS), { maxzoom: 6.5 }),
+      fill(hex[1]!, "hex_r5", 5.5, bandGetter("count", r5, HEX_R4_IDS), { maxzoom: lineFrom + 1 }),
+      line(ln[0]!, layer, lineFrom, raw("kind")),
+    ],
+    cats: [...hexCats(hex, "路段數", "segments", "区間数"), ...kinds8(rows, ln)],
+    title: { props: ["name"], fallback: title },
+    fields: opt([NUM("count", "格內路段數", "Segments in cell", "マス内の区間数"), NUM("length_km", "格內總長", "Total length in cell", "マス内の総延長", { digits: 1, unit: "km" }), NUM("length_m", "路段長度", "Segment length", "区間の長さ", { unit: "m" }), TXT("kind", "類型", "Type", "種別", { map: kindMap8(rows) }), STATE, OSM_ID]),
+    legendNotes: [l3("拉遠時是六角格彙總，放大後才是路線", "Zoomed out this shows hexagon totals; lines appear when zoomed in", "広域では六角形の集計。線は拡大すると表示"), note, OSM_LINE_NOTE],
+    popupNotes: [], sourceOrg: OSM_ORG, sourceUrl: OSM_URL, license: ODBL, opacity: 0.85, loading: ld,
+  });
+};
+
 export const IN_DATA_SPECS: readonly InLayerSpec[] = [
   // ───────── 底圖 ─────────
   D("inAdminBoundaries", "admin_boundaries", "admin-boundaries", {
@@ -705,13 +799,14 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
   D("inTunnels", "tunnels", "tunnels", {
     srcMinzoom: 2, srcMaxzoom: 12, color: AMBER, count: 18_342,
     parts: [
-      point("in-tunnels-circle", "centroids", 2, raw("kind"), { maxzoom: 9.5, lowZoomPoint: { zoom: [4, 8], radius: 0.6, opacity: 0.95, stroke: 0 } }),
+      point("in-tunnels-long-circle", "centroids", 2, raw("kind"), { maxzoom: 7, filter: [">=", ["to-number", ["get", "length_m"]], 200], lowZoomPoint: { zoom: [4, 8], radius: 0.6, opacity: 0.95, stroke: 0 } }),
+      point("in-tunnels-circle", "centroids", 7, raw("kind"), { maxzoom: 9.5, lowZoomPoint: { zoom: [4, 8], radius: 0.6, opacity: 0.95, stroke: 0 } }),
       line("in-tunnels-line", "tunnels", 8.5, raw("kind"), { lineWidth: { road: [2, 3.5], rail: [2, 3.5], path: [1.5, 2.5] } }),
     ],
     cats: TUNNEL_CATS,
     title: { props: ["name", "ref"], fallback: l3("隧道", "Tunnel", "トンネル") },
     fields: [NUM("length_m", "長度", "Length", "延長", { unit: "m" }), KIND(TUNNEL_CATS), TXT("ref", "路線編號", "Route number", "路線番号"), STATE, OSM_ID],
-    legendNotes: [l3("18,342 段隧道路段；涵洞不含", "18,342 tunnel segments; culverts are excluded", "トンネル 18,342 区間。暗渠は含まない"), l3("拉遠時每段只畫中點，放大後才畫線", "Zoomed out each segment is a midpoint; lines appear when zoomed in", "広域では区間ごとに中点を表示。線は拡大すると表示"), OSM_LINE_NOTE],
+    legendNotes: [l3("18,342 段隧道路段；涵洞不含", "18,342 tunnel segments; culverts are excluded", "トンネル 18,342 区間。暗渠は含まない"), l3("拉遠只顯示 200 公尺以上；短的多半是道路下穿道", "Zoomed out only segments of 200 m or more are shown; the short ones are mostly road underpasses", "広域では 200 m 以上の区間のみ表示。短いものの多くは道路のアンダーパス"), l3("拉遠時每段只畫中點，放大後才畫線", "Zoomed out each segment is a midpoint; lines appear when zoomed in", "広域では区間ごとに中点を表示。線は拡大すると表示"), OSM_LINE_NOTE],
     popupNotes: [], ...OSM, opacity: 0.95, loading: loading("隧道", "tunnels", "トンネル"),
   }),
   D("inTrafficSignals", "traffic_signals", "traffic-signals", {
@@ -1029,6 +1124,72 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
     legendNotes: [l3("只是紀錄筆數，反映調查多寡，不代表物種多寡", "Record counts only; they reflect survey effort, not species richness", "記録件数のみで、調査の多さを反映し、種の豊富さではない"), l3("沒有格子不代表沒有生物；不同縮放的格子大小不同，顏色分級各自計算", "A missing cell does not mean no wildlife; cell size changes with zoom and each size has its own colour scale", "マスがなくても生物がいないわけではない。拡大率でマスの大きさが変わり、色分けも別々")],
     popupNotes: [], sourceOrg: "GBIF.org（CC0／CC BY 4.0）", sourceUrl: "https://www.gbif.org/", license: CCBY4, opacity: 0.7, loading: loading("物種紀錄", "species records", "生物記録"),
   }),
+  // ═════════ 第 8–12 波 ═════════
+  D("inMandiMarkets", "mandi_markets", "mandi-markets", {
+    srcMinzoom: 2, srcMaxzoom: 12, color: AMBER, count: 2_545,
+    parts: [point("in-mandi-markets-circle", "markets", 2, raw("kind"), { lowZoomPoint: { zoom: [4, 9], radius: 0.7, opacity: 0.95, stroke: 0 } })],
+    cats: kinds8(MANDI_KINDS),
+    title: { props: ["name"], fallback: l3("農產市場", "Produce market", "農産市場") },
+    fields: [
+      TXT("category", "市場層級", "Market tier", "市場の区分", { showMissing: false }), NUM("established", "設立年", "Established", "設立年", { kind: "year", showMissing: false }),
+      TXT("last_report", "最後回報日", "Last report", "最終報告日", { showMissing: false }), TXT("kind", "類型", "Type", "種別", { map: kindMap8(MANDI_KINDS) }), ...PLACE,
+    ],
+    legendNotes: [l3("不含價格；764 個市場沒有座標未畫", "Prices are not included; 764 markets without coordinates are not drawn", "価格は含まない。座標のない 764 市場は未表示"), l3("只收有回報資料的市場，不是全部 mandi；座標為來源所填", "Only markets that report data, not every mandi; coordinates as entered by the source", "データ報告のある市場のみで全 mandi ではない。座標は出典の記載値")],
+    popupNotes: [], sourceOrg: l3("Agmarknet APMC（India Data Portal）；WFP（HDX）", "Agmarknet APMC (India Data Portal); WFP (HDX)", "Agmarknet APMC（India Data Portal）、WFP（HDX）"), sourceUrl: "https://ckandev.indiadataportal.com/dataset/1749d812-35b4-4635-ac29-dd3116ed31b0", license: l3("ODC-By 1.0／CC BY-IGO 3.0", "ODC-By 1.0 / CC BY-IGO 3.0", "ODC-By 1.0／CC BY-IGO 3.0"), opacity: 0.95, loading: loading("農產市場", "produce markets", "農産市場"),
+  }),
+  D("inAquaculture", "aquaculture", "aquaculture", {
+    srcMinzoom: 2, srcMaxzoom: 13, color: CYAN, count: 12_356,
+    parts: [
+      point("in-aquaculture-centroids-circle", "centroids", 2, raw("kind"), { maxzoom: 8.5, small: true, lowZoomPoint: { zoom: [4, 8], radius: 0.65, opacity: 0.95, stroke: 0 } }),
+      fill("in-aquaculture-fill", "polygons", 7.5, raw("kind"), { fillOpacity: 0.55 }),
+      line("in-aquaculture-line", "polygons", 7.5, raw("kind")),
+    ],
+    cats: one("pond_cluster", CYAN, "養殖池聚落", "Aquaculture pond cluster", "養殖池の集まり"),
+    title: { props: [], fallback: l3("養殖池聚落", "Aquaculture pond cluster", "養殖池の集まり") },
+    fields: [NUM("area_ha", "面積", "Area", "面積", { digits: 2, unit: l3("公頃", "ha", "ha") }), ...PLACE],
+    legendNotes: [l3("2020 年衛星判釋，可能誤判", "Detected from 2020 satellite imagery; errors are possible", "2020 年の衛星画像から判読。誤判定の可能性がある"), l3("論文自述漏判 7.5%、誤判 16.7%（鹽田與蓄水面可能混入）；不分養殖種類", "The authors report 7.5% omission and 16.7% commission error (salt pans and reservoirs may be included); species are not distinguished", "論文の報告では見落とし 7.5%、誤判定 16.7%（塩田や貯水面が混じる場合あり）。養殖種は区別しない"), l3("拉遠時是代表點，放大後才畫範圍；共 12,356 處", "Zoomed out these are single points; outlines appear when zoomed in. 12,356 clusters", "広域では代表点、拡大すると区域を表示。12,356 か所")],
+    popupNotes: [], sourceOrg: "Global Aquaculture Ponds（Zenodo 10.5281/zenodo.5643036）", sourceUrl: "https://zenodo.org/records/5643036", license: CCBY4, opacity: 0.9, loading: loading("養殖池", "aquaculture ponds", "養殖池"),
+  }),
+  lineAgg("inFarmTracks", "farm_tracks", "farm-tracks", "tracks", 626_359, "#a8907a", [["track", "#d2b48c", "農路／產業道路（放大後顯示）", "Farm or forest track (when zoomed in)", "農道・作業道（拡大すると表示）"]],
+    l3("農路", "Farm track", "農道"), l3("多為產業道路，標註密度不一；不是官方農路清冊", "Mostly farm and service tracks, mapped with uneven density; not an official register", "多くは作業道で登録密度に差がある。公式の農道台帳ではない"), loading("農路", "farm tracks", "農道"), [17, 60, 170, 500], [3, 10, 30, 100], 9.5),
+  lineAgg("inIrrigationCanals", "irrigation_canals", "irrigation-canals", "canals", 45_965, BLUE, [["irrigation", GREEN, "灌溉渠道（放大後顯示）", "Irrigation canal (when zoomed in)", "灌漑水路（拡大すると表示）"], ["canal", CYAN, "渠道，用途未標示（放大後顯示）", "Canal, use not tagged (when zoomed in)", "水路（用途の記載なし、拡大すると表示）"]],
+    l3("渠道", "Canal", "水路"), l3("多數未標用途（45,965 段中只有 2,301 段標為灌溉），不一定是灌溉渠", "Most have no use tagged (only 2,301 of 45,965 segments say irrigation), so not all are irrigation canals", "多くは用途の記載がなく（45,965 区間のうち灌漑は 2,301）、灌漑用とは限らない"), loading("灌溉渠", "irrigation canals", "灌漑水路"), [5, 10, 25, 50], [2, 4, 7, 13], 8.5),
+  pts8("inPostal", "postal", "postal", 5_848, ORANGE, POSTAL_KINDS, l3("郵局或郵筒", "Post office or box", "郵便局・ポスト"),
+    l3("郵局 5,316、郵筒 532；不是印度郵政官方名冊（約 15 萬局，這裡只收錄少部分）", "5,316 post offices and 532 post boxes; not the India Post register (about 150,000 offices, only a small part is here)", "郵便局 5,316、ポスト 532。インド郵便の公式名簿ではない（約 15 万局のうちごく一部）"), loading("郵局", "post offices", "郵便局"), 0.6),
+  pts8("inPublicAmenities", "public_amenities", "public-amenities", 8_491, AMBER, AMENITY_KINDS, l3("公廁或飲水點", "Toilet or drinking water", "公衆トイレ・給水場所"),
+    l3("公廁 6,447、飲水點 2,044；不含垃圾桶與回收點", "6,447 toilets and 2,044 drinking water points; bins and recycling points are not included", "公衆トイレ 6,447、給水場所 2,044。ごみ箱や回収拠点は含まない"), loading("公廁與飲水點", "toilets and water points", "公衆トイレ・給水場所"), 0.6),
+  agg("inFinancial", "financial", "financial", 35_090, BLUE, FINANCE_KINDS, l3("據點", "outlets", "拠点数"), l3("銀行或 ATM", "Bank or ATM", "銀行・ATM"),
+    l3("銀行 22,124、ATM 12,966；不是央行的分行名冊", "22,124 banks and 12,966 ATMs; not the Reserve Bank branch register", "銀行 22,124、ATM 12,966。中央銀行の支店名簿ではない"), loading("銀行與 ATM", "banks and ATMs", "銀行・ATM"), [5, 15, 40, 130], [2, 5, 10, 25], [2, 3, 5, 12], false),
+  agg("inWorship", "worship", "worship", 68_666, ORANGE, WORSHIP_KINDS, l3("場所", "sites", "件数"), l3("宗教場所", "Place of worship", "宗教施設"),
+    l3("類別依地圖標籤，「未標示」單獨一類；各宗教測繪完整度不同，數量不能代表信仰人口", "Types follow map tags, with untagged sites kept separate; mapping completeness differs between religions, so counts do not reflect numbers of believers", "区分は地図のタグによる。記載なしは別区分。宗教ごとに登録の網羅度が異なり、件数は信者数を表さない"), loading("宗教場所", "places of worship", "宗教施設"), [15, 50, 110, 240], [3, 8, 17, 40], [2, 3, 5, 12], false),
+  pts8("inFuneral", "funeral", "funeral", 3_363, VIOLET, FUNERAL_KINDS, l3("殯葬設施", "Funeral site", "葬祭施設"),
+    l3("墓地 2,932、火葬場 370、殯儀館／禮儀業 61；有畫範圍的放大後顯示範圍", "2,932 cemeteries, 370 crematoria, 61 funeral services; mapped outlines appear when zoomed in", "墓地 2,932、火葬場 370、葬祭業 61。区域があるものは拡大すると表示"), loading("殯葬設施", "funeral sites", "葬祭施設"), 0.65, true),
+  pts8("inCultureFacilities", "culture_facilities", "culture-facilities", 11_318, BLUE, CULTURE_KINDS, l3("文化設施", "Cultural facility", "文化施設"),
+    l3("圖書館 5,913、社區中心 4,283、博物館 937、美術館 185", "5,913 libraries, 4,283 community centres, 937 museums, 185 galleries", "図書館 5,913、コミュニティセンター 4,283、博物館 937、美術館 185"), loading("文化設施", "cultural facilities", "文化施設"), 0.55),
+  pts8("inArtVenues", "art_venues", "art-venues", 4_083, MAGENTA, ART_KINDS, l3("藝文場館", "Arts venue", "芸術施設"),
+    l3("電影院 2,154、劇院 1,658、藝文中心 271；沒有場次資料", "2,154 cinemas, 1,658 theatres, 271 arts centres; no programme data", "映画館 2,154、劇場 1,658、アートセンター 271。上演情報はない"), loading("藝文場館", "arts venues", "芸術施設"), 0.65),
+  pts8("inNatureSpots", "nature_spots", "nature-spots", 3_245, AMBER, NATURE_KINDS, l3("自然景點", "Natural feature", "自然の名所"),
+    l3("觀景點 1,896、瀑布 944、洞穴入口 370、溫泉 35", "1,896 viewpoints, 944 waterfalls, 370 cave entrances, 35 hot springs", "展望地 1,896、滝 944、洞窟の入口 370、温泉 35"), loading("自然景點", "natural features", "自然の名所"), 0.65),
+  pts8("inHeritage", "heritage", "heritage", 7_975, ORANGE, HERITAGE_KINDS, l3("歷史遺產", "Historic feature", "史跡"),
+    l3("不是印度考古調查局的中央保護古蹟名冊；宗教場所另成一層", "Not the Archaeological Survey of India list of protected monuments; places of worship are a separate layer", "インド考古調査局の国指定記念物一覧ではない。宗教施設は別レイヤー"), loading("歷史遺產", "historic features", "史跡"), 0.6, true),
+  pts8("inAttractions", "attractions", "attractions", 3_265, AMBER, ATTRACTION_KINDS, l3("景點", "Attraction", "観光名所"),
+    l3("景點 2,749、水族館 194、遊樂園 166、動物園 156；遺產、宗教場所、瀑布在其他層", "2,749 attractions, 194 aquariums, 166 theme parks, 156 zoos; heritage, worship and waterfalls are in other layers", "観光名所 2,749、水族館 194、テーマパーク 166、動物園 156。史跡・宗教施設・滝は別レイヤー"), loading("景點", "attractions", "観光名所"), 0.65),
+  agg("inLodgingFood", "lodging_food", "lodging-food", 83_482, ORANGE, LODGING_KINDS, l3("店家", "businesses", "店舗数"), l3("住宿或餐飲", "Lodging or food", "宿泊・飲食"),
+    l3("不是官方旅宿或餐飲名冊", "Not an official lodging or restaurant register", "公式の宿泊・飲食店名簿ではない"), loading("餐飲住宿", "food and lodging", "飲食・宿泊"), [10, 40, 90, 300], [3, 6, 14, 36], [2, 3, 5, 14], false),
+  agg("inSchools", "schools", "schools", 49_202, BLUE, SCHOOL_KINDS, l3("學校", "schools", "学校数"), l3("學校", "School", "学校"),
+    l3("不是教育部學校名冊（約 147 萬校，這裡只收錄少部分）", "Not the national school register (about 1.47 million schools, only a small part is here)", "教育省の学校名簿ではない（約 147 万校のうちごく一部）"), loading("學校", "schools", "学校"), [10, 30, 65, 170], [3, 6, 12, 30], [2, 3, 5, 11], true),
+  agg("inChildcare", "childcare", "childcare", 36_535, CYAN, CHILDCARE_KINDS, l3("據點", "facilities", "施設数"), l3("托育或幼兒設施", "Childcare facility", "保育施設"),
+    l3("約九成標註集中在少數地區，不代表其他地方沒有；不是 Anganwadi 名冊", "About nine tenths of the records are concentrated in a few areas, which does not mean other places have none; not the Anganwadi register", "登録の約 9 割が一部の地域に集中しており、他の地域に無いわけではない。Anganwadi 名簿ではない"), loading("托育設施", "childcare", "保育施設"), [2, 5, 25, 100], [2, 5, 25, 100], [2, 5, 25, 100], false),
+  agg("inHealth", "health", "health", 143_684, ORANGE, HEALTH_KINDS, l3("據點", "facilities", "施設数"), l3("醫療據點", "Health facility", "医療施設"),
+    l3("不是衛生部官方名冊；獸醫另成一層", "Not the Health Ministry register; veterinary services are a separate layer", "保健省の公式名簿ではない。獣医は別レイヤー"), loading("醫療院所", "health facilities", "医療施設"), [100, 200, 400, 700], [12, 25, 50, 100], [2, 4, 7, 14], false),
+  agg("inSports", "sports", "sports", 25_619, GREEN, SPORT_KINDS, l3("場地", "venues", "施設数"), l3("運動場地", "Sports venue", "運動施設"),
+    l3("泳池含私人泳池", "Swimming pools include private ones", "プールには個人所有のものを含む"), loading("運動場地", "sports venues", "運動施設"), [6, 15, 30, 80], [2, 4, 7, 16], [2, 3, 4, 10], false),
+  agg("inParks", "parks", "parks", 44_302, GREEN, PARK_KINDS, l3("公園", "parks", "公園数"), l3("公園", "Park", "公園"),
+    l3("花園含私人庭園；有畫範圍的放大後顯示範圍", "Gardens include private ones; mapped outlines appear when zoomed in", "庭園には個人の庭を含む。区域があるものは拡大すると表示"), loading("公園", "parks", "公園"), [8, 20, 45, 130], [2, 4, 8, 22], [2, 3, 4, 12], true),
+  pts8("inWaterRecreation", "water_recreation", "water-recreation", 1_528, AMBER, WATERREC_KINDS, l3("水域遊憩點", "Water recreation site", "水辺のレジャー地点"),
+    l3("海灘 1,274、水上樂園 191、游泳點 46、沐浴處 17；不代表可以安全下水", "1,274 beaches, 191 water parks, 46 swimming spots, 17 bathing places; inclusion does not mean it is safe to enter the water", "ビーチ 1,274、ウォーターパーク 191、遊泳地点 46、水浴び場 17。安全に泳げることを意味しない"), loading("水域遊憩點", "water recreation", "水辺のレジャー"), 0.75),
+  pts8("inVetPet", "vet_pet", "vet-pet", 2_240, GREEN, VET_KINDS, l3("獸醫或寵物店", "Vet or pet shop", "動物病院・ペットショップ"),
+    l3("獸醫院／獸醫站 1,673、寵物店 567", "1,673 veterinary clinics and 567 pet shops", "動物病院・獣医施設 1,673、ペットショップ 567"), loading("獸醫與寵物店", "vets and pet shops", "動物病院・ペットショップ"), 0.7),
 ];
 
 /** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */

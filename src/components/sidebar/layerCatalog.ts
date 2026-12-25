@@ -398,7 +398,7 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "能源",
     // 第 7a 波：教育（學校、學校規劃區、早期教保服務），比照台灣、英國、南韓「教育」
     "教育",
-    // 第 8 波：文化（博物館、藝文場館）、宗教（禮拜建築、聖井）、基礎建設（圖書館、社區中心、公廁），比照台灣與英國第 8 波
+    // 第 8 波：文化（博物館、文化場館）、宗教（禮拜建築、聖井）、基礎建設（圖書館、社區中心、公廁），比照台灣與英國第 8 波
     "文化",
     "宗教",
     "基礎建設",
@@ -831,10 +831,17 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "海洋",
     "水資源",
     "廢棄物",
+    "農業",
     "災害",
     "環境氣候",
     "自然保育",
     "執法治安",
+    "教育",
+    "醫療",
+    "文化",
+    "觀光",
+    "宗教",
+    "殯葬",
     "運動休閒",
   ],
   MY: [
@@ -934,7 +941,7 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "醫療",
     "消防",
     "執法治安",
-    // 第 8 波：文化（文化設施、藝文場館）、觀光（觀光體驗；比照台灣主題位置）
+    // 第 8 波：文化（文化設施、文化場館）、觀光（觀光體驗；比照台灣主題位置）
     "文化",
     "觀光",
     // 第 11 波：廢棄物（回收點、廢棄物許可；比照台灣「廢棄物 Waste」）
@@ -6471,7 +6478,7 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
-  // 🇮🇳 印度（第 0–7 波，55 層；36 邦與中央直轄區、734 縣，依實際管轄）
+  // 🇮🇳 印度（第 0–12 波，78 層；36 邦與中央直轄區、734 縣，依實際管轄）
   // ───────────────────────────────────────────────────────────────
   {
     title: "底圖",
@@ -6527,6 +6534,9 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "工業", layers: [fromManifest("inIndustrial")] },
       { title: "礦業", layers: [fromManifest("inCoalMines")] },
+      { title: "郵政與便民", layers: [fromManifest("inPostal")] },
+      { title: "公共生活", layers: [fromManifest("inPublicAmenities")] },
+      { title: "金融據點", layers: [fromManifest("inFinancial")] },
     ],
   },
   {
@@ -6547,6 +6557,7 @@ const THEME_CATALOG: ThemeDef[] = [
       { title: "水壩與水庫", layers: [fromManifest("inDams")] },
       { title: "水利設施", layers: [fromManifest("inWaterFacilities"), fromManifest("inSewage")] },
       { title: "觀測站", layers: [fromManifest("inGroundwater")] },
+      { title: "灌溉", layers: [fromManifest("inIrrigationCanals")] },
     ],
   },
   {
@@ -6555,6 +6566,18 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "回收與廢棄物", layers: [fromManifest("inWasteFacilities"), fromManifest("inWasteDropoff")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "市場與設施", layers: [fromManifest("inMandiMarkets")] },
+      { title: "養殖", layers: [fromManifest("inAquaculture")] },
+      { title: "土壤", layers: [fromManifest("inSoil")] },
+      { title: "農地與農路", layers: [fromManifest("inFarmTracks")] },
+      { title: "獸醫", layers: [fromManifest("inVetPet")] },
     ],
   },
   {
@@ -6599,11 +6622,67 @@ const THEME_CATALOG: ThemeDef[] = [
     ],
   },
   {
+    title: "教育",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("inSchools")] },
+      { title: "幼兒", layers: [fromManifest("inChildcare")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("inHealth")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "文化設施", layers: [fromManifest("inCultureFacilities")] },
+      { title: "文化場館", layers: [fromManifest("inArtVenues")] },
+      { title: "古蹟遺址", layers: [fromManifest("inHeritage")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "自然景點", layers: [fromManifest("inNatureSpots")] },
+      { title: "景點", layers: [fromManifest("inAttractions")] },
+      { title: "住宿", layers: [fromManifest("inLodgingFood")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "宗教場所", layers: [fromManifest("inWorship")] },
+    ],
+  },
+  {
+    title: "殯葬",
+    country: "IN",
+    defaultCollapsed: true,
+    groups: [
+      { title: "殯葬設施", layers: [fromManifest("inFuneral")] },
+    ],
+  },
+  {
     title: "運動休閒",
     country: "IN",
     defaultCollapsed: true,
     groups: [
       { title: "步道", layers: [fromManifest("inTrails")] },
+      { title: "運動場館", layers: [fromManifest("inSports")] },
+      { title: "公園", layers: [fromManifest("inParks")] },
+      { title: "水域遊憩", layers: [fromManifest("inWaterRecreation")] },
     ],
   },
 
@@ -8936,6 +9015,13 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "自然保育": "environment",
     "執法治安": "safety",
     "運動休閒": "publicLife",
+    "農業": "environment",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "文化": "publicLife",
+    "觀光": "publicLife",
+    "宗教": "publicLife",
+    "殯葬": "publicLife",
   },
   MY: {
     // 馬來西亞主題 title＝台灣主題中文短名，大分類同台灣對應主題（2026-12-18）。
@@ -9675,6 +9761,13 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "自然保育": { zh: "自然保育", sub: "Conservation" },
     "執法治安": { zh: "執法治安", sub: "Law & Order" },
     "運動休閒": { zh: "運動休閒", sub: "Recreation" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "宗教": { zh: "宗教", sub: "Religion" },
+    "殯葬": { zh: "殯葬", sub: "Funeral" },
   },
   MY: {
     // 馬來西亞主題副標用英文（比照馬爾他、泰國）

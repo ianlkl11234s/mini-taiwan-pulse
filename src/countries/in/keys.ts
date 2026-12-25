@@ -52,11 +52,33 @@ export const IN_DATA_KEYS = [
   "inProtectedAreas",
   "inWetlands",
   "inSpeciesRecords",
+  "inMandiMarkets",
+  "inAquaculture",
+  "inFarmTracks",
+  "inIrrigationCanals",
+  "inPostal",
+  "inPublicAmenities",
+  "inFinancial",
+  "inWorship",
+  "inFuneral",
+  "inCultureFacilities",
+  "inArtVenues",
+  "inNatureSpots",
+  "inHeritage",
+  "inAttractions",
+  "inLodgingFood",
+  "inSchools",
+  "inChildcare",
+  "inHealth",
+  "inSports",
+  "inParks",
+  "inWaterRecreation",
+  "inVetPet",
 ] as const;
 export type InDataKey = (typeof IN_DATA_KEYS)[number];
 
 /** 印度 raster 2 層（PNG PMTiles，無 feature 屬性與 popup）：地形（山體陰影＋色別標高）、崩塌敏感度。 */
-export const IN_RASTER_KEYS = ["inTerrain", "inLandslide", "inMarineHeat"] as const;
+export const IN_RASTER_KEYS = ["inTerrain", "inLandslide", "inMarineHeat", "inSoil"] as const;
 export type InRasterKey = (typeof IN_RASTER_KEYS)[number];
 
 export type InLayerKey = InDataKey | InRasterKey;

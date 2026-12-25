@@ -1,8 +1,8 @@
 // 印度國家包：hosts.tsx。
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { LayerHookEntry } from "../../layers/layerHookRegistry";
-import { InAdminBoundariesHost, InPopulationHost, InPopulationDistrictHost, InStationsHost, InRailwaysHost, InUrbanRailHost, InBusStopsHost, InMajorRoadsHost, InAirportsHost, InPowerPlantsHost, InPowerGridHost, InFuelStationsHost, InOilGasHost, InPlacesHost, InSubdistrictsHost, InBuiltSurfaceHost, InPovertyHost, InConstituenciesHost, InBridgesHost, InTunnelsHost, InTrafficSignalsHost, InParkingHost, InRoadFacilitiesHost, InTollPlazasHost, InIndustrialHost, InMaritimeHost, InGroundwaterHost, InRiversHost, InWatershedsHost, InWaterFacilitiesHost, InDamsHost, InEarthquakesHost, InDroughtHost, InWasteDropoffHost, InWasteFacilitiesHost, InWeatherStationsHost, InSewageHost, InPollutionHost, InSeaLevelHost, InNuclearHost, InFireStationsHost, InPoliceHost, InJusticeHost, InCrimeHost, InRoadAccidentsHost, InBorderControlHost, InCoalMinesHost, InForestPointsHost, InTrailsHost, InProtectedAreasHost, InWetlandsHost, InSpeciesRecordsHost } from "./indiaHosts";
-import { InTerrainHost, InLandslideHost, InMarineHeatHost } from "./inRaster";
+import { InAdminBoundariesHost, InPopulationHost, InPopulationDistrictHost, InStationsHost, InRailwaysHost, InUrbanRailHost, InBusStopsHost, InMajorRoadsHost, InAirportsHost, InPowerPlantsHost, InPowerGridHost, InFuelStationsHost, InOilGasHost, InPlacesHost, InSubdistrictsHost, InBuiltSurfaceHost, InPovertyHost, InConstituenciesHost, InBridgesHost, InTunnelsHost, InTrafficSignalsHost, InParkingHost, InRoadFacilitiesHost, InTollPlazasHost, InIndustrialHost, InMaritimeHost, InGroundwaterHost, InRiversHost, InWatershedsHost, InWaterFacilitiesHost, InDamsHost, InEarthquakesHost, InDroughtHost, InWasteDropoffHost, InWasteFacilitiesHost, InWeatherStationsHost, InSewageHost, InPollutionHost, InSeaLevelHost, InNuclearHost, InFireStationsHost, InPoliceHost, InJusticeHost, InCrimeHost, InRoadAccidentsHost, InBorderControlHost, InCoalMinesHost, InForestPointsHost, InTrailsHost, InProtectedAreasHost, InWetlandsHost, InSpeciesRecordsHost, InMandiMarketsHost, InAquacultureHost, InFarmTracksHost, InIrrigationCanalsHost, InPostalHost, InPublicAmenitiesHost, InFinancialHost, InWorshipHost, InFuneralHost, InCultureFacilitiesHost, InArtVenuesHost, InNatureSpotsHost, InHeritageHost, InAttractionsHost, InLodgingFoodHost, InSchoolsHost, InChildcareHost, InHealthHost, InSportsHost, InParksHost, InWaterRecreationHost, InVetPetHost } from "./indiaHosts";
+import { InTerrainHost, InLandslideHost, InMarineHeatHost, InSoilHost } from "./inRaster";
 
 /** 插槽序號 → 條目；序號對應中央陣列裡的 countrySlot("IN", n)。 */
 export const IN_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry[]>> = {
@@ -62,6 +62,29 @@ export const IN_PACK_HOST_SLOTS: Readonly<Record<number, readonly LayerHookEntry
   { id: "useInWetlandsLayer", keys: ["inWetlands"], Host: InWetlandsHost },
   { id: "useInSpeciesRecordsLayer", keys: ["inSpeciesRecords"], Host: InSpeciesRecordsHost },
   { id: "useInMarineHeatLayer", keys: ["inMarineHeat"], Host: InMarineHeatHost },
+  { id: "useInMandiMarketsLayer", keys: ["inMandiMarkets"], Host: InMandiMarketsHost },
+  { id: "useInAquacultureLayer", keys: ["inAquaculture"], Host: InAquacultureHost },
+  { id: "useInFarmTracksLayer", keys: ["inFarmTracks"], Host: InFarmTracksHost },
+  { id: "useInIrrigationCanalsLayer", keys: ["inIrrigationCanals"], Host: InIrrigationCanalsHost },
+  { id: "useInPostalLayer", keys: ["inPostal"], Host: InPostalHost },
+  { id: "useInPublicAmenitiesLayer", keys: ["inPublicAmenities"], Host: InPublicAmenitiesHost },
+  { id: "useInFinancialLayer", keys: ["inFinancial"], Host: InFinancialHost },
+  { id: "useInWorshipLayer", keys: ["inWorship"], Host: InWorshipHost },
+  { id: "useInFuneralLayer", keys: ["inFuneral"], Host: InFuneralHost },
+  { id: "useInCultureFacilitiesLayer", keys: ["inCultureFacilities"], Host: InCultureFacilitiesHost },
+  { id: "useInArtVenuesLayer", keys: ["inArtVenues"], Host: InArtVenuesHost },
+  { id: "useInNatureSpotsLayer", keys: ["inNatureSpots"], Host: InNatureSpotsHost },
+  { id: "useInHeritageLayer", keys: ["inHeritage"], Host: InHeritageHost },
+  { id: "useInAttractionsLayer", keys: ["inAttractions"], Host: InAttractionsHost },
+  { id: "useInLodgingFoodLayer", keys: ["inLodgingFood"], Host: InLodgingFoodHost },
+  { id: "useInSchoolsLayer", keys: ["inSchools"], Host: InSchoolsHost },
+  { id: "useInChildcareLayer", keys: ["inChildcare"], Host: InChildcareHost },
+  { id: "useInHealthLayer", keys: ["inHealth"], Host: InHealthHost },
+  { id: "useInSportsLayer", keys: ["inSports"], Host: InSportsHost },
+  { id: "useInParksLayer", keys: ["inParks"], Host: InParksHost },
+  { id: "useInWaterRecreationLayer", keys: ["inWaterRecreation"], Host: InWaterRecreationHost },
+  { id: "useInVetPetLayer", keys: ["inVetPet"], Host: InVetPetHost },
+  { id: "useInSoilLayer", keys: ["inSoil"], Host: InSoilHost },
   ],
   // <codemod:append IN_PACK_HOST_SLOTS>
 };
