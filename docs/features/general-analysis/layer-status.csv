@@ -3464,7 +3464,7 @@ inAttractions,景點、動物園與遊樂園 Attractions & Zoos,IN,印度,觀光
 inLodgingFood,住宿與餐飲 Lodging & Food,IN,印度,觀光,custom,verified,in_lodging_food,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度住宿與餐飲店家，拉遠為六角格筆數
 inSchools,學校與大學 Schools & Universities,IN,印度,教育,custom,verified,in_schools,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度學校、學院與大學，拉遠為六角格筆數
 inChildcare,托育與幼兒園 Childcare & Kindergartens,IN,印度,教育,custom,verified,in_childcare,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度托育、幼兒園與社會照顧機構
-inHealth,醫院、診所與藥局 Hospitals & Clinics,IN,印度,醫療,custom,verified,in_health,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度醫院、衛生中心、診所與藥局
+inHealth,醫療院所與藥局 Hospitals & Clinics,IN,印度,醫療,custom,verified,in_health,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度醫院、衛生中心、診所與藥局
 inSports,球場、泳池與健身房 Sports Venues,IN,印度,運動休閒,custom,verified,in_sports,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度球場、泳池、健身房與體育場
 inParks,公園與遊戲場 Parks & Playgrounds,IN,印度,運動休閒,custom,verified,in_parks,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度公園、遊戲場與花園
 inWaterRecreation,海灘與水上樂園 Beaches & Water Parks,IN,印度,運動休閒,custom,verified,in_water_recreation,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度海灘、水上樂園與游泳點

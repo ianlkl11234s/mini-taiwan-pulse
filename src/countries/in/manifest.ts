@@ -80,7 +80,7 @@ const IN_DATA_ENTRY_META: Record<InDataKey, { theme: string; group: string; zh: 
   inLodgingFood: { theme: "觀光", group: "住宿", zh: "住宿與餐飲", alt: "Lodging & Food", icon: Utensils, topics: ["印度", "旅館", "餐廳"], desc: "印度住宿與餐飲店家，拉遠為六角格筆數" },
   inSchools: { theme: "教育", group: "學校", zh: "學校與大學", alt: "Schools & Universities", icon: School, topics: ["印度", "學校", "大學"], desc: "印度學校、學院與大學，拉遠為六角格筆數" },
   inChildcare: { theme: "教育", group: "幼兒", zh: "托育與幼兒園", alt: "Childcare & Kindergartens", icon: Baby, topics: ["印度", "托育", "幼兒園"], desc: "印度托育、幼兒園與社會照顧機構" },
-  inHealth: { theme: "醫療", group: "醫療院所", zh: "醫院、診所與藥局", alt: "Hospitals & Clinics", icon: Hospital, topics: ["印度", "醫院", "診所", "藥局"], desc: "印度醫院、衛生中心、診所與藥局" },
+  inHealth: { theme: "醫療", group: "醫療院所", zh: "醫療院所與藥局", alt: "Hospitals & Clinics", icon: Hospital, topics: ["印度", "醫院", "診所", "藥局"], desc: "印度醫院、衛生中心、診所與藥局" },
   inSports: { theme: "運動休閒", group: "運動場館", zh: "球場、泳池與健身房", alt: "Sports Venues", icon: Dumbbell, topics: ["印度", "運動", "球場"], desc: "印度球場、泳池、健身房與體育場" },
   inParks: { theme: "運動休閒", group: "公園", zh: "公園與遊戲場", alt: "Parks & Playgrounds", icon: TreePine, topics: ["印度", "公園", "遊戲場"], desc: "印度公園、遊戲場與花園" },
   inWaterRecreation: { theme: "運動休閒", group: "水域遊憩", zh: "海灘與水上樂園", alt: "Beaches & Water Parks", icon: Waves, topics: ["印度", "海灘", "戲水"], desc: "印度海灘、水上樂園與游泳點" },
