@@ -3331,7 +3331,7 @@ const STATIC_LAYER_MANIFEST = {
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "航跡：get_pelyr_vessel_trails 依時間軸日期載單日，當天每 2 分鐘只補新輪次，與台灣船舶共用 ShipScene（custom layer pelyr-vessels-3d）。航跡函式未部署時退回 usePelyrVesselsLayer 的 circle 圖層（get_pelyr_vessels_live，最近 60 分鐘，不接時間軸）。無靜態檔要部署。",
+      note: "航跡：get_pelyr_vessel_trails 依時間軸日期載單日，當天每 2 分鐘只補新輪次，與台灣船舶共用 ShipScene（custom layer pelyr-vessels-3d）。航跡函式未部署時退回 usePelyrVesselsLayer 的 circle 圖層（get_pelyr_vessels_live，最近 60 分鐘，不接時間軸）。兩個船位的直線會穿過陸地時，依 world/jp_sea_routing/sea_grid.v1.bin.gz（国土数値情報 N03＋World Bank Global Shipping Traffic Density，皆 CC BY 4.0）改沿海面走；該段為推算，非實際航跡。",
     },
     legend: "pelyrVessels",
     popup: "pelyrVessel",

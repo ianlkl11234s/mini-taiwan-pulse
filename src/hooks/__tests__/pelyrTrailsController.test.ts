@@ -17,6 +17,8 @@ vi.mock("../../data/pelyrVesselsLoader", () => ({
   fetchPelyrTrails: mocks.trails, fetchPelyrDates: mocks.dates, setPelyrSnapshot: mocks.snapshot,
 }));
 
+vi.mock("../../data/pelyrSeaRouteClient", () => ({ routeOverSea: vi.fn(async () => new Map()) }));
+
 import { clearPelyrTrails, startPelyrTrails } from "../pelyrTrailsController";
 import { pelyrTrails } from "../../state/pelyrTrails";
 
