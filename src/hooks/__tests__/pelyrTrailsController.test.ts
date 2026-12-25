@@ -6,6 +6,8 @@ const mocks = vi.hoisted(() => ({
   trails: vi.fn(),
   dates: vi.fn(async () => ["2026-12-24"]),
   snapshot: vi.fn(),
+  route: vi.fn(async (_p: unknown): Promise<Map<string, unknown> | null> => new Map()),
+  stopRoute: vi.fn(),
 }));
 vi.mock("../../state/timeStore", () => ({
   timeStore: {
@@ -16,6 +18,8 @@ vi.mock("../../state/timeStore", () => ({
 vi.mock("../../data/pelyrVesselsLoader", () => ({
   fetchPelyrTrails: mocks.trails, fetchPelyrDates: mocks.dates, setPelyrSnapshot: mocks.snapshot,
 }));
+
+vi.mock("../../data/pelyrSeaRouteClient", () => ({ routeOverSea: mocks.route, stopSeaRoute: mocks.stopRoute }));
 
 import { clearPelyrTrails, startPelyrTrails } from "../pelyrTrailsController";
 import { pelyrTrails } from "../../state/pelyrTrails";
@@ -59,6 +63,31 @@ describe("航跡載入控制", () => {
     stop();
   });
 
+  it("撤權：關掉算路線的 Worker（快取含船位）；算到一半撤權，結果不會再顯示", async () => {
+    let finish!: (v: Map<string, unknown>) => void;
+    mocks.route.mockImplementationOnce(() => new Promise((r) => { finish = r; }));
+    mocks.trails.mockResolvedValue(payload("2026-12-24T03:40:00Z", 3510000));
+    const stop = startPelyrTrails(cb(), 1000);
+    await flush();
+    expect(pelyrTrails.ships).toHaveLength(0); // 路線還沒算好，不先顯示
+    mocks.stopRoute.mockClear();
+    clearPelyrTrails();
+    expect(mocks.stopRoute).toHaveBeenCalledTimes(1);
+    finish(new Map());
+    await flush();
+    expect(pelyrTrails.ships).toHaveLength(0);
+    stop();
+  });
+
+  it("算路線失敗時照樣以直線顯示", async () => {
+    mocks.route.mockResolvedValueOnce(null);
+    mocks.trails.mockResolvedValue(payload("2026-12-24T03:40:00Z", 3510000));
+    const stop = startPelyrTrails(cb(), 1000);
+    await flush();
+    expect(pelyrTrails.ships).toHaveLength(1);
+    stop();
+  });
+
   it("換到已結束的日子只載一次；切換途中較慢的舊日期不會蓋掉新日期", async () => {
     let finishToday!: (v: unknown) => void;
     mocks.trails.mockImplementation((d: string) => d === "2026-12-24"
@@ -99,6 +128,30 @@ describe("航跡載入控制", () => {
     await flush();
     expect(pelyrTrails.ships).toEqual([]);
     expect(pelyrTrails.getInfo).toBeNull();
+    stop();
+  });
+
+  it("撤權：連已載入 Three 場景裡的船位也清掉", () => {
+    const clearData = vi.fn();
+    pelyrTrails.scene = { clearData } as never;
+    clearPelyrTrails();
+    expect(clearData).toHaveBeenCalledTimes(1);
+    pelyrTrails.scene = null;
+  });
+
+  it("前一天的日子要到隔天 03:00 才算結束（觀測時間可偏差 3 小時）", async () => {
+    mocks.dateKey = "2026-12-23";
+    vi.setSystemTime(Date.parse("2026-12-23T18:30:00Z")); // 台灣 12-24 02:30：過了 26h、未滿 27h
+    mocks.trails.mockResolvedValue(payload("2026-12-23T18:00:00Z", 3510000));
+    const stop = startPelyrTrails(cb(), 1000);
+    await flush();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(mocks.trails).toHaveBeenCalledTimes(2); // 還沒結束，繼續補
+    vi.setSystemTime(Date.parse("2026-12-23T19:30:00Z")); // 台灣 03:30
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(mocks.trails).toHaveBeenCalledTimes(3); // 03:30 的輪詢還會抓一次（上一次在 02:30）
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(mocks.trails).toHaveBeenCalledTimes(3); // 03:30 抓的已是結束後，不再抓
     stop();
   });
 

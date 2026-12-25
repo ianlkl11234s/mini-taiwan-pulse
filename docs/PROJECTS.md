@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場用 `npm run resume -- <ID 或主題>` 定位，需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-25（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-25 v2.78.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
+> 最後盤點：2026-12-25（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-25 v2.78.1。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -60,7 +60,8 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-24（19:00 以後；原 2026-12-23） | 分析倉庫舊版清理：12-23 晚又換了新版 `20261223T094249Z`，要等切換滿 24 小時。先看 dry-run，再跑 `pulse-secret-run warehouse-archive --worktree <pulse-data worktree> --execute`。跑完 R2 只剩 `20261223T094249Z`，S3 封存留這版加 `20261222T060000Z` | Claude | WH-NEXT、CHK-1223 |
 | 2027-01-20 | Agent 金鑰 30 天到期（12-23 產生，約 2027-01-22 失效），過期後 AI 地圖工具全部連不上：站主到主地圖機器人面板「連線設定」重新產生，再到 mini-pulse-gis-mcp 跑 `pbpaste \| npm run token:save` | 站主 | AI-LOGIN-1 |
 | 2026-12-23 | 收集器隔天複查：(1) 船舶 aisstream 是否又有台灣到日本西南的船位（12-22 來源只送歐洲），`collector` log 的「沒有訊息，重新連線」次數（**〔(1) 12-24 結案：上游停止服務，不再等恢復，12-31 下架〕**）；(2) 急診刷新改交易鎖（mig 592）後，每小時排程都成功 | Claude | COL-AIS-1、SBE-5、CHK-1223 |
-| 2026-12-25 | 日本船位收集器隔天複查：S3 `pelyr_vessels/archives/` 有 12-24 歸檔並補用量到 AWS_INVENTORY、清理排程 `cleanup-pelyr-vessels-current` 成功、`collector_status` 連續錯誤 0；另量 `live.pelyr_vessels_current` 的資料庫寫入量（推算每天約 24 萬筆更新，影響未量過）。歸檔有了就放進本機測試站，給站主看航跡版的真實船位（見 PELYR-1） | Claude | PELYR-1 |
+| 2026-12-25 | 日本船位收集器隔天複查：S3 `pelyr_vessels/archives/` 有 12-24 歸檔並補用量到 AWS_INVENTORY、清理排程 `cleanup-pelyr-vessels-current` 成功、`collector_status` 連續錯誤 0；另量 `live.pelyr_vessels_current` 的資料庫寫入量（推算每天約 24 萬筆更新，影響未量過）。〔部分結果 2026-12-25：歸檔已產生（4.6 MB），航跡已隨 v2.78.0 上線；其餘複查項未做〕 | Claude | PELYR-1 |
+| 2026-12-26 | 日本船舶航跡補 12-25 00:00～04:20 的缺口：確認 S3 `pelyr_vessels/archives/2026-12-25.tar.gz` 已產生，請站主用 `!` 執行 `GIS/_handoff/pelyr-backfill.sh 2026-12-25`；最晚 2027-01-01（保留 8 天） | Claude＋站主 | PELYR-1 |
 | 2026-12-31 | 下架「AISStream 船舶」圖層（站主 2026-12-24 決定）：前端移除圖層、pulse-host 停掉串流收集器、同步登記簿與來源標示；資料表是否刪除另問站主 | Claude 執行，發布與停機照授權 | COL-AIS-1 |
 | 2026-12-28 | 每週自動更新第三輪：確認有跑、有通知；analytics #662 已合併，看易成孤島地區與藝文活動兩份是否通過，再請站主放行 | Claude＋站主 | AUTOUPD-1 |
 | 2026-12-23 | 環境部 PM2.5 微型感測 colife_pm25（collectors e218acf，12-22 15:13 首輪 9,057 點）：高雄市 1,326 點與雲林縣 359 點的上游 12-22 13:48 起沒有新觀測，地圖只畫最近一小時所以看不到；確認上游恢復、點有回來，S3 `colife_pm25/archives/` 有當日歸檔 | Claude | CHK-1223 |
@@ -110,7 +111,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 專案 | 狀態 | Tier | 做到哪 | 下一步 | 正本 | 最後進展 |
 |---|---|---|---|---|---|---|
 | 待決：D1 站上 AI 的技術路線 | 🔵 | 北極星:AI | **要決定什麼**：站主 11-23 定了範圍（3–4 個參數化工具、自備金鑰、先只開站主），但沒寫明走哪條技術路線、服務放哪台。**不決定會怎樣**：SAI-1 無法開工，做了也不能上正式站 | 甲（D1-a，推薦）確認走伺服器查詢服務，先在本機量記憶體與磁碟再選主機（只動本機與文件，worker 寫新 ADR 草稿）／乙 直接放 pulse-host（不多花錢，但跟收集器、Valhalla 搶 4GB 記憶體）／丙 另開一台（較穩，每月多主機費，價錢未查證）／丁 改走 MCP App 或瀏覽器 DuckDB-WASM（工作量較大）。**可以回**：「D1-a」。細節 `~/Downloads/pulse-30h-plan/ai-vision-features.md` §4 | BACKLOG SAI-1；[`features/site-ai-warehouse/DESIGN.md`](./features/site-ai-warehouse/DESIGN.md) | 2026-11-24 |
-| 發版 | 🔵 | 北極星:好用 | 最近發版 v2.78.0（12-25，見 CHANGELOG／STATUS） | 下一版先核對 origin/master..origin/develop 與實際站版號，時機由站主拍板；保留道路挖掘與 Skimap 撤權目視待核 | BACKLOG REL-NEXT | 2026-12-24 |
+| 發版 | 🔵 | 北極星:好用 | 最近發版 v2.78.1（12-25，見 CHANGELOG／STATUS） | 下一版先核對 origin/master..origin/develop 與實際站版號，時機由站主拍板；保留道路挖掘與 Skimap 撤權目視待核 | BACKLOG REL-NEXT | 2026-12-24 |
 | 地方輪廓（原名全台 H3 領土格） | 🟡 | 北極星:好用 | v2.50.0 10 大類＋6 軸雷達（#1274、analytics #486）；v2.47.0 首版；v2.48.0 改版（res6／5 大格、格子／鄉鎮／村里、全台／縣市內／同類型、四標籤 S–D＋雷達卡、繁榮度、特產）；v2.49.0 格子大小可固定（全台 200 公尺，欄位包 H3COL1）、產業 8 組配色（mini #1259、#1265、#1268、#1269；analytics #472、#477、#481） ；**「狀態」大類五題已隨 v2.53.0 上線**（人口增減、30 坪房子要幾年所得、在地工作量、室內避難收容量、本地發電÷本地用電；算在鄉鎮、格子與村里顯示鄉鎮值；資料 20261201 已在 R2；mini #1337、analytics #516；拉遠到大格 res6／5 刻意沒有值，站主 12-02 選只改提示「請放大，或切到鄉鎮檢視」#1343）；12-14 老人照顧床位、公共運輸服務與鄉鎮檔案隨 v2.63.0 發版（#1478，資料 20261214，analytics #582）；v2.67.0 鄉鎮簡介、特色六角格與房價五年變化（#1510、#1512、#1516） | **2026-12-22**：正式站面板正常開啟；修正 #1494（點地圖會清掉選取）、#1520（距離表缺年份、來源漏列）未合；接著 TERR-11 目視、TERR-14 房價筆數、TERR-13。 **2026-12-24** 鄉鎮檔案改抓索引＋縣市切片（#1655）隨 v2.76.0 發版；第 8 批（氣候、教育、育兒、觀光、商家、災害補充，資料 20261224）與「打開預設鄉鎮」隨 v2.77.0 發版（#1686）。TERR-1 其餘題目（健康、糧食、空屋率、族群組成）；TERR-11 狀態卡畫面待修；TERR-2 小島 DEM；缺口資料線 TERR-7～9 | BACKLOG TERR-1、TERR-2、TERR-7～TERR-9、TERR-11、TERR-13、TERR-14；`../.gis-agent-system/projects/2026-11-27-h3-territory-grid/`（state-questions、gap-sources 20261201） | 2026-12-24 |
 | 長期時間條 | 🟡 | 北極星:好用 | 1a #1121、1b #1127 已隨 v2.43.0 發布（站主 11-20 拍板，標準見 `features/longterm-time/STANDARD.md`） | LTT-1 查證共機架次、全球事件涵蓋期間 | BACKLOG LTT-1；[`features/longterm-time/STANDARD.md`](./features/longterm-time/STANDARD.md) | 2026-11-21 |
 | 缺口修補（gap-fixes） | 🟡 | 北極星:好用 | 2026-11-20 晚～11-21 跨夜任務已回寫（PR 皆已隨 v2.43.0 發布） | 見 `../.gis-agent-system/projects/2026-11-20-pulse-gap-fixes/HANDOFF.md` | 同左 | 2026-11-21 |

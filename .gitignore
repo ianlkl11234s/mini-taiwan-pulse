@@ -368,3 +368,5 @@ public/**/*.png
 public/**/*.jpg
 !public/blog/**/*.jpg
 !public/screenshots/*.jpg
+# 日本周邊海面格網（analytics pipelines/world/jp_sea_routing；走 R2，由 lock 登記）
+public/world/jp_sea_routing/

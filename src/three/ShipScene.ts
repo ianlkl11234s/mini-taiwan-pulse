@@ -493,6 +493,15 @@ export class ShipScene {
     (this.trailGeo.attributes.color as THREE.BufferAttribute).needsUpdate = true;
   }
 
+  /** 清掉船位與拖尾（站主撤權時用）：隱藏中的圖層不會再跑 update，所以要主動歸零，也讓 pickShip 不再命中。 */
+  clearData() {
+    this.lastShipsRef = null;
+    this.shipPositions.clear();
+    if (this.instancedMesh) this.instancedMesh.count = 0;
+    for (const mesh of [this.glowOuter, this.glowCore]) if (mesh) mesh.count = 0;
+    this.trailGeo?.setDrawRange(0, 0);
+  }
+
   render(matrix: number[]) {
     const gl = this.renderer.getContext();
     const blendEnabled = gl.isEnabled(gl.BLEND);
