@@ -7222,6 +7222,554 @@
   "datasets": []
  },
  {
+  "key": "inAdminBoundaries",
+  "country": "IN",
+  "datasets": [
+   "in_admin_boundaries"
+  ]
+ },
+ {
+  "key": "inAirports",
+  "country": "IN",
+  "datasets": [
+   "in_airports"
+  ]
+ },
+ {
+  "key": "inAquaculture",
+  "country": "IN",
+  "datasets": [
+   "in_aquaculture"
+  ]
+ },
+ {
+  "key": "inArtVenues",
+  "country": "IN",
+  "datasets": [
+   "in_art_venues"
+  ]
+ },
+ {
+  "key": "inAttractions",
+  "country": "IN",
+  "datasets": [
+   "in_attractions"
+  ]
+ },
+ {
+  "key": "inBorderControl",
+  "country": "IN",
+  "datasets": [
+   "in_border_control"
+  ]
+ },
+ {
+  "key": "inBridges",
+  "country": "IN",
+  "datasets": [
+   "in_bridges"
+  ]
+ },
+ {
+  "key": "inBuiltSurface",
+  "country": "IN",
+  "datasets": [
+   "in_built_surface"
+  ]
+ },
+ {
+  "key": "inBusStops",
+  "country": "IN",
+  "datasets": [
+   "in_bus_stops"
+  ]
+ },
+ {
+  "key": "inChildcare",
+  "country": "IN",
+  "datasets": [
+   "in_childcare"
+  ]
+ },
+ {
+  "key": "inCoalMines",
+  "country": "IN",
+  "datasets": [
+   "in_coal_mines"
+  ]
+ },
+ {
+  "key": "inConstituencies",
+  "country": "IN",
+  "datasets": [
+   "in_constituencies"
+  ]
+ },
+ {
+  "key": "inCrime",
+  "country": "IN",
+  "datasets": [
+   "in_crime"
+  ]
+ },
+ {
+  "key": "inCultureFacilities",
+  "country": "IN",
+  "datasets": [
+   "in_culture_facilities"
+  ]
+ },
+ {
+  "key": "inDams",
+  "country": "IN",
+  "datasets": [
+   "in_dams"
+  ]
+ },
+ {
+  "key": "inDrought",
+  "country": "IN",
+  "datasets": [
+   "in_drought"
+  ]
+ },
+ {
+  "key": "inEarthquakes",
+  "country": "IN",
+  "datasets": [
+   "in_earthquakes"
+  ]
+ },
+ {
+  "key": "inFarmTracks",
+  "country": "IN",
+  "datasets": [
+   "in_farm_tracks"
+  ]
+ },
+ {
+  "key": "inFinancial",
+  "country": "IN",
+  "datasets": [
+   "in_financial"
+  ]
+ },
+ {
+  "key": "inFireStations",
+  "country": "IN",
+  "datasets": [
+   "in_fire_stations"
+  ]
+ },
+ {
+  "key": "inForestPoints",
+  "country": "IN",
+  "datasets": [
+   "in_forest_points"
+  ]
+ },
+ {
+  "key": "inFuelStations",
+  "country": "IN",
+  "datasets": [
+   "in_fuel_stations"
+  ]
+ },
+ {
+  "key": "inFuneral",
+  "country": "IN",
+  "datasets": [
+   "in_funeral"
+  ]
+ },
+ {
+  "key": "inGroundwater",
+  "country": "IN",
+  "datasets": [
+   "in_groundwater"
+  ]
+ },
+ {
+  "key": "inHealth",
+  "country": "IN",
+  "datasets": [
+   "in_health"
+  ]
+ },
+ {
+  "key": "inHeritage",
+  "country": "IN",
+  "datasets": [
+   "in_heritage"
+  ]
+ },
+ {
+  "key": "inIndustrial",
+  "country": "IN",
+  "datasets": [
+   "in_industrial"
+  ]
+ },
+ {
+  "key": "inIrrigationCanals",
+  "country": "IN",
+  "datasets": [
+   "in_irrigation_canals"
+  ]
+ },
+ {
+  "key": "inJustice",
+  "country": "IN",
+  "datasets": [
+   "in_justice"
+  ]
+ },
+ {
+  "key": "inLandslide",
+  "country": "IN",
+  "datasets": [
+   "in_landslide"
+  ]
+ },
+ {
+  "key": "inLodgingFood",
+  "country": "IN",
+  "datasets": [
+   "in_lodging_food"
+  ]
+ },
+ {
+  "key": "inMajorRoads",
+  "country": "IN",
+  "datasets": [
+   "in_major_roads"
+  ]
+ },
+ {
+  "key": "inMandiMarkets",
+  "country": "IN",
+  "datasets": [
+   "in_mandi_markets"
+  ]
+ },
+ {
+  "key": "inMarineHeat",
+  "country": "IN",
+  "datasets": [
+   "in_marine_heat"
+  ]
+ },
+ {
+  "key": "inMaritime",
+  "country": "IN",
+  "datasets": [
+   "in_maritime"
+  ]
+ },
+ {
+  "key": "inNatureSpots",
+  "country": "IN",
+  "datasets": [
+   "in_nature_spots"
+  ]
+ },
+ {
+  "key": "inNuclear",
+  "country": "IN",
+  "datasets": [
+   "in_nuclear"
+  ]
+ },
+ {
+  "key": "inOilGas",
+  "country": "IN",
+  "datasets": [
+   "in_oil_gas"
+  ]
+ },
+ {
+  "key": "inParking",
+  "country": "IN",
+  "datasets": [
+   "in_parking"
+  ]
+ },
+ {
+  "key": "inParks",
+  "country": "IN",
+  "datasets": [
+   "in_parks"
+  ]
+ },
+ {
+  "key": "inPlaces",
+  "country": "IN",
+  "datasets": [
+   "in_places"
+  ]
+ },
+ {
+  "key": "inPolice",
+  "country": "IN",
+  "datasets": [
+   "in_police"
+  ]
+ },
+ {
+  "key": "inPollution",
+  "country": "IN",
+  "datasets": [
+   "in_pollution"
+  ]
+ },
+ {
+  "key": "inPopulation",
+  "country": "IN",
+  "datasets": [
+   "in_population"
+  ]
+ },
+ {
+  "key": "inPopulationDistrict",
+  "country": "IN",
+  "datasets": [
+   "in_population_district"
+  ]
+ },
+ {
+  "key": "inPostal",
+  "country": "IN",
+  "datasets": [
+   "in_postal"
+  ]
+ },
+ {
+  "key": "inPoverty",
+  "country": "IN",
+  "datasets": [
+   "in_poverty"
+  ]
+ },
+ {
+  "key": "inPowerGrid",
+  "country": "IN",
+  "datasets": [
+   "in_power_grid"
+  ]
+ },
+ {
+  "key": "inPowerPlants",
+  "country": "IN",
+  "datasets": [
+   "in_power_plants"
+  ]
+ },
+ {
+  "key": "inProtectedAreas",
+  "country": "IN",
+  "datasets": [
+   "in_protected_areas"
+  ]
+ },
+ {
+  "key": "inPublicAmenities",
+  "country": "IN",
+  "datasets": [
+   "in_public_amenities"
+  ]
+ },
+ {
+  "key": "inRailways",
+  "country": "IN",
+  "datasets": [
+   "in_railways"
+  ]
+ },
+ {
+  "key": "inRivers",
+  "country": "IN",
+  "datasets": [
+   "in_rivers"
+  ]
+ },
+ {
+  "key": "inRoadAccidents",
+  "country": "IN",
+  "datasets": [
+   "in_road_accidents"
+  ]
+ },
+ {
+  "key": "inRoadFacilities",
+  "country": "IN",
+  "datasets": [
+   "in_road_facilities"
+  ]
+ },
+ {
+  "key": "inSchools",
+  "country": "IN",
+  "datasets": [
+   "in_schools"
+  ]
+ },
+ {
+  "key": "inSeaLevel",
+  "country": "IN",
+  "datasets": [
+   "in_sea_level"
+  ]
+ },
+ {
+  "key": "inSewage",
+  "country": "IN",
+  "datasets": [
+   "in_sewage"
+  ]
+ },
+ {
+  "key": "inSoil",
+  "country": "IN",
+  "datasets": [
+   "in_soil_ph",
+   "in_soil_soc"
+  ]
+ },
+ {
+  "key": "inSpeciesRecords",
+  "country": "IN",
+  "datasets": [
+   "in_species_records"
+  ]
+ },
+ {
+  "key": "inSports",
+  "country": "IN",
+  "datasets": [
+   "in_sports"
+  ]
+ },
+ {
+  "key": "inStations",
+  "country": "IN",
+  "datasets": [
+   "in_stations"
+  ]
+ },
+ {
+  "key": "inSubdistricts",
+  "country": "IN",
+  "datasets": [
+   "in_subdistricts"
+  ]
+ },
+ {
+  "key": "inTerrain",
+  "country": "IN",
+  "datasets": [
+   "in_terrain_relief",
+   "in_terrain_hillshade"
+  ]
+ },
+ {
+  "key": "inTollPlazas",
+  "country": "IN",
+  "datasets": [
+   "in_toll_plazas"
+  ]
+ },
+ {
+  "key": "inTrafficSignals",
+  "country": "IN",
+  "datasets": [
+   "in_traffic_signals"
+  ]
+ },
+ {
+  "key": "inTrails",
+  "country": "IN",
+  "datasets": [
+   "in_trails"
+  ]
+ },
+ {
+  "key": "inTunnels",
+  "country": "IN",
+  "datasets": [
+   "in_tunnels"
+  ]
+ },
+ {
+  "key": "inUrbanRail",
+  "country": "IN",
+  "datasets": [
+   "in_urban_rail"
+  ]
+ },
+ {
+  "key": "inVetPet",
+  "country": "IN",
+  "datasets": [
+   "in_vet_pet"
+  ]
+ },
+ {
+  "key": "inWasteDropoff",
+  "country": "IN",
+  "datasets": [
+   "in_waste_dropoff"
+  ]
+ },
+ {
+  "key": "inWasteFacilities",
+  "country": "IN",
+  "datasets": [
+   "in_waste_facilities"
+  ]
+ },
+ {
+  "key": "inWaterFacilities",
+  "country": "IN",
+  "datasets": [
+   "in_water_facilities"
+  ]
+ },
+ {
+  "key": "inWaterRecreation",
+  "country": "IN",
+  "datasets": [
+   "in_water_recreation"
+  ]
+ },
+ {
+  "key": "inWatersheds",
+  "country": "IN",
+  "datasets": [
+   "in_watersheds"
+  ]
+ },
+ {
+  "key": "inWeatherStations",
+  "country": "IN",
+  "datasets": [
+   "in_weather_stations"
+  ]
+ },
+ {
+  "key": "inWetlands",
+  "country": "IN",
+  "datasets": [
+   "in_wetlands"
+  ]
+ },
+ {
+  "key": "inWorship",
+  "country": "IN",
+  "datasets": [
+   "in_worship"
+  ]
+ },
+ {
   "key": "incineratorEmissions",
   "country": "TW",
   "datasets": [

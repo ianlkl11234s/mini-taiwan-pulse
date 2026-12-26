@@ -684,6 +684,20 @@ describe("countries", () => {
     expect(codes.indexOf("BN")).toBeLessThan(codes.indexOf("MY"));
   });
 
+  // 印度第 0 波（2026-12-26）：判國框依實際管轄的國界面產生；首都、大城、列城、布萊爾港判成 IN，鄰國城市與穆扎法拉巴德不判成 IN。IN 排在 CN 之前
+  it.each([
+    ["新德里", 77.209, 28.6139], ["孟買", 72.8777, 19.076], ["加爾各答", 88.3639, 22.5726], ["清奈", 80.2707, 13.0827],
+    ["列城 Leh", 77.5771, 34.1526], ["布萊爾港", 92.7265, 11.6234], ["斯利那加", 74.7973, 34.0837], ["伊塔那噶", 93.6053, 27.0844],
+  ] as const)("%s 屬於印度", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("IN");
+  });
+  it.each([
+    ["加德滿都", 85.324, 27.7172], ["達卡", 90.4125, 23.8103], ["拉合爾", 74.3587, 31.5204], ["伊斯蘭馬巴德", 73.0479, 33.6844],
+    ["科倫坡", 79.8612, 6.9271], ["廷布", 89.639, 27.4728], ["穆扎法拉巴德", 73.47, 34.37],
+  ] as const)("%s 不屬於印度", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("IN");
+  });
+
   it("印尼有三個時區", () => {
     expect(COUNTRIES.find((c) => c.code === "ID")!.timeZones).toEqual(["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"]);
   });

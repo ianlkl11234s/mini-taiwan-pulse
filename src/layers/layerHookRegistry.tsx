@@ -380,6 +380,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   countrySlot("TL", 1), // 東帝汶國家包（src/countries/tl/）
   countrySlot("BN", 1), // 汶萊國家包（src/countries/bn/）
   countrySlot("MY", 1), // 馬來西亞國家包（src/countries/my/）
+  countrySlot("IN", 1), // 印度國家包（src/countries/in/）
   countrySlot("FR", 1), // 法國國家包（src/countries/fr/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口、規格驅動 8×2 層
   { id: "usePrAdminLayers", keys: ["prAdminBoundaries"], Host: PrAdminHost },
