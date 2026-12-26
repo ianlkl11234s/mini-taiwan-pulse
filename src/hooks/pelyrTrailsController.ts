@@ -1,5 +1,5 @@
 import { fetchPelyrDates, fetchPelyrTrails, setPelyrSnapshot, type PelyrSnapshot } from "../data/pelyrVesselsLoader";
-import { applyPelyrRoutes, countReportedShips, createPelyrDay, mergePelyrTrails, pelyrVesselInfo, takeUnrouted, type PelyrDay } from "../data/pelyrVesselTrails";
+import { applyPelyrRoutes, countReportedShips, createPelyrDay, mergePelyrTrails, pelyrVesselInfo, restoreUnrouted, takeUnrouted, type PelyrDay } from "../data/pelyrVesselTrails";
 import { routeOverSea, stopSeaRoute } from "../data/pelyrSeaRouteClient";
 import { isMissingRpc } from "../data/liveIncidentsLoader";
 import { isAccessDenied } from "../lib/layerGates";
@@ -89,7 +89,16 @@ export function startPelyrTrails(cb: PelyrTrailsCallbacks, pollMs: number): () =
       const day = hit?.day ?? createPelyrDay(date);
       const previousEnd = mergePelyrTrails(day, raw);
       // 先算好海上路線再顯示，畫面上不會閃過穿越陸地的航跡
-      const routed = await routeOverSea(takeUnrouted(day));
+      // day 是共用快取，游標與待算清單已更新；沒算成就放回去，下次輪詢（即使沒有新輪次）會再算
+      const taken = takeUnrouted(day);
+      let routed: Awaited<ReturnType<typeof routeOverSea>>;
+      try {
+        routed = await routeOverSea(taken);
+      } catch (err) {
+        restoreUnrouted(day, taken);
+        throw err;
+      }
+      if (!routed || !alive()) restoreUnrouted(day, taken);
       if (!alive()) return;
       if (routed) applyPelyrRoutes(day, routed);
       cache.delete(date);
