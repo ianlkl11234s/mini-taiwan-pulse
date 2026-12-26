@@ -3391,84 +3391,84 @@ myWeatherStationsIsd,氣象站（NOAA ISD） Weather Stations (NOAA ISD),MY,馬�
 myWetlandsOsm,濕地（OSM） Wetlands (OSM),MY,馬來西亞,自然保育,custom,verified,my_wetlands_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"馬來西亞OSM natural=wetland 1,542 面（紅樹林 894、沼澤 78、草澤 36、潮灘 32 等）；類型 447 筆未填"
 myWorshipOsm,宗教場所（OSM） Places of Worship (OSM),MY,馬來西亞,宗教,custom,verified,my_worship_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"馬來西亞OSM 宗教場所 10,788 處（伊斯蘭 6,919、基督教 986、道教 830、印度教 715、佛教 667、民間信仰 111、錫克教 70）；宗教欄 476 筆未填"
 myFloods2021Eos,2021 淹水判讀（衛星雷達） 2021 floods (satellite radar),MY,馬來西亞,災害,custom,verified,my_floods_2021_eos,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,馬來西亞衛星雷達（Sentinel-1）對兩次事件的判讀，是單一影像日的「可能淹水」，不是完整淹水範圍，未經現地驗證；都市與植被區較不可靠
-inAdminBoundaries,行政區界（邦、縣） Administrative Boundaries,IN,印度,底圖,custom,verified,in_admin_boundaries,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 36 個邦與中央直轄區、734 縣（2021 年版）的行政界線，依實際管轄繪製
-inPopulation,人口分布（六角格推估） Population Grid (estimate),IN,印度,人口社經,custom,verified,in_population,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度人口分布六角格，推估值，不是普查
-inPopulationDistrict,縣人口密度（推估） District Population Density (estimate),IN,印度,人口社經,custom,verified,in_population_district,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度各縣人口密度，推估值，不是普查
-inStations,鐵路車站 Railway Stations,IN,印度,交通,custom,verified,in_stations,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度鐵路車站與招呼站位置
-inRailways,鐵路路線 Railways,IN,印度,交通,custom,verified,in_railways,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度鐵路與窄軌鐵路路線
-inUrbanRail,捷運車站與出入口 Metro Stations & Entrances,IN,印度,交通,custom,verified,in_urban_rail,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度捷運與輕軌車站、地鐵出入口
-inBusStops,公車站 Bus Stops,IN,印度,交通,custom,verified,in_bus_stops,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度公車站牌與轉運站，涵蓋很不完整
-inMajorRoads,高速公路與國道 Motorways & Trunk Roads,IN,印度,交通,custom,verified,in_major_roads,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度高速公路與國道級幹道
-inAirports,機場與直升機坪 Airports & Heliports,IN,印度,交通,custom,verified,in_airports,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度機場、跑道與直升機坪
-inPowerPlants,電廠 Power Plants,IN,印度,能源,custom,verified,in_power_plants,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 1 MW 以上併網電廠，依燃料分類，資料停在 2021 年
-inPowerGrid,輸電線與變電所 Power Lines & Substations,IN,印度,能源,custom,verified,in_power_grid,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度輸電線與變電所，依電壓分類
-inFuelStations,加油站 Fuel Stations,IN,印度,能源,custom,verified,in_fuel_stations,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度加油站，依品牌分類
-inOilGas,油氣管線與設施 Oil & Gas Assets,IN,印度,能源,custom,verified,in_oil_gas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度油氣管線與設施，資料稀疏
-inPlaces,地名（首都到村落） Place Names,IN,印度,底圖,custom,verified,in_places,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度首都與大城 81、大城市 558、市鎮 2,400 與 3,586、村落 542,382；越小的聚落要放大越多才出現；多數聚落沒有人口數"
-inSubdistricts,次縣界 Sub-district Boundaries,IN,印度,底圖,custom,verified,in_subdistricts,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2018 年版；是縣以下一級的行政區，不是現行最新界線
-inBuiltSurface,建成地表（推估） Built-up Surface (estimate),IN,印度,人口社經,custom,verified,in_built_surface,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2025 年推估值（衛星影像判讀），不是實測
-inPoverty,邦級貧窮指數 State Poverty Index,IN,印度,人口社經,custom,verified,in_poverty,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2019–21 年調查，邦級
-inConstituencies,國會選區 Parliamentary Constituencies,IN,印度,人口社經,custom,verified,in_constituencies,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2019 年國會選舉用的 543 個選區；界線為簡化版
-inBridges,橋梁 Bridges,IN,印度,交通,custom,verified,in_bridges,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度放大前是六角格彙總，放大後（z9 起）才是單座橋的線段
-inTunnels,隧道 Tunnels,IN,印度,交通,custom,verified,in_tunnels,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度18,342 段隧道路段；涵洞不含"
-inTrafficSignals,交通號誌 Traffic Signals,IN,印度,交通,custom,verified,in_traffic_signals,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度9,192 處，集中在少數大城市"
-inParking,停車場 Car Parks,IN,印度,交通,custom,verified,in_parking,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度12,950 處，其中 8,156 處沒有標示型式"
-inRoadFacilities,平交道、服務區與測速照相 Road Facilities,IN,印度,交通,custom,verified,in_road_facilities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度平交道 33,892、計程車招呼站 2,164、服務區 933、測速照相 516、休息區 327"
-inTollPlazas,收費站 Toll Plazas,IN,印度,交通,custom,verified,in_toll_plazas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度收費站 1,566、電子收費門架 73；相距 200 公尺內併為一處"
-inIndustrial,工業用地與工廠 Industrial Sites,IN,印度,基礎建設,custom,verified,in_industrial,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度放大前是每處的代表點，放大後（z9 起）才畫出範圍
-inMaritime,領海與經濟海域 Territorial Sea & EEZ,IN,印度,海洋,custom,verified,in_maritime,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度不代表任何立場，爭議重疊未畫
-inGroundwater,地下水位觀測井 Groundwater Wells,IN,印度,水資源,custom,verified,in_groundwater,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度每口井最新一筆，多數停在 2021 年，不是即時
-inRivers,河網 River Network,IN,印度,水資源,custom,verified,in_rivers,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度依地形推算的河網，沒有河名；流量是模式推估值
-inWatersheds,流域界 Watersheds,IN,印度,水資源,custom,verified,in_watersheds,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度依地形劃分的第 6 級流域，不是官方的集水區界
-inWaterFacilities,自來水設施 Water Facilities,IN,印度,水資源,custom,verified,in_water_facilities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度水塔 9,601、淨水廠 1,091、抽水站 463"
-inDams,水壩與攔河設施 Dams & Barriers,IN,印度,水資源,custom,verified,in_dams,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度2021 年版；由衛星影像判讀，沒有名稱
-inEarthquakes,歷史地震 Earthquakes,IN,印度,災害,custom,verified,in_earthquakes,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"印度規模 4 以上，1905 年起，共 2,030 筆"
-inTerrain,地形（標高與陰影） Terrain,IN,印度,底圖,custom,verified,in_terrain,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度色別標高疊山體陰影（Copernicus DEM，約 90 m）
-inLandslide,崩塌敏感度（模型推估） Landslide Susceptibility,IN,印度,災害,custom,verified,in_landslide,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度模型推估的敏感度，不是實際崩塌紀錄
-inDrought,乾旱指數（2024 年 12 月） Drought Index,IN,印度,環境氣候,custom,verified,in_drought,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 2024 年 12 月的三個月乾旱指數網格，不是現況
-inWasteDropoff,回收與垃圾投放點 Recycling & Disposal Points,IN,印度,廢棄物,custom,verified,in_waste_dropoff,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度資源回收點與垃圾投放點
-inWasteFacilities,廢棄物處理廠與舊傾倒場 Waste Plants & Dumpsites,IN,印度,廢棄物,custom,verified,in_waste_facilities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度都市固體廢棄物處理廠與舊傾倒場，部分邦
-inWeatherStations,氣象測站 Weather Stations,IN,印度,環境氣候,custom,verified,in_weather_stations,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度氣象測站位置與紀錄起訖
-inSewage,污水與糞泥處理廠 Sewage Treatment Plants,IN,印度,水資源,custom,verified,in_sewage,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度都市污水與糞泥處理廠，部分邦
-inPollution,PM2.5 排放點源（推估） PM2.5 Sources (estimate),IN,印度,環境氣候,custom,verified,in_pollution,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度Climate TRACE 推估的 2025 年 PM2.5 排放點源，不是實測
-inSeaLevel,海平面測站 Sea Level Stations,IN,印度,海洋,custom,verified,in_sea_level,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度海平面與驗潮站位置，沒有水位值
-inNuclear,核電廠址 Nuclear Power Sites,IN,印度,能源,custom,verified,in_nuclear,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度核電廠址（含興建、規劃與取消），2022 年版
-inFireStations,消防站與消防栓 Fire Stations & Hydrants,IN,印度,執法治安,custom,verified,in_fire_stations,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度消防站與消防栓位置
-inPolice,警察局與崗哨 Police Stations,IN,印度,執法治安,custom,verified,in_police,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度警察局與崗哨位置
-inJustice,法院與監獄 Courts & Prisons,IN,印度,執法治安,custom,verified,in_justice,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度法院與監獄位置
-inCrime,縣刑案件數（2016） District Crime Counts,IN,印度,執法治安,custom,verified,in_crime,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度各縣 2016 年刑法案件通報件數，不是發生率
-inRoadAccidents,邦道路事故死亡 Road Accident Deaths by State,IN,印度,交通,custom,verified,in_road_accidents,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度各邦道路事故死傷，最新 2024 年
-inBorderControl,邊境檢查與海關 Border & Customs Posts,IN,印度,執法治安,custom,verified,in_border_control,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度邊境檢查站、海關與移民機關
-inCoalMines,煤礦 Coal Mines,IN,印度,基礎建設,custom,verified,in_coal_mines,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度煤礦採掘面與井口（OSM 標註）
-inForestPoints,"營地、山屋與指路牌 Camps, Huts & Guideposts",IN,印度,自然保育,custom,verified,in_forest_points,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度營地、山屋、指路牌與巡護站
-inTrails,步道與健行路線 Trails & Hiking Routes,IN,印度,運動休閒,custom,verified,in_trails,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度步道與健行路線
-inProtectedAreas,保護區與保留林 Protected Areas,IN,印度,自然保育,custom,verified,in_protected_areas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度保護區與保留林（OSM 繪製，不是官方範圍）
-inWetlands,濕地 Wetlands,IN,印度,自然保育,custom,verified,in_wetlands,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度濕地（OSM 繪製，不是官方名錄）
-inSpeciesRecords,物種紀錄密度 Species Record Density,IN,印度,自然保育,custom,verified,in_species_records,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 GBIF 物種出現紀錄筆數六角格，反映調查多寡
-inMarineHeat,海溫熱壓（2025 最大值） Marine Heat Stress,IN,印度,海洋,custom,verified,in_marine_heat,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度海域 2025 年最大海溫熱壓（NOAA Coral Reef Watch）
-inMandiMarkets,農產批發市場（mandi） Produce Markets,IN,印度,農業,custom,verified,in_mandi_markets,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 APMC 農產市場與 WFP 價格監測市場位置，不含價格
-inAquaculture,養殖池聚落（衛星判釋） Aquaculture Ponds,IN,印度,農業,custom,verified,in_aquaculture,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度 2020 年衛星判釋的養殖池聚落
-inSoil,表土 pH 與有機碳（模型推估） Topsoil pH & Organic Carbon,IN,印度,農業,custom,verified,in_soil,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度表土酸鹼值與有機碳（SoilGrids 2.0 模型推估，可切換）
-inFarmTracks,農路與產業道路 Farm Tracks,IN,印度,農業,custom,verified,in_farm_tracks,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度農路與產業道路（OSM 繪製）
-inIrrigationCanals,灌溉渠道 Irrigation Canals,IN,印度,水資源,custom,verified,in_irrigation_canals,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度灌溉渠與用途未標示的渠道
-inPostal,郵局與郵筒 Post Offices & Boxes,IN,印度,基礎建設,custom,verified,in_postal,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度郵局與郵筒位置
-inPublicAmenities,公廁與飲水點 Toilets & Drinking Water,IN,印度,基礎建設,custom,verified,in_public_amenities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度公廁與飲水點
-inFinancial,銀行與 ATM Banks & ATMs,IN,印度,基礎建設,custom,verified,in_financial,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度銀行與 ATM，拉遠為六角格筆數
-inWorship,宗教場所 Places of Worship,IN,印度,宗教,custom,verified,in_worship,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度宗教場所，依地圖標籤分類
-inFuneral,墓地與火葬場 Cemeteries & Crematoria,IN,印度,殯葬,custom,verified,in_funeral,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度墓地、火葬場與殯葬服務
-inCultureFacilities,圖書館、社區中心與博物館 Libraries & Museums,IN,印度,文化,custom,verified,in_culture_facilities,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度圖書館、社區中心、博物館與美術館
-inArtVenues,電影院與劇院 Cinemas & Theatres,IN,印度,文化,custom,verified,in_art_venues,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度電影院、劇院與藝文中心
-inNatureSpots,瀑布、觀景點與洞穴 Waterfalls & Viewpoints,IN,印度,觀光,custom,verified,in_nature_spots,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度瀑布、觀景點、洞穴與溫泉
-inHeritage,堡壘、遺址與紀念物 Forts & Historic Sites,IN,印度,文化,custom,verified,in_heritage,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度堡壘、遺址與紀念物（OSM 繪製，不是官方名冊）
-inAttractions,景點、動物園與遊樂園 Attractions & Zoos,IN,印度,觀光,custom,verified,in_attractions,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度景點、水族館、遊樂園與動物園
-inLodgingFood,住宿與餐飲 Lodging & Food,IN,印度,觀光,custom,verified,in_lodging_food,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度住宿與餐飲店家，拉遠為六角格筆數
-inSchools,學校與大學 Schools & Universities,IN,印度,教育,custom,verified,in_schools,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度學校、學院與大學，拉遠為六角格筆數
-inChildcare,托育與幼兒園 Childcare & Kindergartens,IN,印度,教育,custom,verified,in_childcare,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度托育、幼兒園與社會照顧機構
-inHealth,醫療院所與藥局 Hospitals & Clinics,IN,印度,醫療,custom,verified,in_health,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度醫院、衛生中心、診所與藥局
-inSports,球場、泳池與健身房 Sports Venues,IN,印度,運動休閒,custom,verified,in_sports,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度球場、泳池、健身房與體育場
-inParks,公園與遊戲場 Parks & Playgrounds,IN,印度,運動休閒,custom,verified,in_parks,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度公園、遊戲場與花園
-inWaterRecreation,海灘與水上樂園 Beaches & Water Parks,IN,印度,運動休閒,custom,verified,in_water_recreation,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度海灘、水上樂園與游泳點
-inVetPet,獸醫與寵物店 Vets & Pet Shops,IN,印度,農業,custom,verified,in_vet_pet,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,印度獸醫院、獸醫站與寵物店
+inAdminBoundaries,行政區界（邦、縣） Administrative Boundaries,IN,印度,底圖,custom,verified,in_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度 36 個邦與中央直轄區、734 縣（2021 年版）的行政界線，依實際管轄繪製
+inPopulation,人口分布（六角格推估） Population Grid (estimate),IN,印度,人口社經,custom,verified,in_population,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度人口分布六角格，推估值，不是普查
+inPopulationDistrict,縣人口密度（推估） District Population Density (estimate),IN,印度,人口社經,custom,verified,in_population_district,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度各縣人口密度，推估值，不是普查
+inStations,鐵路車站 Railway Stations,IN,印度,交通,custom,verified,in_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度鐵路車站與招呼站位置
+inRailways,鐵路路線 Railways,IN,印度,交通,custom,verified,in_railways,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度鐵路與窄軌鐵路路線
+inUrbanRail,捷運車站與出入口 Metro Stations & Entrances,IN,印度,交通,custom,verified,in_urban_rail,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度捷運與輕軌車站、地鐵出入口
+inBusStops,公車站 Bus Stops,IN,印度,交通,custom,verified,in_bus_stops,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度公車站牌與轉運站，涵蓋很不完整
+inMajorRoads,高速公路與國道 Motorways & Trunk Roads,IN,印度,交通,custom,verified,in_major_roads,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度高速公路與國道級幹道
+inAirports,機場與直升機坪 Airports & Heliports,IN,印度,交通,custom,verified,in_airports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度機場、跑道與直升機坪
+inPowerPlants,電廠 Power Plants,IN,印度,能源,custom,verified,in_power_plants,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度 1 MW 以上併網電廠，依燃料分類，資料停在 2021 年
+inPowerGrid,輸電線與變電所 Power Lines & Substations,IN,印度,能源,custom,verified,in_power_grid,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度輸電線與變電所，依電壓分類
+inFuelStations,加油站 Fuel Stations,IN,印度,能源,custom,verified,in_fuel_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度加油站，依品牌分類
+inOilGas,油氣管線與設施 Oil & Gas Assets,IN,印度,能源,custom,verified,in_oil_gas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度油氣管線與設施，資料稀疏
+inPlaces,地名（首都到村落） Place Names,IN,印度,底圖,custom,verified,in_places,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印度首都與大城 81、大城市 558、市鎮 2,400 與 3,586、村落 542,382；越小的聚落要放大越多才出現；多數聚落沒有人口數"
+inSubdistricts,次縣界 Sub-district Boundaries,IN,印度,底圖,custom,verified,in_subdistricts,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度2018 年版；是縣以下一級的行政區，不是現行最新界線
+inBuiltSurface,建成地表（推估） Built-up Surface (estimate),IN,印度,人口社經,custom,verified,in_built_surface,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度2025 年推估值（衛星影像判讀），不是實測
+inPoverty,邦級貧窮指數 State Poverty Index,IN,印度,人口社經,custom,verified,in_poverty,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度2019–21 年調查，邦級
+inConstituencies,國會選區 Parliamentary Constituencies,IN,印度,人口社經,custom,verified,in_constituencies,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度2019 年國會選舉用的 543 個選區；界線為簡化版
+inBridges,橋梁 Bridges,IN,印度,交通,custom,verified,in_bridges,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度放大前是六角格彙總，放大後（z9 起）才是單座橋的線段
+inTunnels,隧道 Tunnels,IN,印度,交通,custom,verified,in_tunnels,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印度18,342 段隧道路段；涵洞不含"
+inTrafficSignals,交通號誌 Traffic Signals,IN,印度,交通,custom,verified,in_traffic_signals,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印度9,192 處，集中在少數大城市"
+inParking,停車場 Car Parks,IN,印度,交通,custom,verified,in_parking,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印度12,950 處，其中 8,156 處沒有標示型式"
+inRoadFacilities,平交道、服務區與測速照相 Road Facilities,IN,印度,交通,custom,verified,in_road_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印度平交道 33,892、計程車招呼站 2,164、服務區 933、測速照相 516、休息區 327"
+inTollPlazas,收費站 Toll Plazas,IN,印度,交通,custom,verified,in_toll_plazas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印度收費站 1,566、電子收費門架 73；相距 200 公尺內併為一處"
+inIndustrial,工業用地與工廠 Industrial Sites,IN,印度,基礎建設,custom,verified,in_industrial,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度放大前是每處的代表點，放大後（z9 起）才畫出範圍
+inMaritime,領海與經濟海域 Territorial Sea & EEZ,IN,印度,海洋,custom,verified,in_maritime,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度不代表任何立場，爭議重疊未畫
+inGroundwater,地下水位觀測井 Groundwater Wells,IN,印度,水資源,custom,verified,in_groundwater,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度每口井最新一筆，多數停在 2021 年，不是即時
+inRivers,河網 River Network,IN,印度,水資源,custom,verified,in_rivers,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度依地形推算的河網，沒有河名；流量是模式推估值
+inWatersheds,流域界 Watersheds,IN,印度,水資源,custom,verified,in_watersheds,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度依地形劃分的第 6 級流域，不是官方的集水區界
+inWaterFacilities,自來水設施 Water Facilities,IN,印度,水資源,custom,verified,in_water_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印度水塔 9,601、淨水廠 1,091、抽水站 463"
+inDams,水壩與攔河設施 Dams & Barriers,IN,印度,水資源,custom,verified,in_dams,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度2021 年版；由衛星影像判讀，沒有名稱
+inEarthquakes,歷史地震 Earthquakes,IN,印度,災害,custom,verified,in_earthquakes,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"印度規模 4 以上，1905 年起，共 2,030 筆"
+inTerrain,地形（標高與陰影） Terrain,IN,印度,底圖,custom,verified,in_terrain,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,印度色別標高疊山體陰影（Copernicus DEM，約 90 m）
+inLandslide,崩塌敏感度（模型推估） Landslide Susceptibility,IN,印度,災害,custom,verified,in_landslide,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,印度模型推估的敏感度，不是實際崩塌紀錄
+inDrought,乾旱指數（2024 年 12 月） Drought Index,IN,印度,環境氣候,custom,verified,in_drought,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度 2024 年 12 月的三個月乾旱指數網格，不是現況
+inWasteDropoff,回收與垃圾投放點 Recycling & Disposal Points,IN,印度,廢棄物,custom,verified,in_waste_dropoff,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度資源回收點與垃圾投放點
+inWasteFacilities,廢棄物處理廠與舊傾倒場 Waste Plants & Dumpsites,IN,印度,廢棄物,custom,verified,in_waste_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度都市固體廢棄物處理廠與舊傾倒場，部分邦
+inWeatherStations,氣象測站 Weather Stations,IN,印度,環境氣候,custom,verified,in_weather_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度氣象測站位置與紀錄起訖
+inSewage,污水與糞泥處理廠 Sewage Treatment Plants,IN,印度,水資源,custom,verified,in_sewage,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度都市污水與糞泥處理廠，部分邦
+inPollution,PM2.5 排放點源（推估） PM2.5 Sources (estimate),IN,印度,環境氣候,custom,verified,in_pollution,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度Climate TRACE 推估的 2025 年 PM2.5 排放點源，不是實測
+inSeaLevel,海平面測站 Sea Level Stations,IN,印度,海洋,custom,verified,in_sea_level,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度海平面與驗潮站位置，沒有水位值
+inNuclear,核電廠址 Nuclear Power Sites,IN,印度,能源,custom,verified,in_nuclear,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度核電廠址（含興建、規劃與取消），2022 年版
+inFireStations,消防站與消防栓 Fire Stations & Hydrants,IN,印度,執法治安,custom,verified,in_fire_stations,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度消防站與消防栓位置
+inPolice,警察局與崗哨 Police Stations,IN,印度,執法治安,custom,verified,in_police,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度警察局與崗哨位置
+inJustice,法院與監獄 Courts & Prisons,IN,印度,執法治安,custom,verified,in_justice,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度法院與監獄位置
+inCrime,縣刑案件數（2016） District Crime Counts,IN,印度,執法治安,custom,verified,in_crime,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度各縣 2016 年刑法案件通報件數，不是發生率
+inRoadAccidents,邦道路事故死亡 Road Accident Deaths by State,IN,印度,交通,custom,verified,in_road_accidents,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度各邦道路事故死傷，最新 2024 年
+inBorderControl,邊境檢查與海關 Border & Customs Posts,IN,印度,執法治安,custom,verified,in_border_control,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度邊境檢查站、海關與移民機關
+inCoalMines,煤礦 Coal Mines,IN,印度,基礎建設,custom,verified,in_coal_mines,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度煤礦採掘面與井口（OSM 標註）
+inForestPoints,"營地、山屋與指路牌 Camps, Huts & Guideposts",IN,印度,自然保育,custom,verified,in_forest_points,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度營地、山屋、指路牌與巡護站
+inTrails,步道與健行路線 Trails & Hiking Routes,IN,印度,運動休閒,custom,verified,in_trails,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度步道與健行路線
+inProtectedAreas,保護區與保留林 Protected Areas,IN,印度,自然保育,custom,verified,in_protected_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度保護區與保留林（OSM 繪製，不是官方範圍）
+inWetlands,濕地 Wetlands,IN,印度,自然保育,custom,verified,in_wetlands,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度濕地（OSM 繪製，不是官方名錄）
+inSpeciesRecords,物種紀錄密度 Species Record Density,IN,印度,自然保育,custom,verified,in_species_records,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度 GBIF 物種出現紀錄筆數六角格，反映調查多寡
+inMarineHeat,海溫熱壓（2025 最大值） Marine Heat Stress,IN,印度,海洋,custom,verified,in_marine_heat,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,印度海域 2025 年最大海溫熱壓（NOAA Coral Reef Watch）
+inMandiMarkets,農產批發市場（mandi） Produce Markets,IN,印度,農業,custom,verified,in_mandi_markets,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度 APMC 農產市場與 WFP 價格監測市場位置，不含價格
+inAquaculture,養殖池聚落（衛星判釋） Aquaculture Ponds,IN,印度,農業,custom,verified,in_aquaculture,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度 2020 年衛星判釋的養殖池聚落
+inSoil,表土 pH 與有機碳（模型推估） Topsoil pH & Organic Carbon,IN,印度,農業,custom,verified,in_soil,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,印度表土酸鹼值與有機碳（SoilGrids 2.0 模型推估，可切換）
+inFarmTracks,農路與產業道路 Farm Tracks,IN,印度,農業,custom,verified,in_farm_tracks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度農路與產業道路（OSM 繪製）
+inIrrigationCanals,灌溉渠道 Irrigation Canals,IN,印度,水資源,custom,verified,in_irrigation_canals,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度灌溉渠與用途未標示的渠道
+inPostal,郵局與郵筒 Post Offices & Boxes,IN,印度,基礎建設,custom,verified,in_postal,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度郵局與郵筒位置
+inPublicAmenities,公廁與飲水點 Toilets & Drinking Water,IN,印度,基礎建設,custom,verified,in_public_amenities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度公廁與飲水點
+inFinancial,銀行與 ATM Banks & ATMs,IN,印度,基礎建設,custom,verified,in_financial,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度銀行與 ATM，拉遠為六角格筆數
+inWorship,宗教場所 Places of Worship,IN,印度,宗教,custom,verified,in_worship,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度宗教場所，依地圖標籤分類
+inFuneral,墓地與火葬場 Cemeteries & Crematoria,IN,印度,殯葬,custom,verified,in_funeral,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度墓地、火葬場與殯葬服務
+inCultureFacilities,圖書館、社區中心與博物館 Libraries & Museums,IN,印度,文化,custom,verified,in_culture_facilities,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度圖書館、社區中心、博物館與美術館
+inArtVenues,電影院與劇院 Cinemas & Theatres,IN,印度,文化,custom,verified,in_art_venues,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度電影院、劇院與藝文中心
+inNatureSpots,瀑布、觀景點與洞穴 Waterfalls & Viewpoints,IN,印度,觀光,custom,verified,in_nature_spots,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度瀑布、觀景點、洞穴與溫泉
+inHeritage,堡壘、遺址與紀念物 Forts & Historic Sites,IN,印度,文化,custom,verified,in_heritage,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度堡壘、遺址與紀念物（OSM 繪製，不是官方名冊）
+inAttractions,景點、動物園與遊樂園 Attractions & Zoos,IN,印度,觀光,custom,verified,in_attractions,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度景點、水族館、遊樂園與動物園
+inLodgingFood,住宿與餐飲 Lodging & Food,IN,印度,觀光,custom,verified,in_lodging_food,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度住宿與餐飲店家，拉遠為六角格筆數
+inSchools,學校與大學 Schools & Universities,IN,印度,教育,custom,verified,in_schools,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度學校、學院與大學，拉遠為六角格筆數
+inChildcare,托育與幼兒園 Childcare & Kindergartens,IN,印度,教育,custom,verified,in_childcare,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度托育、幼兒園與社會照顧機構
+inHealth,醫療院所與藥局 Hospitals & Clinics,IN,印度,醫療,custom,verified,in_health,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度醫院、衛生中心、診所與藥局
+inSports,球場、泳池與健身房 Sports Venues,IN,印度,運動休閒,custom,verified,in_sports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度球場、泳池、健身房與體育場
+inParks,公園與遊戲場 Parks & Playgrounds,IN,印度,運動休閒,custom,verified,in_parks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度公園、遊戲場與花園
+inWaterRecreation,海灘與水上樂園 Beaches & Water Parks,IN,印度,運動休閒,custom,verified,in_water_recreation,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度海灘、水上樂園與游泳點
+inVetPet,獸醫與寵物店 Vets & Pet Shops,IN,印度,農業,custom,verified,in_vet_pet,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度獸醫院、獸醫站與寵物店
 statsParkGreenspaceAreaTownship,公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsParkGreenspacePerResidentTownship,每人公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsLandUseClassAreaTownship,國土利用一級用地面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
