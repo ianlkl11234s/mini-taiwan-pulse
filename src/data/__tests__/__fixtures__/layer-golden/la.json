@@ -1406,11 +1406,11 @@
             "value": "npa"
           },
           {
-            "label": "國家保安林（預設不顯示）",
+            "label": "國家保安林",
             "value": "protection"
           },
           {
-            "label": "國家生產林（預設不顯示）",
+            "label": "國家生產林",
             "value": "production"
           }
         ],
@@ -1438,7 +1438,7 @@
             "value": "rail"
           },
           {
-            "label": "廢棄鐵路（預設不顯示）",
+            "label": "廢棄鐵路",
             "value": "abandoned"
           }
         ],

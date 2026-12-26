@@ -1,7 +1,7 @@
 // ⚠️ 自動產生，請勿手改：PULSE_DATA_ROOT=<pulse-data> npx tsx scripts/countries/gen-countries.ts
 // 正本：pulse-data countries/countries.json（網站與 MCP 共用；陣列順序是語意，判國先比國家順序、再比框順序）
-// source-sha256: 885ea051a967d15e890bec89f20159e6d105c8109f09542a3202b1a78714bdb2
-// payload-sha256: 71c00a880aebe5e86617ca08ea5b384801d80f131faec0046e09db153d1cc18b
+// source-sha256: e03772a1f8a348db99fb9cf1f9ada5b5ea5e831d1e85ea5b4f75504c9786e3b8
+// payload-sha256: 9c4cb9cbd1f0d92a8c3c81f063efed45fffd9793d167fddf359f36d0e9faed40
 
 export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "LA" | "KH" | "VN" | "SG" | "BN" | "MY" | "TH" | "TL" | "ID" | "IN" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "FI" | "DK" | "MT";
 
@@ -575,7 +575,7 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
     "region": "southeast_asia",
     "chip": "LA",
     "timeZone": "Asia/Vientiane",
-    "camera": {"center":[103.8,18.2],"zoom":5.8,"pitch":0,"bearing":0},
+    "camera": {"center":[103.4,18.6],"zoom":5.6,"pitch":0,"bearing":0},
     "bboxes": [
       [101.35,18.45,103.88,20.78],
       [105.64,14.59,107.14,16.28],

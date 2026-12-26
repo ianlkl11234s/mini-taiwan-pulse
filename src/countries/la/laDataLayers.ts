@@ -68,6 +68,7 @@ const NUM = (prop: string, zh: string, en: string, ja: string, o: Partial<PhFiel
 const TXT = (prop: string, zh: string, en: string, ja: string, o: Partial<PhField> = {}): PhField => ({ prop, label: l3(zh, en, ja), ...o });
 const PCT = (prop: string, zh: string, en: string, ja: string): PhField => NUM(prop, zh, en, ja, { digits: 1, unit: "%" });
 const PLACE: readonly PhField[] = [TXT("dt_name", "郡（2019 版）", "District (2019)", "郡（2019 年版）"), TXT("pv_name", "省", "Province", "県（クウェーン）")];
+const YMD: Partial<PhField> = { format: (v) => v.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3") };
 const NAME_EN: PhField = TXT("name_en", "英文名", "Name in English", "英語名", { unlessSameAs: "name" });
 /** 值對照三語；沒列到的值顯示「其他」，不直接露出來源代碼。 */
 const mapped = (prop: string, zh: string, en: string, ja: string, m: Readonly<Record<string, L3>>): PhField => ({
@@ -75,6 +76,20 @@ const mapped = (prop: string, zh: string, en: string, ja: string, m: Readonly<Re
   format: (v, locale) => {
     const t = m[v] ?? l3("其他", "Other", "その他");
     return locale === "en" ? t.en : locale === "ja" ? t.ja : t.zh;
+  },
+});
+/** 路面標籤對照；沒列到的少數值照原文顯示。 */
+const SURFACE_NAMES: Readonly<Record<string, L3>> = {
+  unpaved: l3("未鋪面", "Unpaved", "未舗装"), paved: l3("有鋪面", "Paved", "舗装"), asphalt: l3("瀝青", "Asphalt", "アスファルト"),
+  concrete: l3("混凝土", "Concrete", "コンクリート"), dirt: l3("泥土", "Dirt", "土"), earth: l3("泥土", "Earth", "土"), ground: l3("原始地面", "Ground", "地面"),
+  gravel: l3("碎石", "Gravel", "砂利"), fine_gravel: l3("細碎石", "Fine gravel", "細かい砂利"), compacted: l3("夯實土石", "Compacted", "締め固め"),
+  sand: l3("沙", "Sand", "砂"), "dirt/sand": l3("泥土與沙", "Dirt and sand", "土と砂"), wood: l3("木板", "Wood", "木"), metal: l3("金屬", "Metal", "金属"),
+  paving_stones: l3("鋪石", "Paving stones", "敷石"), grass: l3("草地", "Grass", "草"), mud: l3("泥濘", "Mud", "泥"),
+};
+const SURFACE: PhField = TXT("surface", "路面", "Surface", "路面", {
+  format: (v, locale) => {
+    const t = SURFACE_NAMES[v];
+    return !t ? v : locale === "en" ? t.en : locale === "ja" ? t.ja : t.zh;
   },
 });
 type Row = readonly [value: string, zh: string, en: string, ja: string];
@@ -142,7 +157,7 @@ const BRIDGE_CATS: readonly PhCat[] = [
 ];
 const RAIL_CATS: readonly PhCat[] = [
   idc("rail", BLUE, "鐵路", "Railway", "鉄道"),
-  idc("abandoned", GREY, "廢棄鐵路（預設不顯示）", "Abandoned railway (hidden by default)", "廃線（初期状態は非表示）"),
+  idc("abandoned", GREY, "廢棄鐵路", "Abandoned railway", "廃線"),
 ];
 const POWER_CATS: readonly PhCat[] = [
   cat("l500", ["500000"], MAGENTA, "500 kV 線路", "500 kV line", "500 kV 送電線", { parts: ["la-power-lines-line"] }),
@@ -166,8 +181,8 @@ const GRID_CATS: readonly PhCat[] = [
 ];
 const PROTECTED_CATS: readonly PhCat[] = [
   cat("npa", ["National Protected Area"], GREEN, "國家保護區", "National Protected Area", "国立保護区"),
-  cat("protection", ["National Protection Forest"], CYAN, "國家保安林（預設不顯示）", "National Protection Forest (hidden by default)", "国家保全林（初期状態は非表示）"),
-  cat("production", ["National Production Forest"], AMBER, "國家生產林（預設不顯示）", "National Production Forest (hidden by default)", "国家生産林（初期状態は非表示）"),
+  cat("protection", ["National Protection Forest"], CYAN, "國家保安林", "National Protection Forest", "国家保全林"),
+  cat("production", ["National Production Forest"], AMBER, "國家生產林", "National Production Forest", "国家生産林"),
 ];
 const FOREST_CATS: readonly PhCat[] = [
   idc("conservation", GREEN, "保育林", "Conservation forest", "保護林"),
@@ -458,7 +473,7 @@ export const LA_DATA_SPECS: readonly LaLayerSpec[] = [
         ["primary", "主要道路", "Primary road", "主要道路"], ["primary_link", "主要道路匝道", "Primary link", "主要道路の連絡路"], ["secondary", "次要道路", "Secondary road", "準主要道路"], ["secondary_link", "次要道路匝道", "Secondary link", "準主要道路の連絡路"],
         ["tertiary", "地方幹道", "Tertiary road", "地方幹線道路"], ["tertiary_link", "地方幹道匝道", "Tertiary link", "地方幹線の連絡路"], ["unclassified", "一般道路", "Minor road", "一般道路"], ["residential", "住宅區道路", "Residential street", "住宅地の道路"], ["living_street", "生活巷道", "Living street", "生活道路"],
       ])),
-      TXT("ref", "路線編號", "Route number", "路線番号", { kind: "code" }), NAME_EN, TXT("surface", "路面（來源標籤）", "Surface (source tag)", "路面（出典のタグ）"), ...PLACE,
+      TXT("ref", "路線編號", "Route number", "路線番号", { kind: "code" }), NAME_EN, SURFACE, ...PLACE,
     ],
     legendNotes: [l3("拉遠只有主要幹道，越放大路越細；不含步道與農路", "Zoomed out only main roads; finer roads appear as you zoom in; tracks and paths are excluded", "広域では幹線のみで、拡大すると細い道が現れる。小道・農道は含まない"), OSM_NOTE],
     popupNotes: [], ...OSM, opacity: 0.9, loading: loading("路網", "roads", "道路網"),
@@ -497,7 +512,7 @@ export const LA_DATA_SPECS: readonly LaLayerSpec[] = [
     cats: RAIL_CATS,
     title: { props: ["name", "name_en"], fallback: l3("鐵路", "Railway", "鉄道") },
     fields: [NAME_EN, mapped("railway", "狀態", "Status", "状態", { rail: l3("鐵路", "Railway", "鉄道"), abandoned: l3("廢棄", "Abandoned", "廃線") }), ...PLACE],
-    legendNotes: [l3("含 2021 年通車的寮中鐵路與泰寮鐵路段", "Includes the Laos–China Railway opened in 2021 and the Thai–Lao rail section", "2021 年開業の中国ラオス鉄道とタイ・ラオス区間を含む"), OSM_NOTE],
+    legendNotes: [l3("廢棄鐵路預設不顯示，可在類別中打開", "Abandoned lines are hidden by default; turn them on under categories", "廃線は初期状態で非表示、分類でオンにできる"), l3("含 2021 年通車的寮中鐵路與泰寮鐵路段", "Includes the Laos–China Railway opened in 2021 and the Thai–Lao rail section", "2021 年開業の中国ラオス鉄道とタイ・ラオス区間を含む"), OSM_NOTE],
     popupNotes: [], ...OSM, opacity: 0.95, loading: loading("鐵路", "railways", "鉄道"),
   }),
   // ───────── 能源 ─────────
@@ -515,7 +530,7 @@ export const LA_DATA_SPECS: readonly LaLayerSpec[] = [
     cats: POWER_CATS, otherColor: "#64748b", otherLabel: l3("其他電壓或類型", "Other voltage or type", "その他の電圧・種別"),
     title: { props: ["name_en", "name"], fallback: l3("電力設施", "Power facility", "電力施設") },
     fields: [
-      TXT("name", "名稱（原文）", "Name (original)", "名称（原文）", { unlessSameAs: "name_en" }), TXT("voltage", "電壓（伏特）", "Voltage (V)", "電圧（V）"),
+      TXT("name", "名稱（原文）", "Name (original)", "名称（原文）", { unlessSameAs: "name_en" }), TXT("voltage", "電壓", "Voltage", "電圧", { format: (v) => `${v.split(";").map((x) => (Number(x) ? Number(x) / 1000 : x)).join(" / ")} kV` }),
       TXT("output", "裝置容量（來源標籤）", "Capacity (source tag)", "設備容量（出典のタグ）"), ...PLACE,
     ],
     legendNotes: [l3("電廠 65、機組 17、充電站 13、變電所 157、線路 533 段", "65 plants, 17 turbines, 13 charging stations, 157 substations, 533 line segments", "発電所 65、発電機 17、充電 13、変電所 157、送電線 533 区間"), l3("不要和「電廠（2021 舊版）」及「輸電網（2005）」相加", "Do not add these to the 2021 power plant list or the 2005 grid", "2021 年版の発電所一覧や 2005 年の送電網と合算しない"), OSM_NOTE],
@@ -596,7 +611,7 @@ export const LA_DATA_SPECS: readonly LaLayerSpec[] = [
     parts: [line("la-tracks-line", "tracks", 8, raw("highway"), { lineWidth: { track: [0.9, 1.6], path: [0.7, 1.4] } })],
     cats: TRACK_CATS,
     title: { props: ["name", "name_en"], fallback: l3("農路／步道", "Track or path", "農道・小道") },
-    fields: [mapped("highway", "類型", "Type", "種別", { track: l3("農路、林道", "Farm or forest track", "農道・林道"), path: l3("步道、小徑", "Path or trail", "歩道・小道") }), NAME_EN, TXT("surface", "路面（來源標籤）", "Surface (source tag)", "路面（出典のタグ）"), ...PLACE],
+    fields: [mapped("highway", "類型", "Type", "種別", { track: l3("農路、林道", "Farm or forest track", "農道・林道"), path: l3("步道、小徑", "Path or trail", "歩道・小道") }), NAME_EN, SURFACE, ...PLACE],
     legendNotes: [l3("放大後才顯示，全國視角空白是正常的", "Appears only when zoomed in; a blank national view is expected", "拡大すると表示。全国表示が空白なのは正常"), l3("分不出農地或林地用路，只是代理", "Farm and forest use cannot be told apart; this is only a proxy", "農用と林業用は区別できず、目安にすぎない"), OSM_NOTE],
     popupNotes: [], ...OSM, opacity: 0.9, loading: loading("農路與步道", "tracks and paths", "農道・小道"),
   }),
@@ -659,7 +674,7 @@ export const LA_DATA_SPECS: readonly LaLayerSpec[] = [
     parts: [point("la-earthquakes-circle", "quakes", 2, bandGetter("mag", [4.5, 5, 6], ["b0", "b1", "b2", "b3"]))],
     cats: QUAKE_CATS,
     title: { props: ["place"], fallback: l3("地震", "Earthquake", "地震") },
-    fields: [NUM("mag", "規模", "Magnitude", "マグニチュード", { digits: 1 }), NUM("depth_km", "深度", "Depth", "深さ", { digits: 1, unit: "km" }), TXT("time", "時間（UTC）", "Time (UTC)", "時刻（UTC）"), ...PLACE],
+    fields: [NUM("mag", "規模", "Magnitude", "マグニチュード", { digits: 1 }), NUM("depth_km", "深度", "Depth", "深さ", { digits: 1, unit: "km" }), TXT("time", "時間（UTC）", "Time (UTC)", "時刻（UTC）", { format: (v) => v.replace("T", " ").slice(0, 16) }), ...PLACE],
     legendNotes: [l3("只含震央在寮國境內、規模 4 以上、2000 年起的 53 起", "Only the 53 events since 2000 with magnitude 4 or above and epicentres inside Laos", "2000 年以降、M4 以上で震央がラオス国内の 53 件のみ"), l3("鄰國的地震沒有列入，也沒有斷層圖", "Earthquakes in neighbouring countries are not included, and there is no fault map", "隣国の地震は含まず、断層図はない")],
     popupNotes: [], sourceOrg: "U.S. Geological Survey", sourceUrl: "https://earthquake.usgs.gov/earthquakes/search/", license: PD, opacity: 0.85, loading: loading("地震", "earthquakes", "地震"),
   }),
@@ -766,7 +781,7 @@ export const LA_DATA_SPECS: readonly LaLayerSpec[] = [
     cats: EMISSION_CATS,
     title: { props: ["name"], fallback: l3("排放源", "Emission source", "排出源") },
     fields: [
-      mapped("sector", "部門", "Sector", "部門", rowMap(EMISSION_ROWS)), NUM("pm25_t", "PM2.5 排放（推估）", "PM2.5 emissions (estimate)", "PM2.5 排出量（推計）", { digits: 1, unit: l3("噸／年", "t/year", "t/年") }),
+      mapped("sector", "部門", "Sector", "部門", rowMap(EMISSION_ROWS)), TXT("pm25_t", "PM2.5 排放（推估）", "PM2.5 emissions (estimate)", "PM2.5 排出量（推計）", { showMissing: true, format: (v, locale) => `${Number(v) < 0.1 ? "< 0.1" : Number(v).toFixed(1)} ${locale === "en" ? "t/year" : locale === "ja" ? "t/年" : "噸／年"}` }),
       TXT("year", "年度", "Year", "年", { kind: "year" }), ...PLACE,
     ],
     legendNotes: [l3("衛星與模型推估，不是實測；2025 年度", "Estimated from satellites and models, not measured; year 2025", "衛星とモデルによる推計で実測ではない。2025 年")],
@@ -779,7 +794,7 @@ export const LA_DATA_SPECS: readonly LaLayerSpec[] = [
     title: { props: ["name"], fallback: l3("氣象站", "Weather station", "気象観測所") },
     fields: [
       TXT("usaf", "站號", "Station number", "地点番号", { kind: "code" }), TXT("icao", "ICAO 代碼", "ICAO code", "ICAO コード", { kind: "code" }),
-      TXT("begin", "起始日", "First record", "開始日"), TXT("end", "最後回報日", "Last record", "最終報告日"),
+      TXT("begin", "起始日", "First record", "開始日", YMD), TXT("end", "最後回報日", "Last record", "最終報告日", YMD),
       NUM("elevation_m", "海拔", "Elevation", "標高", { digits: 0, unit: "m", showMissing: false }), ...PLACE,
     ],
     legendNotes: [l3("52 個站的位置表（含已停用），沒有觀測值", "A list of 52 station locations, including closed ones; no observations", "52 地点の位置一覧（廃止を含む）。観測値はない")],
