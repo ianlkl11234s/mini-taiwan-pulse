@@ -15019,6 +15019,307 @@
    "s3_key": "deploy-assets/world/kr_water_quality_stations.pmtiles"
   },
   {
+   "path": "public/world/la_admin_boundaries.pmtiles",
+   "bytes": 4773319,
+   "sha256": "edb0bc06d71fe421df1cb97bf53d9d33198d490a3d1ea22303afebeceac4d67d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_admin_boundaries.pmtiles"
+  },
+  {
+   "path": "public/world/la_airports.pmtiles",
+   "bytes": 49294,
+   "sha256": "1ddd8189d1f9739bead1949c68a95a81a982eb8ac2391ca8a02e3e79efd5aeaf",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_airports.pmtiles"
+  },
+  {
+   "path": "public/world/la_bridges_tunnels_osm.pmtiles",
+   "bytes": 1861183,
+   "sha256": "eb4f087f8ebf0e47030fc86a824cea8e1576606daf3e603c5346e8d25a9e0255",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_bridges_tunnels_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_buildings_osm.pmtiles",
+   "bytes": 18446355,
+   "sha256": "1b772e01232cc3fbd946aba049d9eeb2eb97082ebc4057dd8bf25563b9575cef",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_buildings_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_covid_2021.pmtiles",
+   "bytes": 30632,
+   "sha256": "c78daec06816eef003a5b13b63a7e195d2a276d4a0c5f4967b16b222a4183f09",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_covid_2021.pmtiles"
+  },
+  {
+   "path": "public/world/la_culture_osm.pmtiles",
+   "bytes": 155039,
+   "sha256": "29e68bd99be7247286a4513d9ee3d57c5b12f98b268bb0d5d0e905fe78651efc",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_culture_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_dams_gdw.pmtiles",
+   "bytes": 1032891,
+   "sha256": "bb7b023769e054d2dff454510916d4a624178b016c7a7f5a6613c1164f7248df",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_dams_gdw.pmtiles"
+  },
+  {
+   "path": "public/world/la_earthquakes_usgs.pmtiles",
+   "bytes": 91607,
+   "sha256": "628294b4c25645ef6ec1547af4b42df7978e2496e41b16331f7cc5d32fefc183",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_earthquakes_usgs.pmtiles"
+  },
+  {
+   "path": "public/world/la_emission_sources_climate_trace.pmtiles",
+   "bytes": 92977,
+   "sha256": "23a3a31913a36c66f7d10324c3f0679dec633dc88cc72a61c49585329ef3b8fd",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_emission_sources_climate_trace.pmtiles"
+  },
+  {
+   "path": "public/world/la_ethnic_greg.pmtiles",
+   "bytes": 4513266,
+   "sha256": "4c368757cdd6b7c3669ba027f1e1e695d3543aad2ec499c939e08bf5278af757",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_ethnic_greg.pmtiles"
+  },
+  {
+   "path": "public/world/la_ethnolinguistic_areas.pmtiles",
+   "bytes": 22443688,
+   "sha256": "6be00a8ab9019683318f6185bba11febc80e5c8f34bd299174e1d19f43bf30d4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_ethnolinguistic_areas.pmtiles"
+  },
+  {
+   "path": "public/world/la_finance_osm.pmtiles",
+   "bytes": 324922,
+   "sha256": "09a8ab9db87e23d18f83e87bd8de54a73a4b9acd07ea3c800e8200d0c06466a0",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_finance_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_flood_exposure_heigit.pmtiles",
+   "bytes": 9200918,
+   "sha256": "b637ffb7dd30a19dcaca50959d1405f605bb391f22c0af8b7a4d89c40655d6c9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_flood_exposure_heigit.pmtiles"
+  },
+  {
+   "path": "public/world/la_forest_category.pmtiles",
+   "bytes": 9030830,
+   "sha256": "f1f45022e10237d4da6349f225a7d25bcc0a332d80ce1438757daafaa7246883",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_forest_category.pmtiles"
+  },
+  {
+   "path": "public/world/la_fuel_osm.pmtiles",
+   "bytes": 748122,
+   "sha256": "5e0a5750ce3e9e74f4a9a1b5b25d9531d5ab7dca9804f4e43aed83436af5edc7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_fuel_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_health_osm.pmtiles",
+   "bytes": 1047969,
+   "sha256": "6477a8cbf11174c43d72b161f5ecf31b375c8d11c81bce23072a22ff9d048ee5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_health_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_livestock_2011.pmtiles",
+   "bytes": 22553270,
+   "sha256": "6a9981f089c51c69de5bd9ec5aed1c7721fa240aaaa5c21024e22111b3246b32",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_livestock_2011.pmtiles"
+  },
+  {
+   "path": "public/world/la_markets_wfp.pmtiles",
+   "bytes": 106588,
+   "sha256": "d59922f7c36e5fa9e6474e158127971db38df3c25fe3ba95ac27b80a9e59a839",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_markets_wfp.pmtiles"
+  },
+  {
+   "path": "public/world/la_mining_areas_maus.pmtiles",
+   "bytes": 69837,
+   "sha256": "18ad5e53c19fa3a8c8d0587a07d32f4b7b685d77adf5a39b919dff03c70fcf60",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_mining_areas_maus.pmtiles"
+  },
+  {
+   "path": "public/world/la_nature_spots_osm.pmtiles",
+   "bytes": 660985,
+   "sha256": "ca6dded0e20bfb17c460daa1acd16be795a2c1a3f0fbf5e74a1750f9c694abb1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_nature_spots_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_population.pmtiles",
+   "bytes": 2283232,
+   "sha256": "ac492bcdb375f4d07a0adf88dffa1086230178dd265e7bd27d3fde3d1aff4a27",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_population.pmtiles"
+  },
+  {
+   "path": "public/world/la_post_telecom_villages.pmtiles",
+   "bytes": 858397,
+   "sha256": "8948e509a9c70006601144029d302dd48be3557b2468cc4a0f8a174ca2e05d40",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_post_telecom_villages.pmtiles"
+  },
+  {
+   "path": "public/world/la_poverty_district.pmtiles",
+   "bytes": 8434531,
+   "sha256": "35bc0a33837cbc05435583ea534b512d5e12bf8312b69fa442f5fe2981082f48",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_poverty_district.pmtiles"
+  },
+  {
+   "path": "public/world/la_power_osm.pmtiles",
+   "bytes": 1735821,
+   "sha256": "86b5f96a5d30b527b64b9f7046ba803e6426e1b93be456a8e3ffa0df0e4f776e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_power_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_power_plants_gppd.pmtiles",
+   "bytes": 42775,
+   "sha256": "19f36d53564873160708644a97bf55d54216e434496c7b744f11962c825b454f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_power_plants_gppd.pmtiles"
+  },
+  {
+   "path": "public/world/la_protected_areas.pmtiles",
+   "bytes": 7056825,
+   "sha256": "1c5b5f096313e396cb7756c4d9ca4dd47f9dc03cf0b28054bc643c0d120b697b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_protected_areas.pmtiles"
+  },
+  {
+   "path": "public/world/la_railways_osm.pmtiles",
+   "bytes": 244245,
+   "sha256": "08fa816bcdc50f130afa786c6408b65db3d5a77c6b30972b48e54863b517d997",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_railways_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_religion_osm.pmtiles",
+   "bytes": 525813,
+   "sha256": "2a9d8796dbc75fa1602402e8214513e42935e1e6399b74bb212fdce781d6e809",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_religion_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_roads_osm.pmtiles",
+   "bytes": 10265709,
+   "sha256": "347cfdf22b7dcf60307dd47450c1832d6221433ff346167c279d61167861a74f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_roads_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_schools_2014.pmtiles",
+   "bytes": 8375459,
+   "sha256": "45fa2cef73bd721a2dd4146b6d43f776f9de0e9999d2892447eef64925896575",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_schools_2014.pmtiles"
+  },
+  {
+   "path": "public/world/la_sez_odm.pmtiles",
+   "bytes": 28850,
+   "sha256": "2ac7cd80ff08ebc9b4a222e40713d1aec276ea33306b192c5d973174bc00f8be",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_sez_odm.pmtiles"
+  },
+  {
+   "path": "public/world/la_soil_ph.pmtiles",
+   "bytes": 670378,
+   "sha256": "939e99dcf8f4cb108fb6a92b51e98969e0b5daae9270134d7d4c57a6c28254c7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_soil_ph.pmtiles"
+  },
+  {
+   "path": "public/world/la_species_grid_gbif.pmtiles",
+   "bytes": 4568679,
+   "sha256": "d1a973cbf446be88dd8e2e10537e8a6a1d92dba75d34adf5285742f712f5458d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_species_grid_gbif.pmtiles"
+  },
+  {
+   "path": "public/world/la_stations_osm.pmtiles",
+   "bytes": 379150,
+   "sha256": "d82c682ab950655950cc9bc4af0c8060a71224acf971c5d963a701d9ae065b32",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_stations_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_stay_eat_osm.pmtiles",
+   "bytes": 2115769,
+   "sha256": "6b942a3d274a5439a15568e33ea6dc0bb394440afe4584e2677b769fc7f78973",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_stay_eat_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_terrain_hillshade.pmtiles",
+   "bytes": 17600635,
+   "sha256": "4da17d6befc16ffc6da78c182ec8e0e559b10ea326bfca4c9836c5f2d06ccda3",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_terrain_hillshade.pmtiles"
+  },
+  {
+   "path": "public/world/la_terrain_relief.pmtiles",
+   "bytes": 9400019,
+   "sha256": "8bd5edceb36eb00c749685b608641213b2ef4c3022c9ddc22ee01f97526977d4",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_terrain_relief.pmtiles"
+  },
+  {
+   "path": "public/world/la_tracks_osm.pmtiles",
+   "bytes": 9738662,
+   "sha256": "c308083b3cb5a259f2c58b6af2dfefb114f2c6c3b9d4503e2af17806e6e59c97",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_tracks_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_transmission_wb.pmtiles",
+   "bytes": 1597525,
+   "sha256": "361eb2fd78c2b17c8318427ef68e042865d59037d38d07193ee61339d24039cb",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_transmission_wb.pmtiles"
+  },
+  {
+   "path": "public/world/la_village_census_2015.pmtiles",
+   "bytes": 27656722,
+   "sha256": "4f928a018e8f9f1809ac84be7b4135c952694eb556c6e451ce3cbaf9757fd04d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_village_census_2015.pmtiles"
+  },
+  {
+   "path": "public/world/la_villages_odm.pmtiles",
+   "bytes": 5002440,
+   "sha256": "fbd3899707e5f573c2cbfcbdd43a08fccb5c0c3d124647d9487e2bc8b45b9240",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_villages_odm.pmtiles"
+  },
+  {
+   "path": "public/world/la_waterways_osm.pmtiles",
+   "bytes": 5899163,
+   "sha256": "98fb446ed4bcb4838ac30219667bb095d7d50d54ce299b8b4dcaaa147e93e9b8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_waterways_osm.pmtiles"
+  },
+  {
+   "path": "public/world/la_weather_stations_isd.pmtiles",
+   "bytes": 93350,
+   "sha256": "6534a9f4c4fd884f04b6cee04f0fc67b6f912df38b7234e9f88cbad38a5c60be",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/world/la_weather_stations_isd.pmtiles"
+  },
+  {
    "path": "public/world/lu_admin_boundaries.pmtiles",
    "bytes": 483251,
    "sha256": "69ce5d0d2b96861ddd20a69a281eb642cc2f608d2d78a08ce9c5e0447e994a8a",
