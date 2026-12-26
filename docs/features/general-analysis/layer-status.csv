@@ -3469,6 +3469,48 @@ inSports,球場、泳池與健身房 Sports Venues,IN,印度,運動休閒,custom
 inParks,公園與遊戲場 Parks & Playgrounds,IN,印度,運動休閒,custom,verified,in_parks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度公園、遊戲場與花園
 inWaterRecreation,海灘與水上樂園 Beaches & Water Parks,IN,印度,運動休閒,custom,verified,in_water_recreation,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度海灘、水上樂園與游泳點
 inVetPet,獸醫與寵物店 Vets & Pet Shops,IN,印度,農業,custom,verified,in_vet_pet,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度獸醫院、獸醫站與寵物店
+laAdminBoundaries,行政區界（省、郡） Administrative Boundaries,LA,寮國,底圖,custom,verified,la_admin_boundaries,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 18 省、148 郡（2019 版）的行政界線
+laBuildings,建物（六角格與輪廓） Buildings,LA,寮國,人口社經,custom,verified,la_buildings_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國建物分布，拉遠看格內棟數，放大看輪廓
+laVillages,村落位置 Villages,LA,寮國,底圖,custom,verified,la_villages_odm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,"寮國 8,464 個村的中心點與村名，授權未明示"
+laPopulation,郡人口密度（2024 推估） District Population Density (2024),LA,寮國,人口社經,custom,verified,la_population,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 148 郡人口密度與年齡結構，2024 年推估值
+laVillageCensus,村普查（2015） Village Census 2015,LA,寮國,人口社經,custom,verified,la_village_census_2015,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 2015 年村級普查：人口、用電、識字、飲水，授權未明示
+laEthnicGreg,族群分布（1960 年代來源） Ethnic Groups (GREG),LA,寮國,人口社經,custom,verified,la_ethnic_greg,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國族群概略分布，依 1960 年代民族地圖集
+laEthnolinguistic,族語群居住區（四類） Ethnolinguistic Areas,LA,寮國,人口社經,custom,verified,la_ethnolinguistic_areas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國四語族的村級居住區（2005 年普查基礎），原樣呈現
+laPoverty,郡貧窮指標（2015） District Poverty 2015,LA,寮國,人口社經,custom,verified,la_poverty_district,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 148 郡貧窮率與生活設施普及率，2015 年值
+laAirports,機場與起降場 Airports,LA,寮國,交通,custom,verified,la_airports,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國機場、跑道與熱氣球起降場
+laRoads,道路網 Roads,LA,寮國,交通,custom,verified,la_roads_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國各級道路，越放大越細
+laStations,車站、客運站與渡輪碼頭 Stations & Ferry Terminals,LA,寮國,交通,custom,verified,la_stations_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國鐵路車站、客運總站、公車站牌與渡輪碼頭
+laBridgesTunnels,橋梁與隧道 Bridges & Tunnels,LA,寮國,交通,custom,verified,la_bridges_tunnels_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國道路與鐵路的橋梁、隧道路段
+laRailways,鐵路路線 Railways,LA,寮國,交通,custom,verified,la_railways_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國鐵路路線，含寮中鐵路
+laFuel,加油站 Fuel Stations,LA,寮國,能源,custom,verified,la_fuel_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國加油站位置
+laPowerOsm,電力設施（線路、變電所、電廠） Power Facilities,LA,寮國,能源,custom,verified,la_power_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國輸電線、變電所、電廠、風機與充電站（OpenStreetMap）
+laPowerPlants,電廠（2021 舊版） Power Plants (2021),LA,寮國,能源,custom,verified,la_power_plants_gppd,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 20 座電廠的裝置容量與燃料，2021 年停更
+laTransmission,輸電網（2005） Transmission Network (2005),LA,寮國,能源,custom,verified,la_transmission_wb,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 2005 年輸電網示意圖，含當時的規劃線
+laProtectedAreas,保護區（非商用） Protected Areas,LA,寮國,自然保育,custom,verified,la_protected_areas,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國國家保護區、保安林與生產林範圍，不可商用
+laSpeciesGrid,物種紀錄格 Species Records Grid,LA,寮國,自然保育,custom,verified,la_species_grid_gbif,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國生物觀測紀錄筆數格網，反映調查熱度
+laForest,森林分區（2016） Forest Categories 2016,LA,寮國,自然保育,custom,verified,la_forest_category,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國三類森林分區，2016 年版，授權未明示
+laTracks,農路與步道（放大顯示） Tracks & Paths,LA,寮國,農業,custom,verified,la_tracks_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國農路、林道與步道
+laSoil,表土酸鹼值（模型推估） Topsoil pH,LA,寮國,農業,custom,verified,la_soil_ph,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國表土酸鹼值分級，SoilGrids 模型推估
+laLivestock,村牲畜頭數（2011） Village Livestock 2011,LA,寮國,農業,custom,verified,la_livestock_2011,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 2011 年村級牛、水牛、豬、山羊頭數，授權未明示
+laDams,水壩與水庫 Dams & Reservoirs,LA,寮國,水資源,custom,verified,la_dams_gdw,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國水壩位置與水庫水面
+laWaterways,河川、渠道與水面 Rivers & Water Bodies,LA,寮國,水資源,custom,verified,la_waterways_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國河流、渠道、溪流與湖泊水面
+laEarthquakes,地震（2000 年起） Earthquakes since 2000,LA,寮國,災害,custom,verified,la_earthquakes_usgs,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國境內規模 4 以上地震紀錄
+laFlood,郡淹水暴露（代理指標） District Flood Exposure,LA,寮國,災害,custom,verified,la_flood_exposure_heigit,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國各郡洪水暴露人口與設施的模型推估，不是淹水範圍
+laHealth,醫療院所與藥局 Health Facilities,LA,寮國,醫療,custom,verified,la_health_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國醫院、診所、藥局與牙醫
+laCovid,COVID-19 病例（2021-06） COVID-19 Cases (June 2021),LA,寮國,醫療,custom,verified,la_covid_2021,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 2021-06-25 各省累計病例的歷史快照
+laCulture,文化場館 Cultural Venues,LA,寮國,文化,custom,verified,la_culture_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國博物館、圖書館、社區中心與劇院
+laSchools,學校（2014） Schools 2014,LA,寮國,教育,custom,verified,la_schools_2014,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 2014 年學校位置與師生人數，授權未明示
+laFinance,"銀行、ATM 與換匯 Banks, ATMs & Exchange",LA,寮國,基礎建設,custom,verified,la_finance_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國銀行、ATM 與換匯匯款據點
+laReligion,寺院與宗教場所 Places of Worship,LA,寮國,宗教,custom,verified,la_religion_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國佛寺、教堂等宗教場所
+laPostTelecom,有郵電所的村 Villages with Post or Telecom,LA,寮國,基礎建設,custom,verified,la_post_telecom_villages,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國普查登記有郵局或電信所的村，授權未明示
+laNatureSpots,"瀑布、洞穴與觀景點 Waterfalls, Caves & Viewpoints",LA,寮國,觀光,custom,verified,la_nature_spots_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國瀑布、洞穴、觀景點與景點
+laStayEat,住宿與餐飲 Places to Stay & Eat,LA,寮國,觀光,custom,verified,la_stay_eat_osm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國旅館、民宿、餐廳與咖啡店
+laMining,礦場地表範圍 Mining Areas,LA,寮國,基礎建設,custom,verified,la_mining_areas_maus,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國衛星影像判讀的礦場地表範圍
+laSez,經濟特區 Special Economic Zones,LA,寮國,基礎建設,custom,verified,la_sez_odm,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 12 個經濟特區的位置與特許年限
+laMarkets,糧價監測市場 Price Monitoring Markets,LA,寮國,農業,custom,verified,la_markets_wfp,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國 WFP 糧價監測的 78 個市場
+laEmissions,PM2.5 排放源（推估） PM2.5 Emission Sources,LA,寮國,環境氣候,custom,verified,la_emission_sources_climate_trace,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國主要 PM2.5 排放源的推估排放量
+laWeather,氣象站位置 Weather Stations,LA,寮國,環境氣候,custom,verified,la_weather_stations_isd,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國氣象站位置表，含已停用站
+laTerrain,地形（標高與陰影） Terrain,LA,寮國,底圖,custom,verified,"la_terrain_relief,la_terrain_hillshade",,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,寮國色別標高疊山體陰影（Copernicus DEM，約 90 m）
 statsParkGreenspaceAreaTownship,公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsParkGreenspacePerResidentTownship,每人公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsLandUseClassAreaTownship,國土利用一級用地面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
