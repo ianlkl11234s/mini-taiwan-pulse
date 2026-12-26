@@ -36,6 +36,13 @@ export interface CountryPackConfig {
 }
 
 export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
+  LA: {
+    dir: "la",
+    nameZh: "寮國",
+    dedicated: [],
+    rename: {},
+    keyType: "LaLayerKey",
+  },
   IN: {
     dir: "in",
     nameZh: "印度",
