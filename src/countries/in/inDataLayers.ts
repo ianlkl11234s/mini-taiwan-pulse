@@ -515,6 +515,7 @@ export const IN_DATA_SPECS: readonly InLayerSpec[] = [
       l3("縣界為 2021 年版 734 個，不是現行約 790 縣", "District boundaries are the 2021 set of 734, not the current 790 or so", "県境は 2021 年版の 734 で、現行の約 790 県ではない"),
       l3("邦界與縣界來源不同，邊線不完全重合", "State and district boundaries come from different sources and do not line up exactly", "州境と県境は出典が異なるため、線が完全には重ならない"),
       l3("錫亞琴由印度實際控制，併入拉達克", "Siachen is under actual Indian control and is included in Ladakh", "シアチェンはインドが実効支配しているため、ラダックに含めている"),
+      l3("印中邊境四小塊未定界地區未劃入，資料留白", "Four small undetermined areas on the India-China border are left out and shown blank", "印中国境の未画定地域 4 か所は含めず、空白にしている"),
     ],
     popupNotes: [], sourceOrg: l3("邦界：Survey of India，經 FAO／OCHA（HDX COD-AB）；縣界：geoBoundaries 2021", "States: Survey of India via FAO/OCHA (HDX COD-AB); districts: geoBoundaries 2021", "州境：Survey of India（FAO／OCHA の HDX COD-AB 経由）、県境：geoBoundaries 2021"),
     sourceUrl: "https://data.humdata.org/dataset/cod-ab-ind", license: ADMIN_LIC, opacity: 0.85, loading: loading("行政邊界", "boundaries", "行政境界"),
