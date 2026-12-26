@@ -119,6 +119,11 @@ class Heap {
  */
 export function seaRoute(g: SeaGrid, a: LatLng, b: LatLng, maxKm: number): LatLng[] | null {
   if (distKm(a, b) > maxKm) return null;
+  // 加權（偏好航道）選出的路線實際可能超過 maxKm，而較短的低密度水道其實走得到：退回只比距離再找一次
+  return search(g, a, b, maxKm, true) ?? search(g, a, b, maxKm, false);
+}
+
+function search(g: SeaGrid, a: LatLng, b: LatLng, maxKm: number, weighted: boolean): LatLng[] | null {
   const s = snap(g, a), e = snap(g, b);
   if (!s || !e) return null;
   const { w } = g;
@@ -129,7 +134,9 @@ export function seaRoute(g: SeaGrid, a: LatLng, b: LatLng, maxKm: number): LatLn
   const from = new Map<number, number>();
   const done = new Set<number>();
   const h = (x: number, y: number) => Math.hypot((x - e[0]) * kmX, (y - e[1]) * kmY);
-  const limit = maxKm * COST[1];
+  // h 是直線距離（倍率最小為 1），加權與純距離都可採納；加權時剪枝上限放寬為最大倍率
+  const mult = (lv: number) => (weighted ? COST[lv]! : 1);
+  const limit = weighted ? maxKm * COST[1] : maxKm;
   const heap = new Heap();
   heap.push(h(s[0], s[1]), start);
   while (heap.size) {
@@ -148,7 +155,7 @@ export function seaRoute(g: SeaGrid, a: LatLng, b: LatLng, maxKm: number): LatLn
         // 不從兩塊陸地的夾角斜穿
         if (dx && dy && level(g, x, cy) === 0 && level(g, cx, y) === 0) continue;
         const next = y * w + x;
-        const c = base + (dx && dy ? diag : dx ? kmX : kmY) * COST[lv]!;
+        const c = base + (dx && dy ? diag : dx ? kmX : kmY) * mult(lv);
         if (c < (cost.get(next) ?? Infinity) && c + h(x, y) <= limit) {
           cost.set(next, c);
           from.set(next, cur);

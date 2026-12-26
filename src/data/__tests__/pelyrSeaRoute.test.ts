@@ -45,6 +45,24 @@ describe("海面繞行", () => {
     expect(seaRoute(wall, [35.5, 139.452], B, 200)).not.toBeNull();
     expect(crossesLand(grid((x) => x === 100), A, B)).toBe(false);
   });
+  it("加權路線超過可走距離時，改找較短的低密度水道，不直接放棄", () => {
+    // 中央陸地牆（x 60–140）：北側 rows 95–104 有一條很少船的短水道（level 1），南端 rows ≥150 是主要航道（level 3）但繞遠
+    const w = 200, h = 200, packed = new Uint8Array((w * h) / 4);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const inWall = x >= 60 && x < 140;
+      const lv = inWall && y < 150 ? (y >= 95 && y < 105 ? 1 : 0) : 3;
+      const i = y * w + x;
+      packed[i >> 2]! |= lv << ((i & 3) * 2);
+    }
+    const g: SeaGrid = { w, h, west: 139, north: 36, res: 0.005, packed };
+    const a: LatLng = [35.4975, 139.1025], b: LatLng = [35.4975, 139.9025];
+    const km = (l: LatLng[]) => l.reduce((n, p, i) => (i ? n + distKm(l[i - 1]!, p) : 0), 0);
+    expect(km(seaRoute(g, a, b, 200)!)).toBeGreaterThan(85); // 不限距離時，加權會選繞遠的航道
+    const out = seaRoute(g, a, b, 85)!;
+    expect(out).not.toBeNull();
+    expect(km(out)).toBeLessThanOrEqual(85);
+    expect(out.every((p, i) => i === 0 || !crossesLand(g, out[i - 1]!, p))).toBe(true);
+  });
   it("格網檔解析：長度不符會報錯", () => {
     const head = new TextEncoder().encode(JSON.stringify({ w: 4, h: 2, west: 139, north: 36, res: 0.005 }));
     const buf = new Uint8Array(4 + head.length + 2);
