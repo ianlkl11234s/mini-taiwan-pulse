@@ -31,12 +31,12 @@
 | 項目 | 數量 | 來源 |
 |---|---:|---|
 | manifest 登記的 layer key | 3691（資料路徑 A 239／B 215／C 76／D 3161；含 26 個延後載入的國家包 1639 key） | `LAYER_MANIFEST` |
-| 側欄主題 | 543 個，分 6 大分類 | `THEMES` + `LAYER_MACRO_GROUPS` |
-| 側欄圖層開關（不重複 key） | 3156 | `THEMES` 內的圖層 |
-| 站主限定圖層 | 97 | `GATED_LAYERS` |
+| 側欄主題 | 621 個，分 6 大分類 | `THEMES` + `LAYER_MACRO_GROUPS` |
+| 側欄圖層開關（不重複 key） | 3485 | `THEMES` 內的圖層 |
+| 站主限定圖層 | 98 | `GATED_LAYERS` |
 | Agent 倉庫可分析（L2） | 1923／3691（分批核對至倉庫 20261202T142051Z） | [`layer-status-summary.md`](docs/features/general-analysis/layer-status-summary.md)（腳本產生） |
 
-六大分類（主題數／圖層開關數）：基準 30／123、移動與城市 103／967、公共生活 153／561、安全與治理 82／395、環境與資源 170／1014、情報 5／96。
+六大分類（主題數／圖層開關數）：基準 31／139、移動與城市 109／1043、公共生活 180／632、安全與治理 99／448、環境與資源 197／1125、情報 5／98。
 側欄目錄的登記不等於正式站全部可見：統計比較由 build flag `VITE_STATISTICS_COMPARISONS_ENABLED` 控制，站主限定圖層對一般訪客顯示鎖頭、不下載資料。
 
 ### 主站各區
@@ -215,7 +215,7 @@ npx tsc -b                # 型別檢查（commit 前必跑，禁用 --noEmit）
 ```
 mini-taiwan-pulse/
 ├── src/
-│   ├── data/          *Loader.ts（100 個）＋ layerManifest / layerParamsSpec
+│   ├── data/          *Loader.ts（103 個）＋ layerManifest / layerParamsSpec
 │   ├── hooks/         use*Layer.ts 圖層 hook
 │   ├── layers/        layerHookRegistry —— 圖層掛載總表
 │   ├── map/           Mapbox 容器、overlayRegistry、gisClickRegistry、*CustomLayer.ts（22 個）、樣式分階
