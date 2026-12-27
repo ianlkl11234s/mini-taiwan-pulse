@@ -118,6 +118,7 @@ const NO_STATISTICS: Readonly<Partial<Record<string, string>>> = {
   MY: "馬來西亞第 0–12 波明定統計不涵蓋（layerPanels.ts MALAYSIA_THEMES 註解）",
   IN: "印度第 0–1 波明定統計不涵蓋（layerPanels.ts INDIA_THEMES 註解）",
   LA: "寮國第 0–7 波明定統計不涵蓋（layerPanels.ts LAOS_THEMES 註解）",
+  MO: "澳門站主限定，統計不涵蓋（layerPanels.ts MACAU_THEMES 註解）",
   CN: "中國第 0–1 波站主限定，統計不涵蓋（layerPanels.ts CHINA_THEMES 註解）",
   PR: "波多黎各第 0–1 波明定統計不涵蓋（layerPanels.ts PUERTO_RICO_THEMES 註解）",
   GU: "關島第 0–1 波明定統計不涵蓋（layerPanels.ts GUAM_THEMES 註解）",

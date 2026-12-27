@@ -35,6 +35,7 @@ import { LAYER_MANIFEST, MANIFEST_KEYS, type LayerManifestEntry } from "../../da
 import { BUS_CROWDING_SIM_ASSETS } from "../../data/busCrowdingSimAssets";
 import { OWNER_DATA_ASSETS } from "../../data/ownerDataAssets";
 import { CN_OWNER_ASSETS } from "../../countries/cn/cnDataLayers";
+import { MO_OWNER_FILES } from "../../countries/mo/moDataLayers";
 import { PUBLIC_ASSETS_LOCK as publicAssetsLock, lockedAsset } from "../../test/publicAssets";
 import { loadAllPacks } from "../../countries/packs";
 
@@ -280,6 +281,8 @@ const DEPLOY_EXEMPT_LEDGER = new Set<string>([
   ...Object.values(BUS_CROWDING_SIM_ASSETS).map((a) => `PRIVATE_OWNER_ONLY: ${a.filename}`),
   // 中國第 0–1 波 9 檔（使用者 2026-11-10 拍板站主限定）：只走 owner-data 私人 Range sidecar，不進公開 CDN／upload allowlist
   ...Object.values(CN_OWNER_ASSETS).map((filename) => `PRIVATE_OWNER_ONLY: ${filename}`),
+  // 澳門 64 檔（整國站主限定，2026-12-27）：同上，只走 owner-data 私人 Range sidecar
+  ...MO_OWNER_FILES.map((filename) => `PRIVATE_OWNER_ONLY: ${filename}`),
 ]);
 
 /**

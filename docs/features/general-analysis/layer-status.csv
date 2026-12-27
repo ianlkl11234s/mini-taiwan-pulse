@@ -3733,3 +3733,66 @@ droughtWells,公有抗旱井 Public Drought Wells,TW,臺灣圖層,水資源 Wate
 legislativeDistricts11,立委選舉區（第 11 屆） Legislative Districts (11th),TW,臺灣圖層,政治 Politics,pmtiles,verified,legislative_districts_11,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,第 11 屆區域立法委員 73 個選舉區的範圍，點選看包含哪些鄉鎮市區。
 eastScreenlineTraffic,東部公路車流量調查點 Eastern Highway Traffic Counts,TW,臺灣圖層,交通 Move,pmtiles,verified,screenline_traffic,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,宜蘭、花蓮、臺東與通往東部的公路 66 個調查點，平日與假日一天的車流量。
 disusedRailways,廢棄與停用鐵道 Disused & Abandoned Railways,TW,臺灣圖層,交通 Move,pmtiles,verified,disused_railways,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"糖鐵、林鐵與改線後的鐵道舊線，約 1,376 公里，許多已改成自行車道。"
+moAdminBoundaries,堂區界與路氹填海區 Parishes & Cotai Area,MO,澳門,底圖,custom,verified,mo_admin_boundaries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 7 堂區界線，另列路氹填海區
+moBuildings,建物輪廓 Buildings,MO,澳門,底圖,custom,verified,mo_buildings,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"澳門官方建物面 10,969 棟"
+moGazetteer,街道與地名 Streets & Place Names,MO,澳門,底圖,custom,verified,mo_gazetteer,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門街道名（官方）與地名（OSM 補缺）
+moTerrain,地形（標高與陰影） Terrain,MO,澳門,底圖,custom,verified,"mo_terrain_relief,mo_terrain_hillshade",,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門色別標高疊山體陰影（Copernicus DEM，約 30 m）
+moPopulation,人口（2021 普查） Population (2021 Census),MO,澳門,人口社經,custom,verified,mo_population_2021,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 2021 普查的堂區與街區人口（由街區欄位推定）
+moParishExpense,堂區住戶開支 Parish Household Expenditure,MO,澳門,人口社經,custom,verified,mo_parish_expense,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 7 堂區每月住戶開支，統計期未載
+moRoads,道路網 Roads,MO,澳門,交通,custom,verified,mo_roads,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門道路網：OpenStreetMap 分級道路與官方中心線
+moLrt,輕軌路線與車站 Light Rapid Transit,MO,澳門,交通,custom,verified,mo_lrt,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門輕軌路線與 15 個車站
+moTransportHubs,"口岸、碼頭與機場 Border Posts, Piers & Airport",MO,澳門,交通,custom,verified,mo_transport_hubs,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 11 處陸路口岸、客運碼頭、機場與直升機場
+moCarparks,停車場 Car Parks,MO,澳門,交通,custom,verified,mo_carparks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門公共停車場 96 處，另有地下停車場與地下客運總站範圍
+moTaxiStands,的士站（計程車招呼站） Taxi Stands,MO,澳門,交通,custom,verified,mo_taxi_stands,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門的士站與上落客區
+moVehicleOverpass,行車天橋 Vehicle Flyovers,MO,澳門,交通,custom,verified,mo_vehicle_overpass,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門行車天橋與跨線結構
+moPedestrianOverpass,行人天橋 Footbridges,MO,澳門,交通,custom,verified,mo_pedestrian_overpass,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門行人天橋
+moPowerPlants,發電廠 Power Plants,MO,澳門,能源,custom,verified,mo_power_plants,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 3 座發電廠（2021 年版），位置為推定
+moSubstations,變電站（OSM 補缺） Substations (OSM),MO,澳門,能源,custom,verified,mo_substations_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,OSM 補缺・僅變電站
+moFuelStations,加油站 Fuel Stations,MO,澳門,能源,custom,verified,mo_fuel_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門加油站 22 處
+moLandUse,城市規劃用途 Planned Land Use,MO,澳門,土地利用,custom,verified,mo_land_use,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門總體規劃與東區-2 詳細規劃的用途分區
+moPlanningConditions,規劃條件圖地塊 Planning Condition Parcels,MO,澳門,土地利用,custom,verified,mo_planning_conditions,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門已有規劃條件圖的地塊範圍
+moReclamation,填海與歷年陸地範圍 Reclamation by Year,MO,澳門,土地利用,custom,verified,mo_reclamation,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 1912–2023 各年份陸地範圍與新城填海區
+moIndustrial,工業用地 Industrial Land,MO,澳門,基礎建設,custom,verified,mo_industrial,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門規劃工業區與 OSM 現況工業用地
+moPostalServices,郵政與便民據點 Post & Services,MO,澳門,基礎建設,custom,verified,mo_postal_services,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門郵政局、郵筒、便利店與政府服務中心
+moToilets,公廁 Public Toilets,MO,澳門,基礎建設,custom,verified,mo_toilets,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門公廁 193 處
+moFinance,銀行與找換店 Banks & Money Changers,MO,澳門,基礎建設,custom,verified,mo_finance,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門銀行分行與找換店
+moWaterSewage,污水處理與水質監測 Sewage & Water Quality,MO,澳門,水資源,custom,verified,mo_water_sewage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門污水處理廠與水質監測站
+moWaterLevelStations,水位與水質監測站 Water Level Stations,MO,澳門,水資源,custom,verified,mo_water_level_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門水位站與水質監測站位置
+moStormSurgeZones,風暴潮警告分區 Storm Surge Warning Zones,MO,澳門,災害,custom,verified,mo_storm_surge_zones,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門風暴潮警告分區，不是淹水範圍
+moShelters,避險中心 Emergency Shelters,MO,澳門,災害,custom,verified,mo_shelters,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 17 處避險中心
+moSlopes,斜坡 Slopes,MO,澳門,災害,custom,verified,mo_slopes,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門列管斜坡與風險等級
+moEarthquakes,鄰近地震 Nearby Earthquakes,MO,澳門,災害,custom,verified,mo_earthquakes,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門周邊 150 公里內地震紀錄，震央都在境外
+moFloodWorks,防災減災工程 Flood-mitigation Works,MO,澳門,災害,custom,verified,mo_flood_works,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門防災減災工程項目的位置
+moPolice,警務及保安部隊 Police & Security Forces,MO,澳門,執法治安,custom,verified,mo_police,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門保安部隊與警務單位
+moFireStations,消防局 Fire Stations,MO,澳門,執法治安,custom,verified,mo_fire_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門消防局及行動站
+moJustice,司法機關 Justice Institutions,MO,澳門,執法治安,custom,verified,mo_justice,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門司法機關據點
+moCustomsImmigration,"海關、出入境與廉署 Customs, Immigration & CCAC",MO,澳門,執法治安,custom,verified,mo_customs_immigration,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門海關、出入境及廉政公署據點
+moHealth,"醫院、衛生中心與藥房 Hospitals, Clinics & Pharmacies",MO,澳門,醫療,custom,verified,mo_health,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"澳門 1,033 處醫療院所與中西藥房"
+moElderlyServices,長者服務設施 Elderly Services,MO,澳門,社福長照,custom,verified,mo_elderly_services,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門長者服務設施 70 處
+moChildcare,托兒所 Nurseries,MO,澳門,社福長照,custom,verified,mo_childcare,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門托兒所 52 處
+moSocialServices,社會服務設施 Social Services,MO,澳門,社福長照,custom,verified,mo_social_services,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門社會服務與青年設施
+moSchools,學校 Schools,MO,澳門,教育,custom,verified,mo_schools,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門中小幼、特教學校與高等院校
+moPublicHousing,公共房屋 Public Housing,MO,澳門,人口社經,custom,verified,mo_public_housing,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門社會房屋與經濟房屋
+moMarkets,街市 Municipal Markets,MO,澳門,基礎建設,custom,verified,mo_markets,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門市政街市 8 處
+moWeatherStations,氣象站 Weather Stations,MO,澳門,環境氣候,custom,verified,mo_weather_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門氣象站位置
+moNoiseStations,噪音監測站 Noise Monitoring Stations,MO,澳門,環境氣候,custom,verified,mo_noise_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門噪音監測站位置
+moRecycling,回收點與垃圾房 Recycling Points & Refuse Rooms,MO,澳門,環境氣候,custom,verified,mo_recycling,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門資源回收點與垃圾房
+moWasteFacilities,焚化及廢物處理 Waste Treatment Facilities,MO,澳門,環境氣候,custom,verified,mo_waste_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門焚化及廢物處理設施
+moEcoHotels,環保酒店（非商業使用） Green Hotel Awards,MO,澳門,觀光,custom,verified,mo_eco_hotels,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門環保酒店得獎名單，僅限非商業使用
+moSpeciesGrid,物種紀錄格 Species Records Grid,MO,澳門,自然保育,custom,verified,mo_species_grid,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門生物觀測紀錄格網
+moTreeCover,樹木覆蓋（衛星分類） Tree Cover (satellite),MO,澳門,自然保育,custom,verified,mo_tree_cover,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門樹木覆蓋，ESA WorldCover 2021
+moWetlands,草本濕地（衛星分類） Herbaceous Wetlands (satellite),MO,澳門,自然保育,custom,verified,mo_wetlands,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門草本濕地，ESA WorldCover 2021
+moSoil,表土酸鹼值（模型值） Topsoil pH (modelled),MO,澳門,農業,custom,verified,mo_soil,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門表土酸鹼值與有機碳，SoilGrids 模型值
+moSports,體育設施與游泳池 Sports Facilities & Pools,MO,澳門,運動休閒,custom,verified,mo_sports,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門體育設施與游泳池
+moParks,公園與花園 Parks & Gardens,MO,澳門,運動休閒,custom,verified,mo_parks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門公園與花園 110 處
+moTrails,步行徑與單車徑 Trails & Walking Routes,MO,澳門,運動休閒,custom,verified,mo_trails,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門步行徑、單車徑與街道漫步路線
+moTrailPavilions,步行徑涼亭與設施點 Trail Rest Points,MO,澳門,運動休閒,custom,verified,mo_trail_pavilions,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門步行徑沿線設施點
+moCultureFacilities,"博物館、圖書館與展演 Museums, Libraries & Venues",MO,澳門,文化,custom,verified,mo_culture_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門博物館、圖書館、展演場地與文創空間
+moHeritage,文化財產與保護範圍 Heritage & Protection Areas,MO,澳門,文化,custom,verified,mo_heritage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門被評定不動產與保護範圍
+moWorldHeritage,世界遺產歷史城區 World Heritage Sites,MO,澳門,文化,custom,verified,mo_world_heritage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門歷史城區世界遺產點位
+moCemeteries,墳場與墓地 Cemeteries,MO,澳門,基礎建設,custom,verified,mo_cemeteries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門市政墳場與墓地範圍
+moStayEat,酒店與餐飲 Hotels & Restaurants,MO,澳門,觀光,custom,verified,mo_stay_eat,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門酒店、經濟型住宿與餐飲
+moShops,特色小店與文創 Distinctive & Creative Shops,MO,澳門,觀光,custom,verified,mo_shops,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門特色小店與文創據點
+moWalkingTour,步行旅遊路線 Walking Tour Routes,MO,澳門,觀光,custom,verified,mo_walking_tour,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 8 條步行旅遊路線與沿線景點
+moCasinos,娛樂場（賭場） Casinos,MO,澳門,觀光,custom,verified,mo_casinos,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門娛樂場 23 處
+moReligion,廟宇與教堂 Temples & Churches,MO,澳門,宗教,custom,verified,mo_religion,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門廟宇與教堂

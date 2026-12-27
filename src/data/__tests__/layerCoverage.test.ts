@@ -17,6 +17,8 @@ const CITY = /(倫敦|London|首爾|Seoul|서울|臺北|台北|Taipei|新北|雙
 /** 名稱含城市但不需要資料範圍的層（key → 理由） */
 const EXCEPTIONS: Record<string, string> = {
   parksTaipei: "key 沿用舊名，資料實際含臺北、臺中、臺南三市公園（2026-10-31 查 parks_taipei.geojson），不是單一城市",
+  moAdminBoundaries: "英文名的 Parish（堂區）撞到 Paris；澳門全境圖層",
+  moParishExpense: "英文名的 Parish（堂區）撞到 Paris；澳門全境圖層",
 };
 
 type Entry = { section: unknown; country?: string; label?: string; name?: { zh: string; alt?: string; qualifier?: string } };

@@ -57,6 +57,18 @@ const PINNED = [
   // 中國第 2–5 波 15 層（2026-11-16，同上站主限定；gis-platform gated_layers 待補）
   "cnEez", "cnTerrain", "cnPlaceNames", "cnEthnicAutonomy", "cnDams", "cnRivers", "cnActiveFaults", "cnNatureReserves",
   "cnWdpa", "cnAquaculture", "cnSoil", "cnBridgesTunnels", "cnSchools", "cnMedical", "cnNuclearPlants",
+  // 澳門 63 層（2026-12-27，整國站主限定，私人 owner-data 圖磚；gis-platform gated_layers 待補）
+  "moAdminBoundaries", "moBuildings", "moGazetteer", "moPopulation", "moParishExpense", "moRoads",
+  "moLrt", "moTransportHubs", "moCarparks", "moTaxiStands", "moVehicleOverpass", "moPedestrianOverpass",
+  "moPowerPlants", "moSubstations", "moFuelStations", "moLandUse", "moPlanningConditions", "moReclamation",
+  "moIndustrial", "moPostalServices", "moToilets", "moFinance", "moWaterSewage", "moWaterLevelStations",
+  "moStormSurgeZones", "moShelters", "moSlopes", "moEarthquakes", "moFloodWorks", "moPolice",
+  "moFireStations", "moJustice", "moCustomsImmigration", "moHealth", "moElderlyServices", "moChildcare",
+  "moSocialServices", "moSchools", "moPublicHousing", "moMarkets", "moWeatherStations", "moNoiseStations",
+  "moRecycling", "moWasteFacilities", "moEcoHotels", "moSpeciesGrid", "moTreeCover", "moWetlands",
+  "moSoil", "moSports", "moParks", "moTrails", "moTrailPavilions", "moCultureFacilities",
+  "moHeritage", "moWorldHeritage", "moCemeteries", "moStayEat", "moShops", "moWalkingTour",
+  "moCasinos", "moReligion", "moTerrain",
 ].sort();
 
 describe("站主限定名單（manifest OWNER_ONLY ⇔ GATED_LAYERS）", () => {

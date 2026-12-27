@@ -713,3 +713,28 @@ describe("countries", () => {
     expect(COUNTRIES.find((c) => c.code === "ID")!.timeZones).toEqual(["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"]);
   });
 });
+
+// 澳門第 0–11 波（2026-12-27，站主限定）：矩形框不得把橫琴、珠海、香港判成澳門。MO 排在 CN 之前。
+describe("澳門判國框", () => {
+  it.each([
+    ["澳門半島（議事亭前地）", 113.5397, 22.1936],
+    ["氹仔舊城", 113.5575, 22.1535],
+    ["路環市區", 113.5510, 22.1165],
+  ] as const)("%s → MO", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("MO");
+  });
+  it.each([
+    ["橫琴", 113.5300, 22.1250],
+    ["珠海拱北", 113.5495, 22.2230],
+    ["珠海灣仔", 113.5265, 22.1900],
+    ["香港", 114.17, 22.30],
+  ] as const)("%s 不判成 MO", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("MO");
+  });
+  it("澳門站主限定：非站主的國家選單不列、網址帶 MO 退回台灣", () => {
+    expect(visibleCountries(false).map((c) => c.code)).not.toContain("MO");
+    expect(visibleCountries(true).map((c) => c.code)).toContain("MO");
+    expect(countryForViewer("MO", false)).toBe("TW");
+    expect(countryForViewer("MO", true)).toBe("MO");
+  });
+});

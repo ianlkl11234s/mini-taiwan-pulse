@@ -821,6 +821,28 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "廢棄物",
     "水資源",
   ],
+  MO: [
+    // 澳門（站主限定；title 沿用台灣主題中文短名）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "土地利用",
+    "基礎建設",
+    "水資源",
+    "災害",
+    "執法治安",
+    "醫療",
+    "社福長照",
+    "教育",
+    "環境氣候",
+    "自然保育",
+    "農業",
+    "運動休閒",
+    "文化",
+    "觀光",
+    "宗教",
+  ],
   LA: [
     // 寮國（title 沿用台灣主題中文短名）
     "底圖",
@@ -6496,6 +6518,203 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇲🇴 澳門（站主限定，63 層；7 堂區）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("moAdminBoundaries")] },
+      { title: "建物", layers: [fromManifest("moBuildings")] },
+      { title: "地名", layers: [fromManifest("moGazetteer")] },
+      { title: "地形", layers: [fromManifest("moTerrain")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "人口分布", layers: [fromManifest("moPopulation")] },
+      { title: "社經指標", layers: [fromManifest("moParishExpense")] },
+      { title: "住宅", layers: [fromManifest("moPublicHousing")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "公路", layers: [fromManifest("moRoads")] },
+      { title: "捷運", layers: [fromManifest("moLrt")] },
+      { title: "樞紐節點", layers: [fromManifest("moTransportHubs")] },
+      { title: "停車", layers: [fromManifest("moCarparks")] },
+      { title: "計程車", layers: [fromManifest("moTaxiStands")] },
+      { title: "橋梁與隧道", layers: [fromManifest("moVehicleOverpass")] },
+      { title: "道路設施", layers: [fromManifest("moPedestrianOverpass")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "電廠", layers: [fromManifest("moPowerPlants")] },
+      { title: "電網", layers: [fromManifest("moSubstations")] },
+      { title: "加油站", layers: [fromManifest("moFuelStations")] },
+    ],
+  },
+  {
+    title: "土地利用",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "分區", layers: [fromManifest("moLandUse"), fromManifest("moPlanningConditions")] },
+      { title: "土地使用", layers: [fromManifest("moReclamation")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "工業", layers: [fromManifest("moIndustrial")] },
+      { title: "郵政與便民", layers: [fromManifest("moPostalServices")] },
+      { title: "公共設施", layers: [fromManifest("moToilets")] },
+      { title: "金融據點", layers: [fromManifest("moFinance")] },
+      { title: "市場與設施", layers: [fromManifest("moMarkets")] },
+      { title: "墓區", layers: [fromManifest("moCemeteries")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水利設施", layers: [fromManifest("moWaterSewage")] },
+      { title: "水文測站", layers: [fromManifest("moWaterLevelStations")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "淹水", layers: [fromManifest("moStormSurgeZones")] },
+      { title: "避難", layers: [fromManifest("moShelters")] },
+      { title: "坡地災害", layers: [fromManifest("moSlopes")] },
+      { title: "地震", layers: [fromManifest("moEarthquakes")] },
+      { title: "水利設施", layers: [fromManifest("moFloodWorks")] },
+    ],
+  },
+  {
+    title: "執法治安",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "警政", layers: [fromManifest("moPolice")] },
+      { title: "消防", layers: [fromManifest("moFireStations")] },
+      { title: "司法", layers: [fromManifest("moJustice")] },
+      { title: "廉政移民海巡", layers: [fromManifest("moCustomsImmigration")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("moHealth")] },
+    ],
+  },
+  {
+    title: "社福長照",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "長者照護", layers: [fromManifest("moElderlyServices")] },
+      { title: "托育", layers: [fromManifest("moChildcare")] },
+      { title: "社會服務", layers: [fromManifest("moSocialServices")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("moSchools")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "氣象", layers: [fromManifest("moWeatherStations")] },
+      { title: "監測站", layers: [fromManifest("moNoiseStations")] },
+      { title: "回收與廢棄物", layers: [fromManifest("moRecycling")] },
+      { title: "處理設施", layers: [fromManifest("moWasteFacilities")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "物種", layers: [fromManifest("moSpeciesGrid")] },
+      { title: "植被", layers: [fromManifest("moTreeCover")] },
+      { title: "濕地", layers: [fromManifest("moWetlands")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "土壤", layers: [fromManifest("moSoil")] },
+    ],
+  },
+  {
+    title: "運動休閒",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "運動場館", layers: [fromManifest("moSports")] },
+      { title: "公園", layers: [fromManifest("moParks")] },
+      { title: "步道", layers: [fromManifest("moTrails"), fromManifest("moTrailPavilions")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "文化場館", layers: [fromManifest("moCultureFacilities")] },
+      { title: "文化資產", layers: [fromManifest("moHeritage")] },
+      { title: "古蹟與紀念地", layers: [fromManifest("moWorldHeritage")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "住宿", layers: [fromManifest("moEcoHotels")] },
+      { title: "住・食", layers: [fromManifest("moStayEat")] },
+      { title: "玩・體驗", layers: [fromManifest("moShops"), fromManifest("moCasinos")] },
+      { title: "玩・人文", layers: [fromManifest("moWalkingTour")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "MO",
+    defaultCollapsed: true,
+    groups: [
+      { title: "宗教場所", layers: [fromManifest("moReligion")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇱🇦 寮國（第 0–7 波，42 層；18 省、148 郡）
   // ───────────────────────────────────────────────────────────────
   {
@@ -9165,6 +9384,27 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "廢棄物": "environment",
     "水資源": "environment",
   },
+  MO: {
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "土地利用": "city",
+    "基礎建設": "city",
+    "水資源": "environment",
+    "災害": "safety",
+    "執法治安": "safety",
+    "醫療": "safety",
+    "社福長照": "publicLife",
+    "教育": "publicLife",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "農業": "environment",
+    "運動休閒": "publicLife",
+    "文化": "publicLife",
+    "觀光": "publicLife",
+    "宗教": "publicLife",
+  },
   LA: {
     // 寮國（比照印度）
     "底圖": "baseline",
@@ -9928,6 +10168,27 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "自然保育": { zh: "自然保育", sub: "Nature" },
     "廢棄物": { zh: "廢棄物", sub: "Waste" },
     "水資源": { zh: "水資源", sub: "Water" },
+  },
+  MO: {
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "土地利用": { zh: "土地利用", sub: "Land Use" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "災害": { zh: "災害", sub: "Hazards" },
+    "執法治安": { zh: "執法治安", sub: "Law & Order" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "社福長照": { zh: "社福長照", sub: "Welfare" },
+    "教育": { zh: "教育", sub: "Education" },
+    "環境氣候": { zh: "環境氣候", sub: "Climate" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "運動休閒": { zh: "運動休閒", sub: "Sports & Leisure" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "宗教": { zh: "宗教", sub: "Religion" },
   },
   LA: {
     // 寮國（比照印度）
