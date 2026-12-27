@@ -9,6 +9,7 @@ import { createTimelineControl, type ShipDateAvailability, type TimelineActions,
 import { useAllenCoralPrivateAccess } from "./hooks/useAllenCoralPrivateAccess";
 import { OWNER_PMTILES_ACCESS_DENIED_EVENT } from "./hooks/useOwnerPmtilesAccess";
 import { CN_ACCESS_DENIED_EVENT, CN_ALL_LAYER_KEYS } from "./countries/cn/keys";
+import { MO_ALL_LAYER_KEYS } from "./countries/mo/keys";
 import { bootPacksReady, packCountriesForKeys } from "./countries/bootPacks";
 import { ensureCountryPacks, isCountryPackReady, subscribeCountryPacks, useCountryPackVersion } from "./countries/packs";
 import { layerCountryOf } from "./data/layerLookup";
@@ -1379,7 +1380,7 @@ export default function App() {
     if (featureInfo && isBusCrowdingSimPrivateLayer(featureInfo.layerType)) setFeatureInfo(null);
   }, [featureInfo, busCrowdingSimPrivateAccess.allowed, setFeatureInfo, setLayerVisibility]);
 
-  // 中國 24 層與站主限定 PMTiles（krSeoulZoning／vnWdpca）：Range／探測被拒 → 關層並清選取（G3；review 2026-11-18 F015）。
+  // 中國 24 層與站主限定 PMTiles（krSeoulZoning／vnWdpca／澳門）：Range／探測被拒 → 關層並清選取（G3；review 2026-11-18 F015）。
   useEffect(() => {
     const closeKeys = (keys: readonly (keyof LayerVisibility)[]) => {
       const keySet = new Set<string>(keys);
@@ -1398,7 +1399,7 @@ export default function App() {
       showTransientNotice("中國圖層為站主限定私人資料，存取失敗，已關閉圖層與選取結果。");
     };
     const onOwnerDenied = () => {
-      closeKeys(["krSeoulZoning", "vnWdpca"]);
+      closeKeys(["krSeoulZoning", "vnWdpca", ...MO_ALL_LAYER_KEYS] as readonly (keyof LayerVisibility)[]);
       showTransientNotice("站主限定私人圖層存取失敗，已關閉圖層與選取結果。");
     };
     window.addEventListener(CN_ACCESS_DENIED_EVENT, onCnDenied);

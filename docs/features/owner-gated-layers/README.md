@@ -82,6 +82,8 @@
   - 待辦：`upload-owner-data-private.mjs` 上傳、主機重建 coral-private、gis-platform `public.gated_layers` 補 `vnWdpca`（migration 須拍板）。
 - 設施研究 M（2026-11-24，四層）：`study-m-sites`、`study-m-ranges`、`study-m-parcels`、`study-m-past` 四支 GeoJSON（頂層另帶 `meta.legend`），對應圖層 `siteStudyM`、`siteStudyMRanges`、`siteStudyMParcels`、`siteStudyMPast`，四層共用同一份 loader／hook／host／圖例／popup（`src/data/siteStudyMLoader.ts`、`src/hooks/useSiteStudyMLayer.ts`，資料檔對照在 `siteStudyMTypes.ts`）。類別名稱、顏色、筆數與 popup 文字全部讀檔案，程式不寫類別值；換資料只要重新匯出、上傳並更新兩份 assets 常數的 size／sha256，不用改圖例或 popup。
   - 待辦：`upload-owner-data-private.mjs` 上傳四支、主機重建 coral-private、gis-platform `public.gated_layers` 補四個 key（migration 須拍板；未補前前端仍以靜態名單鎖定）、pulse-data `_display_only.yaml` 登記四個 key。
+- 澳門國家包（2026-12-27，整國 63 層站主限定）：`mo-*` 共 64 支向量／raster PMTiles（地形兩支；`src/countries/mo/`）。作法＝`usePhDataLayer` 多一個 `privateSource` 參數，Host 用 `useOwnerPmtilesSource` 取私人來源、`useOwnerRevokeCleanup` 撤權移除，沒驗證就不掛 source。國家本身 `ownerOnly`。
+  - 2026-12-28：64 支已上傳私有 bucket（讀回相符、匿名 403）；pulse-data 登記另開 PR。待辦：gis-platform mig 600（#306）合併與套用；發版後 `publish-coral-private` 建新映像、主機更新 coral-private（映像只從 master 建，發版前站主也讀不到）。
 
 ### 已知限制
 

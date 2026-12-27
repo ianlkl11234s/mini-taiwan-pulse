@@ -11135,6 +11135,448 @@
   ]
  },
  {
+  "key": "moAdminBoundaries",
+  "country": "MO",
+  "datasets": [
+   "mo_admin_boundaries"
+  ]
+ },
+ {
+  "key": "moBuildings",
+  "country": "MO",
+  "datasets": [
+   "mo_buildings"
+  ]
+ },
+ {
+  "key": "moCarparks",
+  "country": "MO",
+  "datasets": [
+   "mo_carparks"
+  ]
+ },
+ {
+  "key": "moCasinos",
+  "country": "MO",
+  "datasets": [
+   "mo_casinos"
+  ]
+ },
+ {
+  "key": "moCemeteries",
+  "country": "MO",
+  "datasets": [
+   "mo_cemeteries"
+  ]
+ },
+ {
+  "key": "moChildcare",
+  "country": "MO",
+  "datasets": [
+   "mo_childcare"
+  ]
+ },
+ {
+  "key": "moCultureFacilities",
+  "country": "MO",
+  "datasets": [
+   "mo_culture_facilities"
+  ]
+ },
+ {
+  "key": "moCustomsImmigration",
+  "country": "MO",
+  "datasets": [
+   "mo_customs_immigration"
+  ]
+ },
+ {
+  "key": "moEarthquakes",
+  "country": "MO",
+  "datasets": [
+   "mo_earthquakes"
+  ]
+ },
+ {
+  "key": "moEcoHotels",
+  "country": "MO",
+  "datasets": [
+   "mo_eco_hotels"
+  ]
+ },
+ {
+  "key": "moElderlyServices",
+  "country": "MO",
+  "datasets": [
+   "mo_elderly_services"
+  ]
+ },
+ {
+  "key": "moFinance",
+  "country": "MO",
+  "datasets": [
+   "mo_finance"
+  ]
+ },
+ {
+  "key": "moFireStations",
+  "country": "MO",
+  "datasets": [
+   "mo_fire_stations"
+  ]
+ },
+ {
+  "key": "moFloodWorks",
+  "country": "MO",
+  "datasets": [
+   "mo_flood_works"
+  ]
+ },
+ {
+  "key": "moFuelStations",
+  "country": "MO",
+  "datasets": [
+   "mo_fuel_stations"
+  ]
+ },
+ {
+  "key": "moGazetteer",
+  "country": "MO",
+  "datasets": [
+   "mo_gazetteer"
+  ]
+ },
+ {
+  "key": "moHealth",
+  "country": "MO",
+  "datasets": [
+   "mo_health"
+  ]
+ },
+ {
+  "key": "moHeritage",
+  "country": "MO",
+  "datasets": [
+   "mo_heritage"
+  ]
+ },
+ {
+  "key": "moIndustrial",
+  "country": "MO",
+  "datasets": [
+   "mo_industrial"
+  ]
+ },
+ {
+  "key": "moJustice",
+  "country": "MO",
+  "datasets": [
+   "mo_justice"
+  ]
+ },
+ {
+  "key": "moLandUse",
+  "country": "MO",
+  "datasets": [
+   "mo_land_use"
+  ]
+ },
+ {
+  "key": "moLrt",
+  "country": "MO",
+  "datasets": [
+   "mo_lrt"
+  ]
+ },
+ {
+  "key": "moMarkets",
+  "country": "MO",
+  "datasets": [
+   "mo_markets"
+  ]
+ },
+ {
+  "key": "moNoiseStations",
+  "country": "MO",
+  "datasets": [
+   "mo_noise_stations"
+  ]
+ },
+ {
+  "key": "moParishExpense",
+  "country": "MO",
+  "datasets": [
+   "mo_parish_expense"
+  ]
+ },
+ {
+  "key": "moParks",
+  "country": "MO",
+  "datasets": [
+   "mo_parks"
+  ]
+ },
+ {
+  "key": "moPedestrianOverpass",
+  "country": "MO",
+  "datasets": [
+   "mo_pedestrian_overpass"
+  ]
+ },
+ {
+  "key": "moPlanningConditions",
+  "country": "MO",
+  "datasets": [
+   "mo_planning_conditions"
+  ]
+ },
+ {
+  "key": "moPolice",
+  "country": "MO",
+  "datasets": [
+   "mo_police"
+  ]
+ },
+ {
+  "key": "moPopulation",
+  "country": "MO",
+  "datasets": [
+   "mo_population_2021"
+  ]
+ },
+ {
+  "key": "moPostalServices",
+  "country": "MO",
+  "datasets": [
+   "mo_postal_services"
+  ]
+ },
+ {
+  "key": "moPowerPlants",
+  "country": "MO",
+  "datasets": [
+   "mo_power_plants"
+  ]
+ },
+ {
+  "key": "moPublicHousing",
+  "country": "MO",
+  "datasets": [
+   "mo_public_housing"
+  ]
+ },
+ {
+  "key": "moReclamation",
+  "country": "MO",
+  "datasets": [
+   "mo_reclamation"
+  ]
+ },
+ {
+  "key": "moRecycling",
+  "country": "MO",
+  "datasets": [
+   "mo_recycling"
+  ]
+ },
+ {
+  "key": "moReligion",
+  "country": "MO",
+  "datasets": [
+   "mo_religion"
+  ]
+ },
+ {
+  "key": "moRoads",
+  "country": "MO",
+  "datasets": [
+   "mo_roads"
+  ]
+ },
+ {
+  "key": "moSchools",
+  "country": "MO",
+  "datasets": [
+   "mo_schools"
+  ]
+ },
+ {
+  "key": "moShelters",
+  "country": "MO",
+  "datasets": [
+   "mo_shelters"
+  ]
+ },
+ {
+  "key": "moShops",
+  "country": "MO",
+  "datasets": [
+   "mo_shops"
+  ]
+ },
+ {
+  "key": "moSlopes",
+  "country": "MO",
+  "datasets": [
+   "mo_slopes"
+  ]
+ },
+ {
+  "key": "moSocialServices",
+  "country": "MO",
+  "datasets": [
+   "mo_social_services"
+  ]
+ },
+ {
+  "key": "moSoil",
+  "country": "MO",
+  "datasets": [
+   "mo_soil"
+  ]
+ },
+ {
+  "key": "moSpeciesGrid",
+  "country": "MO",
+  "datasets": [
+   "mo_species_grid"
+  ]
+ },
+ {
+  "key": "moSports",
+  "country": "MO",
+  "datasets": [
+   "mo_sports"
+  ]
+ },
+ {
+  "key": "moStayEat",
+  "country": "MO",
+  "datasets": [
+   "mo_stay_eat"
+  ]
+ },
+ {
+  "key": "moStormSurgeZones",
+  "country": "MO",
+  "datasets": [
+   "mo_storm_surge_zones"
+  ]
+ },
+ {
+  "key": "moSubstations",
+  "country": "MO",
+  "datasets": [
+   "mo_substations_osm"
+  ]
+ },
+ {
+  "key": "moTaxiStands",
+  "country": "MO",
+  "datasets": [
+   "mo_taxi_stands"
+  ]
+ },
+ {
+  "key": "moTerrain",
+  "country": "MO",
+  "datasets": [
+   "mo_terrain_relief",
+   "mo_terrain_hillshade"
+  ]
+ },
+ {
+  "key": "moToilets",
+  "country": "MO",
+  "datasets": [
+   "mo_toilets"
+  ]
+ },
+ {
+  "key": "moTrailPavilions",
+  "country": "MO",
+  "datasets": [
+   "mo_trail_pavilions"
+  ]
+ },
+ {
+  "key": "moTrails",
+  "country": "MO",
+  "datasets": [
+   "mo_trails"
+  ]
+ },
+ {
+  "key": "moTransportHubs",
+  "country": "MO",
+  "datasets": [
+   "mo_transport_hubs"
+  ]
+ },
+ {
+  "key": "moTreeCover",
+  "country": "MO",
+  "datasets": [
+   "mo_tree_cover"
+  ]
+ },
+ {
+  "key": "moVehicleOverpass",
+  "country": "MO",
+  "datasets": [
+   "mo_vehicle_overpass"
+  ]
+ },
+ {
+  "key": "moWalkingTour",
+  "country": "MO",
+  "datasets": [
+   "mo_walking_tour"
+  ]
+ },
+ {
+  "key": "moWasteFacilities",
+  "country": "MO",
+  "datasets": [
+   "mo_waste_facilities"
+  ]
+ },
+ {
+  "key": "moWaterLevelStations",
+  "country": "MO",
+  "datasets": [
+   "mo_water_level_stations"
+  ]
+ },
+ {
+  "key": "moWaterSewage",
+  "country": "MO",
+  "datasets": [
+   "mo_water_sewage"
+  ]
+ },
+ {
+  "key": "moWeatherStations",
+  "country": "MO",
+  "datasets": [
+   "mo_weather_stations"
+  ]
+ },
+ {
+  "key": "moWetlands",
+  "country": "MO",
+  "datasets": [
+   "mo_wetlands"
+  ]
+ },
+ {
+  "key": "moWorldHeritage",
+  "country": "MO",
+  "datasets": [
+   "mo_world_heritage"
+  ]
+ },
+ {
   "key": "motorcycleInspectionStations",
   "country": "TW",
   "datasets": [
