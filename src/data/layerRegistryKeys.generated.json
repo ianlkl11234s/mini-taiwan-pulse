@@ -9277,6 +9277,13 @@
   ]
  },
  {
+  "key": "krCatchments",
+  "country": "KR",
+  "datasets": [
+   "kr_catchments_camels"
+  ]
+ },
+ {
   "key": "krCemeteriesOsm",
   "country": "KR",
   "datasets": [

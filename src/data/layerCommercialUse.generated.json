@@ -939,6 +939,7 @@
 "krBicycleParking": "allowed",
 "krBridges": "allowed",
 "krBusStops": "allowed",
+"krCatchments": "allowed",
 "krCemeteriesOsm": "allowed",
 "krChildProtectionZones": "allowed",
 "krCivilDefenseShelters": "allowed",

@@ -3541,7 +3541,7 @@ const THEME_CATALOG: ThemeDef[] = [
     defaultCollapsed: true,
     groups: [
       { title: "點位", layers: [fromManifest("krWaterLevelStations"), fromManifest("krWaterQualityStations"), fromManifest("krSluiceGates")] },
-      { title: "面 / 線", layers: [fromManifest("krRiversOsm")] },
+      { title: "面 / 線", layers: [fromManifest("krRiversOsm"), fromManifest("krCatchments")] },
     ],
   },
   {
