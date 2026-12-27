@@ -697,7 +697,7 @@ export const CH_DATA_SPECS: readonly ChLayerSpec[] = [
     license: UNSTATED, fetchedAt: CH_FETCHED_AT, opacity: 0.75, loading: loading("冰河", "glaciers", "氷河"),
   },
   {
-    key: "chNuclear", file: "ch_nuclear.pmtiles", sourceId: "ch-nuclear", srcMinzoom: 4, srcMaxzoom: 14, color: "#d749c7", count: 11,
+    key: "chNuclear", file: "ch_nuclear.pmtiles", sourceId: "ch-nuclear", srcMinzoom: 4, srcMaxzoom: 12, color: "#d749c7", count: 11,
     parts: [
       fill("ch-nuclear-zones-fill", "zones", 4, propGetter("zone"), { fillOpacity: 0.5 }),
       point("ch-nuclear-plants-circle", "plants", 4, propGetter("phase")),

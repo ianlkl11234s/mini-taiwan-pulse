@@ -9,6 +9,7 @@ import mapboxgl from "mapbox-gl";
 import { PMTiles, Protocol, type RangeResponse, type Source } from "pmtiles";
 // @ts-expect-error mapbox-pmtiles does not ship declarations for its ESM build.
 import { PmTilesSource } from "mapbox-pmtiles/dist/mapbox-pmtiles.js";
+import { CappedPmTilesSource } from "./pmtilesSourceType";
 
 export const PRIVATE_CORAL_PMTILES_SOURCE_TYPE = "private-coral-pmtile-source";
 export const MAX_PRIVATE_CORAL_RANGE_BYTES = 8 * 1024 * 1024;
@@ -157,7 +158,7 @@ export class PrivateCoralFetchSource implements Source {
 
 type PmTilesInternals = { _instance: PMTiles; _protocol: Protocol };
 
-class PrivateCoralPmTilesSource extends PmTilesSource {
+class PrivateCoralPmTilesSource extends CappedPmTilesSource {
   private readonly privateFetchSource: PrivateCoralFetchSource;
 
   constructor(id: string, options: PrivateCoralPmtilesOptions, dispatcher: unknown, eventedParent: unknown) {
