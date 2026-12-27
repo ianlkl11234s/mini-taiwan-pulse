@@ -86,7 +86,17 @@ const kindField = (rows: readonly CatRow[], prop = "kind"): PhField =>
 const NAME_PT = TXT("name_pt", "葡文名", "Portuguese name", "ポルトガル語名", { unlessSameAs: "name" });
 const NAME_EN = TXT("name_en", "英文名", "English name", "英語名", { unlessSameAs: "name_pt" });
 const ADDRESS = TXT("address", "地址（官方原文）", "Address (as published)", "住所（公式表記）");
-const PARISH = TXT("fr_name", "堂區", "Parish", "堂区（フレゲジア）");
+/** 堂區名：英文版用葡文正式名（資料裡只有中文與葡文）。 */
+const PARISH_NAMES: Readonly<Record<string, L3>> = {
+  "花地瑪堂區": l3("花地瑪堂區", "Nossa Senhora de Fátima", "花地瑪堂区"),
+  "花王堂區": l3("花王堂區", "Santo António", "花王堂区"),
+  "望德堂區": l3("望德堂區", "São Lázaro", "望徳堂区"),
+  "大堂區": l3("大堂區", "Sé", "大堂区（Sé）"),
+  "風順堂區": l3("風順堂區", "São Lourenço", "風順堂区"),
+  "嘉模堂區": l3("嘉模堂區", "Nossa Senhora do Carmo", "嘉模堂区"),
+  "聖方濟各堂區": l3("聖方濟各堂區", "São Francisco Xavier", "聖方済各堂区"),
+};
+const PARISH = TXT("fr_name", "堂區", "Parish", "堂区（フレゲジア）", { map: PARISH_NAMES });
 const ZONE_ALL = mapped("zone", "統計範圍", "Area class", "集計区分", rowMap([
   ["parish", "堂區內", "Inside a parish", "堂区内"],
   ["cotai", "路氹填海區（不併入堂區）", "Cotai reclaimed area (not part of a parish)", "コタイ埋立地（堂区に含めない）"],
@@ -441,7 +451,7 @@ export const MO_DATA_SPECS: readonly MoLayerSpec[] = [
     ],
     cats: catsOf(LAND_USE_ROWS),
     title: { props: ["name", "lot"], fallback: l3("規劃用途", "Planned land use", "計画用途") },
-    fields: [kindField(LAND_USE_ROWS), TXT("kind", "分區代碼", "Zone code", "区分コード", { kind: "code" }), TXT("lot", "地段", "Lot", "区画番号"), TXT("plan_area", "詳細規劃區", "Detailed plan area", "詳細計画区域"), ...PLACE],
+    fields: [kindField(LAND_USE_ROWS), TXT("lot", "地段", "Lot", "区画番号"), TXT("plan_area", "詳細規劃區", "Detailed plan area", "詳細計画区域"), ...PLACE],
     legendNotes: [l3("規劃用途，不是現況", "Planned use, not current use", "計画上の用途で現状ではない"), l3("詳細規劃目前只有東區-2（放大顯示輪廓），其他區＝尚未涵蓋", "Detailed plans exist only for East District 2 (outlines when zoomed in); elsewhere not covered", "詳細計画は東区-2 のみ（拡大時に輪郭表示）。他の地区は未収録"), OFFICIAL_NOTE],
     popupNotes: [], opacity: 0.85, loading: loading("規劃用途", "land-use plan", "土地利用計画"), ...OFFICIAL(arc("Cadastre_Project/Plano_Director_v2/MapServer/2")),
   }),
