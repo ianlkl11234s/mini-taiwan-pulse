@@ -3741,11 +3741,11 @@ moParishExpense,堂區住戶開支 Parish Household Expenditure,MO,澳門,人口
 moRoads,道路網 Roads,MO,澳門,交通,custom,verified,mo_roads,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門道路網：OpenStreetMap 分級道路與官方中心線
 moLrt,輕軌路線與車站 Light Rapid Transit,MO,澳門,交通,custom,verified,mo_lrt,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門輕軌路線與 15 個車站
 moTransportHubs,"口岸、碼頭與機場 Border Posts, Piers & Airport",MO,澳門,交通,custom,verified,mo_transport_hubs,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 11 處陸路口岸、客運碼頭、機場與直升機場
-moCarparks,停車場 Car Parks,MO,澳門,交通,custom,verified,mo_carparks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門公共停車場 96 處
+moCarparks,停車場 Car Parks,MO,澳門,交通,custom,verified,mo_carparks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門公共停車場 96 處，另有地下停車場與地下客運總站範圍
 moTaxiStands,的士站（計程車招呼站） Taxi Stands,MO,澳門,交通,custom,verified,mo_taxi_stands,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門的士站與上落客區
 moVehicleOverpass,行車天橋 Vehicle Flyovers,MO,澳門,交通,custom,verified,mo_vehicle_overpass,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門行車天橋與跨線結構
-moPedestrianOverpass,行人天橋與地下升降機 Footbridges & Lifts,MO,澳門,交通,custom,verified,mo_pedestrian_overpass,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門行人天橋、通道與地下升降機
-moPowerPlants,發電廠（位置未核對） Power Plants (unverified),MO,澳門,能源,custom,verified,mo_power_plants,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 3 座發電廠，全球資料庫舊版，位置未核對
+moPedestrianOverpass,行人天橋 Footbridges,MO,澳門,交通,custom,verified,mo_pedestrian_overpass,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門行人天橋
+moPowerPlants,發電廠 Power Plants,MO,澳門,能源,custom,verified,mo_power_plants,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 3 座發電廠（2021 年版），位置為推定
 moSubstations,變電站（OSM 補缺） Substations (OSM),MO,澳門,能源,custom,verified,mo_substations_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,OSM 補缺・僅變電站
 moFuelStations,加油站 Fuel Stations,MO,澳門,能源,custom,verified,mo_fuel_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門加油站 22 處
 moLandUse,城市規劃用途 Planned Land Use,MO,澳門,土地利用,custom,verified,mo_land_use,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門總體規劃與東區-2 詳細規劃的用途分區

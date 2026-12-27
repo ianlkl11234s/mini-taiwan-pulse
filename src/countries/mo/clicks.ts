@@ -8,7 +8,7 @@ export const MO_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   // 點、線在前，大面與行政界最後
   { layers: ["mo-gazetteer-street-circle", "mo-gazetteer-place-circle"], type: "moGazetteer" },
   { layers: ["mo-transport-hubs-circle"], type: "moTransportHubs" },
-  { layers: ["mo-carparks-circle"], type: "moCarparks" },
+  { layers: ["mo-carparks-circle", "mo-carparks-area-fill"], type: "moCarparks" },
   { layers: ["mo-taxi-stands-circle"], type: "moTaxiStands" },
   { layers: ["mo-power-plants-circle"], type: "moPowerPlants" },
   { layers: ["mo-substations-circle"], type: "moSubstations" },
@@ -50,7 +50,7 @@ export const MO_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   { layers: ["mo-walking-tour-circle", "mo-walking-tour-line"], type: "moWalkingTour" },
   { layers: ["mo-roads-official-line", "mo-roads-osm-line", "mo-roads-osm-planned-line"], type: "moRoads" },
   { layers: ["mo-vehicle-overpass-fill"], type: "moVehicleOverpass" },
-  { layers: ["mo-pedestrian-overpass-fill", "mo-pedestrian-lift-fill"], type: "moPedestrianOverpass" },
+  { layers: ["mo-pedestrian-overpass-fill"], type: "moPedestrianOverpass" },
   { layers: ["mo-heritage-buffer-line", "mo-heritage-fill"], type: "moHeritage" },
   { layers: ["mo-cemeteries-circle", "mo-cemeteries-area-fill"], type: "moCemeteries" },
   { layers: ["mo-industrial-planned-fill", "mo-industrial-osm-fill"], type: "moIndustrial" },

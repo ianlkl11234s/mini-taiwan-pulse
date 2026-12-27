@@ -18,7 +18,8 @@
     },
     "moCarparks": {
       "layers": [
-        "mo-carparks-circle"
+        "mo-carparks-circle",
+        "mo-carparks-area-fill"
       ],
       "type": "moCarparks"
     },
@@ -171,8 +172,7 @@
     },
     "moPedestrianOverpass": {
       "layers": [
-        "mo-pedestrian-overpass-fill",
-        "mo-pedestrian-lift-fill"
+        "mo-pedestrian-overpass-fill"
       ],
       "type": "moPedestrianOverpass"
     },
@@ -460,11 +460,21 @@
           {
             "label": "停車場",
             "value": "item"
+          },
+          {
+            "label": "地下停車場範圍",
+            "value": "area_parking"
+          },
+          {
+            "label": "地下客運總站範圍",
+            "value": "area_bus"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "item"
+          "item",
+          "area_parking",
+          "area_bus"
         ]
       },
       {
@@ -1429,18 +1439,13 @@
         "label": "類別",
         "options": [
           {
-            "label": "行人天橋與通道",
+            "label": "行人天橋",
             "value": "overpass"
-          },
-          {
-            "label": "地下升降機",
-            "value": "lift"
           }
         ],
         "type": "multiSelect",
         "value": [
-          "overpass",
-          "lift"
+          "overpass"
         ]
       },
       {
@@ -1515,7 +1520,7 @@
         "label": "類別",
         "options": [
           {
-            "label": "堂區 <2 萬／街區 0 人",
+            "label": "堂區 <2 萬",
             "value": "b0"
           },
           {

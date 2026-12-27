@@ -87,7 +87,7 @@ const NAME_PT = TXT("name_pt", "葡文名", "Portuguese name", "ポルトガル�
 const NAME_EN = TXT("name_en", "英文名", "English name", "英語名", { unlessSameAs: "name_pt" });
 const ADDRESS = TXT("address", "地址（官方原文）", "Address (as published)", "住所（公式表記）");
 const PARISH = TXT("fr_name", "堂區", "Parish", "堂区（フレゲジア）");
-const ZONE = mapped("zone", "統計範圍", "Area class", "集計区分", rowMap([
+const ZONE_ALL = mapped("zone", "統計範圍", "Area class", "集計区分", rowMap([
   ["parish", "堂區內", "Inside a parish", "堂区内"],
   ["cotai", "路氹填海區（不併入堂區）", "Cotai reclaimed area (not part of a parish)", "コタイ埋立地（堂区に含めない）"],
   ["parish_near", "堂區邊界附近", "Near a parish boundary", "堂区境界の付近"],
@@ -97,6 +97,8 @@ const ZONE = mapped("zone", "統計範圍", "Area class", "集計区分", rowMap
   ["sea", "水域", "Water", "水域"],
   ["in_zhuhai", "位於珠海橫琴", "Located in Hengqin, Zhuhai", "珠海市横琴に所在"],
 ]));
+/** 「堂區內」每筆都一樣、沒有資訊量，只在其他範圍才顯示。 */
+const ZONE: PhField = { ...ZONE_ALL, showMissing: false, format: (v, locale) => (v === "parish" ? "" : ZONE_ALL.format!(v, locale)) };
 /** 點位共用欄位。 */
 const POI_FIELDS: readonly PhField[] = [NAME_PT, NAME_EN, ADDRESS, PARISH, ZONE];
 const PLACE: readonly PhField[] = [PARISH, ZONE];
@@ -327,10 +329,10 @@ export const MO_DATA_SPECS: readonly MoLayerSpec[] = [
     color: SEQ5[2], count: 5_690,
     parts: [
       fill("mo-population-parish-fill", "parish", 4, bandGetter("population", [20_000, 40_000, 80_000, 150_000], BANDS), { maxzoom: 13, fillOpacity: 0.65 }),
-      fill("mo-population-block-fill", "block", 13, bandGetter("population", [1, 50, 150, 500], BANDS), { fillOpacity: 0.75 }),
+      fill("mo-population-block-fill", "block", 13, bandGetter("population", [1, 50, 150, 500], BANDS), { fillOpacity: 0.75, filter: ["!=", ["get", "population"], 0] }),
     ],
     cats: [
-      idc("b0", SEQ5[0], "堂區 <2 萬／街區 0 人", "Parish <20k / block 0", "堂区 2 万未満／街区 0 人"),
+      idc("b0", SEQ5[0], "堂區 <2 萬", "Parish <20k", "堂区 2 万未満"),
       idc("b1", SEQ5[1], "堂區 2–4 萬／街區 1–49", "Parish 20–40k / block 1–49", "堂区 2–4 万／街区 1–49"),
       idc("b2", SEQ5[2], "堂區 4–8 萬／街區 50–149", "Parish 40–80k / block 50–149", "堂区 4–8 万／街区 50–149"),
       idc("b3", SEQ5[3], "堂區 8–15 萬／街區 150–499", "Parish 80–150k / block 150–499", "堂区 8–15 万／街区 150–499"),
@@ -339,7 +341,7 @@ export const MO_DATA_SPECS: readonly MoLayerSpec[] = [
     ],
     title: { props: ["name", "fr_name"], fallback: l3("2021 普查人口", "2021 census population", "2021 年センサス人口") },
     fields: [NUM("population", "人口（2021）", "Population (2021)", "人口（2021）"), ...PLACE],
-    legendNotes: [l3("人口是由街區的 total 欄推定（加總與 2021 普查總人口相符）", "Population is inferred from the block layer's “total” field (the sum matches the 2021 census total)", "人口は街区の total 欄からの推定（合計は 2021 年センサス総人口と一致）"), l3("拉遠看堂區，放大看街區；路氹填海區另列", "Parishes when zoomed out, blocks when zoomed in; Cotai is listed separately", "縮小時は堂区、拡大時は街区。コタイは別掲")],
+    legendNotes: [l3("人口是由街區的 total 欄推定（加總與 2021 普查總人口相符）", "Population is inferred from the block layer's “total” field (the sum matches the 2021 census total)", "人口は街区の total 欄からの推定（合計は 2021 年センサス総人口と一致）"), l3("人口 0 的街區（含南灣湖等水面）不畫", "Blocks with zero population (including water such as Nam Van Lake) are not drawn", "人口 0 の街区（南湾湖などの水面を含む）は描かない"), l3("拉遠看堂區，放大看街區；路氹填海區另列", "Parishes when zoomed out, blocks when zoomed in; Cotai is listed separately", "縮小時は堂区、拡大時は街区。コタイは別掲")],
     popupNotes: [], opacity: 0.85, loading: loading("人口", "population", "人口"), ...OFFICIAL(arc("ThematicMap/C2021_Buidling/MapServer/0")),
   }),
   D("moParishExpense", {
@@ -371,12 +373,27 @@ export const MO_DATA_SPECS: readonly MoLayerSpec[] = [
     parts: [line("mo-lrt-line", "line", 4, constGetter("track"), { lineWidth: { track: [2.5, 4] } }), point("mo-lrt-station-circle", "station", raw("kind"), {})],
     cats: [cat("track", ["track"], "#e2e8f0", "輕軌路線", "LRT track", "LRT の線路", { parts: ["mo-lrt-line"] }), ...catsOf(LRT_ROWS).map((c) => ({ ...c, parts: ["mo-lrt-station-circle"], radius: 6 }))],
     title: { props: ["name"], fallback: l3("澳門輕軌", "Macau Light Rapid Transit", "マカオ LRT") },
-    fields: [kindField(LRT_ROWS), NAME_PT, NAME_EN, TXT("station_code", "站碼", "Station code", "駅番号", { kind: "code" }), ...PLACE],
+    fields: [{ ...kindField(LRT_ROWS), showMissing: false }, NAME_PT, NAME_EN, TXT("station_code", "站碼", "Station code", "駅番号", { kind: "code" }), ...PLACE],
     legendNotes: [l3("橫琴線的橫琴站位於珠海", "The Hengqin line terminus is located in Zhuhai", "横琴線の横琴駅は珠海市にある"), OFFICIAL_NOTE],
     popupNotes: [], opacity: 0.95, loading: loading("輕軌", "LRT", "LRT"), ...OFFICIAL(arc("ThematicMap/LRT_Routing_20241204/MapServer/1")),
   }),
   kindPoints("moTransportHubs", "mo-transport-hubs-circle", 11, HUB_ROWS, l3("口岸與碼頭", "Border post or terminal", "出入境所・ターミナル"), loading("口岸與碼頭", "transport hubs", "交通拠点"), OFFICIAL(poi(44)), { part: { small: false }, notes: [l3("含橫琴口岸澳門口岸區", "Includes the Macao port area of Hengqin Port", "横琴口岸のマカオ側区域を含む"), OFFICIAL_NOTE] }),
-  points("moCarparks", "mo-carparks-circle", 96, BLUE, l3("停車場", "Car park", "駐車場"), loading("停車場", "car parks", "駐車場"), OFFICIAL(poi(8))),
+  D("moCarparks", {
+    color: BLUE, count: 96,
+    parts: [
+      fill("mo-carparks-area-fill", "underground_area", 4, raw("kind"), { fillOpacity: 0.5 }),
+      point("mo-carparks-circle", "points", constGetter("item"), dots(0.7)),
+    ],
+    cats: [
+      cat("item", ["item"], BLUE, "停車場", "Car park", "駐車場", { parts: ["mo-carparks-circle"] }),
+      cat("area_parking", ["停車場"], TEAL, "地下停車場範圍", "Underground car park area", "地下駐車場の区域", { parts: ["mo-carparks-area-fill"] }),
+      cat("area_bus", ["地下客運總站"], VIOLET, "地下客運總站範圍", "Underground bus terminus area", "地下バスターミナルの区域", { parts: ["mo-carparks-area-fill"] }),
+    ],
+    title: { props: ["name"], fallback: l3("停車場", "Car park", "駐車場") },
+    fields: [mapped("kind", "類型", "Type", "種別", rowMap([["停車場", "地下停車場", "Underground car park", "地下駐車場"], ["地下客運總站", "地下客運總站", "Underground bus terminus", "地下バスターミナル"]])), ...POI_FIELDS].map((f) => (f.prop === "kind" ? { ...f, showMissing: false } : f)),
+    legendNotes: [l3("面為官方圖資的地下停車場與地下客運總站範圍", "Polygons are underground car park and bus terminus areas from official maps", "ポリゴンは公式地図の地下駐車場・地下バスターミナルの区域"), l3("面與點可能是同一座，不可相加", "An area and a point may be the same facility; do not add them up", "面と点は同じ施設の場合があり、合算できない"), OFFICIAL_NOTE],
+    popupNotes: [], opacity: 0.95, loading: loading("停車場", "car parks", "駐車場"), ...OFFICIAL(poi(8)),
+  }),
   kindPoints("moTaxiStands", "mo-taxi-stands-circle", 83, TAXI_ROWS, l3("的士站點", "Taxi point", "タクシー乗降場"), loading("的士站", "taxi stands", "タクシー乗り場"), OFFICIAL(poi(43)), { notes: [l3("含橫琴口岸澳門口岸區", "Includes the Macao port area of Hengqin Port", "横琴口岸のマカオ側区域を含む"), OFFICIAL_NOTE] }),
   D("moVehicleOverpass", {
     color: ORANGE, count: 106,
@@ -390,10 +407,9 @@ export const MO_DATA_SPECS: readonly MoLayerSpec[] = [
     color: TEAL, count: 207,
     parts: [
       fill("mo-pedestrian-overpass-fill", "overpass", 4, constGetter("overpass"), { fillOpacity: 0.85, lowZoomHalo: { maxzoom: 14 } }),
-      fill("mo-pedestrian-lift-fill", "lift", 4, constGetter("lift"), { fillOpacity: 0.85, lowZoomHalo: { maxzoom: 14 } }),
     ],
-    cats: [cat("overpass", ["overpass"], TEAL, "行人天橋與通道", "Footbridges and walkways", "歩道橋・通路", { parts: ["mo-pedestrian-overpass-fill"] }), cat("lift", ["lift"], VIOLET, "地下升降機", "Underground lifts", "地下エレベーター", { parts: ["mo-pedestrian-lift-fill"] })],
-    title: { props: ["name"], fallback: l3("行人設施", "Pedestrian structure", "歩行者施設") },
+    cats: [cat("overpass", ["overpass"], TEAL, "行人天橋", "Footbridges", "歩道橋", { parts: ["mo-pedestrian-overpass-fill"] })],
+    title: { props: ["name"], fallback: l3("行人天橋", "Footbridge", "歩道橋") },
     fields: [NAME_PT, ...PLACE],
     legendNotes: [OFFICIAL_NOTE], popupNotes: [], opacity: 0.9, loading: loading("行人天橋", "footbridges", "歩道橋"), ...OFFICIAL(arc("ThematicMap/OverCrossing/MapServer/0")),
   }),
@@ -406,10 +422,10 @@ export const MO_DATA_SPECS: readonly MoLayerSpec[] = [
     fields: [
       mapped("fuel", "燃料", "Fuel", "燃料", rowMap([["Gas", "燃氣", "Gas", "ガス"], ["Oil", "燃油", "Oil", "石油"]])), NUM("capacity_mw", "裝置容量（2021 舊版）", "Capacity (2021 edition)", "設備容量（2021 年版）", { unit: "MW", digits: 0 }),
       TXT("commissioning_year", "商轉年", "Commissioned", "運転開始", { kind: "year" }),
-      mapped("location_status", "座標狀態", "Location status", "座標の状態", rowMap([["replaced_by_osm", "改用 OSM 位置", "Replaced with OSM position", "OSM の位置に置換"], ["unverified_2decimal", "原座標僅兩位小數", "Original position given to 2 decimals only", "元の座標は小数 2 桁のみ"]])),
+      mapped("location_status", "座標狀態", "Location status", "座標の状態", rowMap([["inferred_from_osm_site", "推定（依 OpenStreetMap 澳電用地範圍）", "Estimated from the CEM site in OpenStreetMap", "推定（OpenStreetMap の CEM 用地から）"], ["replaced_by_osm", "改用 OSM 位置", "Replaced with OSM position", "OSM の位置に置換"], ["unverified_2decimal", "原座標僅兩位小數", "Original position given to 2 decimals only", "元の座標は小数 2 桁のみ"]])),
       ...PLACE,
     ],
-    legendNotes: [l3("澳門發電廠位置未核對", "Macau power plant locations have not been verified", "マカオの発電所の位置は未検証"), l3("全球電廠資料庫 2021 年停更，3 座", "Global Power Plant Database, discontinued in 2021; 3 plants", "Global Power Plant Database（2021 年更新終了）、3 か所")],
+    legendNotes: [l3("澳門發電廠位置為推定；路環 A、B 兩廠同一廠區、點重疊；2021 年版資料，是否仍運轉未核對", "Plant positions in Macau are estimates; Coloane A and B share one site and their points overlap; 2021 edition, current operation not verified", "マカオの発電所の位置は推定。コロアネ A・B は同一敷地で点が重なる。2021 年版で、現在の稼働は未確認")],
     popupNotes: [], opacity: 0.95, loading: loading("發電廠", "power plants", "発電所"),
     sourceOrg: "WRI Global Power Plant Database v1.3", sourceUrl: "https://github.com/wri/global-power-plant-database", license: l3("CC BY 4.0（屬性）；校正座標 ODbL 1.0", "CC BY 4.0 (attributes); corrected positions ODbL 1.0", "属性は CC BY 4.0、補正座標は ODbL 1.0"),
   }),
