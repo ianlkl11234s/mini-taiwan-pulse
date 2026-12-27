@@ -15188,8 +15188,8 @@
   },
   {
    "path": "public/world/la_power_plants_gppd.pmtiles",
-   "bytes": 42775,
-   "sha256": "19f36d53564873160708644a97bf55d54216e434496c7b744f11962c825b454f",
+   "bytes": 55913,
+   "sha256": "df07e1f9eef278c4d627386f5e31bf778ceb331e78e93a2f215c46b0e66e4152",
    "delivery": "r2",
    "s3_key": "deploy-assets/world/la_power_plants_gppd.pmtiles"
   },

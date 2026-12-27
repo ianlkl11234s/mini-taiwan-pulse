@@ -545,10 +545,15 @@ export const LA_DATA_SPECS: readonly LaLayerSpec[] = [
     title: { props: ["name"], fallback: l3("電廠", "Power plant", "発電所") },
     fields: [
       NUM("capacity_mw", "裝置容量", "Capacity", "設備容量", { digits: 1, unit: "MW" }), TXT("commissioning_year", "商轉年", "Commissioned", "運転開始年", { kind: "year", showMissing: true }),
-      TXT("owner_source", "擁有者（來源欄位）", "Owner (source field)", "所有者（出典の欄）"), ...PLACE,
+      TXT("owner_source", "原始出處", "Original source", "原典"),
+      mapped("location_status", "位置", "Location", "位置", {
+        corrected: l3("已修正（來源原檔標錯）", "Corrected (wrong in the source file)", "修正済み（出典の誤り）"), matched: l3("來源位置，附近有相符設施", "Source location, consistent with nearby facilities", "出典の位置（付近の施設と整合）"),
+        unchecked: l3("來源位置，未能核對", "Source location, not verified", "出典の位置（未確認）"),
+      }), ...PLACE,
     ],
-    legendNotes: [l3("2021 年停止更新的舊版，只有 20 座，缺近年新電廠", "An old dataset no longer updated after 2021: 20 plants only, recent ones are missing", "2021 年で更新停止の古い版。20 基のみで近年の発電所は欠けている")],
-    popupNotes: [], sourceOrg: "World Resources Institute, Global Power Plant Database v1.3", sourceUrl: "https://datasets.wri.org/dataset/globalpowerplantdatabase", license: CCBY4, opacity: 0.95, loading: loading("電廠", "power plants", "発電所"),
+    legendNotes: [l3("2021 年停止更新的舊版，只有 20 座，缺近年新電廠", "An old dataset no longer updated after 2021: 20 plants only, recent ones are missing", "2021 年で更新停止の古い版。20 基のみで近年の発電所は欠けている"),
+      l3("來源有 6 座位置標錯，已改用 OpenStreetMap 與水壩資料的位置；另 4 座小電廠未能核對", "Six plants were misplaced in the source and moved using OpenStreetMap and dam data; four small plants could not be verified", "出典で位置が誤っていた 6 基は OpenStreetMap とダムデータで修正。小規模 4 基は未確認")],
+    popupNotes: [], sourceOrg: "World Resources Institute, Global Power Plant Database v1.3；© OpenStreetMap contributors（ODbL）；Global Dam Watch v1.0", sourceUrl: "https://datasets.wri.org/dataset/globalpowerplantdatabase", license: CCBY4, opacity: 0.95, loading: loading("電廠", "power plants", "発電所"),
   }),
   D("laTransmission", "transmission_wb", {
     srcMinzoom: 4, srcMaxzoom: 14, color: AMBER, count: 427,
@@ -784,7 +789,7 @@ export const LA_DATA_SPECS: readonly LaLayerSpec[] = [
       mapped("sector", "部門", "Sector", "部門", rowMap(EMISSION_ROWS)), TXT("pm25_t", "PM2.5 排放（推估）", "PM2.5 emissions (estimate)", "PM2.5 排出量（推計）", { showMissing: true, format: (v, locale) => `${Number(v) < 0.1 ? "< 0.1" : Number(v).toFixed(1)} ${locale === "en" ? "t/year" : locale === "ja" ? "t/年" : "噸／年"}` }),
       TXT("year", "年度", "Year", "年", { kind: "year" }), ...PLACE,
     ],
-    legendNotes: [l3("衛星與模型推估，不是實測；2025 年度", "Estimated from satellites and models, not measured; year 2025", "衛星とモデルによる推計で実測ではない。2025 年")],
+    legendNotes: [l3("衛星與模型推估，不是實測；2025 年度", "Estimated from satellites and models, not measured; year 2025", "衛星とモデルによる推計で実測ではない。2025 年"), l3("位置為約略", "Locations are approximate", "位置はおおよそ")],
     popupNotes: [], sourceOrg: "Climate TRACE (HDX)", sourceUrl: "https://climatetrace.org/", license: CCBY4, opacity: 0.95, loading: loading("排放源", "emission sources", "排出源"),
   }),
   D("laWeather", "weather_stations_isd", {
