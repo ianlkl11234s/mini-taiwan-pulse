@@ -1,6 +1,6 @@
 /** 南韓第 3–8 波資料層 key（SSOT：types／registry／測試共用，不放其他相依）。 */
 export const KR_DATA_KEYS = [
-  "krWaterLevelStations", "krSluiceGates", "krWaterQualityStations", "krCoastalErosionFacilities", "krRiversOsm",
+  "krWaterLevelStations", "krSluiceGates", "krWaterQualityStations", "krCoastalErosionFacilities", "krRiversOsm", "krCatchments",
   "krMarinePollutionIncidents", "krMarineEnvSites", "krMarineProtectedAreas",
   "krPublicBicycleStations", "krSeoulSubwayCongestion", "krBridges", "krParkingLots", "krSpeedCameras", "krChildProtectionZones",
   "krNationalParks", "krNpLocationSigns", "krNpTrails", "krStreetTrees",
@@ -38,6 +38,7 @@ export const KR_LAYER_KEYS = [
   "krBicycleParking",
   "krBridges",
   "krBusStops",
+  "krCatchments",
   "krCemeteriesOsm",
   "krChildProtectionZones",
   "krCivilDefenseShelters",

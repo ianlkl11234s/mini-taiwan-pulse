@@ -26,6 +26,7 @@ export type KrPopupType =
   | "krLodging"
   | "krMarineEnvSites"
   | "krMarinePollutionIncidents"
+  | "krCatchments"
   | "krMarineProtectedAreas"
   | "krMuseums"
   | "krNationalParks"

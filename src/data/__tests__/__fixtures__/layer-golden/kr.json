@@ -1,5 +1,5 @@
 {
-  "count": 137,
+  "count": 138,
   "gisLayers": {
     "krAdminBoundaries": {
       "layers": [
@@ -44,6 +44,12 @@
         "kr-bus-stops-circle"
       ],
       "type": "krBusStops"
+    },
+    "krCatchments": {
+      "layers": [
+        "kr-catchments-fill"
+      ],
+      "type": "krCatchments"
     },
     "krCemeteriesOsm": {
       "layers": [
@@ -1031,6 +1037,45 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "krCatchments": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "上游沒有水庫或水壩",
+            "value": "none"
+          },
+          {
+            "label": "1–9 座",
+            "value": "few"
+          },
+          {
+            "label": "10–49 座",
+            "value": "some"
+          },
+          {
+            "label": "50 座以上",
+            "value": "many"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "none",
+          "few",
+          "some",
+          "many"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
       }
     ],
     "krCemeteriesOsm": [
