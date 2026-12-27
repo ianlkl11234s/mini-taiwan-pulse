@@ -204,7 +204,7 @@ export const OWNER_DATA_ASSETS = Object.freeze({
   "hk-dc-constituencies": Object.freeze({ filename: "hk_dc_constituencies.pmtiles", size: 576876, sha256: "5a6178b0785050ee482a99708670221df285d59eaf41ed0adc6840b3a16dc505" }),
   "hk-drainage": Object.freeze({ filename: "hk_drainage.pmtiles", size: 3993356, sha256: "58b5941ce64505f9f6dec833207bac04110542f0c21cb5b945d8688800a014b4" }),
   "hk-drug-treatment": Object.freeze({ filename: "hk_drug_treatment.pmtiles", size: 112924, sha256: "edef359f253374c86d4e93e4a93359c7e9807907a685a816bac49f3f45853ebe" }),
-  "hk-dtt-coverage": Object.freeze({ filename: "hk_dtt_coverage.pmtiles", size: 3416612, sha256: "e28b7b1893f0a8e2da6ab545caedf591dfad4d4ea4ef0f3f7490d904f794fa27" }),
+  "hk-dtt-coverage": Object.freeze({ filename: "hk_dtt_coverage.pmtiles", size: 3804926, sha256: "007e14e0ebd65ae087f290ff7d9fd4258c9667ac4bf16a47444fca1000a0eb07" }),
   "hk-elderly-residential": Object.freeze({ filename: "hk_elderly_residential.pmtiles", size: 1657715, sha256: "895ef146c3c595bbef107f7d2f40221b488bb838498dece103d15ed625f64d06" }),
   "hk-establishments": Object.freeze({ filename: "hk_establishments.pmtiles", size: 1055449, sha256: "ee16828338318548d8dd65065e87d1d59c423b24327ec9966ff85a45a48959a0" }),
   "hk-farmland": Object.freeze({ filename: "hk_farmland.pmtiles", size: 810745, sha256: "11213a237447c77addc80dbd2cf8e480dc75a221a996d9f79f2afca7737d4f8c" }),

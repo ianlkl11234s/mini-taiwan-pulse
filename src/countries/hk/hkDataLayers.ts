@@ -297,7 +297,8 @@ const dttWeakFirst = (spec: HkLayerSpec): HkLayerSpec => {
   const all = spec.parts[0]!;
   return { ...spec, parts: [
     { ...all, minzoom: DTT_ALL_ZOOM, lowZoomPoint: undefined },
-    { ...all, id: "hk-dtt-coverage-weak-circle", maxzoom: DTT_ALL_ZOOM, filter: ["in", ["get", "kind"], ["literal", ["M", "X"]]] },
+    // 弱訊號點常疊在同一棟樓：拉遠不畫白描邊，否則疊起來發白、和圖例顏色對不上
+    { ...all, id: "hk-dtt-coverage-weak-circle", lowZoomPoint: { zoom: [12, 13], radius: 0.7, opacity: 0.95, stroke: 0 }, maxzoom: DTT_ALL_ZOOM, filter: ["in", ["get", "kind"], ["literal", ["M", "X"]]] },
   ] };
 };
 
@@ -1037,7 +1038,7 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
   one("hkHotels", 1_803, l3("持牌酒店及賓館", "Licensed hotels and guesthouses", "許可ホテル・ゲストハウス"), "hk-hotels-circle", "point", "point", VIOLET, { notes: [l3("食肆牌照未納入", "Restaurant licences are not included", "飲食店の許可は未収録")] }),
   dttWeakFirst(kinds("hkDttCoverage", 140_410, l3("數碼電視覆蓋估算", "Digital TV coverage estimate", "地上デジタル放送の受信推計"), "hk-dtt-coverage-circle", "point", "point", [
     ...DTT_ROWS,
-  ], { title: ["address"], fields: [KIND(DTT_ROWS), ...PLACE], notes: [l3("覆蓋估算的地址點，不是發射站", "Address points with estimated coverage, not transmitters", "受信推計の住所点で送信所ではない"), l3("拉遠時只畫「僅勉強可接收」與「不在預期覆蓋範圍」的點（圖磚抽稀，非全部）；放大後才顯示全部地址點", "Zoomed out, only marginal and not-covered points are drawn (thinned, not all of them); zoom in to see every address", "縮小時は受信がかろうじて可能・範囲外の点のみ（間引きあり）。拡大すると全住所を表示"), l3("天台可接收的估算，不代表室內收訊", "Rooftop reception estimate; says nothing about indoor reception", "屋上での受信推計であり屋内の受信は示さない")] })),
+  ], { title: ["address"], fields: [KIND(DTT_ROWS), ...PLACE], notes: [l3("覆蓋估算的地址點，不是發射站", "Address points with estimated coverage, not transmitters", "受信推計の住所点で送信所ではない"), l3("拉遠時只畫「僅勉強可接收」與「不在預期覆蓋範圍」的點（各縮放都完整）；放大後才顯示全部地址點", "Zoomed out, only marginal and not-covered points are drawn (all of them); zoom in to see every address", "縮小時は受信がかろうじて可能・範囲外の点のみ（すべて表示）。拡大すると全住所を表示"), l3("天台可接收的估算，不代表室內收訊", "Rooftop reception estimate; says nothing about indoor reception", "屋上での受信推計であり屋内の受信は示さない")] })),
 ];
 
 export const HK_OWNER_FILES: readonly string[] = [...HK_DATA_SPECS.map((s) => s.file), "hk_terrain_relief.pmtiles", "hk_terrain_hillshade.pmtiles"];
