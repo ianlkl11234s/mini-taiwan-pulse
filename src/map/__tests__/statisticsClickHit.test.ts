@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { MapboxGeoJSONFeature, PointLike } from "mapbox-gl";
-import { EXACT_POINT_HIT_TYPES, gisHitTarget, queryStatisticsHits } from "../statisticsClickHit";
+import { EXACT_POINT_HIT_TYPES, gisHitTarget, isH3GridFillEntry, queryStatisticsHits } from "../statisticsClickHit";
 import { GIS_LAYERS } from "../gisClickRegistry";
 import { loadAllPacks } from "../../countries/packs";
 
@@ -74,6 +74,24 @@ describe("gisHitTarget（一般點擊登記的小格網面只查點擊點）", (
       "jpPopulationMesh1km", "caPopulationGrid", "luPopulation", "urbanFormGrid", "temperatureGrid", "transitReachGrid", "noiseCaptureGrid",
     ]) {
       expect(gisHitTarget(type, point, bbox), type).toBe(point);
+    }
+  });
+
+  it("印度純格網類型只查點擊點", () => {
+    for (const type of ["inBuiltSurface", "inPopulation", "inSpeciesRecords"]) {
+      expect(gisHitTarget(type, point, bbox), type).toBe(point);
+    }
+  });
+
+  it("印度混合類型：H3 格網登記只查點擊點，點／線登記保留容錯框", () => {
+    for (const type of ["inBridges", "inTrails", "inFinancial", "inParks"]) {
+      const entries = GIS_LAYERS.filter((entry) => entry.type === type);
+      const grids = entries.filter((entry) => isH3GridFillEntry(entry.layers));
+      const others = entries.filter((entry) => !isH3GridFillEntry(entry.layers));
+      expect(grids.length, `${type} 有格網登記`).toBeGreaterThan(0);
+      expect(others.length, `${type} 有點／線登記`).toBeGreaterThan(0);
+      for (const e of grids) expect(gisHitTarget(type, point, bbox, e.layers), type).toBe(point);
+      for (const e of others) expect(gisHitTarget(type, point, bbox, e.layers), type).toBe(bbox);
     }
   });
 

@@ -66,9 +66,25 @@ export const EXACT_POINT_HIT_TYPES: ReadonlySet<string> = new Set([
   "temperatureGrid",
   "transitReachGrid",
   "noiseCaptureGrid",
+  // 印度 H3 格網中整類型只有格網面者（inBridges／inTrails／inFinancial 等同型另有點／線，改由 isH3GridFillEntry 逐筆登記判斷）
+  "inBuiltSurface",
+  "inPopulation",
+  "inSpeciesRecords",
+  // 其他國家純 fill 格網（芬蘭人口格網、馬來西亞 GHS H3、加拿大寬頻六角格）
+  "fiPopulationGrid",
+  "myPopulationGhs",
+  "caBroadbandHex",
   // 不加 tedsGridEmissions：同一筆登記含點源工廠 circle，只查點擊點會讓小點變難點
 ]);
 
-export function gisHitTarget<T>(type: string, point: T, bbox: [T, T]): T | [T, T] {
-  return EXACT_POINT_HIT_TYPES.has(type) ? point : bbox;
+/**
+ * 同一 layerType 另有點／線登記的混合類型（印度 inFinancial、inBridges…），其 H3 格網登記整筆都是 `-rN-fill`：
+ * 該筆只查點擊點；同類型的點／線登記不受影響，仍用容錯框。
+ */
+export function isH3GridFillEntry(layerIds: readonly string[]): boolean {
+  return layerIds.length > 0 && layerIds.every((id) => /-r\d+-fill$/.test(id));
+}
+
+export function gisHitTarget<T>(type: string, point: T, bbox: [T, T], layerIds?: readonly string[]): T | [T, T] {
+  return EXACT_POINT_HIT_TYPES.has(type) || (layerIds !== undefined && isH3GridFillEntry(layerIds)) ? point : bbox;
 }
