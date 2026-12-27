@@ -515,7 +515,7 @@ export const MO_DATA_SPECS: readonly MoLayerSpec[] = [
   kindPoints("moWaterLevelStations", "mo-water-level-stations-circle", 22, LEVEL_ROWS, l3("水位監測站", "Water monitoring station", "水位観測所"), loading("水位站", "water level stations", "水位観測所"), OFFICIAL(poi(37)), { part: { small: false }, notes: [l3("只有站位，沒有觀測值", "Station locations only; no readings", "観測地点の位置のみで観測値はない"), OFFICIAL_NOTE] }),
   D("moStormSurgeZones", {
     color: ORANGE, count: 25,
-    parts: [fill("mo-storm-surge-zones-fill", "zone", 4, constGetter("zone"), { fillOpacity: 0.25 }), line("mo-storm-surge-zones-line", "zone", 4, constGetter("zone"))],
+    parts: [fill("mo-storm-surge-zones-fill", "zone", 4, constGetter("zone"), { fillOpacity: 0.06 }), line("mo-storm-surge-zones-line", "zone", 4, constGetter("zone"))],
     cats: [cat("zone", ["zone"], ORANGE, "風暴潮警告分區", "Storm surge warning zone", "高潮警報の区域区分")],
     title: { props: ["name"], fallback: l3("風暴潮警告分區", "Storm surge warning zone", "高潮警報区域") },
     fields: [
