@@ -371,6 +371,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("BN", 1), // 汶萊國家包（src/countries/bn/）
   countrySlot("MY", 1), // 馬來西亞國家包（src/countries/my/）
   countrySlot("IN", 1), // 印度國家包（src/countries/in/）
+  countrySlot("LA", 1), // 寮國國家包（src/countries/la/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）
   { id: "prAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="pr" /> },
   { id: "prPopulation", render: () => <UstPopulationLegend cc="pr" /> },

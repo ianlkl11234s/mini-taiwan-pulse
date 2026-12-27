@@ -293,6 +293,7 @@ export type GeneratedStaticKey =
   | "country.JP"
   | "country.KH"
   | "country.KR"
+  | "country.LA"
   | "country.LU"
   | "country.MT"
   | "country.MY"

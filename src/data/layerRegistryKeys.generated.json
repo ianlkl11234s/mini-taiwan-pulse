@@ -9814,6 +9814,301 @@
   ]
  },
  {
+  "key": "laAdminBoundaries",
+  "country": "LA",
+  "datasets": [
+   "la_admin_boundaries"
+  ]
+ },
+ {
+  "key": "laAirports",
+  "country": "LA",
+  "datasets": [
+   "la_airports"
+  ]
+ },
+ {
+  "key": "laBridgesTunnels",
+  "country": "LA",
+  "datasets": [
+   "la_bridges_tunnels_osm"
+  ]
+ },
+ {
+  "key": "laBuildings",
+  "country": "LA",
+  "datasets": [
+   "la_buildings_osm"
+  ]
+ },
+ {
+  "key": "laCovid",
+  "country": "LA",
+  "datasets": [
+   "la_covid_2021"
+  ]
+ },
+ {
+  "key": "laCulture",
+  "country": "LA",
+  "datasets": [
+   "la_culture_osm"
+  ]
+ },
+ {
+  "key": "laDams",
+  "country": "LA",
+  "datasets": [
+   "la_dams_gdw"
+  ]
+ },
+ {
+  "key": "laEarthquakes",
+  "country": "LA",
+  "datasets": [
+   "la_earthquakes_usgs"
+  ]
+ },
+ {
+  "key": "laEmissions",
+  "country": "LA",
+  "datasets": [
+   "la_emission_sources_climate_trace"
+  ]
+ },
+ {
+  "key": "laEthnicGreg",
+  "country": "LA",
+  "datasets": [
+   "la_ethnic_greg"
+  ]
+ },
+ {
+  "key": "laEthnolinguistic",
+  "country": "LA",
+  "datasets": [
+   "la_ethnolinguistic_areas"
+  ]
+ },
+ {
+  "key": "laFinance",
+  "country": "LA",
+  "datasets": [
+   "la_finance_osm"
+  ]
+ },
+ {
+  "key": "laFlood",
+  "country": "LA",
+  "datasets": [
+   "la_flood_exposure_heigit"
+  ]
+ },
+ {
+  "key": "laForest",
+  "country": "LA",
+  "datasets": [
+   "la_forest_category"
+  ]
+ },
+ {
+  "key": "laFuel",
+  "country": "LA",
+  "datasets": [
+   "la_fuel_osm"
+  ]
+ },
+ {
+  "key": "laHealth",
+  "country": "LA",
+  "datasets": [
+   "la_health_osm"
+  ]
+ },
+ {
+  "key": "laLivestock",
+  "country": "LA",
+  "datasets": [
+   "la_livestock_2011"
+  ]
+ },
+ {
+  "key": "laMarkets",
+  "country": "LA",
+  "datasets": [
+   "la_markets_wfp"
+  ]
+ },
+ {
+  "key": "laMining",
+  "country": "LA",
+  "datasets": [
+   "la_mining_areas_maus"
+  ]
+ },
+ {
+  "key": "laNatureSpots",
+  "country": "LA",
+  "datasets": [
+   "la_nature_spots_osm"
+  ]
+ },
+ {
+  "key": "laPopulation",
+  "country": "LA",
+  "datasets": [
+   "la_population"
+  ]
+ },
+ {
+  "key": "laPostTelecom",
+  "country": "LA",
+  "datasets": [
+   "la_post_telecom_villages"
+  ]
+ },
+ {
+  "key": "laPoverty",
+  "country": "LA",
+  "datasets": [
+   "la_poverty_district"
+  ]
+ },
+ {
+  "key": "laPowerOsm",
+  "country": "LA",
+  "datasets": [
+   "la_power_osm"
+  ]
+ },
+ {
+  "key": "laPowerPlants",
+  "country": "LA",
+  "datasets": [
+   "la_power_plants_gppd"
+  ]
+ },
+ {
+  "key": "laProtectedAreas",
+  "country": "LA",
+  "datasets": [
+   "la_protected_areas"
+  ]
+ },
+ {
+  "key": "laRailways",
+  "country": "LA",
+  "datasets": [
+   "la_railways_osm"
+  ]
+ },
+ {
+  "key": "laReligion",
+  "country": "LA",
+  "datasets": [
+   "la_religion_osm"
+  ]
+ },
+ {
+  "key": "laRoads",
+  "country": "LA",
+  "datasets": [
+   "la_roads_osm"
+  ]
+ },
+ {
+  "key": "laSchools",
+  "country": "LA",
+  "datasets": [
+   "la_schools_2014"
+  ]
+ },
+ {
+  "key": "laSez",
+  "country": "LA",
+  "datasets": [
+   "la_sez_odm"
+  ]
+ },
+ {
+  "key": "laSoil",
+  "country": "LA",
+  "datasets": [
+   "la_soil_ph"
+  ]
+ },
+ {
+  "key": "laSpeciesGrid",
+  "country": "LA",
+  "datasets": [
+   "la_species_grid_gbif"
+  ]
+ },
+ {
+  "key": "laStations",
+  "country": "LA",
+  "datasets": [
+   "la_stations_osm"
+  ]
+ },
+ {
+  "key": "laStayEat",
+  "country": "LA",
+  "datasets": [
+   "la_stay_eat_osm"
+  ]
+ },
+ {
+  "key": "laTerrain",
+  "country": "LA",
+  "datasets": [
+   "la_terrain_relief",
+   "la_terrain_hillshade"
+  ]
+ },
+ {
+  "key": "laTracks",
+  "country": "LA",
+  "datasets": [
+   "la_tracks_osm"
+  ]
+ },
+ {
+  "key": "laTransmission",
+  "country": "LA",
+  "datasets": [
+   "la_transmission_wb"
+  ]
+ },
+ {
+  "key": "laVillageCensus",
+  "country": "LA",
+  "datasets": [
+   "la_village_census_2015"
+  ]
+ },
+ {
+  "key": "laVillages",
+  "country": "LA",
+  "datasets": [
+   "la_villages_odm"
+  ]
+ },
+ {
+  "key": "laWaterways",
+  "country": "LA",
+  "datasets": [
+   "la_waterways_osm"
+  ]
+ },
+ {
+  "key": "laWeather",
+  "country": "LA",
+  "datasets": [
+   "la_weather_stations_isd"
+  ]
+ },
+ {
   "key": "laborInsuranceOffices",
   "country": "TW",
   "datasets": [
