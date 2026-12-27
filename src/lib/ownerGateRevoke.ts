@@ -49,6 +49,23 @@ export function lockedVisibleKeys<K extends Key>(visibility: Readonly<Record<K, 
   return [...locked].filter((key) => visibility[key]);
 }
 
+/**
+ * 這張已開啟的資訊卡是否屬於 `keys` 裡的圖層。資訊卡類型不保證與圖層 key 同名
+ * （pelyrVessels 的卡是 pelyrVessel），只比 key 會漏關，私有內容就留在畫面上；所以要一併比 manifest 的 popup。
+ */
+export function isFeatureInfoOfLayers<K extends Key>(
+  layerType: string,
+  keys: Iterable<K>,
+  popupOf: (key: K) => string | readonly string[] | null | undefined,
+): boolean {
+  for (const key of keys) {
+    if (key === layerType) return true;
+    const popup = popupOf(key);
+    if (typeof popup === "string" ? popup === layerType : popup?.includes(layerType)) return true;
+  }
+  return false;
+}
+
 interface SourceMap {
   getSource(id: string): unknown;
 }

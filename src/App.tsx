@@ -28,7 +28,8 @@ import type { Map as MapboxMap } from "mapbox-gl";
 import type { ViewMode, RenderMode, DisplayMode, Flight, ExpandableLayerKey, LayerVisibility, AppMode, FeatureInfo } from "./types";
 import type { StationPillarData } from "./three/StationPillarScene";
 import { MapView } from "./map/MapView";
-import { lockedVisibleKeys, newlyLockedKeys, runOwnerGateResets } from "./lib/ownerGateRevoke";
+import { isFeatureInfoOfLayers, lockedVisibleKeys, newlyLockedKeys, runOwnerGateResets } from "./lib/ownerGateRevoke";
+import { LAYER_MANIFEST } from "./data/layerManifest";
 import { createMapInstanceEvents } from "./map/mapInstanceEvents";
 import { useAirspaceData } from "./hooks/useAirspaceData";
 import { useShipData } from "./hooks/useShipData";
@@ -2197,8 +2198,10 @@ export default function App() {
     if (toClose.length > 0) handleBulkSetVisibility(toClose, false);
     const revoked = newlyLockedKeys(prevLockedKeysRef.current, lockedKeys);
     prevLockedKeysRef.current = lockedKeys;
+    const closedKeys = new Set([...toClose, ...revoked]);
+    setFeatureInfo((current) => (current && isFeatureInfoOfLayers(current.layerType, closedKeys, (key) => LAYER_MANIFEST[key]?.popup) ? null : current));
     runOwnerGateResets(revoked);
-  }, [lockedKeys, handleBulkSetVisibility, layerVisibilityRef]);
+  }, [lockedKeys, handleBulkSetVisibility, layerVisibilityRef, setFeatureInfo]);
 
   const { seek: timelineSeek, setSelectedDate: timelineSetSelectedDate, setSpeed: timelineSetSpeed, play: timelinePlay } = timeline;
   const handleLocationJump = useCallback((id: string) => {

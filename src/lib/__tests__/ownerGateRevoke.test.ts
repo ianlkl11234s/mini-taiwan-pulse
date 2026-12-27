@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  clearOverlaySourcesForKeys, registerOverlaySourceReset, lockedVisibleKeys, newlyLockedKeys,
+  clearOverlaySourcesForKeys, isFeatureInfoOfLayers, registerOverlaySourceReset, lockedVisibleKeys, newlyLockedKeys,
   registerOwnerGateReset, resetOwnerGateHandlersForTest, runOwnerGateResets,
 } from "../ownerGateRevoke";
 import { GATED_LAYERS } from "../../components/sidebar/layerCatalog";
+import { LAYER_MANIFEST } from "../../data/layerManifest";
 import { OVERLAY_REGISTRY } from "../../map/overlayRegistry";
 import { loadAllPacks } from "../../countries/packs";
 
@@ -25,6 +26,22 @@ describe("撤權判定（App lockedKeys 變化）", () => {
     expect([...newlyLockedKeys(all, all)]).toEqual([]);
     expect([...newlyLockedKeys(all, new Set<string>())]).toEqual([]); // 站主登入＝解鎖
     expect([...newlyLockedKeys(new Set(["c"]), all)].sort()).toEqual(["a", "b"]); // 登出
+  });
+});
+
+describe("撤權時關掉已開啟的資訊卡", () => {
+  const popupOf = (key: string) => LAYER_MANIFEST[key as keyof typeof LAYER_MANIFEST]?.popup;
+
+  it("卡片類型與圖層 key 不同名也要關（船舶卡 pelyrVessel 屬於 pelyrVessels）", () => {
+    expect(isFeatureInfoOfLayers("pelyrVessel", ["pelyrVessels"], popupOf)).toBe(true);
+    expect(isFeatureInfoOfLayers("aqi", ["pelyrVessels"], popupOf)).toBe(false);
+    expect(isFeatureInfoOfLayers("pelyrVessel", [], popupOf)).toBe(false);
+  });
+
+  it("每個站主限定圖層宣告的資訊卡，撤權時都認得出來", () => {
+    const missed = [...GATED_LAYERS].flatMap((key) => [popupOf(key) ?? []].flat()
+      .filter((type) => !isFeatureInfoOfLayers(type, [key], popupOf)).map((type) => `${key}:${type}`));
+    expect(missed).toEqual([]);
   });
 });
 
