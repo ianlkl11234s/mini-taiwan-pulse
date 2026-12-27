@@ -1,5 +1,5 @@
 {
-  "count": 99,
+  "count": 98,
   "gisLayers": {
     "hkAdminBoundaries": {
       "layers": [
@@ -168,7 +168,8 @@
     },
     "hkDttCoverage": {
       "layers": [
-        "hk-dtt-coverage-circle"
+        "hk-dtt-coverage-circle",
+        "hk-dtt-coverage-weak-circle"
       ],
       "type": "hkDttCoverage"
     },
@@ -636,13 +637,6 @@
       ],
       "type": "hkSocialServiceCentres"
     },
-    "hkSpeciesGrid": {
-      "layers": [
-        "hk-species-grid-fill",
-        "hk-species-grid-fill-line"
-      ],
-      "type": "hkSpeciesGrid"
-    },
     "hkSportsVenues": {
       "layers": [
         "hk-sports-venues-circle"
@@ -700,7 +694,9 @@
         "hk-transit-stops-bus-circle",
         "hk-transit-stops-gmb-circle",
         "hk-transit-stops-pier-circle",
-        "hk-transit-stops-rail-circle"
+        "hk-transit-stops-rail-circle",
+        "hk-transit-stops-lightrail-circle",
+        "hk-transit-stops-otherrail-circle"
       ],
       "type": "hkTransitStops"
     },
@@ -3907,30 +3903,6 @@
         "valueText": "1.0"
       }
     ],
-    "hkSpeciesGrid": [
-      {
-        "label": "類別",
-        "options": [
-          {
-            "label": "物種紀錄網格",
-            "value": "species-grid"
-          }
-        ],
-        "type": "multiSelect",
-        "value": [
-          "species-grid"
-        ]
-      },
-      {
-        "label": "透明度 0.85",
-        "max": 1,
-        "min": 0.1,
-        "name": "透明度",
-        "step": 0.05,
-        "value": 0.85,
-        "valueText": "0.85"
-      }
-    ],
     "hkSportsVenues": [
       {
         "label": "類別",
@@ -4264,8 +4236,16 @@
             "value": "transit-stops-pier"
           },
           {
-            "label": "鐵路車站（OSM 補缺）",
+            "label": "重鐵車站（港鐵）",
             "value": "transit-stops-rail"
+          },
+          {
+            "label": "輕鐵車站",
+            "value": "transit-stops-lightrail"
+          },
+          {
+            "label": "其他軌道車站",
+            "value": "transit-stops-otherrail"
           }
         ],
         "type": "multiSelect",
@@ -4273,7 +4253,9 @@
           "transit-stops-bus",
           "transit-stops-gmb",
           "transit-stops-pier",
-          "transit-stops-rail"
+          "transit-stops-rail",
+          "transit-stops-lightrail",
+          "transit-stops-otherrail"
         ]
       },
       {

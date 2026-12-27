@@ -6765,7 +6765,6 @@ const THEME_CATALOG: ThemeDef[] = [
     groups: [
       { title: "保護區", layers: [fromManifest("hkCountryParks")] },
       { title: "保育地點", layers: [fromManifest("hkPriorityConservation")] },
-      { title: "物種", layers: [fromManifest("hkSpeciesGrid")] },
       { title: "濕地", layers: [fromManifest("hkWetlands")] },
     ],
   },

@@ -80,7 +80,6 @@ export type HkPopupType =
   | "hkRedTide"
   | "hkCountryParks"
   | "hkPriorityConservation"
-  | "hkSpeciesGrid"
   | "hkWetlands"
   | "hkWoodland"
   | "hkTrees"

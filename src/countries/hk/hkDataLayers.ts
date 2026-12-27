@@ -102,6 +102,9 @@ const pick = (t: L3, locale: string) => (locale === "en" ? t.en : locale === "ja
 const MAPPED = (prop: string, zh: string, en: string, ja: string, m: Readonly<Record<string, L3>>): PhField => ({
   prop, label: l3(zh, en, ja), format: (v, locale) => (m[v] ? pick(m[v]!, locale) : BLANK.test(v) ? "" : v),
 });
+/** 固定值清單 `[來源中文值, 英文, 日文]`：英、日介面不露中文。清單外的值照原文。 */
+const VALUES = (prop: string, zh: string, en: string, ja: string, rows: readonly (readonly [string, string, string])[]): PhField =>
+  MAPPED(prop, zh, en, ja, Object.fromEntries(rows.map(([v, e, j]) => [v, l3(v, e, j)])));
 /** 翻不出意思的原始代碼：照原樣顯示並標「代碼」。 */
 const CODE = (prop: string, zh: string, en: string, ja: string): PhField => ({
   prop, label: l3(`${zh}（代碼）`, `${en} (code)`, `${ja}（コード）`), kind: "code",
@@ -116,18 +119,201 @@ const DISTRICT_EN: Readonly<Record<string, string>> = {
 };
 /** 英文介面用 `dc_name_en` 的寫法；日文沿用中文區名。 */
 const DISTRICT = TXT("dc_name", "區", "District", "区", { format: (v, locale) => (locale === "en" ? DISTRICT_EN[v] ?? v : v) });
-/** 「分區內」不顯示；只有面外的點才說明。 */
-const ZONE = MAPPED("zone", "位置", "Position", "位置", {
-  district: l3("", "", ""),
-  near_district: l3("分區界外 300 公尺內（多為水域或填海邊緣）", "Within 300 m outside district boundaries", "区の境界外 300 m 以内"),
-  outside_district: l3("18 區界線以外", "Outside the 18 district boundaries", "18 区の境界外"),
-});
 const NAME_EN = TXT("name_en", "英文名", "English name", "英語名", { unlessSameAs: "name" });
 const ADDRESS = TXT("address", "地址", "Address", "住所");
 const ADDRESS_EN = TXT("address_en", "地址（英文原文）", "Address", "住所（英語表記）");
-const PLACE: readonly PhField[] = [DISTRICT, ZONE];
+/** 上游的 `zone` 欄（分區內／界外）不進資訊卡。 */
+const PLACE: readonly PhField[] = [DISTRICT];
 const NAMED: readonly PhField[] = [NAME_EN, ADDRESS, ...PLACE];
 
+const V_FINANCE_TYPE = VALUES("finance_type", "資助類型", "Finance type", "運営区分", [
+  ["私立", "Private", "私立"],
+  ["資助", "Aided", "政府助成"],
+  ["直接資助計劃", "Direct Subsidy Scheme", "直接助成制度"],
+  ["私立獨立學校計劃", "Private Independent School Scheme", "私立独立学校制度"],
+  ["按位津貼", "Caput grant", "生徒数に応じた助成"],
+  ["英基學校協會", "English Schools Foundation", "英基学校協会（ESF）"],
+]);
+const V_SESSION = VALUES("session", "授課時段", "Session", "授業区分", [
+  ["上午", "AM", "午前"],
+  ["下午", "PM", "午後"],
+  ["全日", "Whole day", "全日"],
+  ["夜校", "Evening", "夜間"],
+]);
+const V_REGISTRATION_STATUS = VALUES("registration_status", "註冊狀態", "Registration", "登録状況", [
+  ["註冊", "Registered", "登録済み"],
+  ["臨時註冊", "Provisionally registered", "仮登録"],
+]);
+const V_COMPANY_TC = VALUES("company_tc", "公司", "Company", "事業者", [
+  ["蜆殼", "Shell", "シェル"],
+  ["中國石化", "Sinopec", "シノペック"],
+  ["埃克森美孚", "ExxonMobil", "エクソンモービル"],
+  ["東方石油", "Feoso", "東方石油（Feoso）"],
+  ["中國石油", "PetroChina", "ペトロチャイナ"],
+  ["加德士", "Caltex", "カルテックス"],
+]);
+const V_VENUE_TYPE = VALUES("venue_type", "位置類型", "Setting", "設置場所", [
+  ["室內", "Indoor", "屋内"],
+  ["室外", "Outdoor", "屋外"],
+  ["室內及室外", "Indoor and outdoor", "屋内と屋外"],
+]);
+const V_HOUSING_TYPE = VALUES("housing_type", "房屋類型", "Housing type", "住宅種別", [
+  ["公共租住房屋", "Public rental housing", "公営賃貸住宅"],
+  ["綠表置居計劃", "Green Form Subsidised Home Ownership", "グリーン票向け分譲住宅"],
+  ["其他資助出售房屋", "Other subsidised sale flats", "その他の補助分譲住宅"],
+  ["公共租住房屋/綠表置居計劃", "Public rental / Green Form ownership", "公営賃貸・グリーン票向け分譲"],
+  ["資助出售房屋", "Subsidised sale flats", "補助分譲住宅"],
+  ["公共租住房屋及資助出售房屋", "Public rental and subsidised sale flats", "公営賃貸と補助分譲"],
+]);
+const V_STAGE = VALUES("stage", "階段", "Stage", "段階", [
+  ["處於技術研究及規劃階段", "Technical study and planning", "技術調査・計画中"],
+  ["工地平整╱其他地盤整理工程即將展開╱進行中", "Site formation about to start or under way", "用地造成の着手前または施工中"],
+  ["私人興建資助出售房屋先導計劃用地", "Private subsidised sale flats pilot site", "民間建設の補助分譲住宅の試行用地"],
+]);
+const V_STATUS = VALUES("status", "狀況", "Status", "状況", [
+  ["工程可行性研究階段", "Engineering feasibility study", "工事の実現可能性調査"],
+  ["改劃階段", "Rezoning", "用途地域の変更中"],
+  ["收地╱詳細設計階段", "Land resumption or detailed design", "用地収用・詳細設計"],
+  ["撥款已獲批准及工地平整╱其他工程即將展開╱進行中", "Funding approved; works about to start or under way", "予算承認済み・工事の着手前または施工中"],
+  ["私人興建資助出售房屋先導計劃用地", "Private subsidised sale flats pilot site", "民間建設の補助分譲住宅の試行用地"],
+  ["其他", "Other", "その他"],
+]);
+const V_TRAIL_TYPE = VALUES("type", "步道類型", "Trail type", "道の種類", [
+  ["郊遊徑", "Country trail", "郊外散策路"],
+  ["健身徑", "Fitness trail", "健康づくりコース"],
+  ["長途遠足徑", "Long-distance trail", "長距離自然歩道"],
+  ["緩跑徑", "Jogging trail", "ジョギングコース"],
+  ["自然教育徑 地質路線", "Nature trail (geological route)", "自然観察路（地質ルート）"],
+  ["自然教育徑", "Nature trail", "自然観察路"],
+  ["其他路線", "Other route", "その他のルート"],
+  ["林徑", "Tree walk", "森の小道"],
+  ["特色路線", "Themed route", "テーマルート"],
+  ["地質路線", "Geological route", "地質ルート"],
+  ["無障礙路線", "Accessible route", "バリアフリールート"],
+  ["家樂徑", "Family walk", "ファミリーコース"],
+  ["樹木研習徑", "Tree study walk", "樹木観察路"],
+]);
+const V_PITS = VALUES("pits", "燒烤爐數", "Pits", "炉の数", [
+  ["少於10", "Fewer than 10", "10 未満"],
+  ["10-30", "10–30", "10〜30"],
+  ["多於30", "More than 30", "30 超"],
+]);
+const V_TENT_SPACE = VALUES("tent_space", "可容帳篷數", "Tent spaces", "テント数", [
+  ["少於 20", "Fewer than 20", "20 未満"],
+  ["20-50", "20–50", "20〜50"],
+  ["多於 50", "More than 50", "50 超"],
+]);
+const V_KIND = VALUES("kind", "類型", "Type", "種別", [
+  ["公共浴室", "Public bathhouse", "公衆浴場"],
+  ["公廁", "Public toilet", "公衆トイレ"],
+  ["公眾垃圾收集站", "Refuse collection point", "ごみ収集所"],
+  ["公眾墳場", "Public cemetery", "公営墓地"],
+  ["分區環境衞生辦事處", "District environmental hygiene office", "地区環境衛生事務所"],
+  ["分區聯合辦公室", "District joint office", "地区合同事務所"],
+  ["墳場及火葬場辦事處", "Cemeteries and crematoria office", "墓地・火葬場事務所"],
+  ["小販市場", "Hawker bazaar", "露店市場"],
+  ["暢通易達洗手間", "Accessible toilet", "バリアフリートイレ"],
+  ["火葬場", "Crematorium", "火葬場"],
+  ["牌照簽發辦事處", "Licensing office", "許可証発行事務所"],
+  ["紀念花園", "Garden of remembrance", "追悼庭園"],
+  ["街市/熟食市場", "Market or cooked food market", "市場・屋台街"],
+  ["通用洗手間", "Universal toilet", "多目的トイレ"],
+  ["靈灰安置所", "Columbarium", "納骨堂"],
+  ["飲水機", "Water dispenser", "給水機"],
+  ["骨灰暫存設施", "Temporary ash storage", "遺灰の一時保管施設"],
+  ["修復齒科診所", "Prosthetic dentistry clinic", "歯科補綴診療所"],
+  ["兒童體能智力測驗中心", "Child assessment centre", "小児発達評価センター"],
+  ["公務員診所", "Civil service clinic", "公務員診療所"],
+  ["學生健康服務", "Student health service", "学生保健サービス"],
+  ["小型執業診所", "Small practice clinic", "小規模診療所"],
+  ["愛滋病教育資源中心", "AIDS education centre", "エイズ教育センター"],
+  ["放射衛生", "Radiation health", "放射線衛生"],
+  ["旅遊健康中心", "Travel health centre", "渡航医療センター"],
+  ["日間醫療中心", "Day procedure centre", "日帰り医療センター"],
+  ["母嬰健康院", "Maternal and child health centre", "母子保健センター"],
+  ["牙科診所", "Dental clinic", "歯科診療所"],
+  ["牙齒矯正科診所", "Orthodontic clinic", "矯正歯科診療所"],
+  ["皮膚科服務", "Dermatology service", "皮膚科"],
+  ["社會衞生科服務(女性)", "Social hygiene service (women)", "性感染症外来（女性）"],
+  ["社會衞生科服務(男性)", "Social hygiene service (men)", "性感染症外来（男性）"],
+  ["美沙酮診所", "Methadone clinic", "メサドン診療所"],
+  ["胸肺科服務", "Chest service", "呼吸器科"],
+  ["胸肺科服務 (X光中心)", "Chest service (X-ray centre)", "呼吸器科（X 線センター）"],
+  ["診所", "Clinic", "診療所"],
+  ["醫院", "Hospital", "病院"],
+  ["醫院管理局醫院／機構", "Hospital Authority hospital or institution", "医院管理局の病院・機関"],
+  ["長者健康中心", "Elderly health centre", "高齢者健康センター"],
+  ["附表護養院", "Scheduled nursing home", "指定ナーシングホーム"],
+  ["化學廢物處理中心", "Chemical waste treatment centre", "化学廃棄物処理センター"],
+  ["園林廢物回收中心", "Yard waste recycling centre", "剪定枝などのリサイクル施設"],
+  ["廢物轉運站", "Refuse transfer station", "廃棄物中継施設"],
+  ["廢電器電子產品處理及回收設施", "E-waste treatment facility", "廃電気電子機器の処理施設"],
+  ["建築廢物處置設施", "Construction waste disposal facility", "建設廃棄物の処分施設"],
+  ["有機資源回收中心", "Organic resources recovery centre", "有機資源回収センター"],
+  ["污泥處理設施", "Sludge treatment facility", "汚泥処理施設"],
+  ["環保園", "EcoPark", "エコパーク"],
+  ["策略性堆填區", "Strategic landfill", "基幹埋立処分場"],
+  ["綜合廢物管理設施", "Integrated waste management facility", "総合廃棄物管理施設"],
+  ["戒毒輔導中心", "Drug counselling centre", "薬物相談センター"],
+  ["濫用精神藥物者輔導中心", "Counselling centre for psychotropic substance abusers", "向精神薬乱用者の相談センター"],
+  ["物質濫用診所", "Substance abuse clinic", "物質乱用外来"],
+  ["藥物濫用者輔導中心（DATC）", "Drug abuser counselling centre (DATC)", "薬物乱用者相談センター（DATC）"],
+  ["殮葬商", "Undertaker", "葬儀業者"],
+  ["殯儀館", "Funeral parlour", "葬儀場"],
+  ["抽水站", "Pumping station", "ポンプ場"],
+  ["濾水廠", "Water treatment works", "浄水場"],
+  ["配水庫", "Service reservoir", "配水池"],
+  ["水浸黑點", "Flooding black spot", "浸水常襲地点"],
+  ["沿岸低窪或當風住宅地區", "Low-lying or exposed coastal area", "沿岸の低地・風当たりの強い住宅地"],
+]);
+const V_CLUSTER = VALUES("cluster", "醫院聯網", "Hospital cluster", "病院群", [
+  ["香港島醫院聯網", "Hong Kong East/West cluster", "香港島の病院群"],
+  ["九龍中醫院聯網", "Kowloon Central cluster", "九龍中央の病院群"],
+  ["九龍東醫院聯網", "Kowloon East cluster", "九龍東の病院群"],
+  ["九龍西醫院聯網", "Kowloon West cluster", "九龍西の病院群"],
+  ["新界東醫院聯網", "New Territories East cluster", "新界東の病院群"],
+  ["新界西醫院聯網", "New Territories West cluster", "新界西の病院群"],
+]);
+const V_LICENCE_TYPE = VALUES("licence_type", "牌照", "Licence", "許可区分", [
+  ["小型執業診所豁免書", "Small practice exemption", "小規模診療所の免除書"],
+  ["日間醫療中心牌照", "Day procedure centre licence", "日帰り医療センターの許可"],
+  ["診所牌照", "Clinic licence", "診療所の許可"],
+  ["診所牌照(暫准)", "Clinic licence (provisional)", "診療所の許可（仮）"],
+  ["醫院牌照", "Hospital licence", "病院の許可"],
+  ["附表護養院豁免書", "Scheduled nursing home exemption", "指定ナーシングホームの免除書"],
+]);
+const V_PRACTICE = VALUES("practice", "執業類別", "Practice", "診療区分", [
+  ["醫科", "Medical", "医科"],
+  ["牙科", "Dental", "歯科"],
+  ["醫科及牙科", "Medical and dental", "医科・歯科"],
+]);
+/** 指定子圖層的外框延後到較高縮放才畫（海域表層沉積按圖幅分割，拉遠時方框很搶眼）。 */
+const lateOutline = (id: string, minzoom: number, spec: HkLayerSpec): HkLayerSpec =>
+  ({ ...spec, parts: spec.parts.map((p) => (p.id === id ? { ...p, minzoom } : p)) });
+
+/** 拉遠只畫勉強／收不到的點（全畫等於地址密度圖，會被當成訊號強弱）；`DTT_ALL_ZOOM` 起畫全部。 */
+const DTT_ALL_ZOOM = 13;
+const dttWeakFirst = (spec: HkLayerSpec): HkLayerSpec => {
+  const all = spec.parts[0]!;
+  return { ...spec, parts: [
+    { ...all, minzoom: DTT_ALL_ZOOM, lowZoomPoint: undefined },
+    { ...all, id: "hk-dtt-coverage-weak-circle", maxzoom: DTT_ALL_ZOOM, filter: ["in", ["get", "kind"], ["literal", ["M", "X"]]] },
+  ] };
+};
+
+const RAIL_AND_STOP_KINDS: Readonly<Record<string, L3>> = {
+  巴士站: l3("巴士站", "Bus stop", "バス停"),
+  專線小巴站: l3("專線小巴站", "Green minibus stop", "ミニバス停"),
+  公眾碼頭: l3("公眾碼頭", "Public pier", "公共桟橋"),
+  subway: l3("港鐵車站", "MTR station", "MTR の駅"),
+  train: l3("港鐵車站", "MTR station", "MTR の駅"),
+  light_rail: l3("輕鐵車站", "Light Rail stop", "軽鉄の停留所"),
+  rail: l3("其他鐵路車站", "Other rail station", "その他の鉄道駅"),
+  funicular: l3("山頂纜車車站", "Peak Tram station", "ピークトラム駅"),
+  people_mover: l3("機場客運列車車站", "Airport people mover station", "空港の旅客輸送列車の駅"),
+  platform_other: l3("緊急月台", "Emergency platform", "緊急用ホーム"),
+};
+const railKinds = (...kinds: string[]) => ["in", ["get", "kind"], ["literal", kinds]];
 // ═════════════════════════ 子圖層 ═════════════════════════
 
 type Geom = "point" | "osm" | "small" | "line" | "area" | "outline";
@@ -369,7 +555,6 @@ const slopeKind: Readonly<Record<string, L3>> = {
 const PLANT_STATUS: Readonly<Record<string, L3>> = {
   verified_by_osm: l3("已用 OSM 同名電廠核對位置", "Position checked against the OSM plant", "OSM の同名発電所で位置を確認"),
   inferred_from_osm: l3("原座標偏差大，改用 OSM 位置", "Moved to the OSM position (original was far off)", "元座標のずれが大きく OSM の位置を採用"),
-  wri_unverified: l3("位置未核實（OSM 找不到同名）", "Position unverified (no OSM match)", "位置は未確認（OSM に同名なし）"),
 };
 const FUEL_ROWS: readonly CatRow[] = [
   ["gas", ["Gas"], CYAN, "天然氣", "Gas", "天然ガス"],
@@ -416,7 +601,7 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
   one("hkDcConstituencies", 44, l3("區議會地方選區", "District Council constituencies", "区議会の地方選挙区"), "hk-dc-constituencies-fill", "constituency", "outline", VIOLET,
     { fields: [NAME_EN, TXT("code", "選區編號", "Constituency code", "選挙区番号", { kind: "code" }), ...PLACE], notes: [l3("2023 改制版 44 個地方選區，不是 18 區分母", "44 constituencies (2023 reform); not the 18-district denominator", "2023 年改制の 44 選挙区。18 区の分母ではない")] }),
   multi("hkHarbourLimit", 4, l3("海事處港界線", "Harbour limits", "港湾区域の境界線"), [["hk-harbour-limit-line", "line", "line", CYAN, "港界線", "Harbour limit", "港界線", { dashed: true }]],
-    { title: ["object_name"], fields: [TXT("info", "說明（原文）", "Description (as published)", "説明（原文）"), ZONE], notes: [l3("只記香港管轄水域的港界線，不代表任何主張線", "Harbour limits within Hong Kong waters only; not a claim line", "香港の管轄水域内の港界線のみで、主張線ではない")] }),
+    { title: ["object_name"], fields: [TXT("info", "說明（原文）", "Description (as published)", "説明（原文）"), DISTRICT], notes: [l3("只記香港管轄水域的港界線，不代表任何主張線", "Harbour limits within Hong Kong waters only; not a claim line", "香港の管轄水域内の港界線のみで、主張線ではない")] }),
   multi("hkContours", 2_398, l3("等高線", "Contour lines", "等高線"), [
     ["hk-contours-line", "contour", "line", "#a8957a", "等高線（每 50 公尺）", "Contour (every 50 m)", "等高線（50 m 間隔）", { minzoom: 9 }],
   ], { srcMinzoom: 8, srcMaxzoom: 13, title: ["elev"], fields: [NUM("elev", "高程（公尺，HKPD）", "Elevation (m, HKPD)", "標高（m、HKPD）")], opacity: 0.7, notes: [l3("高程基準為香港主水平基準（HKPD）", "Heights are above Hong Kong Principal Datum (HKPD)", "標高は香港主水準基面（HKPD）基準")] }),
@@ -458,9 +643,9 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
     ["hk-housing-programme-ha-circle", "ha_project", "point", BLUE, "房委會建設計劃", "Housing Authority project", "房屋委員会の計画"],
     ["hk-housing-programme-hs-circle", "hs_project", "point", AMBER, "房協建設計劃", "Housing Society project", "房屋協会の計画"],
     ["hk-housing-programme-site-circle", "future_site", "point", VIOLET, "第 6 至 10 年用地", "Sites for years 6–10", "6〜10 年目の用地"],
-  ], { fields: [NAME_EN, TXT("housing_type", "房屋類型", "Housing type", "住宅種別"), POS("flats", "預計單位數", "Planned flats", "計画戸数"), TXT("completion_year", "預計落成年度", "Expected completion", "完成予定年度"), TXT("stage", "階段", "Stage", "段階"), TXT("status", "狀況", "Status", "状況"), ...PLACE], notes: [l3("屬規劃與推算，不是已落成單位", "Plans and projections, not completed flats", "計画・推計であり完成済みの住戸ではない")] }),
+  ], { fields: [NAME_EN, V_HOUSING_TYPE, POS("flats", "預計單位數", "Planned flats", "計画戸数"), TXT("completion_year", "預計落成年度", "Expected completion", "完成予定年度"), V_STAGE, V_STATUS, ...PLACE], notes: [l3("屬規劃與推算，不是已落成單位", "Plans and projections, not completed flats", "計画・推計であり完成済みの住戸ではない")] }),
   kinds("hkLandSales", 1_014, l3("賣地紀錄", "Government land sales", "公有地の売却記録"), "hk-land-sales-circle", "point", "point", LAND_ROWS, {
-    fields: [KIND(LAND_ROWS), TXT("fiscal_year", "財政年度", "Fiscal year", "会計年度"), TXT("sale_date", "成交日期（原文）", "Sale date (as published)", "成約日（原文）"), TXT("land_use", "土地用途", "Land use", "土地用途"), TXT("area_sqm", "面積（平方公尺）", "Area (m²)", "面積（m²）"), TXT("premium_hkd_million", "地價（百萬港元）", "Premium (HK$ million)", "地価（百万香港ドル）"), TXT("winner", "得標者", "Successful bidder", "落札者"), TXT("tender_bids", "投標份數", "Tenders received", "入札数"), ...NAMED],
+    fields: [KIND(LAND_ROWS), TXT("fiscal_year", "財政年度", "Fiscal year", "会計年度"), TXT("sale_date", "成交日期（原文）", "Sale date (as published)", "成約日（原文）"), TXT("land_use", "土地用途（原文）", "Land use (as published)", "土地用途（原文）"), TXT("area_sqm", "面積（平方公尺）", "Area (m²)", "面積（m²）"), TXT("premium_hkd_million", "地價（百萬港元）", "Premium (HK$ million)", "地価（百万香港ドル）"), TXT("winner", "得標者", "Successful bidder", "落札者"), TXT("tender_bids", "投標份數", "Tenders received", "入札数"), ...NAMED],
     notes: [l3("多地段合併出售時，地價是整包金額", "When several lots are sold together the premium is for the whole package", "複数区画の一括売却では地価は全体の額")],
   }),
   one("hkPresaleConsents", 794, l3("預售樓花同意書", "Pre-sale consents", "分譲前売りの同意"), "hk-presale-consents-circle", "point", "point", ORANGE, {
@@ -473,10 +658,9 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
   D("hkRvdValuation", 18, l3("差餉估價（按地區）", "Rateable values by district", "課税評価額（地区別）"), { opacity: 0.7, fields: [
     NAME_EN, NUM("all_properties_number", "物業數目", "Properties", "物件数"), NUM("all_properties_rv_hkd_thousand", "應課差餉租值合計（千港元／年）", "Total rateable value (HK$'000/yr)", "課税評価額の合計（千HKD/年）"),
     NUM("domestic_class_a_b_number", "住宅 A、B 類單位數", "Domestic class A–B units", "住宅 A・B 類の戸数"), NUM("domestic_class_c_number", "住宅 C 類單位數", "Domestic class C units", "住宅 C 類の戸数"), NUM("domestic_class_d_e_number", "住宅 D、E 類單位數", "Domestic class D–E units", "住宅 D・E 類の戸数"), TXT("data_updated", "資料月份", "Data month", "データの年月")],
-    notes: [l3("差餉物業估價署按 18 個地區彙總；來源另有新界、九龍、港島、總數 4 列合計，地圖不畫", "Rating and Valuation Department totals for 18 districts; the 4 region/overall rows in the source are not drawn", "差餉物業估価署の 18 地区集計。出典の地域・総数の 4 行は描画しない"), l3("應課差餉租值是估計年租，不是市值", "Rateable value is an estimated annual rent, not market value", "課税評価額は推定年間賃料で市場価格ではない")] }, {
+    notes: [l3("差餉物業估價署按 18 個地區彙總", "Rating and Valuation Department totals for the 18 districts", "差餉物業估価署の 18 地区集計"), l3("應課差餉租值是估計年租，不是市值", "Rateable value is an estimated annual rent, not market value", "課税評価額は推定年間賃料で市場価格ではない")] }, {
     color: SEQ5[2],
-    parts: partsOf("hk-rvd-valuation-fill", "area", "area", bandGetter("all_properties_rv_hkd_thousand", [20_000_000, 35_000_000, 50_000_000, 70_000_000], "r"), { fillOpacity: 0.55, minzoom: 4, filter: ["!", ["in", ["get", "name"], ["literal", ["新界", "九龍", "港島", "總數"]]]] })
-      .map((p) => ({ ...p, filter: ["!", ["in", ["get", "name"], ["literal", ["新界", "九龍", "港島", "總數"]]]] })),
+    parts: partsOf("hk-rvd-valuation-fill", "area", "area", bandGetter("all_properties_rv_hkd_thousand", [20_000_000, 35_000_000, 50_000_000, 70_000_000], "r"), { fillOpacity: 0.55, minzoom: 4 }),
     cats: bandCats("r", [rng("200 億以下", "under HK$20bn", "200 億未満"), rng("200–350 億", "HK$20–35bn", "200–350 億"), rng("350–500 億", "HK$35–50bn", "350–500 億"), rng("500–700 億", "HK$50–70bn", "500–700 億"), rng("700 億以上", "HK$70bn+", "700 億以上")]),
     legendTitleNote: l3("港元／年", "HK$ per year", "HKD/年"),
   }),
@@ -503,12 +687,14 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
       { id: "speed", values: ["speed"], color: BLUE, label: l3("有車速限制紀錄的路段", "Sections with a posted speed limit", "速度規制の記録がある区間"), parts: ["hk-roads-speed-line"] },
     ],
   }),
-  multi("hkTransitStops", 9_603, l3("公共交通站點", "Transit stops", "公共交通の停留所"), [
+  multi("hkTransitStops", 9_661, l3("公共交通站點", "Transit stops", "公共交通の停留所"), [
     ["hk-transit-stops-bus-circle", "bus_stop", "point", BLUE, "巴士站", "Bus stop", "バス停", { minzoom: 11 }],
     ["hk-transit-stops-gmb-circle", "gmb_stop", "point", GREEN, "專線小巴站", "Green minibus stop", "ミニバス停", { minzoom: 11 }],
     ["hk-transit-stops-pier-circle", "public_pier", "point", CYAN, "公眾碼頭", "Public pier", "公共桟橋"],
-    ["hk-transit-stops-rail-circle", "rail_station_osm", "osm", MAGENTA, "鐵路車站（OSM 補缺）", "Rail station (OSM)", "鉄道駅（OSM）"],
-  ], { fields: [NAME_EN, TXT("stop_id", "站編號", "Stop ID", "停留所番号", { kind: "code" }), TXT("structure", "碼頭編號", "Pier number", "桟橋番号", { kind: "code" }), ...PLACE], notes: [l3("巴士與小巴站放大後才顯示", "Bus and minibus stops appear when zoomed in", "バス停・ミニバス停は拡大すると表示"), l3("港鐵車站沒有官方座標檔，用 OSM 補，不與官方加總", "MTR stations have no official coordinate file; OSM is used and not added to official counts", "MTR 駅は公式座標がなく OSM を使用、公式と合算しない")] }),
+    ["hk-transit-stops-rail-circle", "rail_station_osm", "osm", MAGENTA, "重鐵車站（港鐵）", "MTR heavy rail station", "MTR 重鉄の駅", { filter: railKinds("subway", "train") }],
+    ["hk-transit-stops-lightrail-circle", "rail_station_osm", "osm", AMBER, "輕鐵車站", "Light Rail stop", "軽鉄の停留所", { filter: railKinds("light_rail") }],
+    ["hk-transit-stops-otherrail-circle", "rail_station_osm", "osm", VIOLET, "其他軌道車站", "Other rail station", "その他の軌道駅", { filter: railKinds("rail", "funicular", "people_mover", "platform_other") }],
+  ], { fields: [MAPPED("kind", "類型", "Type", "種別", RAIL_AND_STOP_KINDS), NAME_EN, TXT("stop_id", "站編號", "Stop ID", "停留所番号", { kind: "code" }), TXT("structure", "碼頭編號", "Pier number", "桟橋番号", { kind: "code" }), ...PLACE], notes: [l3("巴士與小巴站放大後才顯示", "Bus and minibus stops appear when zoomed in", "バス停・ミニバス停は拡大すると表示"), l3("港鐵、輕鐵與其他軌道車站（OSM）：官方沒有車站座標檔，站名採港鐵官方寫法，不與官方數字加總", "MTR, Light Rail and other rail stations come from OSM (no official coordinate file); names follow MTR spelling; do not add to official counts", "MTR・軽鉄などの駅は OSM 由来（公式の座標データなし）。駅名は MTR の表記。公式の数と合算しない"), l3("其他軌道＝高鐵西九龍站、山頂纜車、機場客運列車、樂園列車等", "Other rail: high speed rail West Kowloon, Peak Tram, airport people mover, park trains and similar", "その他は高速鉄道の西九龍駅、ピークトラム、空港の旅客輸送列車、パーク内の列車など")] }),
   multi("hkTramFerry", 1_359, l3("電車、渡輪與山頂纜車", "Trams, ferries and Peak Tram", "路面電車・フェリー・ピークトラム"), [
     ["hk-tram-ferry-tram-circle", "tram_stop", "point", GREEN, "電車站", "Tram stop", "路面電車の停留所"],
     ["hk-tram-ferry-pier-circle", "ferry_pier", "point", CYAN, "渡輪碼頭", "Ferry pier", "フェリー桟橋"],
@@ -557,9 +743,9 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
   kinds("hkPowerPlants", 7, l3("發電廠", "Power plants", "発電所"), "hk-power-plants-circle", "point", "point", FUEL_ROWS, {
     prop: "fuel", extra: { small: false, lowZoomPoint: undefined, size: PLANT_SIZE },
     fields: [NAME_EN, MAPPED("fuel", "燃料", "Fuel", "燃料", kindMap(FUEL_ROWS)), POS("capacity_mw", "裝置容量", "Capacity", "設備容量", "MW"), MAPPED("location_status", "位置狀態", "Position status", "位置の確認状況", PLANT_STATUS), ...PLACE],
-    notes: [l3("WRI 全球電廠資料庫 v1.3（2021 停更），容量可能過時", "WRI Global Power Plant Database v1.3 (frozen in 2021); capacity may be outdated", "WRI の発電所データベース v1.3（2021 年で更新停止）。容量は古い可能性"), l3("位置狀態見資訊卡", "See the info card for position status", "位置の確認状況は情報カードを参照")],
+    notes: [l3("WRI 全球電廠資料庫 v1.3（2021 停更），容量可能過時", "WRI Global Power Plant Database v1.3 (frozen in 2021); capacity may be outdated", "WRI の発電所データベース v1.3（2021 年で更新停止）。容量は古い可能性"), l3("電廠位置已用 OSM 同名電廠核對", "Plant positions were checked against OSM plants of the same name", "発電所の位置は OSM の同名施設で確認済み")],
   }),
-  D("hkPowerGridOsm", 1_263, l3("電網設施（OSM 稀疏）", "Power grid (sparse OSM)", "送電網（OSM・まばら）"), { title: ["name", "name_en"], fields: [NAME_EN, MAPPED("kind", "類型", "Type", "種別", { substation: l3("變電站", "Substation", "変電所"), tower: l3("電塔", "Tower", "鉄塔"), pole: l3("電桿", "Pole", "電柱"), transformer: l3("變壓器", "Transformer", "変圧器"), line: l3("架空線路", "Overhead line", "送電線"), minor_line: l3("配電線路", "Minor line", "配電線"), cable: l3("電纜", "Cable", "ケーブル") }), ...PLACE], notes: [l3("OSM 稀疏：官方電網層未找到，這裡很不完整", "Sparse OSM: no official grid layer was found; far from complete", "OSM はまばら。公式の送電網データはなく不完全"), OSM_NOTE] }, {
+  D("hkPowerGridOsm", 1_496, l3("電網設施（OSM 稀疏）", "Power grid (sparse OSM)", "送電網（OSM・まばら）"), { title: ["name", "name_en"], fields: [NAME_EN, MAPPED("kind", "類型", "Type", "種別", { substation: l3("變電站", "Substation", "変電所"), tower: l3("電塔", "Tower", "鉄塔"), pole: l3("電桿", "Pole", "電柱"), transformer: l3("變壓器", "Transformer", "変圧器"), line: l3("架空線路", "Overhead line", "送電線"), minor_line: l3("配電線路", "Minor line", "配電線"), cable: l3("電纜", "Cable", "ケーブル") }), ...PLACE], notes: [l3("OSM 稀疏：官方電網層未找到，這裡很不完整", "Sparse OSM: no official grid layer was found; far from complete", "OSM はまばら。公式の送電網データはなく不完全"), OSM_NOTE] }, {
     color: AMBER,
     parts: [
       ...partsOf("hk-power-grid-osm-point-circle", "point", "osm", raw("kind"), { minzoom: 10 }),
@@ -574,7 +760,7 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
   multi("hkFuelStations", 248, l3("加油站與加氣站", "Fuel and LPG stations", "給油所・LPG スタンド"), [
     ["hk-fuel-stations-lpg-circle", "lpg_official", "point", GREEN, "石油氣加氣站（官方）", "LPG station (official)", "LPG スタンド（公式）"],
     ["hk-fuel-stations-osm-circle", "fuel_osm", "osm", ORANGE, "加油站（OSM 補缺）", "Fuel station (OSM)", "給油所（OSM）"],
-  ], { fields: [NAME_EN, TXT("company_tc", "公司", "Company", "事業者"), ...PLACE], notes: [l3("官方只有 LPG 加氣站，一般加油站來源不同（OSM）；兩層可能重疊，不可相加", "Official data covers LPG only; petrol stations come from OSM. The two may overlap; do not add", "公式は LPG のみで一般給油所は OSM。重複の可能性があり合算しない")] }),
+  ], { fields: [NAME_EN, V_COMPANY_TC, ...PLACE], notes: [l3("官方只有 LPG 加氣站，一般加油站來源不同（OSM）；兩層可能重疊，不可相加", "Official data covers LPG only; petrol stations come from OSM. The two may overlap; do not add", "公式は LPG のみで一般給油所は OSM。重複の可能性があり合算しない")] }),
   one("hkOilStorage", 23, l3("持牌貯油裝置", "Licensed oil storage", "許可済み貯油施設"), "hk-oil-storage-circle", "point", "point", AMBER,
     { extra: { small: false }, title: ["address"], fields: [ADDRESS_EN, TXT("licence_no", "牌照編號", "Licence number", "許可番号", { kind: "code" }), ...PLACE], notes: [l3("只有 23 筆牌照，不能代表油庫分布", "Only 23 licences; not a picture of where fuel depots are", "許可は 23 件のみで油槽所の分布を表さない"), l3("作油庫代理；不含油管", "A proxy for fuel depots; pipelines are not included", "油槽所の代用。パイプラインは含まない")] }),
 
@@ -588,7 +774,7 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
     ["hk-post-offices-box-circle", "posting_box", "point", GREEN, "街邊郵箱", "Posting box", "郵便ポスト"],
   ], { fields: [TXT("last_collection", "最後收件時間", "Last collection", "最終取集時刻"), ...NAMED] }),
   kinds("hkFehdFacilities", 1_972, l3("食環署公共設施", "FEHD public facilities", "食環署の公共施設"), "hk-fehd-facilities-circle", "fehd", "point", FEHD_ROWS,
-    { other: l3("飲水機", "Water dispenser", "給水機"), fields: [TXT("kind", "類型", "Type", "種別"), TXT("venue_type", "位置類型", "Setting", "設置場所"), ...NAMED], notes: [l3("公共垃圾桶官方沒有；街市另見「公眾街市」層，不可相加", "No official litter bin data; markets also appear in the public markets layer, do not add", "公共ごみ箱の公式データはない。市場は別レイヤーにもあり合算しない")] }),
+    { other: l3("飲水機", "Water dispenser", "給水機"), fields: [V_KIND, V_VENUE_TYPE, ...NAMED], notes: [l3("公共垃圾桶官方沒有；街市另見「公眾街市」層，不可相加", "No official litter bin data; markets also appear in the public markets layer, do not add", "公共ごみ箱の公式データはない。市場は別レイヤーにもあり合算しない")] }),
   one("hkMarkets", 102, l3("公眾街市", "Public markets", "公設市場"), "hk-markets-circle", "point", "point", ORANGE,
     { extra: { small: false }, notes: [l3("不含小販牌照", "Hawker licences are not included", "露店の許可は含まない")] }),
   multi("hkBurialGrounds", 1_205, l3("殯葬用地與墳場", "Burial grounds and cemeteries", "埋葬地と墓地"), [
@@ -598,7 +784,7 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
   multi("hkFuneralFacilities", 186, l3("殯葬服務", "Funeral services", "葬祭サービス"), [
     ["hk-funeral-facilities-licence-circle", "funeral_licence", "point", VIOLET, "殮葬商、殯儀館牌照", "Undertaker or funeral parlour licence", "葬儀業者・斎場の許可"],
     ["hk-funeral-facilities-columbarium-circle", "columbarium_private", "point", AMBER, "私營骨灰安置所登記", "Registered private columbarium", "登録民間納骨堂"],
-  ], { title: ["address", "name"], fields: [TXT("kind", "類型", "Type", "種別"),
+  ], { title: ["address", "name"], fields: [V_KIND,
     { ...NAME_EN, format: (v: string) => (LICENCE_AREAS.has(v) ? "" : v) }, ADDRESS, ...PLACE], notes: [l3("牌照層只有牌照種類與地址、沒有商號名稱；公眾火葬場見食環署設施", "Licence records carry type and address but no business name; public crematoria are under FEHD facilities", "許可データは種別と住所のみで屋号はない。公営火葬場は食環署施設を参照")] }),
   kinds("hkTemples", 1_445, l3("廟宇與宗教場所", "Temples and places of worship", "寺廟・宗教施設"), "hk-temples-osm-circle", "worship_osm", "osm", [
     ["christian", ["christian"], BLUE, "基督宗教", "Christian", "キリスト教"],
@@ -620,14 +806,14 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
     ["hk-water-supply-reservoir-fill", "service_reservoir", "area", BLUE, "配水庫", "Service reservoir", "配水池", { fillOpacity: 0.55 }],
     ["hk-water-supply-treatment-circle", "treatment_works", "point", TEAL, "濾水廠", "Water treatment works", "浄水場", { small: false }],
     ["hk-water-supply-pumping-circle", "pumping_station", "point", CYAN, "抽水站", "Pumping station", "ポンプ場"],
-  ], { fields: [NAME_EN, TXT("kind", "類型", "Type", "種別"), POS("capacity", "容量（來源值，單位未載）", "Capacity (unit not stated)", "容量（単位の記載なし）"), ...PLACE], notes: [l3("單一供水機關（水務署）", "Single water authority (Water Supplies Department)", "水道事業者は水務署のみ")] }),
+  ], { fields: [NAME_EN, V_KIND, POS("capacity", "容量（來源值，單位未載）", "Capacity (unit not stated)", "容量（単位の記載なし）"), ...PLACE], notes: [l3("單一供水機關（水務署）", "Single water authority (Water Supplies Department)", "水道事業者は水務署のみ")] }),
 
   multi("hkSeawallsOsm", 414, l3("海堤與防波堤（OSM 補缺）", "Seawalls and breakwaters (OSM)", "護岸と防波堤（OSM）"), [
     ["hk-seawalls-osm-line", "line", "line", "#7dd3fc", "堤壩、防波堤", "Embankment or breakwater", "堤防・防波堤"],
   ], { fields: [NAME_EN, MAPPED("kind", "類型", "Type", "種別", { embankment: l3("堤壩", "Embankment", "堤防"), breakwater: l3("防波堤", "Breakwater", "防波堤") }), ...PLACE], notes: [OSM_NOTE] }),
 
   // ───────── 災害 ─────────
-  D("hkFloodProneAreas", 30, l3("水浸與低窪名單", "Flooding blackspots and low-lying areas", "浸水多発・低地の一覧"), { fields: [NAME_EN, TXT("kind", "類型", "Type", "種別"), TXT("cause", "成因", "Cause", "原因"), TXT("improvement", "改善工程", "Improvement works", "改善工事"), ...PLACE], notes: [l3("水浸黑點名單只有 4 處，其餘是沿岸低窪或當風住宅地區", "The blackspot list has only 4 entries; the rest are low-lying or exposed coastal residential areas", "浸水多発地点は 4 件のみで、他は沿岸の低地・風当たりの強い住宅地"), l3("只是名單點位，不是淹水範圍", "Listed points only, not flood extents", "一覧の地点のみで浸水範囲ではない")] }, {
+  D("hkFloodProneAreas", 30, l3("水浸與低窪名單", "Flooding blackspots and low-lying areas", "浸水多発・低地の一覧"), { fields: [NAME_EN, V_KIND, TXT("cause", "成因", "Cause", "原因"), TXT("improvement", "改善工程", "Improvement works", "改善工事"), ...PLACE], notes: [l3("水浸黑點名單只有 4 處，其餘是沿岸低窪或當風住宅地區", "The blackspot list has only 4 entries; the rest are low-lying or exposed coastal residential areas", "浸水多発地点は 4 件のみで、他は沿岸の低地・風当たりの強い住宅地"), l3("只是名單點位，不是淹水範圍", "Listed points only, not flood extents", "一覧の地点のみで浸水範囲ではない")] }, {
     color: BLUE,
     parts: [...partsOf("hk-flood-prone-coastal-circle", "coastal_lowlying", "point", constGetter("coastal"), { small: false }), ...partsOf("hk-flood-prone-black-circle", "flooding_blackspot", "point", constGetter("black"), { small: false })],
     cats: [
@@ -638,7 +824,7 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
   kinds("hkTyphoonTracks", 70, l3("熱帶氣旋路徑", "Tropical cyclone tracks", "熱帯低気圧の経路"), "hk-typhoon-tracks-line", "track", "line", TYPHOON_ROWS, {
     minzoom: 4, srcMaxzoom: 9, title: ["name_en", "code"], opacity: 0.6,
     fields: [YEAR("year", "年份", "Year", "年"), TXT("code", "編號", "Code", "番号", { kind: "code" }), TXT("start", "開始", "Start", "開始"), TXT("end", "結束", "End", "終了"), POS("min_distance_km", "距香港最近", "Closest to Hong Kong", "香港への最接近", KM)],
-    notes: [l3("只含曾進入距香港 500 公里內的熱帶氣旋，整條路徑保留", "Only cyclones that came within 500 km of Hong Kong; full tracks are kept", "香港から 500 km 以内に入ったもののみ。経路は全体を表示")],
+    notes: [l3("只含曾進入距香港 500 公里內的熱帶氣旋，整條路徑保留", "Only cyclones that came within 500 km of Hong Kong; full tracks are kept", "香港から 500 km 以内に入ったもののみ。経路は全体を表示"), l3("縮小地圖可看完整路徑", "Zoom out to see the full tracks", "地図を縮小すると経路全体が見える")],
   }),
   kinds("hkLandslides", 10_854, l3("山泥傾瀉事故紀錄", "Landslide incidents", "土砂崩れの記録"), "hk-landslides-circle", "incident", "point", LANDSLIDE_ROWS, {
     heat: true, title: ["incident_id"],
@@ -662,11 +848,11 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
     ["hk-fire-stations-fire-circle", "fire_station", "point", ORANGE, "消防局", "Fire station", "消防署", { small: false }],
     ["hk-fire-stations-ambulance-circle", "ambulance_depot", "point", CYAN, "救護站", "Ambulance depot", "救急署", { small: false }],
   ]),
-  multi("hkGeology", 11_671, l3("地質與填方", "Geology and fill", "地質と埋立土"), [
+  lateOutline("hk-geology-superficial-fill-line", 13, multi("hkGeology", 11_671, l3("地質與填方", "Geology and fill", "地質と埋立土"), [
     ["hk-geology-solid-fill", "solid", "area", VIOLET, "基岩地質", "Solid geology", "基盤地質"],
     ["hk-geology-superficial-fill", "superficial", "area", AMBER, "表層沉積（兼作土壤代理）", "Superficial deposits (soil proxy)", "表層堆積物（土壌の代用）"],
     ["hk-geology-fill-fill", "fill", "area", MAGENTA, "填方／填海（僅液化潛勢代理）", "Fill and reclamation (liquefaction proxy only)", "盛土・埋立（液状化の代用のみ）"],
-  ], { extra: { fillOpacity: 0.14, minzoom: 9 }, title: [], fields: [GEO_UNIT, ...PLACE], notes: [l3("填方只是液化潛勢代理，不是液化潛勢圖", "Fill areas are only a proxy, not a liquefaction hazard map", "盛土は代用にすぎず液状化危険度図ではない"), l3("海域的表層沉積按圖幅分割，所以看得到方形邊界", "Offshore deposits are split by map sheet, hence the rectangular edges", "海域の堆積物は図郭ごとに分かれ、四角い境界が見える"), GEO_NOTE] }),
+  ], { extra: { fillOpacity: 0.14, minzoom: 9 }, title: [], fields: [GEO_UNIT, ...PLACE], notes: [l3("填方只是液化潛勢代理，不是液化潛勢圖", "Fill areas are only a proxy, not a liquefaction hazard map", "盛土は代用にすぎず液状化危険度図ではない"), l3("海域的表層沉積按圖幅分割，所以看得到方形邊界", "Offshore deposits are split by map sheet, hence the rectangular edges", "海域の堆積物は図郭ごとに分かれ、四角い境界が見える"), GEO_NOTE] })),
   multi("hkHillsideWorks", 545, l3("山坡防治工程", "Hillside stabilisation works", "斜面対策工事"), [
     ["hk-hillside-works-lpm-fill", "lpm_works", "area", ORANGE, "人造斜坡加固", "Man-made slope works", "人工斜面の補強", { fillOpacity: 0.55 }],
     ["hk-hillside-works-natural-fill", "natural_catchment", "area", GREEN, "天然山坡防治", "Natural terrain mitigation", "自然斜面の対策", { fillOpacity: 0.55 }],
@@ -688,13 +874,13 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
     notes: [l3("自願登記，非全部 AED", "Voluntary registration; not every AED", "任意登録で全ての AED ではない")],
   }),
   one("hkDrugTreatment", 47, l3("戒毒治療服務", "Drug treatment services", "薬物依存の治療施設"), "hk-drug-treatment-circle", "point", "point", MAGENTA,
-    { extra: { small: false }, fields: [TXT("kind", "類型", "Type", "種別"), ...NAMED], notes: [l3("類別名依來源圖層代號推定；不含電話與電郵", "Category names inferred from source layer codes; phone and e-mail omitted", "区分名は出典レイヤー記号からの推定。電話・メールは除外")] }),
+    { extra: { small: false }, fields: [V_KIND, ...NAMED], notes: [l3("類別名依來源圖層代號推定；不含電話與電郵", "Category names inferred from source layer codes; phone and e-mail omitted", "区分名は出典レイヤー記号からの推定。電話・メールは除外")] }),
   multi("hkHealthFacilities", 4_451, l3("醫療院所與藥房", "Hospitals, clinics and pharmacies", "病院・診療所・薬局"), [
     ["hk-health-facilities-ha-circle", "ha_hospital", "point", ORANGE, "醫管局醫院／機構", "Hospital Authority hospital", "医院管理局の病院", { small: false }],
     ["hk-health-facilities-dh-circle", "dh_clinic", "point", TEAL, "衞生署診所", "Department of Health clinic", "衛生署の診療所"],
     ["hk-health-facilities-private-circle", "private_facility", "point", BLUE, "持牌或豁免私營醫療機構", "Licensed or exempted private facility", "許可・免除の民間医療機関", { minzoom: 11 }],
     ["hk-health-facilities-pharmacy-circle", "pharmacy_osm", "osm", GREEN, "藥房（OSM 補缺）", "Pharmacy (OSM)", "薬局（OSM）", { minzoom: 11 }],
-  ], { fields: [TXT("kind", "類型", "Type", "種別"), TXT("cluster", "醫院聯網", "Hospital cluster", "病院群"), TXT("licence_type", "牌照", "Licence", "許可区分"), TXT("practice", "執業類別", "Practice", "診療区分"), ...NAMED], notes: [l3("私營機構含小型執業診所豁免書；私營與藥房放大後才顯示", "Private facilities include small practice exemptions; they and pharmacies appear when zoomed in", "民間には小規模診療所の免除を含む。民間と薬局は拡大すると表示"), OSM_NOTE] }),
+  ], { fields: [V_KIND, V_CLUSTER, V_LICENCE_TYPE, V_PRACTICE, ...NAMED], notes: [l3("私營機構含小型執業診所豁免書；私營與藥房放大後才顯示", "Private facilities include small practice exemptions; they and pharmacies appear when zoomed in", "民間には小規模診療所の免除を含む。民間と薬局は拡大すると表示"), OSM_NOTE] }),
 
   // ───────── 社福、教育 ─────────
   multi("hkCareServices", 360, l3("日間照顧與幼兒中心", "Day care for elderly and children", "高齢者デイケアと保育"), [
@@ -708,9 +894,9 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
   kinds("hkSocialServiceCentres", 294, l3("社會服務中心", "Social service centres", "社会福祉センター"), "hk-social-service-centres-circle", "point", "point", SOCIAL_ROWS,
     { fields: [KIND(SOCIAL_ROWS), ...NAMED], notes: [l3("只收社署三類中心，不是全部服務單位", "Three Social Welfare Department centre types only", "社会福祉署の 3 種類のセンターのみ")] }),
   kinds("hkSchools", 1_289, l3("中小學與專上院校", "Primary, secondary and post-secondary schools", "小中高・高等教育機関"), "hk-schools-circle", "point", "point", SCHOOL_ROWS,
-    { fields: [KIND(SCHOOL_ROWS), TXT("finance_type", "資助類型", "Finance type", "運営区分"), TXT("session", "授課時段", "Session", "授業区分"), TXT("registration_status", "註冊狀態", "Registration", "登録状況"), ...NAMED], notes: [l3("幼稚園另見幼稚園層；同一學校多個校舍會有多點", "Kindergartens are a separate layer; a school with several premises has several points", "幼稚園は別レイヤー。複数校舎の学校は点が複数")] }),
+    { fields: [KIND(SCHOOL_ROWS), V_FINANCE_TYPE, V_SESSION, V_REGISTRATION_STATUS, ...NAMED], notes: [l3("幼稚園另見幼稚園層；同一學校多個校舍會有多點", "Kindergartens are a separate layer; a school with several premises has several points", "幼稚園は別レイヤー。複数校舎の学校は点が複数")] }),
   one("hkKindergartens", 1_200, l3("幼稚園", "Kindergartens", "幼稚園"), "hk-kindergartens-circle", "point", "point", TEAL,
-    { fields: [TXT("finance_type", "資助類型", "Finance type", "運営区分"), ...NAMED], notes: [l3("補習社名冊未找到", "No register of tutorial schools was found", "学習塾の名簿は未確認")] }),
+    { fields: [V_FINANCE_TYPE, ...NAMED], notes: [l3("補習社名冊未找到", "No register of tutorial schools was found", "学習塾の名簿は未確認")] }),
   D("hkSchoolPremises", 3_583, l3("校舍與推定校地", "School premises and inferred campuses", "校舎と推定校地"), { fields: [KIND(PREMISES_ROWS), NAME_EN, ...PLACE], notes: [l3("校地是「校舍點落在其上的地段」推定，地段可能遠大於校舍（屋邨、政府大地段）；不是法定校地，不可量面積", "Campus = the lot containing the school point (inferred). Lots can be far larger than the school; not a legal campus, do not measure area", "校地は校舎の点を含む区画の推定。区画が学校より大幅に大きい場合があり、法定校地ではなく面積を測らない")] }, {
     color: BLUE,
     parts: [
@@ -750,7 +936,7 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
     cats: bandCats("g", [rng("1.00–1.24（較清潔）", "1.00–1.24 (cleaner)", "1.00–1.24（より清潔）"), rng("1.25–1.74"), rng("1.75–2.24"), rng("2.25 以上", "2.25+", "2.25 以上")], undefined, [TEAL, "#a3e635", AMBER, ORANGE]),
   }),
   one("hkWasteFacilities", 30, l3("廢物處理與建築廢料設施", "Waste and construction waste facilities", "廃棄物・建設残土の施設"), "hk-waste-facilities-circle", "waste_facility", "point", AMBER,
-    { extra: { small: false }, fields: [TXT("kind", "類型", "Type", "種別"), TXT("throughput", "處理量（原文）", "Throughput", "処理量（原文）"), TXT("capacity", "容量（原文）", "Capacity", "容量（原文）"), ...NAMED] }),
+    { extra: { small: false }, fields: [V_KIND, TXT("throughput", "處理量（原文）", "Throughput", "処理量（原文）"), TXT("capacity", "容量（原文）", "Capacity", "容量（原文）"), ...NAMED] }),
   multi("hkBeachWater", 43, l3("泳灘水質", "Beach water quality", "海水浴場の水質"), [["hk-beach-water-circle", "beach", "point", CYAN, "泳灘", "Beach", "海水浴場", { small: false }]], { fields: [NAME_EN,
     POS("geomean_365d", "近一年大腸桿菌幾何平均（個／100 mL）", "1-year geometric mean E. coli (/100 mL)", "1 年間の大腸菌幾何平均（/100 mL）"), POS("latest_ecoli_per_100ml", "最近一次（個／100 mL）", "Latest sample (/100 mL)", "直近（/100 mL）"), TXT("latest_date", "最近採樣日", "Latest sample date", "直近の採水日"), NUM("samples_365d", "近一年採樣數", "Samples in past year", "1 年間の検体数"), TXT("first_date", "最早紀錄", "First record", "最初の記録"), ...PLACE],
     notes: [l3("點是採樣紀錄座標，不是泳灘範圍", "Points are sampling coordinates, not beach extents", "点は採水座標で海水浴場の範囲ではない")] }),
@@ -770,21 +956,19 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
   one("hkTideStations", 7, l3("潮位站", "Tide stations", "潮位観測所"), "hk-tide-stations-circle", "point", "point", BLUE,
     { extra: { small: false }, fields: [NAME_EN, TXT("data_url", "潮汐資料", "Tide data", "潮位データ", { kind: "link", format: undefined }), ...PLACE], notes: [l3("只有站位；沒有潮位數值", "Station locations only, no readings", "観測所の位置のみで観測値はない")] }),
   kinds("hkRedTide", 1_934, l3("紅潮紀錄", "Red tide records", "赤潮の記録"), "hk-red-tide-circle", "point", "point", RED_TIDE_ROWS, {
-    fields: [KIND(RED_TIDE_ROWS), TXT("species_tc", "藻種", "Species", "藻類の種"), TXT("species", "學名", "Scientific name", "学名"), TXT("start", "開始（日/月/年）", "Start (d/m/y)", "開始（日/月/年）"), TXT("end", "結束（日/月/年）", "End (d/m/y)", "終了（日/月/年）"), TXT("incident_no", "個案編號", "Incident number", "事例番号", { kind: "code" }), ...PLACE],
+    fields: [KIND(RED_TIDE_ROWS), TXT("species_tc", "藻種", "Species", "藻類の種", { format: (v, locale) => (locale === "en" || locale === "ja" ? "" : v) }), TXT("species", "學名", "Scientific name", "学名"), TXT("start", "開始（日/月/年）", "Start (d/m/y)", "開始（日/月/年）"), TXT("end", "結束（日/月/年）", "End (d/m/y)", "終了（日/月/年）"), TXT("incident_no", "個案編號", "Incident number", "事例番号", { kind: "code" }), ...PLACE],
     notes: [l3("1975 年起的個案；點為代表位置，不是紅潮範圍", "Incidents since 1975; points are representative, not extents", "1975 年以降の事例。点は代表位置で範囲ではない")],
   }),
 
   // ───────── 自然保育、林業、農業、動物 ─────────
-  multi("hkCountryParks", 79, l3("郊野公園與保護區", "Country parks and protected areas", "郊野公園と保護区"), [
+  multi("hkCountryParks", 74, l3("郊野公園與保護區", "Country parks and protected areas", "郊野公園と保護区"), [
     ["hk-country-parks-osm-fill", "protected_area_osm", "area", GREEN, "邊界面（OSM 補缺）", "Boundary (OSM)", "境界（OSM）", { fillOpacity: 0.2 }],
     ["hk-country-parks-point-circle", "country_park_point", "point", ORANGE, "郊野公園（官方點位）", "Country park (official point)", "郊野公園（公式の点）", { small: false }],
-  ], { notes: [l3("漁護署只提供點位；邊界面用 OSM 補，非法定邊界", "Only points are official; boundaries come from OSM and are not statutory", "公式は点のみ。境界は OSM 由来で法定境界ではない"), l3("OSM 邊界另含維多利亞港、地質公園等，不全是郊野公園", "The OSM boundaries also include Victoria Harbour and the geopark; not all are country parks", "OSM の境界にはビクトリア港やジオパークも含まれ、すべてが郊野公園ではない")] }),
+  ], { notes: [l3("漁護署只提供點位；邊界面用 OSM 補，非法定邊界", "Only points are official; boundaries come from OSM and are not statutory", "公式は点のみ。境界は OSM 由来で法定境界ではない"), l3("OSM 邊界另含地質公園等，不全是郊野公園", "The OSM boundaries also include the geopark and others; not all are country parks", "OSM の境界にはジオパークなども含まれ、すべてが郊野公園ではない")] }),
   multi("hkPriorityConservation", 45, l3("優先保育地點與河溪", "Priority conservation sites and streams", "優先保全地点と河川"), [
     ["hk-priority-conservation-site-fill", "priority_site", "area", GREEN, "須優先加強保育地點", "Priority site", "優先保全地点", { fillOpacity: 0.35 }],
     ["hk-priority-conservation-stream-line", "eco_stream", "line", CYAN, "具重要生態價值河溪", "Ecologically important stream", "生態上重要な河川"],
   ]),
-  one("hkSpeciesGrid", 2_842, l3("物種紀錄網格", "Species record grid", "生物記録のある区画"), "hk-species-grid-fill", "cell", "area", "#a3e635",
-    { extra: { fillOpacity: 0.07 }, title: ["grid_no"], fields: [CODE("grid_no", "網格編號", "Grid cell", "区画番号"), ...PLACE], notes: [l3("只有「有紀錄」的網格範圍，沒有物種清單或次數", "Only shows cells with records; no species list or counts", "記録の有無のみで種の一覧や件数はない")] }),
   kinds("hkWetlands", 3_604, l3("濕地（生境判讀）", "Wetlands (habitat mapping)", "湿地（生息環境判読）"), "hk-wetlands-fill", "wetland", "area", [
     ["marsh", ["沼澤／蘆葦床"], TEAL, "沼澤／蘆葦床", "Marsh or reed bed", "沼地・ヨシ原"], ["mangrove", ["紅樹林"], GREEN, "紅樹林", "Mangrove", "マングローブ"],
   ], { extra: { fillOpacity: 0.55 }, title: ["kind"], fields: [MAPPED("kind", "類型", "Type", "種別", { "沼澤／蘆葦床": l3("沼澤／蘆葦床", "Marsh or reed bed", "沼地・ヨシ原"), 紅樹林: l3("紅樹林", "Mangrove", "マングローブ") }), ...PLACE], notes: [HABITAT_NOTE] }),
@@ -813,7 +997,7 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
 
   // ───────── 運動休閒、文化、觀光、通訊 ─────────
   one("hkParks", 124, l3("公園", "Parks", "公園"), "hk-parks-circle", "point", "point", GREEN,
-    { fields: [TXT("kind", "設施", "Features", "設備"), ...NAMED], notes: [l3("只有點位，沒有公園邊界", "Points only, no park boundaries", "点のみで公園の境界はない")] }),
+    { fields: [TXT("kind", "設施（原文）", "Features (as published)", "設備（原文）"), ...NAMED], notes: [l3("只有點位，沒有公園邊界", "Points only, no park boundaries", "点のみで公園の境界はない")] }),
   kinds("hkSportsVenues", 179, l3("康文署運動場地", "LCSD sports venues", "康文署のスポーツ施設"), "hk-sports-venues-circle", "point", "point", SPORT_ROWS,
     { extra: { small: false }, fields: [KIND(SPORT_ROWS), ...NAMED], notes: [l3("只含康文署場地；學校與民營場館官方名冊未找到", "LCSD venues only; no official list of school or private venues", "康文署の施設のみ。学校・民営施設の名簿は未確認")] }),
   multi("hkHikingTrails", 1_425, l3("遠足徑、單車徑與燒烤場", "Hiking trails, MTB trails and BBQ sites", "ハイキング路・MTB コース・BBQ 場"), [
@@ -821,7 +1005,7 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
     ["hk-hiking-trails-mtb-line", "mtb_trail", "line", VIOLET, "越野單車徑", "Mountain bike trail", "MTB コース"],
     ["hk-hiking-trails-bbq-circle", "barbecue_site", "point", AMBER, "燒烤場地", "Barbecue site", "BBQ 場"],
     ["hk-hiking-trails-post-circle", "distance_post", "small", GREY, "標距柱", "Distance post", "距離標"],
-  ], { fields: [NAME_EN, TXT("type", "步道類型", "Trail type", "道の種類"), MAPPED("kind", "難度／類型", "Difficulty or type", "難易度・種別", { 易行: l3("易行", "Easy", "易しい"), 普通: l3("普通", "Moderate", "普通"), 費力: l3("費力", "Strenuous", "きつい"), 難行: l3("難行", "Difficult", "難しい"), 非常難行: l3("非常難行", "Very difficult", "非常に難しい"), 越野單車徑: l3("越野單車徑", "Mountain bike trail", "MTB コース"), 燒烤場地: l3("燒烤場地", "Barbecue site", "BBQ 場"), 標距柱: l3("標距柱", "Distance post", "距離標") }), POS("section", "分段", "Section", "区間"), TXT("from", "起點", "From", "起点"), TXT("to", "終點", "To", "終点"), LENGTH, TXT("pits", "燒烤爐數", "Pits", "炉の数"), CODE("post_id", "標距柱編號", "Post ID", "標柱番号"), ...PLACE], notes: [l3("來源的長度單位不同：遠足徑是公尺、越野單車徑是公里", "Source units differ: hiking trails in metres, bike trails in kilometres", "出典の単位が異なる（ハイキング路は m、MTB は km）"), l3("遠足徑按分段計，不是按條；標距柱放大後才顯示", "Trails are stored by section; distance posts appear when zoomed in", "道は区間単位。距離標は拡大すると表示")] }),
+  ], { fields: [NAME_EN, V_TRAIL_TYPE, MAPPED("kind", "難度／類型", "Difficulty or type", "難易度・種別", { 易行: l3("易行", "Easy", "易しい"), 普通: l3("普通", "Moderate", "普通"), 費力: l3("費力", "Strenuous", "きつい"), 難行: l3("難行", "Difficult", "難しい"), 非常難行: l3("非常難行", "Very difficult", "非常に難しい"), 越野單車徑: l3("越野單車徑", "Mountain bike trail", "MTB コース"), 燒烤場地: l3("燒烤場地", "Barbecue site", "BBQ 場"), 標距柱: l3("標距柱", "Distance post", "距離標") }), POS("section", "分段", "Section", "区間"), TXT("from", "起點", "From", "起点"), TXT("to", "終點", "To", "終点"), LENGTH, V_PITS, CODE("post_id", "標距柱編號", "Post ID", "標柱番号"), ...PLACE], notes: [l3("來源的長度單位不同：遠足徑是公尺、越野單車徑是公里", "Source units differ: hiking trails in metres, bike trails in kilometres", "出典の単位が異なる（ハイキング路は m、MTB は km）"), l3("遠足徑按分段計，不是按條；標距柱放大後才顯示", "Trails are stored by section; distance posts appear when zoomed in", "道は区間単位。距離標は拡大すると表示")] }),
   multi("hkTrailFacilities", 381, l3("郊野涼亭、觀景台與遊客中心", "Country park shelters, viewpoints and visitor centres", "郊野公園のあずまや・展望台・案内所"), [
     ["hk-trail-facilities-shelter-circle", "shelter", "point", TEAL, "涼亭", "Pavilion", "あずまや"],
     ["hk-trail-facilities-view-circle", "viewing_point", "point", ORANGE, "觀景台", "Viewing point", "展望台"],
@@ -845,15 +1029,15 @@ export const HK_DATA_SPECS: readonly HkLayerSpec[] = [
     ],
   }),
   one("hkCampsites", 41, l3("露營地點", "Campsites", "キャンプ場"), "hk-campsites-circle", "campsite", "point", GREEN,
-    { extra: { small: false }, fields: [NAME_EN, TXT("country_park", "郊野公園", "Country park", "郊野公園"), TXT("tent_space", "可容帳篷數", "Tent spaces", "テント数"), ...PLACE], notes: [l3("遊樂園與觀光工廠官方無名冊", "No official register of theme parks or factory tours", "遊園地・工場見学の公式名簿はない")] }),
+    { extra: { small: false }, fields: [NAME_EN, TXT("country_park", "郊野公園", "Country park", "郊野公園"), V_TENT_SPACE, ...PLACE], notes: [l3("遊樂園與觀光工廠官方無名冊", "No official register of theme parks or factory tours", "遊園地・工場見学の公式名簿はない")] }),
   multi("hkCountryParkAttractions", 61, l3("郊野景點與觀景點", "Country park attractions and viewpoints", "郊野の名所と展望地点"), [
     ["hk-country-park-attractions-attraction-circle", "attraction", "point", ORANGE, "郊野公園景點", "Country park attraction", "郊野公園の名所", { small: false }],
     ["hk-country-park-attractions-view-circle", "viewing_point", "point", CYAN, "策略性觀景點", "Strategic viewing point", "主要な眺望地点", { small: false }],
   ], { fields: [NAME_EN, TXT("website", "官方介紹", "Official page", "公式紹介", { kind: "link", format: undefined }), ...PLACE], notes: [l3("沒有遊客人數", "No visitor numbers", "来訪者数はない")] }),
   one("hkHotels", 1_803, l3("持牌酒店及賓館", "Licensed hotels and guesthouses", "許可ホテル・ゲストハウス"), "hk-hotels-circle", "point", "point", VIOLET, { notes: [l3("食肆牌照未納入", "Restaurant licences are not included", "飲食店の許可は未収録")] }),
-  kinds("hkDttCoverage", 140_410, l3("數碼電視覆蓋估算", "Digital TV coverage estimate", "地上デジタル放送の受信推計"), "hk-dtt-coverage-circle", "point", "point", [
+  dttWeakFirst(kinds("hkDttCoverage", 140_410, l3("數碼電視覆蓋估算", "Digital TV coverage estimate", "地上デジタル放送の受信推計"), "hk-dtt-coverage-circle", "point", "point", [
     ...DTT_ROWS,
-  ], { heat: true, title: ["address"], fields: [KIND(DTT_ROWS), ...PLACE], notes: [l3("覆蓋估算的地址點，不是發射站", "Address points with estimated coverage, not transmitters", "受信推計の住所点で送信所ではない"), l3("天台可接收的估算，不代表室內收訊", "Rooftop reception estimate; says nothing about indoor reception", "屋上での受信推計であり屋内の受信は示さない")] }),
+  ], { title: ["address"], fields: [KIND(DTT_ROWS), ...PLACE], notes: [l3("覆蓋估算的地址點，不是發射站", "Address points with estimated coverage, not transmitters", "受信推計の住所点で送信所ではない"), l3("拉遠時只畫「僅勉強可接收」與「不在預期覆蓋範圍」的點（圖磚抽稀，非全部）；放大後才顯示全部地址點", "Zoomed out, only marginal and not-covered points are drawn (thinned, not all of them); zoom in to see every address", "縮小時は受信がかろうじて可能・範囲外の点のみ（間引きあり）。拡大すると全住所を表示"), l3("天台可接收的估算，不代表室內收訊", "Rooftop reception estimate; says nothing about indoor reception", "屋上での受信推計であり屋内の受信は示さない")] })),
 ];
 
 export const HK_OWNER_FILES: readonly string[] = [...HK_DATA_SPECS.map((s) => s.file), "hk_terrain_relief.pmtiles", "hk_terrain_hillshade.pmtiles"];

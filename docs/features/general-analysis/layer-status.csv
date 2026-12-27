@@ -3813,7 +3813,6 @@ hkTideStations,潮位站 Tide Stations,HK,香港,海洋,custom,verified,hk_tide_
 hkRedTide,紅潮紀錄 Red Tide Records,HK,香港,海洋,custom,verified,hk_red_tide,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,1975 年起紅潮個案
 hkCountryParks,郊野公園與保護區 Country Parks,HK,香港,自然保育,custom,verified,hk_country_parks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,郊野公園官方點位與 OSM 邊界面
 hkPriorityConservation,優先保育地點與河溪 Priority Conservation,HK,香港,自然保育,custom,verified,hk_priority_conservation,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,優先保育地點與重要生態河溪
-hkSpeciesGrid,物種紀錄網格 Species Record Grid,HK,香港,自然保育,custom,verified,hk_species_grid,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,有物種紀錄的網格
 hkWetlands,濕地（生境判讀） Wetlands,HK,香港,自然保育,custom,verified,hk_wetlands,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,沼澤、蘆葦床與紅樹林
 hkWoodland,林地（生境判讀） Woodland,HK,香港,林業,custom,verified,hk_woodland,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,生境判讀林地約 7.2 萬面
 hkTrees,路旁樹木（路政署） Roadside Trees,HK,香港,林業,custom,verified,hk_trees,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,路政署護養的路旁樹 30 萬棵

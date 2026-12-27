@@ -18,13 +18,13 @@
   ]
  },
  "summary": {
-  "layerKeys": 3896,
+  "layerKeys": 3895,
   "overlayConfigs": 643,
   "runtimeSublayers": 1263,
   "byResolution": {
    "runtime": 530,
    "static-scan": 365,
-   "unresolved": 1941,
+   "unresolved": 1940,
    "shared-renderer": 1060
   },
   "byGeometry": {
@@ -39,13 +39,13 @@
    "point/label": 8
   },
   "unresolvedReasons": {
-   "無 hook／factory（App 掛載或尚無實作）": 1907,
+   "無 hook／factory（App 掛載或尚無實作）": 1906,
    "有渲染檔但無 paint 字面值": 23,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 3647,
+  "legendEntries": 3646,
   "legendTypes": {
-   "square-swatch": 617,
+   "square-swatch": 616,
    "svg-icon": 250,
    "dot-swatch": 1232,
    "gradient+dot-swatch": 94,
@@ -79,7 +79,7 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch+svg-icon": 1
   },
   "legendResolution": {
-   "ssr": 3602,
+   "ssr": 3601,
    "static": 45
   },
   "legendsWithIssues": 182,
@@ -1583,7 +1583,6 @@
   {"id":"hkShorelineCleanliness","members":["hkShorelineCleanliness"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":4,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":4,"paintComparable":false},
   {"id":"hkSlopes","members":["hkSlopes"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":4,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":4,"paintComparable":false},
   {"id":"hkSocialServiceCentres","members":["hkSocialServiceCentres"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":false},
-  {"id":"hkSpeciesGrid","members":["hkSpeciesGrid"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":false},
   {"id":"hkSportsVenues","members":["hkSportsVenues"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":false},
   {"id":"hkTemples","members":["hkTemples"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":5,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":5,"paintComparable":false},
   {"id":"hkTemporaryShelters","members":["hkTemporaryShelters"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":2,"paintComparable":false},
@@ -1592,7 +1591,7 @@
   {"id":"hkTrafficFacilities","members":["hkTrafficFacilities"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":4,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":4,"paintComparable":false},
   {"id":"hkTrailFacilities","members":["hkTrailFacilities"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":false},
   {"id":"hkTramFerry","members":["hkTramFerry"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch+svg-icon","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":1,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":4,"paintComparable":false},
-  {"id":"hkTransitStops","members":["hkTransitStops"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":4,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":4,"paintComparable":false},
+  {"id":"hkTransitStops","members":["hkTransitStops"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":6,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":6,"paintComparable":false},
   {"id":"hkTrees","members":["hkTrees"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":1,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":1,"paintComparable":false},
   {"id":"hkTyphoonTracks","members":["hkTyphoonTracks"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"svg-icon","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":5,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":5,"paintComparable":false},
   {"id":"hkVillages","members":["hkVillages"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":2,"paintComparable":false},
@@ -5321,7 +5320,6 @@
   "hkShorelineCleanliness": {"label":"海岸清潔度監察點 Shoreline Cleanliness","theme":"環境氣候","dataClass":"D","color":"#00b6a6","legend":"hkShorelineCleanliness","legendType":"dot-swatch","popup":"hkShorelineCleanliness","params":{"opacity":{"name":"hkShorelineCleanlinessOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"hkShorelineCleanlinessScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useHkShorelineCleanlinessLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "hkSlopes": {"label":"登記斜坡 Registered Slopes","theme":"災害","dataClass":"D","color":"#ffa41b","legend":"hkSlopes","legendType":"square-swatch","popup":"hkSlopes","params":{"opacity":{"name":"hkSlopesOpacity","default":0.85,"min":0.1,"max":1},"controls":2},"hooks":["useHkSlopesLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "hkSocialServiceCentres": {"label":"社會服務中心 Social Service Centres","theme":"社福長照","dataClass":"D","color":"#ffa41b","legend":"hkSocialServiceCentres","legendType":"dot-swatch","popup":"hkSocialServiceCentres","params":{"opacity":{"name":"hkSocialServiceCentresOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"hkSocialServiceCentresScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useHkSocialServiceCentresLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
-  "hkSpeciesGrid": {"label":"物種紀錄網格 Species Record Grid","theme":"自然保育","dataClass":"D","color":"#a3e635","legend":"hkSpeciesGrid","legendType":"square-swatch","popup":"hkSpeciesGrid","params":{"opacity":{"name":"hkSpeciesGridOpacity","default":0.85,"min":0.1,"max":1},"controls":2},"hooks":["useHkSpeciesGridLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "hkSportsVenues": {"label":"康文署運動場地 Sports Venues","theme":"運動休閒","dataClass":"D","color":"#0c9743","legend":"hkSportsVenues","legendType":"dot-swatch","popup":"hkSportsVenues","params":{"opacity":{"name":"hkSportsVenuesOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"hkSportsVenuesScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useHkSportsVenuesLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "hkTemples": {"label":"廟宇與宗教場所 Temples and Worship","theme":"宗教","dataClass":"D","color":"#2d82ff","legend":"hkTemples","legendType":"dot-swatch","popup":"hkTemples","params":{"opacity":{"name":"hkTemplesOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"hkTemplesScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useHkTemplesLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "hkTemporaryShelters": {"label":"臨時避暑避寒中心 Heat and Cold Shelters","theme":"民防避難","dataClass":"D","color":"#ef4614","legend":"hkTemporaryShelters","legendType":"dot-swatch","popup":"hkTemporaryShelters","params":{"opacity":{"name":"hkTemporarySheltersOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"hkTemporarySheltersScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useHkTemporarySheltersLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},

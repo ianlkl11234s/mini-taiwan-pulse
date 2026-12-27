@@ -83,7 +83,7 @@ const PINNED = [
   "hkElderlyResidential", "hkSocialServiceCentres", "hkSchools", "hkKindergartens", "hkSchoolPremises", "hkSchoolNets",
   "hkAircraftNoise", "hkRaingauges", "hkRecyclingPoints", "hkSewageFacilities", "hkShorelineCleanliness", "hkWasteFacilities",
   "hkBeachWater", "hkArtificialReefs", "hkFishCultureZones", "hkNavigation", "hkTideStations", "hkRedTide",
-  "hkCountryParks", "hkPriorityConservation", "hkSpeciesGrid", "hkWetlands", "hkWoodland", "hkTrees",
+  "hkCountryParks", "hkPriorityConservation", "hkWetlands", "hkWoodland", "hkTrees",
   "hkFarmland", "hkFarms", "hkLivestockFarms", "hkAnimalServices", "hkParks", "hkSportsVenues",
   "hkHikingTrails", "hkTrailFacilities", "hkCultureFacilities", "hkHeritage", "hkCampsites", "hkCountryParkAttractions",
   "hkHotels", "hkDttCoverage", "hkTerrain",

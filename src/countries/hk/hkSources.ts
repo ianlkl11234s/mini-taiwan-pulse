@@ -20,7 +20,6 @@ export const HK_SOURCES: Readonly<Record<string, readonly [org: string, url: str
   country_parks: ["漁農自然護理署 CTRY_PARK；OSM（Geofabrik hong-kong-latest）", "https://portal.csdi.gov.hk/geoportal/?datasetId=afcd_rcd_1635129924112_81508&lang=en", "mixed"],
   hillside_works: ["土木工程拓展署 Catchments；土木工程拓展署 LPMWORKS", "https://portal.csdi.gov.hk/geoportal/?datasetId=cedd_rcd_1636520077654_856&lang=en", "gov"],
   priority_conservation: ["漁農自然護理署 PS_All_2021_v3；漁農自然護理署 AFCD_ECO_IMPORTANT_STREAM", "https://portal.csdi.gov.hk/geoportal/?datasetId=afcd_rcd_1635130991400_98533&lang=en", "gov"],
-  species_grid: ["漁農自然護理署 grid", "https://portal.csdi.gov.hk/geoportal/?datasetId=afcd_rcd_1665632148848_93995&lang=en", "gov"],
   wetlands: ["漁農自然護理署 Mangrove；漁農自然護理署 Marsh_reed_bed", "https://portal.csdi.gov.hk/geoportal/?datasetId=afcd_rcd_1639382960762_55768&lang=en", "gov"],
   culture_facilities: ["康樂及文化事務署 LIBRARY；康樂及文化事務署 MUSEUM；康樂及文化事務署 PV", "https://portal.csdi.gov.hk/geoportal/?datasetId=lcsd_rcd_1629267205214_44807&lang=en", "gov"],
   heritage: ["發展局 DM_20260130_150858；發展局 HBG_20260824_084515；發展局 HT_Polyline_20250121_161219；發展局 HT_20250121_161219", "https://portal.csdi.gov.hk/geoportal/?datasetId=devb_wb_rcd_1639040299687_46105&lang=en", "gov"],

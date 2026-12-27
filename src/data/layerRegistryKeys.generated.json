@@ -6757,13 +6757,6 @@
   ]
  },
  {
-  "key": "hkSpeciesGrid",
-  "country": "HK",
-  "datasets": [
-   "hk_species_grid"
-  ]
- },
- {
   "key": "hkSportsVenues",
   "country": "HK",
   "datasets": [

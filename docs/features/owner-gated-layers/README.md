@@ -84,8 +84,8 @@
   - 待辦：`upload-owner-data-private.mjs` 上傳四支、主機重建 coral-private、gis-platform `public.gated_layers` 補四個 key（migration 須拍板；未補前前端仍以靜態名單鎖定）、pulse-data `_display_only.yaml` 登記四個 key。
 - 澳門國家包（2026-12-27，整國 63 層站主限定）：`mo-*` 共 64 支向量／raster PMTiles（地形兩支；`src/countries/mo/`）。作法＝`usePhDataLayer` 多一個 `privateSource` 參數，Host 用 `useOwnerPmtilesSource` 取私人來源、`useOwnerRevokeCleanup` 撤權移除，沒驗證就不掛 source。國家本身 `ownerOnly`。
   - 2026-12-28：64 支已上傳私有 bucket（讀回相符、匿名 403）；pulse-data 登記另開 PR。待辦：gis-platform mig 600（#306）合併與套用；發版後 `publish-coral-private` 建新映像、主機更新 coral-private（映像只從 master 建，發版前站主也讀不到）。
-- 香港國家包（2026-12-28，整國 99 層站主限定）：`hk-*` 共 100 支向量／raster PMTiles（約 169 MB，地形兩支；`src/countries/hk/`）。作法與澳門相同（`usePhDataLayer` 的 `privateSource`、`useOwnerPmtilesSource`、`useOwnerRevokeCleanup`），國家本身 `ownerOnly`，未改共用程式。
-  - 待辦：`upload-owner-data-private.mjs` 上傳、pulse-data 登記（`countries.json` 與 `_display_only.yaml`）、gis-platform `public.gated_layers` 補 99 個 key（migration 須拍板）、發版後重建 coral-private 並用站主帳號實測。
+- 香港國家包（2026-12-28，整國 98 層站主限定）：`hk-*` 共 99 支向量／raster PMTiles（約 173 MB，地形兩支；`src/countries/hk/`）。作法與澳門相同（`usePhDataLayer` 的 `privateSource`、`useOwnerPmtilesSource`、`useOwnerRevokeCleanup`），國家本身 `ownerOnly`，未改共用程式。
+  - 待辦：`upload-owner-data-private.mjs` 上傳、pulse-data 登記（`countries.json` 與 `_display_only.yaml`）、gis-platform `public.gated_layers` 補 98 個 key（migration 須拍板）、發版後重建 coral-private 並用站主帳號實測。
 
 ### 已知限制
 

@@ -110,7 +110,6 @@ export const HkTideStationsHost = makeHkDataHost("hkTideStations");
 export const HkRedTideHost = makeHkDataHost("hkRedTide");
 export const HkCountryParksHost = makeHkDataHost("hkCountryParks");
 export const HkPriorityConservationHost = makeHkDataHost("hkPriorityConservation");
-export const HkSpeciesGridHost = makeHkDataHost("hkSpeciesGrid");
 export const HkWetlandsHost = makeHkDataHost("hkWetlands");
 export const HkWoodlandHost = makeHkDataHost("hkWoodland");
 export const HkTreesHost = makeHkDataHost("hkTrees");
