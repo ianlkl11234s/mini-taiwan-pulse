@@ -44,6 +44,7 @@ const PACK_LOADERS: Partial<Record<CountryCode, () => Promise<{ default: Country
   MY: () => import("./my/pack"),
   IN: () => import("./in/pack"),
   LA: () => import("./la/pack"),
+  MO: () => import("./mo/pack"),
   FR: () => import("./fr/pack"),
   // <codemod:pack-loaders>
 };

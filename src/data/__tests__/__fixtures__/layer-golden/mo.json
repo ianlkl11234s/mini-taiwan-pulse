@@ -1,0 +1,2923 @@
+{
+  "count": 63,
+  "gisLayers": {
+    "moAdminBoundaries": {
+      "layers": [
+        "mo-admin-parish-line",
+        "mo-admin-other-line",
+        "mo-admin-parish-fill",
+        "mo-admin-other-fill"
+      ],
+      "type": "moAdminBoundaries"
+    },
+    "moBuildings": {
+      "layers": [
+        "mo-buildings-fill"
+      ],
+      "type": "moBuildings"
+    },
+    "moCarparks": {
+      "layers": [
+        "mo-carparks-circle"
+      ],
+      "type": "moCarparks"
+    },
+    "moCasinos": {
+      "layers": [
+        "mo-casinos-circle"
+      ],
+      "type": "moCasinos"
+    },
+    "moCemeteries": {
+      "layers": [
+        "mo-cemeteries-circle",
+        "mo-cemeteries-area-fill"
+      ],
+      "type": "moCemeteries"
+    },
+    "moChildcare": {
+      "layers": [
+        "mo-childcare-circle"
+      ],
+      "type": "moChildcare"
+    },
+    "moCultureFacilities": {
+      "layers": [
+        "mo-culture-facilities-circle"
+      ],
+      "type": "moCultureFacilities"
+    },
+    "moCustomsImmigration": {
+      "layers": [
+        "mo-customs-immigration-circle"
+      ],
+      "type": "moCustomsImmigration"
+    },
+    "moEarthquakes": {
+      "layers": [
+        "mo-earthquakes-circle"
+      ],
+      "type": "moEarthquakes"
+    },
+    "moEcoHotels": {
+      "layers": [
+        "mo-eco-hotels-circle"
+      ],
+      "type": "moEcoHotels"
+    },
+    "moElderlyServices": {
+      "layers": [
+        "mo-elderly-services-circle"
+      ],
+      "type": "moElderlyServices"
+    },
+    "moFinance": {
+      "layers": [
+        "mo-finance-circle"
+      ],
+      "type": "moFinance"
+    },
+    "moFireStations": {
+      "layers": [
+        "mo-fire-stations-circle"
+      ],
+      "type": "moFireStations"
+    },
+    "moFloodWorks": {
+      "layers": [
+        "mo-flood-works-circle",
+        "mo-flood-works-fill"
+      ],
+      "type": "moFloodWorks"
+    },
+    "moFuelStations": {
+      "layers": [
+        "mo-fuel-stations-circle"
+      ],
+      "type": "moFuelStations"
+    },
+    "moGazetteer": {
+      "layers": [
+        "mo-gazetteer-street-circle",
+        "mo-gazetteer-place-circle"
+      ],
+      "type": "moGazetteer"
+    },
+    "moHealth": {
+      "layers": [
+        "mo-health-circle"
+      ],
+      "type": "moHealth"
+    },
+    "moHeritage": {
+      "layers": [
+        "mo-heritage-buffer-line",
+        "mo-heritage-fill"
+      ],
+      "type": "moHeritage"
+    },
+    "moIndustrial": {
+      "layers": [
+        "mo-industrial-planned-fill",
+        "mo-industrial-osm-fill"
+      ],
+      "type": "moIndustrial"
+    },
+    "moJustice": {
+      "layers": [
+        "mo-justice-circle"
+      ],
+      "type": "moJustice"
+    },
+    "moLandUse": {
+      "layers": [
+        "mo-land-use-detailed-line",
+        "mo-land-use-master-fill",
+        "mo-land-use-detailed-fill"
+      ],
+      "type": "moLandUse"
+    },
+    "moLrt": {
+      "layers": [
+        "mo-lrt-station-circle",
+        "mo-lrt-line"
+      ],
+      "type": "moLrt"
+    },
+    "moMarkets": {
+      "layers": [
+        "mo-markets-circle"
+      ],
+      "type": "moMarkets"
+    },
+    "moNoiseStations": {
+      "layers": [
+        "mo-noise-stations-circle"
+      ],
+      "type": "moNoiseStations"
+    },
+    "moParishExpense": {
+      "layers": [
+        "mo-parish-expense-line",
+        "mo-parish-expense-fill"
+      ],
+      "type": "moParishExpense"
+    },
+    "moParks": {
+      "layers": [
+        "mo-parks-circle"
+      ],
+      "type": "moParks"
+    },
+    "moPedestrianOverpass": {
+      "layers": [
+        "mo-pedestrian-overpass-fill",
+        "mo-pedestrian-lift-fill"
+      ],
+      "type": "moPedestrianOverpass"
+    },
+    "moPlanningConditions": {
+      "layers": [
+        "mo-planning-conditions-line",
+        "mo-planning-conditions-fill"
+      ],
+      "type": "moPlanningConditions"
+    },
+    "moPolice": {
+      "layers": [
+        "mo-police-circle"
+      ],
+      "type": "moPolice"
+    },
+    "moPopulation": {
+      "layers": [
+        "mo-population-parish-fill",
+        "mo-population-block-fill"
+      ],
+      "type": "moPopulation"
+    },
+    "moPostalServices": {
+      "layers": [
+        "mo-postal-services-circle"
+      ],
+      "type": "moPostalServices"
+    },
+    "moPowerPlants": {
+      "layers": [
+        "mo-power-plants-circle"
+      ],
+      "type": "moPowerPlants"
+    },
+    "moPublicHousing": {
+      "layers": [
+        "mo-public-housing-circle"
+      ],
+      "type": "moPublicHousing"
+    },
+    "moReclamation": {
+      "layers": [
+        "mo-reclamation-year-line",
+        "mo-reclamation-new-line",
+        "mo-reclamation-year-fill",
+        "mo-reclamation-new-fill"
+      ],
+      "type": "moReclamation"
+    },
+    "moRecycling": {
+      "layers": [
+        "mo-recycling-circle"
+      ],
+      "type": "moRecycling"
+    },
+    "moReligion": {
+      "layers": [
+        "mo-religion-circle"
+      ],
+      "type": "moReligion"
+    },
+    "moRoads": {
+      "layers": [
+        "mo-roads-official-line",
+        "mo-roads-osm-line",
+        "mo-roads-osm-planned-line"
+      ],
+      "type": "moRoads"
+    },
+    "moSchools": {
+      "layers": [
+        "mo-schools-circle"
+      ],
+      "type": "moSchools"
+    },
+    "moShelters": {
+      "layers": [
+        "mo-shelters-circle"
+      ],
+      "type": "moShelters"
+    },
+    "moShops": {
+      "layers": [
+        "mo-shops-circle"
+      ],
+      "type": "moShops"
+    },
+    "moSlopes": {
+      "layers": [
+        "mo-slopes-fill"
+      ],
+      "type": "moSlopes"
+    },
+    "moSocialServices": {
+      "layers": [
+        "mo-social-services-circle"
+      ],
+      "type": "moSocialServices"
+    },
+    "moSoil": {
+      "layers": [
+        "mo-soil-fill"
+      ],
+      "type": "moSoil"
+    },
+    "moSpeciesGrid": {
+      "layers": [
+        "mo-species-grid-fill"
+      ],
+      "type": "moSpeciesGrid"
+    },
+    "moSports": {
+      "layers": [
+        "mo-sports-circle"
+      ],
+      "type": "moSports"
+    },
+    "moStayEat": {
+      "layers": [
+        "mo-stay-eat-circle"
+      ],
+      "type": "moStayEat"
+    },
+    "moStormSurgeZones": {
+      "layers": [
+        "mo-storm-surge-zones-line",
+        "mo-storm-surge-zones-fill"
+      ],
+      "type": "moStormSurgeZones"
+    },
+    "moSubstations": {
+      "layers": [
+        "mo-substations-circle"
+      ],
+      "type": "moSubstations"
+    },
+    "moTaxiStands": {
+      "layers": [
+        "mo-taxi-stands-circle"
+      ],
+      "type": "moTaxiStands"
+    },
+    "moToilets": {
+      "layers": [
+        "mo-toilets-circle"
+      ],
+      "type": "moToilets"
+    },
+    "moTrailPavilions": {
+      "layers": [
+        "mo-trail-pavilions-circle"
+      ],
+      "type": "moTrailPavilions"
+    },
+    "moTrails": {
+      "layers": [
+        "mo-trails-walk-spot-circle",
+        "mo-trails-line",
+        "mo-trails-walk-route-line"
+      ],
+      "type": "moTrails"
+    },
+    "moTransportHubs": {
+      "layers": [
+        "mo-transport-hubs-circle"
+      ],
+      "type": "moTransportHubs"
+    },
+    "moTreeCover": {
+      "layers": [
+        "mo-tree-cover-fill"
+      ],
+      "type": "moTreeCover"
+    },
+    "moVehicleOverpass": {
+      "layers": [
+        "mo-vehicle-overpass-fill"
+      ],
+      "type": "moVehicleOverpass"
+    },
+    "moWalkingTour": {
+      "layers": [
+        "mo-walking-tour-circle",
+        "mo-walking-tour-line"
+      ],
+      "type": "moWalkingTour"
+    },
+    "moWasteFacilities": {
+      "layers": [
+        "mo-waste-facilities-circle"
+      ],
+      "type": "moWasteFacilities"
+    },
+    "moWaterLevelStations": {
+      "layers": [
+        "mo-water-level-stations-circle"
+      ],
+      "type": "moWaterLevelStations"
+    },
+    "moWaterSewage": {
+      "layers": [
+        "mo-water-sewage-circle"
+      ],
+      "type": "moWaterSewage"
+    },
+    "moWeatherStations": {
+      "layers": [
+        "mo-weather-stations-circle"
+      ],
+      "type": "moWeatherStations"
+    },
+    "moWetlands": {
+      "layers": [
+        "mo-wetlands-fill"
+      ],
+      "type": "moWetlands"
+    },
+    "moWorldHeritage": {
+      "layers": [
+        "mo-world-heritage-circle"
+      ],
+      "type": "moWorldHeritage"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "moAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "堂區界（7）",
+            "value": "parish"
+          },
+          {
+            "label": "路氹填海區等堂區以外範圍",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "parish",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "moBuildings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "建物輪廓",
+            "value": "building"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "building"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moCarparks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "停車場",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moCasinos": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "娛樂場（賭場）",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moCemeteries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "市政墳場（官方點）",
+            "value": "municipal"
+          },
+          {
+            "label": "基督宗教墓園",
+            "value": "christian"
+          },
+          {
+            "label": "伊斯蘭墓園",
+            "value": "muslim"
+          },
+          {
+            "label": "祆教（瑣羅亞斯德教）墓園",
+            "value": "zoroastrian"
+          },
+          {
+            "label": "墓地範圍（OSM 補缺，未標類別）",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "municipal",
+          "christian",
+          "muslim",
+          "zoroastrian",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moChildcare": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "托兒所",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moCultureFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "博物館",
+            "value": "museum"
+          },
+          {
+            "label": "圖書館",
+            "value": "library"
+          },
+          {
+            "label": "展演場地",
+            "value": "venue"
+          },
+          {
+            "label": "文創空間",
+            "value": "creative"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "museum",
+          "library",
+          "venue",
+          "creative"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moCustomsImmigration": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "海關",
+            "value": "customs"
+          },
+          {
+            "label": "出入境",
+            "value": "immigration"
+          },
+          {
+            "label": "廉政公署",
+            "value": "ccac"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "customs",
+          "immigration",
+          "ccac"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moEarthquakes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地震震央",
+            "value": "quake"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "quake"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moEcoHotels": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "金獎",
+            "value": "gold"
+          },
+          {
+            "label": "銀獎",
+            "value": "silver"
+          },
+          {
+            "label": "銅獎",
+            "value": "bronze"
+          },
+          {
+            "label": "環保旅館獎",
+            "value": "inn"
+          },
+          {
+            "label": "優良獎",
+            "value": "merit"
+          },
+          {
+            "label": "基礎證書",
+            "value": "cert"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gold",
+          "silver",
+          "bronze",
+          "inn",
+          "merit",
+          "cert"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moElderlyServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "長者服務設施",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moFinance": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "銀行",
+            "value": "bank"
+          },
+          {
+            "label": "找換店（外幣兌換）",
+            "value": "exchange"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bank",
+          "exchange"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moFireStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "消防局及行動站",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moFloodWorks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "防災減災工程（範圍與位置）",
+            "value": "work"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "work"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moFuelStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "加油站",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moGazetteer": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地名（OSM 補缺，73）",
+            "value": "place"
+          },
+          {
+            "label": "街道名（官方，放大顯示）",
+            "value": "street"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "place",
+          "street"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moHealth": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "醫院",
+            "value": "hospital"
+          },
+          {
+            "label": "衛生中心",
+            "value": "centre"
+          },
+          {
+            "label": "私人醫療機構",
+            "value": "private"
+          },
+          {
+            "label": "西藥房",
+            "value": "pharmacy"
+          },
+          {
+            "label": "中藥房",
+            "value": "chinese"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hospital",
+          "centre",
+          "private",
+          "pharmacy",
+          "chinese"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moHeritage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "紀念物",
+            "value": "monument"
+          },
+          {
+            "label": "具建築藝術價值的樓宇",
+            "value": "building"
+          },
+          {
+            "label": "建築群",
+            "value": "ensemble"
+          },
+          {
+            "label": "場所",
+            "value": "site"
+          },
+          {
+            "label": "緩衝區（文物逐項）",
+            "value": "bufferzone"
+          },
+          {
+            "label": "世遺緩衝區與保護區範圍",
+            "value": "protect"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "monument",
+          "building",
+          "ensemble",
+          "site",
+          "bufferzone",
+          "protect"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "moIndustrial": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "規劃工業區（官方，3）",
+            "value": "planned"
+          },
+          {
+            "label": "現況工業用地（OSM 補缺）",
+            "value": "osm"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "planned",
+          "osm"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moJustice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "司法機關",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moLandUse": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "居住區",
+            "value": "H"
+          },
+          {
+            "label": "商業區",
+            "value": "C"
+          },
+          {
+            "label": "旅遊娛樂區",
+            "value": "TD"
+          },
+          {
+            "label": "工業區",
+            "value": "I"
+          },
+          {
+            "label": "公用設施區",
+            "value": "EU"
+          },
+          {
+            "label": "公用基礎設施區",
+            "value": "IF"
+          },
+          {
+            "label": "綠地或公共開放空間區",
+            "value": "VE"
+          },
+          {
+            "label": "生態保護區",
+            "value": "CE"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "H",
+          "C",
+          "TD",
+          "I",
+          "EU",
+          "IF",
+          "VE",
+          "CE"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moLrt": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "輕軌路線",
+            "value": "track"
+          },
+          {
+            "label": "氹仔線",
+            "value": "taipa"
+          },
+          {
+            "label": "媽閣段",
+            "value": "barra"
+          },
+          {
+            "label": "石排灣線",
+            "value": "spv"
+          },
+          {
+            "label": "橫琴線",
+            "value": "hengqin"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "track",
+          "taipa",
+          "barra",
+          "spv",
+          "hengqin"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moMarkets": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "街市（傳統市場）",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moNoiseStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "噪音監測站",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moParishExpense": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "<25,000",
+            "value": "b0"
+          },
+          {
+            "label": "25,000–32,999",
+            "value": "b1"
+          },
+          {
+            "label": "33,000–35,999",
+            "value": "b2"
+          },
+          {
+            "label": "36,000–41,999",
+            "value": "b3"
+          },
+          {
+            "label": "≥42,000",
+            "value": "b4"
+          },
+          {
+            "label": "無資料",
+            "value": "nodata"
+          },
+          {
+            "label": "堂區界",
+            "value": "edge"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "nodata",
+          "edge"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moParks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公園與花園",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moPedestrianOverpass": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "行人天橋與通道",
+            "value": "overpass"
+          },
+          {
+            "label": "地下升降機",
+            "value": "lift"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "overpass",
+          "lift"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "moPlanningConditions": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "已有規劃條件圖的地塊",
+            "value": "parcel"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "parcel"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moPolice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "保安部隊及警務單位",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moPopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "堂區 <2 萬／街區 0 人",
+            "value": "b0"
+          },
+          {
+            "label": "堂區 2–4 萬／街區 1–49",
+            "value": "b1"
+          },
+          {
+            "label": "堂區 4–8 萬／街區 50–149",
+            "value": "b2"
+          },
+          {
+            "label": "堂區 8–15 萬／街區 150–499",
+            "value": "b3"
+          },
+          {
+            "label": "堂區 ≥15 萬／街區 ≥500",
+            "value": "b4"
+          },
+          {
+            "label": "無資料",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moPostalServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "郵政局",
+            "value": "post"
+          },
+          {
+            "label": "郵筒",
+            "value": "box"
+          },
+          {
+            "label": "政府服務中心",
+            "value": "gov"
+          },
+          {
+            "label": "便利店",
+            "value": "store"
+          },
+          {
+            "label": "社區中心",
+            "value": "community"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "post",
+          "box",
+          "gov",
+          "store",
+          "community"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moPowerPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "燃氣",
+            "value": "gas"
+          },
+          {
+            "label": "燃油",
+            "value": "oil"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gas",
+          "oil"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moPublicHousing": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "社會房屋",
+            "value": "social"
+          },
+          {
+            "label": "經濟房屋",
+            "value": "economic"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "social",
+          "economic"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moReclamation": [
+      {
+        "label": "年份",
+        "options": [
+          {
+            "label": "1912",
+            "value": "0"
+          },
+          {
+            "label": "1936",
+            "value": "1"
+          },
+          {
+            "label": "1957",
+            "value": "2"
+          },
+          {
+            "label": "1975",
+            "value": "3"
+          },
+          {
+            "label": "1986",
+            "value": "4"
+          },
+          {
+            "label": "1991",
+            "value": "5"
+          },
+          {
+            "label": "1996",
+            "value": "6"
+          },
+          {
+            "label": "1999",
+            "value": "7"
+          },
+          {
+            "label": "2000",
+            "value": "8"
+          },
+          {
+            "label": "2001",
+            "value": "9"
+          },
+          {
+            "label": "2002",
+            "value": "10"
+          },
+          {
+            "label": "2003",
+            "value": "11"
+          },
+          {
+            "label": "2004",
+            "value": "12"
+          },
+          {
+            "label": "2005",
+            "value": "13"
+          },
+          {
+            "label": "2006",
+            "value": "14"
+          },
+          {
+            "label": "2007",
+            "value": "15"
+          },
+          {
+            "label": "2008",
+            "value": "16"
+          },
+          {
+            "label": "2009",
+            "value": "17"
+          },
+          {
+            "label": "2010",
+            "value": "18"
+          },
+          {
+            "label": "2011",
+            "value": "19"
+          },
+          {
+            "label": "2012",
+            "value": "20"
+          },
+          {
+            "label": "2013",
+            "value": "21"
+          },
+          {
+            "label": "2014",
+            "value": "22"
+          },
+          {
+            "label": "2015",
+            "value": "23"
+          },
+          {
+            "label": "2016",
+            "value": "24"
+          },
+          {
+            "label": "2017",
+            "value": "25"
+          },
+          {
+            "label": "2018",
+            "value": "26"
+          },
+          {
+            "label": "2019",
+            "value": "27"
+          },
+          {
+            "label": "2020",
+            "value": "28"
+          },
+          {
+            "label": "2021",
+            "value": "29"
+          },
+          {
+            "label": "2022",
+            "value": "30"
+          },
+          {
+            "label": "2023",
+            "value": "31"
+          }
+        ],
+        "type": "select",
+        "value": "31"
+      },
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "所選年份的陸地範圍",
+            "value": "year"
+          },
+          {
+            "label": "新城填海區",
+            "value": "new"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "year",
+          "new"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moRecycling": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "資源回收點",
+            "value": "recycle"
+          },
+          {
+            "label": "垃圾房",
+            "value": "refuse"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "recycle",
+          "refuse"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moReligion": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "廟宇",
+            "value": "temple"
+          },
+          {
+            "label": "教堂",
+            "value": "church"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "temple",
+          "church"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "主要道路",
+            "value": "major"
+          },
+          {
+            "label": "一般道路",
+            "value": "local"
+          },
+          {
+            "label": "步行與單車",
+            "value": "walk"
+          },
+          {
+            "label": "規劃中與施工中",
+            "value": "planned"
+          },
+          {
+            "label": "官方道路中心線（與上列重複，不可相加）",
+            "value": "official"
+          },
+          {
+            "label": "其他道路",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "major",
+          "local",
+          "walk",
+          "planned",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "moSchools": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "中小幼及特教學校",
+            "value": "basic"
+          },
+          {
+            "label": "高等院校",
+            "value": "higher"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "basic",
+          "higher"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moShelters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "避險中心",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moShops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "特色小店（特色老店）",
+            "value": "distinct"
+          },
+          {
+            "label": "文創據點",
+            "value": "creative"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "distinct",
+          "creative"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moSlopes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "風險等級 1",
+            "value": "r1"
+          },
+          {
+            "label": "風險等級 2",
+            "value": "r2"
+          },
+          {
+            "label": "風險等級 3",
+            "value": "r3"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "moSocialServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "康復服務",
+            "value": "rehab"
+          },
+          {
+            "label": "兒童、青少年服務",
+            "value": "youth"
+          },
+          {
+            "label": "家庭及社區服務",
+            "value": "family"
+          },
+          {
+            "label": "社區中心及專項服務",
+            "value": "community"
+          },
+          {
+            "label": "藥物依賴、賭博失調防治",
+            "value": "addiction"
+          },
+          {
+            "label": "重返社會、緊急及庇護",
+            "value": "shelter"
+          },
+          {
+            "label": "未標類別",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "rehab",
+          "youth",
+          "family",
+          "community",
+          "addiction",
+          "shelter",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moSoil": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "pH <5.2",
+            "value": "b0"
+          },
+          {
+            "label": "pH 5.2–5.3",
+            "value": "b1"
+          },
+          {
+            "label": "pH 5.4–5.5",
+            "value": "b2"
+          },
+          {
+            "label": "pH 5.6–5.7",
+            "value": "b3"
+          },
+          {
+            "label": "pH ≥5.8",
+            "value": "b4"
+          },
+          {
+            "label": "無資料",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moSpeciesGrid": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1–4",
+            "value": "b0"
+          },
+          {
+            "label": "5–19",
+            "value": "b1"
+          },
+          {
+            "label": "20–99",
+            "value": "b2"
+          },
+          {
+            "label": "100–999",
+            "value": "b3"
+          },
+          {
+            "label": "≥1,000",
+            "value": "b4"
+          },
+          {
+            "label": "無資料",
+            "value": "nodata"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "nodata"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moSports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "體育設施",
+            "value": "venue"
+          },
+          {
+            "label": "游泳池",
+            "value": "pool"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "venue",
+          "pool"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moStayEat": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "酒店（飯店）",
+            "value": "hotel"
+          },
+          {
+            "label": "經濟型住宿",
+            "value": "inn"
+          },
+          {
+            "label": "餐飲",
+            "value": "food"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hotel",
+          "inn",
+          "food"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moStormSurgeZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "風暴潮警告分區",
+            "value": "zone"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "zone"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moSubstations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "變電站（OSM 補缺・僅變電站）",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moTaxiStands": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "的士站（計程車招呼站）",
+            "value": "stand"
+          },
+          {
+            "label": "的士落客區",
+            "value": "drop"
+          },
+          {
+            "label": "的士上落客區",
+            "value": "both"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "stand",
+          "drop",
+          "both"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moTerrain": [
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "moToilets": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公廁",
+            "value": "public"
+          },
+          {
+            "label": "政府設施內",
+            "value": "gov"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "public",
+          "gov"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moTrailPavilions": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "步行徑涼亭與設施點",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moTrails": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "步行徑",
+            "value": "walk"
+          },
+          {
+            "label": "單車徑",
+            "value": "bike"
+          },
+          {
+            "label": "漫步路線",
+            "value": "route"
+          },
+          {
+            "label": "漫步景點",
+            "value": "spot"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "walk",
+          "bike",
+          "route",
+          "spot"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moTransportHubs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "陸路口岸",
+            "value": "land"
+          },
+          {
+            "label": "海路口岸／碼頭",
+            "value": "sea"
+          },
+          {
+            "label": "機場／直升機場",
+            "value": "air"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "land",
+          "sea",
+          "air"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moTreeCover": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "樹木覆蓋（衛星分類）",
+            "value": "tree"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tree"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "moVehicleOverpass": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "行車天橋與跨線結構",
+            "value": "structure"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "structure"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "moWalkingTour": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "步行旅遊路線（8）",
+            "value": "route"
+          },
+          {
+            "label": "路線景點（80）",
+            "value": "spot"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "route",
+          "spot"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moWasteFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "焚化及廢物處理設施",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moWaterLevelStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水位站",
+            "value": "level"
+          },
+          {
+            "label": "水質監測站",
+            "value": "quality"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "level",
+          "quality"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moWaterSewage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "污水處理廠",
+            "value": "plant"
+          },
+          {
+            "label": "水質監測站",
+            "value": "quality"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "plant",
+          "quality"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moWeatherStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "氣象站",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "moWetlands": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "草本濕地（衛星分類）",
+            "value": "wetland"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "wetland"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      }
+    ],
+    "moWorldHeritage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "澳門歷史城區世界遺產點",
+            "value": "item"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "item"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ]
+  }
+}

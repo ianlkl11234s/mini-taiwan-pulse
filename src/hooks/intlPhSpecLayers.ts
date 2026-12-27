@@ -10,7 +10,7 @@ import { paramDefault } from "../data/layerParamsSpec";
 import { selectedMultiSelectValues } from "../data/multiSelectMapbox";
 import { useHeatmapStyleSignature } from "../state/layerPalette";
 import { PH_CAT_OTHER_ID, phCatOptionIds, phText, type PhLayerSpec, type PhPart } from "../data/intlLayerShared";
-import { gbAllOf, gbHeatmapBuild, useGbPmtilesLayers, type LayerBuild, type SourceSpec } from "./intlPmtilesLayers";
+import { gbAllOf, gbHeatmapBuild, useGbPmtilesLayers, type LayerBuild, type PrivatePmtilesSource, type SourceSpec } from "./intlPmtilesLayers";
 import { registerPhPartIds } from "../data/intlHitParts";
 
 export type Expr = unknown[];
@@ -163,8 +163,9 @@ export function phSourceSpec(spec: PhLayerSpec<string>): SourceSpec {
 }
 
 /** 規格驅動層：每個子圖層一個 layer（同一個 source）；`extraFilter`（電廠狀態）疊在所有子圖層上。 */
-export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visible: boolean, opacity: number, scale: number, isDark: boolean, catMask?: number, extraFilter?: Expr | null, colorOverride?: PhColorOverride | null) {
-  const source = phSourceSpec(spec);
+export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visible: boolean, opacity: number, scale: number, isDark: boolean, catMask?: number, extraFilter?: Expr | null, colorOverride?: PhColorOverride | null, privateSource?: PrivatePmtilesSource | null) {
+  // 站主限定層傳私人 source（呼叫端要在未驗證前傳 visible=false，不可退回公開 ./world/）
+  const source = privateSource ? { ...phSourceSpec(spec), private: privateSource } : phSourceSpec(spec);
   const heatStyle = useHeatmapStyleSignature(spec.heat ? [spec.key] : []);
   const filters = spec.parts.map((part) => gbAllOf(part.filter, phPartCatFilter(spec, part, catMask), extraFilter ?? null));
   const def = opacityDefault(spec.key, 0.85);

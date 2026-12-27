@@ -1,12 +1,12 @@
 // ⚠️ 自動產生，請勿手改：PULSE_DATA_ROOT=<pulse-data> npx tsx scripts/countries/gen-countries.ts
 // 正本：pulse-data countries/countries.json（網站與 MCP 共用；陣列順序是語意，判國先比國家順序、再比框順序）
-// source-sha256: e03772a1f8a348db99fb9cf1f9ada5b5ea5e831d1e85ea5b4f75504c9786e3b8
-// payload-sha256: 9c4cb9cbd1f0d92a8c3c81f063efed45fffd9793d167fddf359f36d0e9faed40
+// source-sha256: 02935cf6d1fe55474e5a070703cfeac3c5dc3f9129154e9a3aaf75cb2f5a6ccb
+// payload-sha256: bbc2697895934bff861b3f12c442ea8780a073022b8987efc6ce0f2c3f64a38c
 
-export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "LA" | "KH" | "VN" | "SG" | "BN" | "MY" | "TH" | "TL" | "ID" | "IN" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "FI" | "DK" | "MT";
+export type CountryCode = "TW" | "JP" | "FR" | "GB" | "KR" | "CA" | "IE" | "PH" | "LA" | "KH" | "VN" | "SG" | "BN" | "MY" | "TH" | "TL" | "ID" | "IN" | "MO" | "CN" | "PR" | "GU" | "US" | "NO" | "EE" | "NL" | "CH" | "LU" | "AT" | "FI" | "DK" | "MT";
 
 /** 國名 i18n 鍵（common.json 的 country.*）；寫成字面值，i18n 的「沒人用的 key」檢查才找得到。 */
-export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", LA: "country.LA", KH: "country.KH", VN: "country.VN", SG: "country.SG", BN: "country.BN", MY: "country.MY", TH: "country.TH", TL: "country.TL", ID: "country.ID", IN: "country.IN", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU", AT: "country.AT", FI: "country.FI", DK: "country.DK", MT: "country.MT" } as const;
+export const COUNTRY_LABEL_KEYS = { TW: "country.TW", JP: "country.JP", FR: "country.FR", GB: "country.GB", KR: "country.KR", CA: "country.CA", IE: "country.IE", PH: "country.PH", LA: "country.LA", KH: "country.KH", VN: "country.VN", SG: "country.SG", BN: "country.BN", MY: "country.MY", TH: "country.TH", TL: "country.TL", ID: "country.ID", IN: "country.IN", MO: "country.MO", CN: "country.CN", PR: "country.PR", GU: "country.GU", US: "country.US", NO: "country.NO", EE: "country.EE", NL: "country.NL", CH: "country.CH", LU: "country.LU", AT: "country.AT", FI: "country.FI", DK: "country.DK", MT: "country.MT" } as const;
 
 export type CountryRegion = "east_asia" | "southeast_asia" | "south_asia" | "oceania" | "western_europe" | "northern_europe" | "southern_europe" | "eastern_europe" | "north_america" | "latin_america_caribbean" | "middle_east" | "africa";
 
@@ -1596,6 +1596,23 @@ export const GENERATED_COUNTRIES: readonly GeneratedCountry[] =
       [74.5,31.15,74.6,31.3],
       [74.7,31.85,78.75,31.95],
       [75.25,32.35,78.45,32.5]
+    ]
+  },
+  {
+    "code": "MO",
+    "name": {"zh":"澳門","en":"Macau","local":"澳門"},
+    "region": "east_asia",
+    "chip": "MO",
+    "timeZone": "Asia/Macau",
+    "ownerOnly": true,
+    "camera": {"center":[113.56,22.165],"zoom":12,"pitch":0,"bearing":0},
+    "bboxes": [
+      [113.532,22.18,113.5625,22.1975],
+      [113.5333,22.195,113.5625,22.2165],
+      [113.562,22.189,113.5815,22.211],
+      [113.5455,22.1095,113.5985,22.1715],
+      [113.539,22.15,113.546,22.1715],
+      [113.54,22.12,113.5475,22.1361]
     ]
   },
   {
