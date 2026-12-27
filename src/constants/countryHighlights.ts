@@ -41,6 +41,8 @@ export const COUNTRY_HIGHLIGHTS: Readonly<Partial<Record<CountryCode, readonly C
   MY: [{ key: "myPopulationGhs" }, { key: "myMangrovesGmw" }, { key: "myMiningMaus" }],
   // 印度：三層在預設鏡頭都看得到全國
   IN: [{ key: "inPowerPlants" }, { key: "inAirports" }, { key: "inPopulationDistrict" }],
+  // 寮國：三層在預設鏡頭都看得到全國
+  LA: [{ key: "laRoads" }, { key: "laPopulation" }, { key: "laDams" }],
   // IKN：layerCoverage ikn 框中心、z5；雅加達下陷：jakarta 框中心、z8
   ID: [{ key: "idIkn", camera: at(116.9, -0.875, 5.5) }, { key: "idSubsidence", camera: at(106.825, -6.25, 8.5) }, { key: "idFaults" }],
   // 快黏土、山屋：檔頭 center、z6 起

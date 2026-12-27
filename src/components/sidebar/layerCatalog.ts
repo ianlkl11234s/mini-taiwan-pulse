@@ -821,6 +821,24 @@ export const THEME_SCOPE: Readonly<Record<ThemeScope, readonly string[]>> = {
     "廢棄物",
     "水資源",
   ],
+  LA: [
+    // 寮國（title 沿用台灣主題中文短名）
+    "底圖",
+    "人口社經",
+    "交通",
+    "能源",
+    "基礎建設",
+    "水資源",
+    "災害",
+    "環境氣候",
+    "自然保育",
+    "農業",
+    "教育",
+    "醫療",
+    "文化",
+    "觀光",
+    "宗教",
+  ],
   IN: [
     // 印度（title 沿用台灣主題中文短名）
     "底圖",
@@ -6478,6 +6496,153 @@ const THEME_CATALOG: ThemeDef[] = [
   },
 
   // ───────────────────────────────────────────────────────────────
+  // 🇱🇦 寮國（第 0–7 波，42 層；18 省、148 郡）
+  // ───────────────────────────────────────────────────────────────
+  {
+    title: "底圖",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "行政邊界", layers: [fromManifest("laAdminBoundaries")] },
+      { title: "地名", layers: [fromManifest("laVillages")] },
+      { title: "地形", layers: [fromManifest("laTerrain")] },
+    ],
+  },
+  {
+    title: "人口社經",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "建物", layers: [fromManifest("laBuildings")] },
+      { title: "人口分布", layers: [fromManifest("laPopulation"), fromManifest("laVillageCensus")] },
+      { title: "族群", layers: [fromManifest("laEthnicGreg"), fromManifest("laEthnolinguistic")] },
+      { title: "貧窮", layers: [fromManifest("laPoverty")] },
+    ],
+  },
+  {
+    title: "交通",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "機場", layers: [fromManifest("laAirports")] },
+      { title: "公路", layers: [fromManifest("laRoads")] },
+      { title: "鐵路", layers: [fromManifest("laStations"), fromManifest("laRailways")] },
+      { title: "橋梁與隧道", layers: [fromManifest("laBridgesTunnels")] },
+    ],
+  },
+  {
+    title: "能源",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "加油站", layers: [fromManifest("laFuel")] },
+      { title: "電網", layers: [fromManifest("laPowerOsm"), fromManifest("laTransmission")] },
+      { title: "電廠", layers: [fromManifest("laPowerPlants")] },
+    ],
+  },
+  {
+    title: "基礎建設",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "金融據點", layers: [fromManifest("laFinance")] },
+      { title: "郵政與便民", layers: [fromManifest("laPostTelecom")] },
+      { title: "礦業", layers: [fromManifest("laMining")] },
+      { title: "工業", layers: [fromManifest("laSez")] },
+    ],
+  },
+  {
+    title: "水資源",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "水壩與水庫", layers: [fromManifest("laDams")] },
+      { title: "河川", layers: [fromManifest("laWaterways")] },
+    ],
+  },
+  {
+    title: "災害",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "地震", layers: [fromManifest("laEarthquakes")] },
+      { title: "淹水", layers: [fromManifest("laFlood")] },
+    ],
+  },
+  {
+    title: "環境氣候",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "排放", layers: [fromManifest("laEmissions")] },
+      { title: "氣象", layers: [fromManifest("laWeather")] },
+    ],
+  },
+  {
+    title: "自然保育",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "保護區", layers: [fromManifest("laProtectedAreas")] },
+      { title: "物種", layers: [fromManifest("laSpeciesGrid")] },
+      { title: "林地", layers: [fromManifest("laForest")] },
+    ],
+  },
+  {
+    title: "農業",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "農地與農路", layers: [fromManifest("laTracks")] },
+      { title: "土壤", layers: [fromManifest("laSoil")] },
+      { title: "養殖", layers: [fromManifest("laLivestock")] },
+      { title: "市場與設施", layers: [fromManifest("laMarkets")] },
+    ],
+  },
+  {
+    title: "教育",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "學校", layers: [fromManifest("laSchools")] },
+    ],
+  },
+  {
+    title: "醫療",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "醫療院所", layers: [fromManifest("laHealth")] },
+      { title: "疫情", layers: [fromManifest("laCovid")] },
+    ],
+  },
+  {
+    title: "文化",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "文化場館", layers: [fromManifest("laCulture")] },
+    ],
+  },
+  {
+    title: "觀光",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "自然景點", layers: [fromManifest("laNatureSpots")] },
+      { title: "住宿", layers: [fromManifest("laStayEat")] },
+    ],
+  },
+  {
+    title: "宗教",
+    country: "LA",
+    defaultCollapsed: true,
+    groups: [
+      { title: "宗教場所", layers: [fromManifest("laReligion")] },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────
   // 🇮🇳 印度（第 0–12 波，78 層；36 邦與中央直轄區、734 縣，依實際管轄）
   // ───────────────────────────────────────────────────────────────
   {
@@ -9000,6 +9165,24 @@ const THEME_MACRO_GROUPS: Readonly<Record<ThemeScope, Readonly<Record<string, La
     "廢棄物": "environment",
     "水資源": "environment",
   },
+  LA: {
+    // 寮國（比照印度）
+    "底圖": "baseline",
+    "人口社經": "city",
+    "交通": "city",
+    "能源": "environment",
+    "基礎建設": "city",
+    "水資源": "environment",
+    "災害": "safety",
+    "環境氣候": "environment",
+    "自然保育": "environment",
+    "農業": "environment",
+    "教育": "publicLife",
+    "醫療": "safety",
+    "文化": "publicLife",
+    "觀光": "publicLife",
+    "宗教": "publicLife",
+  },
   IN: {
     // 印度主題 title＝台灣主題中文短名，大分類同東帝汶。
     "底圖": "baseline",
@@ -9745,6 +9928,24 @@ const THEME_NAMES: Readonly<Record<ThemeScope, Readonly<Record<string, ThemeName
     "自然保育": { zh: "自然保育", sub: "Nature" },
     "廢棄物": { zh: "廢棄物", sub: "Waste" },
     "水資源": { zh: "水資源", sub: "Water" },
+  },
+  LA: {
+    // 寮國（比照印度）
+    "底圖": { zh: "底圖", sub: "Base Map" },
+    "人口社經": { zh: "人口社經", sub: "People" },
+    "交通": { zh: "交通", sub: "Transport" },
+    "能源": { zh: "能源", sub: "Energy" },
+    "基礎建設": { zh: "基礎建設", sub: "Infrastructure" },
+    "水資源": { zh: "水資源", sub: "Water" },
+    "災害": { zh: "災害", sub: "Hazards" },
+    "環境氣候": { zh: "環境氣候", sub: "Climate" },
+    "自然保育": { zh: "自然保育", sub: "Conservation" },
+    "農業": { zh: "農業", sub: "Agriculture" },
+    "教育": { zh: "教育", sub: "Education" },
+    "醫療": { zh: "醫療", sub: "Medical" },
+    "文化": { zh: "文化", sub: "Culture" },
+    "觀光": { zh: "觀光", sub: "Tourism" },
+    "宗教": { zh: "宗教", sub: "Religion" },
   },
   IN: {
     // 印度主題副標用英文（比照東帝汶）
