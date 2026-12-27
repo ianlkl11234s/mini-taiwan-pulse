@@ -409,6 +409,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   countrySlot("IN", 1), // 印度國家包（src/countries/in/）
   countrySlot("LA", 1), // 寮國國家包（src/countries/la/）
   countrySlot("MO", 1), // 澳門國家包（src/countries/mo/）
+  countrySlot("HK", 1), // 香港國家包（src/countries/hk/）
   // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：點、線在前，人口面、行政界最後
   { layers: ["pr-transit-stops-circle"], type: "prTransitStops" },
   { layers: ["pr-transport-hubs-circle"], type: "prTransportHubs" },

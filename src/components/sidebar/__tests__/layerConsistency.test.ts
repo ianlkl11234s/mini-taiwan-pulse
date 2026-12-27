@@ -274,6 +274,7 @@ const NO_POPUP_LEDGER = new Set([
   "inTerrain", "inLandslide", "inMarineHeat", "inSoil",
   "laTerrain",
   "moTerrain",
+  "hkTerrain",
   // 東帝汶／新加坡／汶萊地形（2026-12-24）：PNG raster，沒有 feature 屬性可點
   "tlTerrainHillshade", "tlTerrainRelief", "sgTerrainHillshade", "sgTerrainRelief", "bnTerrainHillshade", "bnTerrainRelief",
   // 泰國 raster（2026-11-22）：山體陰影、色別標高（PNG PMTiles，無 feature 屬性）

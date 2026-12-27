@@ -36,6 +36,7 @@ import { BUS_CROWDING_SIM_ASSETS } from "../../data/busCrowdingSimAssets";
 import { OWNER_DATA_ASSETS } from "../../data/ownerDataAssets";
 import { CN_OWNER_ASSETS } from "../../countries/cn/cnDataLayers";
 import { MO_OWNER_FILES } from "../../countries/mo/moDataLayers";
+import { HK_OWNER_FILES } from "../../countries/hk/hkDataLayers";
 import { PUBLIC_ASSETS_LOCK as publicAssetsLock, lockedAsset } from "../../test/publicAssets";
 import { loadAllPacks } from "../../countries/packs";
 
@@ -283,6 +284,7 @@ const DEPLOY_EXEMPT_LEDGER = new Set<string>([
   ...Object.values(CN_OWNER_ASSETS).map((filename) => `PRIVATE_OWNER_ONLY: ${filename}`),
   // 澳門 64 檔（整國站主限定，2026-12-27）：同上，只走 owner-data 私人 Range sidecar
   ...MO_OWNER_FILES.map((filename) => `PRIVATE_OWNER_ONLY: ${filename}`),
+  ...HK_OWNER_FILES.map((filename) => `PRIVATE_OWNER_ONLY: ${filename}`),
 ]);
 
 /**

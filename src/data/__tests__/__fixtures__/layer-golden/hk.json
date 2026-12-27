@@ -1,0 +1,4534 @@
+{
+  "count": 99,
+  "gisLayers": {
+    "hkAdminBoundaries": {
+      "layers": [
+        "hk-admin-boundaries-fill",
+        "hk-admin-boundaries-fill-line"
+      ],
+      "type": "hkAdminBoundaries"
+    },
+    "hkAed": {
+      "layers": [
+        "hk-aed-circle"
+      ],
+      "type": "hkAed"
+    },
+    "hkAircraftNoise": {
+      "layers": [
+        "hk-aircraft-noise-circle"
+      ],
+      "type": "hkAircraftNoise"
+    },
+    "hkAirports": {
+      "layers": [
+        "hk-airports-circle"
+      ],
+      "type": "hkAirports"
+    },
+    "hkAnimalServices": {
+      "layers": [
+        "hk-animal-services-boarding-circle",
+        "hk-animal-services-centre-circle",
+        "hk-animal-services-garden-circle"
+      ],
+      "type": "hkAnimalServices"
+    },
+    "hkArtificialReefs": {
+      "layers": [
+        "hk-artificial-reefs-limit-fill",
+        "hk-artificial-reefs-reef-fill",
+        "hk-artificial-reefs-limit-fill-line",
+        "hk-artificial-reefs-reef-fill-line"
+      ],
+      "type": "hkArtificialReefs"
+    },
+    "hkBankBranches": {
+      "layers": [
+        "hk-bank-branches-branch-circle",
+        "hk-bank-branches-atm-circle"
+      ],
+      "type": "hkBankBranches"
+    },
+    "hkBeachWater": {
+      "layers": [
+        "hk-beach-water-circle"
+      ],
+      "type": "hkBeachWater"
+    },
+    "hkBorderControl": {
+      "layers": [
+        "hk-border-control-point-circle",
+        "hk-border-control-icac-circle",
+        "hk-border-control-marine-circle"
+      ],
+      "type": "hkBorderControl"
+    },
+    "hkBuildingAge": {
+      "layers": [
+        "hk-building-age-circle"
+      ],
+      "type": "hkBuildingAge"
+    },
+    "hkBuildings": {
+      "layers": [
+        "hk-buildings-fill",
+        "hk-buildings-fill-line"
+      ],
+      "type": "hkBuildings"
+    },
+    "hkBurialGrounds": {
+      "layers": [
+        "hk-burial-grounds-permitted-fill",
+        "hk-burial-grounds-cemetery-fill",
+        "hk-burial-grounds-permitted-fill-line",
+        "hk-burial-grounds-cemetery-fill-line"
+      ],
+      "type": "hkBurialGrounds"
+    },
+    "hkCampsites": {
+      "layers": [
+        "hk-campsites-circle"
+      ],
+      "type": "hkCampsites"
+    },
+    "hkCareServices": {
+      "layers": [
+        "hk-care-services-elderly-circle",
+        "hk-care-services-child-circle"
+      ],
+      "type": "hkCareServices"
+    },
+    "hkCargoWorkingAreas": {
+      "layers": [
+        "hk-cargo-working-areas-circle"
+      ],
+      "type": "hkCargoWorkingAreas"
+    },
+    "hkContours": {
+      "layers": [
+        "hk-contours-line"
+      ],
+      "type": "hkContours"
+    },
+    "hkCorrectional": {
+      "layers": [
+        "hk-correctional-point-circle",
+        "hk-correctional-detention-circle"
+      ],
+      "type": "hkCorrectional"
+    },
+    "hkCountryParkAttractions": {
+      "layers": [
+        "hk-country-park-attractions-attraction-circle",
+        "hk-country-park-attractions-view-circle"
+      ],
+      "type": "hkCountryParkAttractions"
+    },
+    "hkCountryParks": {
+      "layers": [
+        "hk-country-parks-osm-fill",
+        "hk-country-parks-osm-fill-line",
+        "hk-country-parks-point-circle"
+      ],
+      "type": "hkCountryParks"
+    },
+    "hkCultureFacilities": {
+      "layers": [
+        "hk-culture-facilities-circle"
+      ],
+      "type": "hkCultureFacilities"
+    },
+    "hkDcConstituencies": {
+      "layers": [
+        "hk-dc-constituencies-fill",
+        "hk-dc-constituencies-fill-line"
+      ],
+      "type": "hkDcConstituencies"
+    },
+    "hkDrainage": {
+      "layers": [
+        "hk-drainage-pump-circle"
+      ],
+      "type": "hkDrainage"
+    },
+    "hkDrainage#2": {
+      "layers": [
+        "hk-drainage-river-line",
+        "hk-drainage-channel-line",
+        "hk-drainage-culvert-line"
+      ],
+      "type": "hkDrainage"
+    },
+    "hkDrugTreatment": {
+      "layers": [
+        "hk-drug-treatment-circle"
+      ],
+      "type": "hkDrugTreatment"
+    },
+    "hkDttCoverage": {
+      "layers": [
+        "hk-dtt-coverage-circle"
+      ],
+      "type": "hkDttCoverage"
+    },
+    "hkElderlyResidential": {
+      "layers": [
+        "hk-elderly-residential-elderly-circle",
+        "hk-elderly-residential-disability-circle"
+      ],
+      "type": "hkElderlyResidential"
+    },
+    "hkEstablishments": {
+      "layers": [
+        "hk-establishments-fill",
+        "hk-establishments-fill-line"
+      ],
+      "type": "hkEstablishments"
+    },
+    "hkFarmland": {
+      "layers": [
+        "hk-farmland-fill",
+        "hk-farmland-fill-line"
+      ],
+      "type": "hkFarmland"
+    },
+    "hkFarms": {
+      "layers": [
+        "hk-farms-crop-circle",
+        "hk-farms-leisure-circle"
+      ],
+      "type": "hkFarms"
+    },
+    "hkFehdFacilities": {
+      "layers": [
+        "hk-fehd-facilities-circle"
+      ],
+      "type": "hkFehdFacilities"
+    },
+    "hkFireCalls": {
+      "layers": [
+        "hk-fire-calls-fill",
+        "hk-fire-calls-fill-line"
+      ],
+      "type": "hkFireCalls"
+    },
+    "hkFireStations": {
+      "layers": [
+        "hk-fire-stations-fire-circle",
+        "hk-fire-stations-ambulance-circle"
+      ],
+      "type": "hkFireStations"
+    },
+    "hkFishCultureZones": {
+      "layers": [
+        "hk-fish-culture-zones-park-circle"
+      ],
+      "type": "hkFishCultureZones"
+    },
+    "hkFishCultureZones#2": {
+      "layers": [
+        "hk-fish-culture-zones-zone-fill",
+        "hk-fish-culture-zones-raft-fill",
+        "hk-fish-culture-zones-zone-fill-line",
+        "hk-fish-culture-zones-raft-fill-line"
+      ],
+      "type": "hkFishCultureZones"
+    },
+    "hkFloodProneAreas": {
+      "layers": [
+        "hk-flood-prone-coastal-circle",
+        "hk-flood-prone-black-circle"
+      ],
+      "type": "hkFloodProneAreas"
+    },
+    "hkFuelStations": {
+      "layers": [
+        "hk-fuel-stations-lpg-circle",
+        "hk-fuel-stations-osm-circle"
+      ],
+      "type": "hkFuelStations"
+    },
+    "hkFuneralFacilities": {
+      "layers": [
+        "hk-funeral-facilities-licence-circle",
+        "hk-funeral-facilities-columbarium-circle"
+      ],
+      "type": "hkFuneralFacilities"
+    },
+    "hkGazetteer": {
+      "layers": [
+        "hk-gazetteer-circle"
+      ],
+      "type": "hkGazetteer"
+    },
+    "hkGeology": {
+      "layers": [
+        "hk-geology-solid-fill",
+        "hk-geology-solid-fill-line",
+        "hk-geology-superficial-fill",
+        "hk-geology-superficial-fill-line",
+        "hk-geology-fill-fill",
+        "hk-geology-fill-fill-line"
+      ],
+      "type": "hkGeology"
+    },
+    "hkHarbourLimit": {
+      "layers": [
+        "hk-harbour-limit-line"
+      ],
+      "type": "hkHarbourLimit"
+    },
+    "hkHealthFacilities": {
+      "layers": [
+        "hk-health-facilities-ha-circle",
+        "hk-health-facilities-dh-circle",
+        "hk-health-facilities-private-circle",
+        "hk-health-facilities-pharmacy-circle"
+      ],
+      "type": "hkHealthFacilities"
+    },
+    "hkHeritage": {
+      "layers": [
+        "hk-heritage-point-circle"
+      ],
+      "type": "hkHeritage"
+    },
+    "hkHeritage#2": {
+      "layers": [
+        "hk-heritage-trail-line"
+      ],
+      "type": "hkHeritage"
+    },
+    "hkHeritage#3": {
+      "layers": [
+        "hk-heritage-graded-fill",
+        "hk-heritage-monument-fill",
+        "hk-heritage-graded-fill-line",
+        "hk-heritage-monument-fill-line"
+      ],
+      "type": "hkHeritage"
+    },
+    "hkHikingTrails": {
+      "layers": [
+        "hk-hiking-trails-bbq-circle",
+        "hk-hiking-trails-post-circle"
+      ],
+      "type": "hkHikingTrails"
+    },
+    "hkHikingTrails#2": {
+      "layers": [
+        "hk-hiking-trails-hiking-line",
+        "hk-hiking-trails-mtb-line"
+      ],
+      "type": "hkHikingTrails"
+    },
+    "hkHillsideWorks": {
+      "layers": [
+        "hk-hillside-works-lpm-fill",
+        "hk-hillside-works-natural-fill",
+        "hk-hillside-works-lpm-fill-line",
+        "hk-hillside-works-natural-fill-line"
+      ],
+      "type": "hkHillsideWorks"
+    },
+    "hkHosTransactions2024": {
+      "layers": [
+        "hk-hos-transactions-2024-circle"
+      ],
+      "type": "hkHosTransactions2024"
+    },
+    "hkHotels": {
+      "layers": [
+        "hk-hotels-circle"
+      ],
+      "type": "hkHotels"
+    },
+    "hkHousingProgramme": {
+      "layers": [
+        "hk-housing-programme-ha-circle",
+        "hk-housing-programme-hs-circle",
+        "hk-housing-programme-site-circle"
+      ],
+      "type": "hkHousingProgramme"
+    },
+    "hkIndustrialLand": {
+      "layers": [
+        "hk-industrial-land-fill",
+        "hk-industrial-land-fill-line"
+      ],
+      "type": "hkIndustrialLand"
+    },
+    "hkJunctionBlacksites": {
+      "layers": [
+        "hk-junction-blacksites-circle"
+      ],
+      "type": "hkJunctionBlacksites"
+    },
+    "hkKindergartens": {
+      "layers": [
+        "hk-kindergartens-circle"
+      ],
+      "type": "hkKindergartens"
+    },
+    "hkLandSales": {
+      "layers": [
+        "hk-land-sales-circle"
+      ],
+      "type": "hkLandSales"
+    },
+    "hkLandslides": {
+      "layers": [
+        "hk-landslides-circle"
+      ],
+      "type": "hkLandslides"
+    },
+    "hkLivestockFarms": {
+      "layers": [
+        "hk-livestock-farms-farm-circle",
+        "hk-livestock-farms-slaughter-circle"
+      ],
+      "type": "hkLivestockFarms"
+    },
+    "hkLots": {
+      "layers": [
+        "hk-lots-fill",
+        "hk-lots-fill-line"
+      ],
+      "type": "hkLots"
+    },
+    "hkMarkets": {
+      "layers": [
+        "hk-markets-circle"
+      ],
+      "type": "hkMarkets"
+    },
+    "hkMeteredParking": {
+      "layers": [
+        "hk-metered-parking-space-circle",
+        "hk-metered-parking-carpark-circle"
+      ],
+      "type": "hkMeteredParking"
+    },
+    "hkNavigation": {
+      "layers": [
+        "hk-navigation-fairway-fill",
+        "hk-navigation-shelter-fill",
+        "hk-navigation-fairway-fill-line",
+        "hk-navigation-shelter-fill-line"
+      ],
+      "type": "hkNavigation"
+    },
+    "hkOilStorage": {
+      "layers": [
+        "hk-oil-storage-circle"
+      ],
+      "type": "hkOilStorage"
+    },
+    "hkOzpPlanningAreas": {
+      "layers": [
+        "hk-ozp-planning-areas-fill",
+        "hk-ozp-planning-areas-fill-line"
+      ],
+      "type": "hkOzpPlanningAreas"
+    },
+    "hkParks": {
+      "layers": [
+        "hk-parks-circle"
+      ],
+      "type": "hkParks"
+    },
+    "hkPedestrianFacilities": {
+      "layers": [
+        "hk-pedestrian-facilities-footbridge-fill",
+        "hk-pedestrian-facilities-subway-fill",
+        "hk-pedestrian-facilities-covered-fill",
+        "hk-pedestrian-facilities-street-fill",
+        "hk-pedestrian-facilities-footbridge-fill-line",
+        "hk-pedestrian-facilities-subway-fill-line",
+        "hk-pedestrian-facilities-covered-fill-line",
+        "hk-pedestrian-facilities-street-fill-line"
+      ],
+      "type": "hkPedestrianFacilities"
+    },
+    "hkPolice": {
+      "layers": [
+        "hk-police-station-circle",
+        "hk-police-post-circle"
+      ],
+      "type": "hkPolice"
+    },
+    "hkPopulation": {
+      "layers": [
+        "hk-population-district-fill",
+        "hk-population-stpug-fill",
+        "hk-population-district-line",
+        "hk-population-stpug-line"
+      ],
+      "type": "hkPopulation"
+    },
+    "hkPostOffices": {
+      "layers": [
+        "hk-post-offices-office-circle",
+        "hk-post-offices-box-circle"
+      ],
+      "type": "hkPostOffices"
+    },
+    "hkPowerGridOsm": {
+      "layers": [
+        "hk-power-grid-osm-point-circle"
+      ],
+      "type": "hkPowerGridOsm"
+    },
+    "hkPowerGridOsm#2": {
+      "layers": [
+        "hk-power-grid-osm-line"
+      ],
+      "type": "hkPowerGridOsm"
+    },
+    "hkPowerPlants": {
+      "layers": [
+        "hk-power-plants-circle"
+      ],
+      "type": "hkPowerPlants"
+    },
+    "hkPresaleConsents": {
+      "layers": [
+        "hk-presale-consents-circle"
+      ],
+      "type": "hkPresaleConsents"
+    },
+    "hkPriorityConservation": {
+      "layers": [
+        "hk-priority-conservation-stream-line"
+      ],
+      "type": "hkPriorityConservation"
+    },
+    "hkPriorityConservation#2": {
+      "layers": [
+        "hk-priority-conservation-site-fill",
+        "hk-priority-conservation-site-fill-line"
+      ],
+      "type": "hkPriorityConservation"
+    },
+    "hkPublicHousing": {
+      "layers": [
+        "hk-public-housing-rental-circle",
+        "hk-public-housing-hos-circle"
+      ],
+      "type": "hkPublicHousing"
+    },
+    "hkPublicOpenSpace": {
+      "layers": [
+        "hk-public-open-space-circle"
+      ],
+      "type": "hkPublicOpenSpace"
+    },
+    "hkRaingauges": {
+      "layers": [
+        "hk-raingauges-gauge-circle"
+      ],
+      "type": "hkRaingauges"
+    },
+    "hkRaingauges#2": {
+      "layers": [
+        "hk-raingauges-reservoir-fill",
+        "hk-raingauges-reservoir-fill-line"
+      ],
+      "type": "hkRaingauges"
+    },
+    "hkRecyclingPoints": {
+      "layers": [
+        "hk-recycling-points-recycling-circle",
+        "hk-recycling-points-clothes-circle"
+      ],
+      "type": "hkRecyclingPoints"
+    },
+    "hkRedTide": {
+      "layers": [
+        "hk-red-tide-circle"
+      ],
+      "type": "hkRedTide"
+    },
+    "hkRoadStructures": {
+      "layers": [
+        "hk-road-structures-tunnel-line"
+      ],
+      "type": "hkRoadStructures"
+    },
+    "hkRoadStructures#2": {
+      "layers": [
+        "hk-road-structures-bridge-fill",
+        "hk-road-structures-bridge-fill-line"
+      ],
+      "type": "hkRoadStructures"
+    },
+    "hkRoads": {
+      "layers": [
+        "hk-roads-centreline-line",
+        "hk-roads-cycle-line",
+        "hk-roads-speed-line",
+        "hk-roads-rail-line"
+      ],
+      "type": "hkRoads"
+    },
+    "hkRvdValuation": {
+      "layers": [
+        "hk-rvd-valuation-fill",
+        "hk-rvd-valuation-fill-line"
+      ],
+      "type": "hkRvdValuation"
+    },
+    "hkSchoolNets": {
+      "layers": [
+        "hk-school-nets-fill",
+        "hk-school-nets-fill-line"
+      ],
+      "type": "hkSchoolNets"
+    },
+    "hkSchoolPremises": {
+      "layers": [
+        "hk-school-premises-point-circle"
+      ],
+      "type": "hkSchoolPremises"
+    },
+    "hkSchoolPremises#2": {
+      "layers": [
+        "hk-school-premises-campus-fill",
+        "hk-school-premises-campus-fill-line"
+      ],
+      "type": "hkSchoolPremises"
+    },
+    "hkSchools": {
+      "layers": [
+        "hk-schools-circle"
+      ],
+      "type": "hkSchools"
+    },
+    "hkSeawallsOsm": {
+      "layers": [
+        "hk-seawalls-osm-line"
+      ],
+      "type": "hkSeawallsOsm"
+    },
+    "hkSewageFacilities": {
+      "layers": [
+        "hk-sewage-facilities-circle"
+      ],
+      "type": "hkSewageFacilities"
+    },
+    "hkShorelineCleanliness": {
+      "layers": [
+        "hk-shoreline-cleanliness-circle"
+      ],
+      "type": "hkShorelineCleanliness"
+    },
+    "hkSlopes": {
+      "layers": [
+        "hk-slopes-fill",
+        "hk-slopes-fill-line"
+      ],
+      "type": "hkSlopes"
+    },
+    "hkSocialServiceCentres": {
+      "layers": [
+        "hk-social-service-centres-circle"
+      ],
+      "type": "hkSocialServiceCentres"
+    },
+    "hkSpeciesGrid": {
+      "layers": [
+        "hk-species-grid-fill",
+        "hk-species-grid-fill-line"
+      ],
+      "type": "hkSpeciesGrid"
+    },
+    "hkSportsVenues": {
+      "layers": [
+        "hk-sports-venues-circle"
+      ],
+      "type": "hkSportsVenues"
+    },
+    "hkTemples": {
+      "layers": [
+        "hk-temples-osm-circle"
+      ],
+      "type": "hkTemples"
+    },
+    "hkTemporaryShelters": {
+      "layers": [
+        "hk-temporary-shelters-circle"
+      ],
+      "type": "hkTemporaryShelters"
+    },
+    "hkTideStations": {
+      "layers": [
+        "hk-tide-stations-circle"
+      ],
+      "type": "hkTideStations"
+    },
+    "hkTrafficFacilities": {
+      "layers": [
+        "hk-traffic-facilities-circle"
+      ],
+      "type": "hkTrafficFacilities"
+    },
+    "hkTrailFacilities": {
+      "layers": [
+        "hk-trail-facilities-shelter-circle",
+        "hk-trail-facilities-view-circle",
+        "hk-trail-facilities-visitor-circle"
+      ],
+      "type": "hkTrailFacilities"
+    },
+    "hkTramFerry": {
+      "layers": [
+        "hk-tram-ferry-tram-circle",
+        "hk-tram-ferry-pier-circle",
+        "hk-tram-ferry-peak-circle"
+      ],
+      "type": "hkTramFerry"
+    },
+    "hkTramFerry#2": {
+      "layers": [
+        "hk-tram-ferry-gmb-line"
+      ],
+      "type": "hkTramFerry"
+    },
+    "hkTransitStops": {
+      "layers": [
+        "hk-transit-stops-bus-circle",
+        "hk-transit-stops-gmb-circle",
+        "hk-transit-stops-pier-circle",
+        "hk-transit-stops-rail-circle"
+      ],
+      "type": "hkTransitStops"
+    },
+    "hkTrees": {
+      "layers": [
+        "hk-trees-circle"
+      ],
+      "type": "hkTrees"
+    },
+    "hkTyphoonTracks": {
+      "layers": [
+        "hk-typhoon-tracks-line"
+      ],
+      "type": "hkTyphoonTracks"
+    },
+    "hkVillages": {
+      "layers": [
+        "hk-villages-environ-fill",
+        "hk-villages-environ-fill-line",
+        "hk-villages-rural-fill",
+        "hk-villages-rural-fill-line"
+      ],
+      "type": "hkVillages"
+    },
+    "hkWasteFacilities": {
+      "layers": [
+        "hk-waste-facilities-circle"
+      ],
+      "type": "hkWasteFacilities"
+    },
+    "hkWaterSupply": {
+      "layers": [
+        "hk-water-supply-treatment-circle",
+        "hk-water-supply-pumping-circle"
+      ],
+      "type": "hkWaterSupply"
+    },
+    "hkWaterSupply#2": {
+      "layers": [
+        "hk-water-supply-reservoir-fill",
+        "hk-water-supply-reservoir-fill-line"
+      ],
+      "type": "hkWaterSupply"
+    },
+    "hkWetlands": {
+      "layers": [
+        "hk-wetlands-fill",
+        "hk-wetlands-fill-line"
+      ],
+      "type": "hkWetlands"
+    },
+    "hkWoodland": {
+      "layers": [
+        "hk-woodland-fill",
+        "hk-woodland-fill-line"
+      ],
+      "type": "hkWoodland"
+    }
+  },
+  "overlays": {},
+  "params": {
+    "hkAdminBoundaries": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "18 區界線",
+            "value": "admin-boundaries"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "admin-boundaries"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkAed": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "任何人可用",
+            "value": "anyone"
+          },
+          {
+            "label": "限受訓人員",
+            "value": "trained"
+          },
+          {
+            "label": "限內部職員",
+            "value": "staff"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "anyone",
+          "trained",
+          "staff"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkAircraftNoise": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "噪音監測站",
+            "value": "noise"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "noise"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkAirports": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "機場",
+            "value": "airport"
+          },
+          {
+            "label": "直升機坪",
+            "value": "heli"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "airport",
+          "heli"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkAnimalServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "持牌動物寄養所",
+            "value": "animal-services-boarding"
+          },
+          {
+            "label": "動物管理中心／狂犬病注射站",
+            "value": "animal-services-centre"
+          },
+          {
+            "label": "寵物公園",
+            "value": "animal-services-garden"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "animal-services-boarding",
+          "animal-services-centre",
+          "animal-services-garden"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkArtificialReefs": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "投放範圍",
+            "value": "artificial-reefs-limit"
+          },
+          {
+            "label": "魚礁",
+            "value": "artificial-reefs-reef"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "artificial-reefs-limit",
+          "artificial-reefs-reef"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkBankBranches": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "分行",
+            "value": "bank-branches-branch"
+          },
+          {
+            "label": "自動櫃員機",
+            "value": "bank-branches-atm"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "bank-branches-branch",
+          "bank-branches-atm"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkBeachWater": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "泳灘",
+            "value": "beach-water"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "beach-water"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkBorderControl": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "出入境管制站",
+            "value": "border-control-point"
+          },
+          {
+            "label": "廉政公署辦事處",
+            "value": "border-control-icac"
+          },
+          {
+            "label": "水警基地",
+            "value": "border-control-marine"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "border-control-point",
+          "border-control-icac",
+          "border-control-marine"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkBuildingAge": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "住宅／綜合用途",
+            "value": "res"
+          },
+          {
+            "label": "寫字樓／商業",
+            "value": "com"
+          },
+          {
+            "label": "工業",
+            "value": "ind"
+          },
+          {
+            "label": "其他",
+            "value": "oth"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "res",
+          "com",
+          "ind",
+          "oth"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkBuildings": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "大樓",
+            "value": "tower"
+          },
+          {
+            "label": "平台（基座）",
+            "value": "podium"
+          },
+          {
+            "label": "開放式構築物",
+            "value": "open"
+          },
+          {
+            "label": "臨時構築物",
+            "value": "temporary"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tower",
+          "podium",
+          "open",
+          "temporary"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkBurialGrounds": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "認可殯葬區（原居民土葬）",
+            "value": "burial-grounds-permitted"
+          },
+          {
+            "label": "墳場（OSM 補缺）",
+            "value": "burial-grounds-cemetery"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "burial-grounds-permitted",
+          "burial-grounds-cemetery"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkCampsites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "露營地點",
+            "value": "campsites"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "campsites"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkCareServices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "長者日間護理中心",
+            "value": "care-services-elderly"
+          },
+          {
+            "label": "資助幼兒中心",
+            "value": "care-services-child"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "care-services-elderly",
+          "care-services-child"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkCargoWorkingAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公眾貨物裝卸區",
+            "value": "cargo-working-areas"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cargo-working-areas"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkContours": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "等高線（每 50 公尺）",
+            "value": "contours"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "contours"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "hkCorrectional": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "懲教院所",
+            "value": "correctional-point"
+          },
+          {
+            "label": "入境事務處拘留中心",
+            "value": "correctional-detention"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "correctional-point",
+          "correctional-detention"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkCountryParkAttractions": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "郊野公園景點",
+            "value": "country-park-attractions-attraction"
+          },
+          {
+            "label": "策略性觀景點",
+            "value": "country-park-attractions-view"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country-park-attractions-attraction",
+          "country-park-attractions-view"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkCountryParks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "邊界面（OSM 補缺）",
+            "value": "country-parks-osm"
+          },
+          {
+            "label": "郊野公園（官方點位）",
+            "value": "country-parks-point"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "country-parks-osm",
+          "country-parks-point"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkCultureFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "圖書館",
+            "value": "library"
+          },
+          {
+            "label": "博物館",
+            "value": "museum"
+          },
+          {
+            "label": "表演場地",
+            "value": "venue"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "library",
+          "museum",
+          "venue"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkDcConstituencies": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "區議會地方選區",
+            "value": "dc-constituencies"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "dc-constituencies"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkDrainage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "天然河溪（OSM 補缺）",
+            "value": "drainage-river"
+          },
+          {
+            "label": "人工排水明渠",
+            "value": "drainage-channel"
+          },
+          {
+            "label": "暗渠、排水隧道",
+            "value": "drainage-culvert"
+          },
+          {
+            "label": "雨水抽水站",
+            "value": "drainage-pump"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "drainage-river",
+          "drainage-channel",
+          "drainage-culvert",
+          "drainage-pump"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkDrugTreatment": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "戒毒治療服務",
+            "value": "drug-treatment"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "drug-treatment"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkDttCoverage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "天台可接收",
+            "value": "y"
+          },
+          {
+            "label": "僅勉強可接收",
+            "value": "m"
+          },
+          {
+            "label": "不在預期覆蓋範圍",
+            "value": "x"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "y",
+          "m",
+          "x"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkElderlyResidential": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "安老院舍",
+            "value": "elderly-residential-elderly"
+          },
+          {
+            "label": "殘疾人士院舍",
+            "value": "elderly-residential-disability"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "elderly-residential-elderly",
+          "elderly-residential-disability"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkEstablishments": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1 萬以下",
+            "value": "e0"
+          },
+          {
+            "label": "1–1.5 萬",
+            "value": "e1"
+          },
+          {
+            "label": "1.5–2.5 萬",
+            "value": "e2"
+          },
+          {
+            "label": "2.5–3.5 萬",
+            "value": "e3"
+          },
+          {
+            "label": "3.5 萬以上",
+            "value": "e4"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "e0",
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "hkFarmland": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "農地",
+            "value": "farmland"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "farmland"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkFarms": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "登記作物農場",
+            "value": "farms-crop"
+          },
+          {
+            "label": "休閒農場",
+            "value": "farms-leisure"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "farms-crop",
+          "farms-leisure"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkFehdFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公廁、洗手間、浴室",
+            "value": "toilet"
+          },
+          {
+            "label": "公眾垃圾收集站",
+            "value": "refuse"
+          },
+          {
+            "label": "街市、熟食市場、小販市場",
+            "value": "market"
+          },
+          {
+            "label": "墳場、火葬、骨灰設施",
+            "value": "funeral"
+          },
+          {
+            "label": "辦事處",
+            "value": "office"
+          },
+          {
+            "label": "飲水機",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "toilet",
+          "refuse",
+          "market",
+          "funeral",
+          "office",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkFireCalls": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "2,000 次以下",
+            "value": "f0"
+          },
+          {
+            "label": "2,000–3,000",
+            "value": "f1"
+          },
+          {
+            "label": "3,000–4,000",
+            "value": "f2"
+          },
+          {
+            "label": "4,000–5,000",
+            "value": "f3"
+          },
+          {
+            "label": "5,000 次以上",
+            "value": "f4"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "f0",
+          "f1",
+          "f2",
+          "f3",
+          "f4"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "hkFireStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "消防局",
+            "value": "fire-stations-fire"
+          },
+          {
+            "label": "救護站",
+            "value": "fire-stations-ambulance"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fire-stations-fire",
+          "fire-stations-ambulance"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkFishCultureZones": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "魚類養殖區",
+            "value": "fish-culture-zones-zone"
+          },
+          {
+            "label": "漁＋樂魚排",
+            "value": "fish-culture-zones-raft"
+          },
+          {
+            "label": "海岸公園（只有點位）",
+            "value": "fish-culture-zones-park"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fish-culture-zones-zone",
+          "fish-culture-zones-raft",
+          "fish-culture-zones-park"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkFloodProneAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "沿岸低窪或當風住宅地區",
+            "value": "coastal"
+          },
+          {
+            "label": "水浸黑點",
+            "value": "black"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "coastal",
+          "black"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkFuelStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "石油氣加氣站（官方）",
+            "value": "fuel-stations-lpg"
+          },
+          {
+            "label": "加油站（OSM 補缺）",
+            "value": "fuel-stations-osm"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "fuel-stations-lpg",
+          "fuel-stations-osm"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkFuneralFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "殮葬商、殯儀館牌照",
+            "value": "funeral-facilities-licence"
+          },
+          {
+            "label": "私營骨灰安置所登記",
+            "value": "funeral-facilities-columbarium"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "funeral-facilities-licence",
+          "funeral-facilities-columbarium"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkGazetteer": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "村落、屋邨、市鎮",
+            "value": "village"
+          },
+          {
+            "label": "地區",
+            "value": "area"
+          },
+          {
+            "label": "山、山脊、坳、谷",
+            "value": "hill"
+          },
+          {
+            "label": "海灣、岬角、島嶼、水道",
+            "value": "coast"
+          },
+          {
+            "label": "其他",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "village",
+          "area",
+          "hill",
+          "coast",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkGeology": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "基岩地質",
+            "value": "geology-solid"
+          },
+          {
+            "label": "表層沉積（兼作土壤代理）",
+            "value": "geology-superficial"
+          },
+          {
+            "label": "填方／填海（僅液化潛勢代理）",
+            "value": "geology-fill"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "geology-solid",
+          "geology-superficial",
+          "geology-fill"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkHarbourLimit": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "港界線",
+            "value": "harbour-limit"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "harbour-limit"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkHealthFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "醫管局醫院／機構",
+            "value": "health-facilities-ha"
+          },
+          {
+            "label": "衞生署診所",
+            "value": "health-facilities-dh"
+          },
+          {
+            "label": "持牌或豁免私營醫療機構",
+            "value": "health-facilities-private"
+          },
+          {
+            "label": "藥房（OSM 補缺）",
+            "value": "health-facilities-pharmacy"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "health-facilities-ha",
+          "health-facilities-dh",
+          "health-facilities-private",
+          "health-facilities-pharmacy"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkHeritage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "法定古蹟",
+            "value": "monument"
+          },
+          {
+            "label": "評級歷史建築",
+            "value": "graded"
+          },
+          {
+            "label": "文物徑",
+            "value": "trail"
+          },
+          {
+            "label": "文物徑景點",
+            "value": "point"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "monument",
+          "graded",
+          "trail",
+          "point"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkHikingTrails": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "遠足徑",
+            "value": "hiking-trails-hiking"
+          },
+          {
+            "label": "越野單車徑",
+            "value": "hiking-trails-mtb"
+          },
+          {
+            "label": "燒烤場地",
+            "value": "hiking-trails-bbq"
+          },
+          {
+            "label": "標距柱",
+            "value": "hiking-trails-post"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hiking-trails-hiking",
+          "hiking-trails-mtb",
+          "hiking-trails-bbq",
+          "hiking-trails-post"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkHillsideWorks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "人造斜坡加固",
+            "value": "hillside-works-lpm"
+          },
+          {
+            "label": "天然山坡防治",
+            "value": "hillside-works-natural"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hillside-works-lpm",
+          "hillside-works-natural"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkHosTransactions2024": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "居屋 2024 出售成交",
+            "value": "hos-transactions-2024"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hos-transactions-2024"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkHotels": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "持牌酒店及賓館",
+            "value": "hotels"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hotels"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkHousingProgramme": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "房委會建設計劃",
+            "value": "housing-programme-ha"
+          },
+          {
+            "label": "房協建設計劃",
+            "value": "housing-programme-hs"
+          },
+          {
+            "label": "第 6 至 10 年用地",
+            "value": "housing-programme-site"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "housing-programme-ha",
+          "housing-programme-hs",
+          "housing-programme-site"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkIndustrialLand": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "工業用地分區",
+            "value": "industrial-land"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "industrial-land"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkJunctionBlacksites": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "代碼 A",
+            "value": "a"
+          },
+          {
+            "label": "代碼 B",
+            "value": "b"
+          },
+          {
+            "label": "代碼 C",
+            "value": "c"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkKindergartens": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "幼稚園",
+            "value": "kindergartens"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "kindergartens"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkLandSales": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "招標",
+            "value": "tender"
+          },
+          {
+            "label": "拍賣",
+            "value": "auction"
+          },
+          {
+            "label": "換地權益書",
+            "value": "exchange"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tender",
+          "auction",
+          "exchange"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkLandslides": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "削土、削石坡",
+            "value": "cut"
+          },
+          {
+            "label": "天然山坡",
+            "value": "natural"
+          },
+          {
+            "label": "填土坡",
+            "value": "fill"
+          },
+          {
+            "label": "擋土牆",
+            "value": "wall"
+          },
+          {
+            "label": "擾動地形、複合或其他",
+            "value": "mixed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "cut",
+          "natural",
+          "fill",
+          "wall",
+          "mixed"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkLivestockFarms": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "禽畜農場",
+            "value": "livestock-farms-farm"
+          },
+          {
+            "label": "屠房牌照",
+            "value": "livestock-farms-slaughter"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "livestock-farms-farm",
+          "livestock-farms-slaughter"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkLots": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "地段",
+            "value": "lots"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "lots"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkMarkets": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公眾街市",
+            "value": "markets"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "markets"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkMeteredParking": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "停車場",
+            "value": "carpark"
+          },
+          {
+            "label": "咪錶車位：一般車輛",
+            "value": "general"
+          },
+          {
+            "label": "咪錶車位：旅遊巴",
+            "value": "coach"
+          },
+          {
+            "label": "咪錶車位：貨車",
+            "value": "goods"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "carpark",
+          "general",
+          "coach",
+          "goods"
+        ]
+      },
+      {
+        "label": "透明度 0.75",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.75,
+        "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkNavigation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "分道航行／主要航道",
+            "value": "navigation-fairway"
+          },
+          {
+            "label": "避風塘",
+            "value": "navigation-shelter"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "navigation-fairway",
+          "navigation-shelter"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkOilStorage": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "持牌貯油裝置",
+            "value": "oil-storage"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "oil-storage"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkOzpPlanningAreas": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "法定圖則計劃區範圍",
+            "value": "ozp-planning-areas"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "ozp-planning-areas"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkParks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公園",
+            "value": "parks"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "parks"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkPedestrianFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "行人天橋",
+            "value": "pedestrian-facilities-footbridge"
+          },
+          {
+            "label": "行人隧道",
+            "value": "pedestrian-facilities-subway"
+          },
+          {
+            "label": "有蓋行人通道",
+            "value": "pedestrian-facilities-covered"
+          },
+          {
+            "label": "行人專用街道",
+            "value": "pedestrian-facilities-street"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "pedestrian-facilities-footbridge",
+          "pedestrian-facilities-subway",
+          "pedestrian-facilities-covered",
+          "pedestrian-facilities-street"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkPolice": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "警署",
+            "value": "police-station"
+          },
+          {
+            "label": "警崗／管制站／報案中心",
+            "value": "police-post"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "police-station",
+          "police-post"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkPopulation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "18 區：15 萬以下",
+            "value": "d0"
+          },
+          {
+            "label": "18 區：15–25 萬",
+            "value": "d1"
+          },
+          {
+            "label": "18 區：25–35 萬",
+            "value": "d2"
+          },
+          {
+            "label": "18 區：35–45 萬",
+            "value": "d3"
+          },
+          {
+            "label": "18 區：45 萬以上",
+            "value": "d4"
+          },
+          {
+            "label": "小區：1.5 萬以下",
+            "value": "s0"
+          },
+          {
+            "label": "小區：1.5–3 萬",
+            "value": "s1"
+          },
+          {
+            "label": "小區：3–4.5 萬",
+            "value": "s2"
+          },
+          {
+            "label": "小區：4.5–6 萬",
+            "value": "s3"
+          },
+          {
+            "label": "小區：6 萬以上",
+            "value": "s4"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "s0",
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "hkPostOffices": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "郵政局",
+            "value": "post-offices-office"
+          },
+          {
+            "label": "街邊郵箱",
+            "value": "post-offices-box"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "post-offices-office",
+          "post-offices-box"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkPowerGridOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "變電站",
+            "value": "substation"
+          },
+          {
+            "label": "電塔、電桿、變壓器",
+            "value": "tower"
+          },
+          {
+            "label": "線路、電纜",
+            "value": "line"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "substation",
+          "tower",
+          "line"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkPowerPlants": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "天然氣",
+            "value": "gas"
+          },
+          {
+            "label": "煤",
+            "value": "coal"
+          },
+          {
+            "label": "燃油",
+            "value": "oil"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "gas",
+          "coal",
+          "oil"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkPresaleConsents": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "預售樓花同意書",
+            "value": "presale-consents"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "presale-consents"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkPriorityConservation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "須優先加強保育地點",
+            "value": "priority-conservation-site"
+          },
+          {
+            "label": "具重要生態價值河溪",
+            "value": "priority-conservation-stream"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "priority-conservation-site",
+          "priority-conservation-stream"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkPublicHousing": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "公共屋邨",
+            "value": "public-housing-rental"
+          },
+          {
+            "label": "居屋屋苑",
+            "value": "public-housing-hos"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "public-housing-rental",
+          "public-housing-hos"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkPublicOpenSpace": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "私人發展公眾空間",
+            "value": "public-open-space"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "public-open-space"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkRaingauges": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "水塘",
+            "value": "raingauges-reservoir"
+          },
+          {
+            "label": "雨量站",
+            "value": "raingauges-gauge"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "raingauges-reservoir",
+          "raingauges-gauge"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkRecyclingPoints": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "回收點",
+            "value": "recycling-points-recycling"
+          },
+          {
+            "label": "舊衣回收箱",
+            "value": "recycling-points-clothes"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "recycling-points-recycling",
+          "recycling-points-clothes"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkRedTide": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "甲藻",
+            "value": "dino"
+          },
+          {
+            "label": "硅藻",
+            "value": "diatom"
+          },
+          {
+            "label": "其他藻類",
+            "value": "other"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "dino",
+          "diatom",
+          "other"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkRoadStructures": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "橋樑（官方結構面）",
+            "value": "road-structures-bridge"
+          },
+          {
+            "label": "隧道（OSM 補缺）",
+            "value": "road-structures-tunnel"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "road-structures-bridge",
+          "road-structures-tunnel"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkRoads": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "快速公路",
+            "value": "highway"
+          },
+          {
+            "label": "主要道路",
+            "value": "main"
+          },
+          {
+            "label": "次要道路",
+            "value": "secondary"
+          },
+          {
+            "label": "隧道",
+            "value": "tunnel"
+          },
+          {
+            "label": "限制使用道路",
+            "value": "restricted"
+          },
+          {
+            "label": "農路／小徑",
+            "value": "track"
+          },
+          {
+            "label": "單車徑",
+            "value": "cycle"
+          },
+          {
+            "label": "鐵路、電車（OSM）",
+            "value": "rail"
+          },
+          {
+            "label": "有車速限制紀錄的路段",
+            "value": "speed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "highway",
+          "main",
+          "secondary",
+          "tunnel",
+          "restricted",
+          "track",
+          "cycle",
+          "rail"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkRvdValuation": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "200 億以下",
+            "value": "r0"
+          },
+          {
+            "label": "200–350 億",
+            "value": "r1"
+          },
+          {
+            "label": "350–500 億",
+            "value": "r2"
+          },
+          {
+            "label": "500–700 億",
+            "value": "r3"
+          },
+          {
+            "label": "700 億以上",
+            "value": "r4"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      }
+    ],
+    "hkSchoolNets": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "小一入學學校網",
+            "value": "school-nets"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "school-nets"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkSchoolPremises": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "幼稚園",
+            "value": "kg"
+          },
+          {
+            "label": "小學",
+            "value": "primary"
+          },
+          {
+            "label": "中學",
+            "value": "secondary"
+          },
+          {
+            "label": "專上院校",
+            "value": "post"
+          },
+          {
+            "label": "推定校地（地段）",
+            "value": "campus"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "kg",
+          "primary",
+          "secondary",
+          "post",
+          "campus"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkSchools": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "小學",
+            "value": "primary"
+          },
+          {
+            "label": "中學",
+            "value": "secondary"
+          },
+          {
+            "label": "專上院校",
+            "value": "post"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "primary",
+          "secondary",
+          "post"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkSeawallsOsm": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "堤壩、防波堤",
+            "value": "seawalls-osm"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "seawalls-osm"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkSewageFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "污水處理廠（推定）",
+            "value": "stw"
+          },
+          {
+            "label": "小型污水處理廠（推定）",
+            "value": "stp"
+          },
+          {
+            "label": "初級處理廠（推定）",
+            "value": "ptw"
+          },
+          {
+            "label": "污水泵房（推定）",
+            "value": "sps"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "stw",
+          "stp",
+          "ptw",
+          "sps"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkShorelineCleanliness": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "1.00–1.24（較清潔）",
+            "value": "g0"
+          },
+          {
+            "label": "1.25–1.74",
+            "value": "g1"
+          },
+          {
+            "label": "1.75–2.24",
+            "value": "g2"
+          },
+          {
+            "label": "2.25 以上",
+            "value": "g3"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "g0",
+          "g1",
+          "g2",
+          "g3"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkSlopes": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "後果類別 1（最嚴重）",
+            "value": "c1"
+          },
+          {
+            "label": "後果類別 2",
+            "value": "c2"
+          },
+          {
+            "label": "後果類別 3（最輕）",
+            "value": "c3"
+          },
+          {
+            "label": "未分類",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "c1",
+          "c2",
+          "c3",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkSocialServiceCentres": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "長者鄰舍中心",
+            "value": "elder"
+          },
+          {
+            "label": "綜合家庭服務中心",
+            "value": "family"
+          },
+          {
+            "label": "地區社會福利辦事處",
+            "value": "office"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "elder",
+          "family",
+          "office"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkSpeciesGrid": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "物種紀錄網格",
+            "value": "species-grid"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "species-grid"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkSportsVenues": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "體育館",
+            "value": "hall"
+          },
+          {
+            "label": "游泳池",
+            "value": "pool"
+          },
+          {
+            "label": "運動場",
+            "value": "ground"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "hall",
+          "pool",
+          "ground"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkTemples": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "基督宗教",
+            "value": "christian"
+          },
+          {
+            "label": "佛教",
+            "value": "buddhist"
+          },
+          {
+            "label": "道教、民間信仰",
+            "value": "folk"
+          },
+          {
+            "label": "伊斯蘭",
+            "value": "muslim"
+          },
+          {
+            "label": "其他或未標宗教",
+            "value": "other_brand"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "christian",
+          "buddhist",
+          "folk",
+          "muslim",
+          "other_brand"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkTemporaryShelters": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "臨時避暑中心",
+            "value": "heat"
+          },
+          {
+            "label": "臨時避寒中心",
+            "value": "cold"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "heat",
+          "cold"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkTerrain": [
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "hkTideStations": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "潮位站",
+            "value": "tide-stations"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tide-stations"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkTrafficFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "交通探測器",
+            "value": "detector"
+          },
+          {
+            "label": "的士站",
+            "value": "taxi"
+          },
+          {
+            "label": "衝紅燈攝影機路口",
+            "value": "redlight"
+          },
+          {
+            "label": "偵速攝影機箱",
+            "value": "speed"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "detector",
+          "taxi",
+          "redlight",
+          "speed"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkTrailFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "涼亭",
+            "value": "trail-facilities-shelter"
+          },
+          {
+            "label": "觀景台",
+            "value": "trail-facilities-view"
+          },
+          {
+            "label": "遊客中心",
+            "value": "trail-facilities-visitor"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "trail-facilities-shelter",
+          "trail-facilities-view",
+          "trail-facilities-visitor"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkTramFerry": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "電車站",
+            "value": "tram-ferry-tram"
+          },
+          {
+            "label": "渡輪碼頭",
+            "value": "tram-ferry-pier"
+          },
+          {
+            "label": "山頂纜車站",
+            "value": "tram-ferry-peak"
+          },
+          {
+            "label": "專線小巴路線",
+            "value": "tram-ferry-gmb"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tram-ferry-tram",
+          "tram-ferry-pier",
+          "tram-ferry-peak"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkTransitStops": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "巴士站",
+            "value": "transit-stops-bus"
+          },
+          {
+            "label": "專線小巴站",
+            "value": "transit-stops-gmb"
+          },
+          {
+            "label": "公眾碼頭",
+            "value": "transit-stops-pier"
+          },
+          {
+            "label": "鐵路車站（OSM 補缺）",
+            "value": "transit-stops-rail"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "transit-stops-bus",
+          "transit-stops-gmb",
+          "transit-stops-pier",
+          "transit-stops-rail"
+        ]
+      },
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkTrees": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "路旁樹木",
+            "value": "tree"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tree"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkTyphoonTracks": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "最強達超強颱風",
+            "value": "super"
+          },
+          {
+            "label": "最強達強颱風",
+            "value": "severe"
+          },
+          {
+            "label": "最強達颱風",
+            "value": "typhoon"
+          },
+          {
+            "label": "最強達熱帶風暴級",
+            "value": "storm"
+          },
+          {
+            "label": "熱帶低氣壓等",
+            "value": "depression"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "super",
+          "severe",
+          "typhoon",
+          "storm",
+          "depression"
+        ]
+      },
+      {
+        "label": "透明度 0.60",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.6,
+        "valueText": "0.60"
+      }
+    ],
+    "hkVillages": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "認可鄉村範圍",
+            "value": "villages-environ"
+          },
+          {
+            "label": "鄉郊代表選舉村界",
+            "value": "villages-rural"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "villages-environ",
+          "villages-rural"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkWasteFacilities": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "廢物處理與建築廢料設施",
+            "value": "waste-facilities"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "waste-facilities"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkWaterSupply": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "配水庫",
+            "value": "water-supply-reservoir"
+          },
+          {
+            "label": "濾水廠",
+            "value": "water-supply-treatment"
+          },
+          {
+            "label": "抽水站",
+            "value": "water-supply-pumping"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "water-supply-reservoir",
+          "water-supply-treatment",
+          "water-supply-pumping"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "hkWetlands": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "沼澤／蘆葦床",
+            "value": "marsh"
+          },
+          {
+            "label": "紅樹林",
+            "value": "mangrove"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "marsh",
+          "mangrove"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ],
+    "hkWoodland": [
+      {
+        "label": "類別",
+        "options": [
+          {
+            "label": "林地（生境判讀）",
+            "value": "woodland"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "woodland"
+        ]
+      },
+      {
+        "label": "透明度 0.85",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.85,
+        "valueText": "0.85"
+      }
+    ]
+  }
+}
