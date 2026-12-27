@@ -3733,6 +3733,105 @@ droughtWells,公有抗旱井 Public Drought Wells,TW,臺灣圖層,水資源 Wate
 legislativeDistricts11,立委選舉區（第 11 屆） Legislative Districts (11th),TW,臺灣圖層,政治 Politics,pmtiles,verified,legislative_districts_11,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,第 11 屆區域立法委員 73 個選舉區的範圍，點選看包含哪些鄉鎮市區。
 eastScreenlineTraffic,東部公路車流量調查點 Eastern Highway Traffic Counts,TW,臺灣圖層,交通 Move,pmtiles,verified,screenline_traffic,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,宜蘭、花蓮、臺東與通往東部的公路 66 個調查點，平日與假日一天的車流量。
 disusedRailways,廢棄與停用鐵道 Disused & Abandoned Railways,TW,臺灣圖層,交通 Move,pmtiles,verified,disused_railways,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"糖鐵、林鐵與改線後的鐵道舊線，約 1,376 公里，許多已改成自行車道。"
+hkAdminBoundaries,18 區界線 District Boundaries,HK,香港,底圖,custom,verified,hk_admin_boundaries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港 18 區界線與 2021 普查人口
+hkBuildings,建物輪廓 Buildings,HK,香港,底圖,custom,verified,hk_buildings,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,地政總署建物面約 34 萬個（放大才顯示）
+hkLots,地段 Land Lots,HK,香港,底圖,custom,verified,hk_lots,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,約 37.5 萬個地段面（放大才顯示）
+hkGazetteer,地名 Place Names,HK,香港,底圖,custom,verified,hk_gazetteer,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"香港地名 2,706 筆"
+hkVillages,鄉村範圍 Village Boundaries,HK,香港,底圖,custom,verified,hk_villages,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,認可鄉村範圍與鄉郊代表選舉村界
+hkOzpPlanningAreas,法定圖則計劃區範圍 Statutory Plan Areas,HK,香港,底圖,custom,verified,hk_ozp_planning_areas,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,法定圖則的計劃區範圍（非用途分區）
+hkDcConstituencies,區議會地方選區 District Council Constituencies,HK,香港,底圖,custom,verified,hk_dc_constituencies,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,2023 改制版 44 個區議會地方選區
+hkHarbourLimit,海事處港界線 Harbour Limits,HK,香港,底圖,custom,verified,hk_harbour_limit,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港管轄水域內的港界線
+hkContours,等高線 Contour Lines,HK,香港,底圖,custom,verified,hk_terrain_contour,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,每 50 公尺一條的等高線
+hkPublicOpenSpace,私人發展公眾空間 Privately Provided Open Space,HK,香港,運動休閒,custom,verified,hk_public_open_space,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,私人物業內公眾空間 336 處
+hkPopulation,人口（2021 普查） Population (2021 Census),HK,香港,人口社經,custom,verified,hk_population_2021,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,18 區與小型規劃單位組別的 2021 普查人口與收入中位數
+hkEstablishments,機構單位數（按 18 區） Establishments by District,HK,香港,工商登記,custom,verified,hk_establishments,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,18 區機構單位數
+hkBuildingAge,樓宇落成年份 Building Age Records,HK,香港,房地產,custom,verified,hk_building_age,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"入伙紙樓宇點 51,354 筆"
+hkHosTransactions2024,居屋 2024 出售成交 HOS 2024 Sales,HK,香港,房地產,custom,verified,hk_hos_transactions_2024,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,房委會居屋 2024 出售成交中位價
+hkHousingProgramme,公營房屋建設計劃 Housing Programme,HK,香港,房地產,custom,verified,hk_housing_programme,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,房委會與房協建設計劃及用地
+hkLandSales,賣地紀錄 Government Land Sales,HK,香港,房地產,custom,verified,hk_land_sales,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,政府賣地與換地紀錄
+hkPresaleConsents,預售樓花同意書 Pre-sale Consents,HK,香港,房地產,custom,verified,hk_presale_consents,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,地政總署批出的預售樓花同意書
+hkPublicHousing,公屋與居屋屋苑 Public Housing Estates,HK,香港,房地產,custom,verified,hk_public_housing,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公共屋邨與居屋屋苑
+hkRvdValuation,差餉估價（按地區） Rateable Values,HK,香港,房地產,custom,verified,hk_rvd_valuation,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,18 地區物業數目與應課差餉租值
+hkIndustrialLand,工業用地分區 Industrial Land Zones,HK,香港,土地利用,custom,verified,hk_industrial_land,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,工業用地研究分區
+hkRoads,道路與路網 Roads and Networks,HK,香港,交通,custom,verified,hk_roads,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,道路中心線、單車徑、鐵路與車速限制
+hkTransitStops,公共交通站點 Transit Stops,HK,香港,交通,custom,verified,hk_transit_stops,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,巴士、專線小巴、公眾碼頭與鐵路車站
+hkTramFerry,電車、渡輪與山頂纜車 Trams and Ferries,HK,香港,交通,custom,verified,hk_tram_ferry,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,電車站、渡輪碼頭、山頂纜車與小巴路線
+hkPedestrianFacilities,行人設施 Pedestrian Facilities,HK,香港,交通,custom,verified,hk_pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,行人天橋、隧道、有蓋通道與行人專用街
+hkRoadStructures,橋樑與隧道 Bridges and Tunnels,HK,香港,交通,custom,verified,hk_road_structures,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,官方橋樑面與 OSM 隧道
+hkBorderControl,口岸與執法基地 Control Points,HK,香港,交通,custom,verified,hk_border_control,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,出入境管制站、廉署與水警基地
+hkAirports,機場與直升機坪 Airports and Helipads,HK,香港,交通,custom,verified,hk_airports,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,機場與直升機坪 144 處
+hkCargoWorkingAreas,公眾貨物裝卸區 Cargo Working Areas,HK,香港,交通,custom,verified,hk_cargo_working_areas,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公眾貨物裝卸區 6 處
+hkMeteredParking,停車場與咪錶車位 Parking,HK,香港,交通,custom,verified,hk_metered_parking,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,停車場與咪錶車位約 2.1 萬
+hkTrafficFacilities,交通設施 Traffic Facilities,HK,香港,交通,custom,verified,hk_traffic_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,交通探測器、攝影機路口與的士站
+hkJunctionBlacksites,交通黑點路口 Accident Black Spots,HK,香港,交通,custom,verified,hk_junction_blacksites,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,交通黑點路口 62 個
+hkPowerPlants,發電廠 Power Plants,HK,香港,能源,custom,verified,hk_power_plants,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,發電廠 7 座與裝置容量
+hkPowerGridOsm,電網設施（OSM 稀疏） Power Grid,HK,香港,能源,custom,verified,hk_power_grid_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,OSM 電網設施（很不完整）
+hkFuelStations,加油站與加氣站 Fuel and LPG Stations,HK,香港,能源,custom,verified,hk_fuel_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,官方 LPG 加氣站與 OSM 加油站
+hkOilStorage,持牌貯油裝置 Oil Storage,HK,香港,能源,custom,verified,hk_oil_storage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,持牌貯油裝置 23 處
+hkBankBranches,銀行分行與提款機 Banks and ATMs,HK,香港,基礎建設,custom,verified,hk_bank_branches,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,銀行分行與自動櫃員機
+hkPostOffices,郵政局與郵筒 Post Offices,HK,香港,基礎建設,custom,verified,hk_post_offices,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,郵政局與街邊郵箱
+hkFehdFacilities,食環署公共設施 FEHD Facilities,HK,香港,基礎建設,custom,verified,hk_fehd_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公廁、垃圾收集站、街市、飲水機等
+hkMarkets,公眾街市 Public Markets,HK,香港,基礎建設,custom,verified,hk_markets,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公眾街市 102 個
+hkBurialGrounds,殯葬用地與墳場 Burial Grounds,HK,香港,殯葬,custom,verified,hk_burial_grounds,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,認可殯葬區與墳場
+hkFuneralFacilities,殯葬服務 Funeral Services,HK,香港,殯葬,custom,verified,hk_funeral_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,殮葬牌照與私營骨灰安置所
+hkTemples,廟宇與宗教場所 Temples and Worship,HK,香港,宗教,custom,verified,hk_temples,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,廟宇與宗教場所
+hkDrainage,排水與河溪 Drainage and Streams,HK,香港,水資源,custom,verified,hk_drainage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,明渠、暗渠、雨水抽水站與天然河溪
+hkWaterSupply,供水設施 Water Supply,HK,香港,水資源,custom,verified,hk_water_supply,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,濾水廠、抽水站與配水庫
+hkSeawallsOsm,海堤與防波堤（OSM 補缺） Seawalls and Breakwaters,HK,香港,海洋,custom,verified,hk_seawalls_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,OSM 堤壩與防波堤
+hkFloodProneAreas,水浸與低窪名單 Flood-prone Locations,HK,香港,災害,custom,verified,hk_flood_prone_areas,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,水浸黑點與沿岸低窪地區名單
+hkTyphoonTracks,熱帶氣旋路徑 Cyclone Tracks,HK,香港,災害,custom,verified,hk_typhoon_tracks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,經過香港 500 公里內的熱帶氣旋路徑
+hkLandslides,山泥傾瀉事故紀錄 Landslide Incidents,HK,香港,災害,custom,verified,hk_landslides,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,山泥傾瀉事故紀錄約 1.1 萬
+hkSlopes,登記斜坡 Registered Slopes,HK,香港,災害,custom,verified,hk_slopes,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,登記斜坡約 6.1 萬（放大才顯示）
+hkFireCalls,消防召喚（按 18 區） Fire Calls by District,HK,香港,消防,custom,verified,hk_fire_calls,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,2024 年 18 區消防召喚
+hkFireStations,消防局與救護站 Fire and Ambulance Stations,HK,香港,消防,custom,verified,hk_fire_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,消防局與救護站
+hkGeology,地質與填方 Geology and Fill,HK,香港,災害,custom,verified,hk_geology,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,基岩、表層沉積與填方地質
+hkHillsideWorks,山坡防治工程 Hillside Works,HK,香港,災害,custom,verified,hk_hillside_works,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,人造斜坡與天然山坡防治工程
+hkTemporaryShelters,臨時避暑避寒中心 Heat and Cold Shelters,HK,香港,民防避難,custom,verified,hk_temporary_shelters,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,臨時避暑避寒中心 37 所
+hkPolice,警署與警崗 Police Stations,HK,香港,執法治安,custom,verified,hk_police,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,警署與警崗
+hkCorrectional,懲教與羈留設施 Correctional Facilities,HK,香港,執法治安,custom,verified,hk_correctional,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,懲教院所與入境拘留中心
+hkAed,自動體外心臟去顫器（AED） Defibrillators,HK,香港,醫療,custom,verified,hk_aed,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"自願登記 AED 4,661 部"
+hkDrugTreatment,戒毒治療服務 Drug Treatment,HK,香港,醫療,custom,verified,hk_drug_treatment,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,戒毒治療服務 47 處
+hkHealthFacilities,"醫療院所與藥房 Hospitals, Clinics and Pharmacies",HK,香港,醫療,custom,verified,hk_health_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公私營醫療機構與藥房
+hkCareServices,日間照顧與幼兒中心 Day Care,HK,香港,社福長照,custom,verified,hk_care_services,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,長者日間護理與資助幼兒中心
+hkElderlyResidential,安老與殘疾人士院舍 Care Homes,HK,香港,社福長照,custom,verified,hk_elderly_residential,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,安老院舍與殘疾人士院舍
+hkSocialServiceCentres,社會服務中心 Social Service Centres,HK,香港,社福長照,custom,verified,hk_social_service_centres,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,社署三類服務中心
+hkSchools,中小學與專上院校 Schools and Colleges,HK,香港,教育,custom,verified,hk_schools,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,中小學與專上院校點位
+hkKindergartens,幼稚園 Kindergartens,HK,香港,教育,custom,verified,hk_kindergartens,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"幼稚園 1,200 筆"
+hkSchoolPremises,校舍與推定校地 School Premises,HK,香港,教育,custom,verified,hk_school_premises,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,校舍點與推定校地地段
+hkSchoolNets,小一入學學校網 Primary School Nets,HK,香港,教育,custom,verified,hk_school_nets,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,小一入學 36 個學校網
+hkAircraftNoise,飛機噪音監測站 Aircraft Noise Monitors,HK,香港,環境氣候,custom,verified,hk_aircraft_noise,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,飛機噪音監測站與分貝占比
+hkRaingauges,雨量站與水塘 Rain Gauges and Reservoirs,HK,香港,水資源,custom,verified,hk_raingauges,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,雨量站與水塘
+hkRecyclingPoints,回收點 Recycling Points,HK,香港,廢棄物,custom,verified,hk_recycling_points,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,回收點與舊衣回收箱
+hkSewageFacilities,污水處理設施 Sewage Facilities,HK,香港,水資源,custom,verified,hk_sewage_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,污水處理廠與泵房
+hkShorelineCleanliness,海岸清潔度監察點 Shoreline Cleanliness,HK,香港,環境氣候,custom,verified,hk_shoreline_cleanliness,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,海岸清潔度評級 33 處
+hkWasteFacilities,廢物處理與建築廢料設施 Waste Facilities,HK,香港,廢棄物,custom,verified,hk_waste_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,廢物處理與建築廢料設施
+hkBeachWater,泳灘水質 Beach Water Quality,HK,香港,環境氣候,custom,verified,hk_beach_water,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,41 個泳灘的大腸桿菌監測
+hkArtificialReefs,人工魚礁 Artificial Reefs,HK,香港,海洋,custom,verified,hk_artificial_reefs,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,人工魚礁與投放範圍
+hkFishCultureZones,魚類養殖區與海岸公園 Fish Culture and Marine Parks,HK,香港,海洋,custom,verified,hk_fish_culture_zones,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,魚類養殖區、魚排與海岸公園
+hkNavigation,航道與避風塘 Fairways and Typhoon Shelters,HK,香港,海洋,custom,verified,hk_navigation,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,分道航行航道與避風塘
+hkTideStations,潮位站 Tide Stations,HK,香港,海洋,custom,verified,hk_tide_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,潮位站 7 個
+hkRedTide,紅潮紀錄 Red Tide Records,HK,香港,海洋,custom,verified,hk_red_tide,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,1975 年起紅潮個案
+hkCountryParks,郊野公園與保護區 Country Parks,HK,香港,自然保育,custom,verified,hk_country_parks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,郊野公園官方點位與 OSM 邊界面
+hkPriorityConservation,優先保育地點與河溪 Priority Conservation,HK,香港,自然保育,custom,verified,hk_priority_conservation,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,優先保育地點與重要生態河溪
+hkSpeciesGrid,物種紀錄網格 Species Record Grid,HK,香港,自然保育,custom,verified,hk_species_grid,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,有物種紀錄的網格
+hkWetlands,濕地（生境判讀） Wetlands,HK,香港,自然保育,custom,verified,hk_wetlands,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,沼澤、蘆葦床與紅樹林
+hkWoodland,林地（生境判讀） Woodland,HK,香港,林業,custom,verified,hk_woodland,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,生境判讀林地約 7.2 萬面
+hkTrees,路旁樹木（路政署） Roadside Trees,HK,香港,林業,custom,verified,hk_trees,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,路政署護養的路旁樹 30 萬棵
+hkFarmland,農地（生境判讀） Farmland,HK,香港,農業,custom,verified,hk_farmland,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,生境判讀農地
+hkFarms,登記農場 Registered Farms,HK,香港,農業,custom,verified,hk_farms,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,登記作物農場與休閒農場
+hkLivestockFarms,持牌禽畜農場與屠房 Livestock and Slaughterhouses,HK,香港,農業,custom,verified,hk_livestock_farms,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,持牌禽畜農場與屠房
+hkAnimalServices,動物服務設施 Animal Services,HK,香港,動物福利,custom,verified,hk_animal_services,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,寄養所、動物管理中心與寵物公園
+hkParks,公園 Parks,HK,香港,運動休閒,custom,verified,hk_parks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公園點位 124 個
+hkSportsVenues,康文署運動場地 Sports Venues,HK,香港,運動休閒,custom,verified,hk_sports_venues,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,康文署體育館、泳池與運動場
+hkHikingTrails,遠足徑、單車徑與燒烤場 Hiking and MTB Trails,HK,香港,運動休閒,custom,verified,hk_hiking_trails,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,遠足徑、越野單車徑、燒烤場與標距柱
+hkTrailFacilities,郊野涼亭、觀景台與遊客中心 Trail Facilities,HK,香港,運動休閒,custom,verified,hk_trail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,郊野公園涼亭、觀景台與遊客中心
+hkCultureFacilities,圖書館、博物館與表演場地 Libraries and Museums,HK,香港,文化,custom,verified,hk_culture_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,圖書館、博物館與表演場地
+hkHeritage,古蹟、歷史建築與文物徑 Heritage,HK,香港,文化,custom,verified,hk_heritage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,法定古蹟、評級建築與文物徑
+hkCampsites,露營地點 Campsites,HK,香港,運動休閒,custom,verified,hk_campsites,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,露營地點 41 個
+hkCountryParkAttractions,郊野景點與觀景點 Attractions and Viewpoints,HK,香港,觀光,custom,verified,hk_country_park_attractions,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,郊野公園景點與策略性觀景點
+hkHotels,持牌酒店及賓館 Hotels and Guesthouses,HK,香港,觀光,custom,verified,hk_hotels,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"持牌酒店及賓館 1,803 間"
+hkDttCoverage,數碼電視覆蓋估算 Digital TV Coverage,HK,香港,通訊,custom,verified,hk_dtt_coverage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,約 14 萬地址點的數碼電視接收估算
+hkTerrain,地形（標高與陰影） Terrain,HK,香港,底圖,custom,verified,"hk_terrain_relief,hk_terrain_hillshade",,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港色別標高疊山體陰影（5 m 地形模型）
 moAdminBoundaries,堂區界與路氹填海區 Parishes & Cotai Area,MO,澳門,底圖,custom,verified,mo_admin_boundaries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 7 堂區界線，另列路氹填海區
 moBuildings,建物輪廓 Buildings,MO,澳門,底圖,custom,verified,mo_buildings,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"澳門官方建物面 10,969 棟"
 moGazetteer,街道與地名 Streets & Place Names,MO,澳門,底圖,custom,verified,mo_gazetteer,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門街道名（官方）與地名（OSM 補缺）
