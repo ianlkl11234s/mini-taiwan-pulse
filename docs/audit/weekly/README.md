@@ -25,6 +25,7 @@ session 收尾（→ `.claude/memory/STATUS.md`）、一次性稽核（→ `docs
 | [2026-W50](2026-W50.md) | 40 GB | 837 表 / 34 GB | 62.64 GB（deploy-assets）/ US$1.57；R2 86.4 GB（2 bucket） | blocked | 2（地震兩表；重跑後） | 0（1 筆誤報） | blocked | 0（僅可驗範圍） | 8 |
 | [2026-W51 本機](2026-W51-mac.md) | 38 GB | 847 表 / 32 GB | 62.96 GB（deploy-assets）/ US$1.57；R2 全帳號 103.8 GB | ≥40（12-13 reset） | 0 確認、1 待查 | 13（誤刪，ASSET-3；收集器 blocked，手動 HEAD） | blocked | 1 | 8 |
 | [2026-W51 VM](2026-W51-vm2.md) | 38 GB | 860 表 / 32 GB | 64.75 GB（deploy-assets）/ US$1.62；R2 68.0 GB（2 bucket） | blocked | 0 確認、1 落後 | 0（1 筆誤報） | blocked | 0（僅可驗範圍） | 8 |
+| [2026-W52](2026-W52.md) | 39 GB | 881 表 / 32 GB | 67.85 GB（deploy-assets）/ US$1.70；R2 74.1 GB（2 bucket） | blocked | 3（CEMS、放流水、AISStream） | 0（手動全量 2,547；404 皆預期） | blocked | 1 | 10 |
 
 ## 怎麼讀報告
 
