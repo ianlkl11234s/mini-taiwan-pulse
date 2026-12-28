@@ -1,12 +1,12 @@
 // 美國圖層 popup（2026-11-25 第 0–1 波）。規格 SSOT 在 data/usDataLayers.ts；規格驅動層重用菲律賓 makePhPanel。
 // 來源與授權由 panel 自掛 SourceFooter（FOOTER_SELF_MANAGED）。空值列由 Row 自動隱藏，不寫 0；沒有值的區寫「未涵蓋」。
 import type { FC } from "react";
-import { Row, SourceFooter, Title } from "./shared";
+import { Row, SourceFooter, Title } from "../../components/featureInfo/shared";
 import { useLocale } from "../../state/localeStore";
 import { caText } from "../../data/intlLayerShared";
-import { makePhPanel } from "./intlSpecPanel";
-import { US_ADMIN_COLOR, US_ADMIN_LEVEL_LABELS, US_DATA_SPECS, US_FETCHED_AT, US_NOT_COVERED_COLOR, US_HOUSING_METRICS, US_NIBRS_METRICS, US_NIBRS_WARNING, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_SOCIO_METRICS, US_WAVE2_FETCHED_AT, US_HAZARD_NAME_MAP, US_RISK_RATING_MAP, US_RISK_METRICS, US_WAVE34_FETCHED_AT, pickL3, type L3, type UsCountyMetric } from "../../data/usDataLayers";
-import type { UsDataKey } from "../../data/usDataKeys";
+import { makePhPanel } from "../../components/featureInfo/intlSpecPanel";
+import { US_ADMIN_COLOR, US_ADMIN_LEVEL_LABELS, US_DATA_SPECS, US_FETCHED_AT, US_NOT_COVERED_COLOR, US_HOUSING_METRICS, US_NIBRS_METRICS, US_NIBRS_WARNING, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_SOCIO_METRICS, US_WAVE2_FETCHED_AT, US_HAZARD_NAME_MAP, US_RISK_RATING_MAP, US_RISK_METRICS, US_WAVE34_FETCHED_AT, pickL3, type L3, type UsCountyMetric } from "./usDataLayers";
+import type { UsDataKey } from "./keys";
 
 type P = { props: Record<string, unknown> };
 
