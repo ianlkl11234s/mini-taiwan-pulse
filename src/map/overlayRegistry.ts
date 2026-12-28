@@ -12248,7 +12248,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
   },
   {
     id: "changhuaTrafficSignals", sourceUrl: "./network_structures/changhua_traffic_signals_20260924.pmtiles", sourceId: "changhua-traffic-signals",
-    pmtiles: { sourceLayer: "changhua_traffic_signals", minzoom: 7, maxzoom: 15 },
+    pmtiles: { sourceLayer: "changhua_traffic_signals", minzoom: 7, maxzoom: 16 },
     attribution: "彰化縣政府號誌清冊（政府資料開放授權條款第 1 版）",
     layers: [{ suffix: "circle", type: "circle", paint: (_d, p) => ({ "circle-color": "#84cc16", "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 2 * (p?.changhuaTrafficSignalsScale ?? 1), 12, 4.5 * (p?.changhuaTrafficSignalsScale ?? 1), 16, 7 * (p?.changhuaTrafficSignalsScale ?? 1)], "circle-opacity": p?.changhuaTrafficSignalsOpacity ?? 0.8, "circle-stroke-color": "#fff", "circle-stroke-width": 0.8 }) }],
   },

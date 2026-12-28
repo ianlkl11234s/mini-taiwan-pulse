@@ -213,6 +213,7 @@ export const HOOK_LINE_TIERS: Readonly<Record<string, HookLineTierSpec>> = {
   "krAdminBoundaries/kr-admin-emd-line": {"width": "thin", "opacity": "standard"}, // L-5：행정동比照村里 · src/countries/kr/useKrAdminLayers.ts
   "krPorts/kr-ports-line": {"width": "keep", "opacity": "keep", "outline": "coverage"}, // 港灣區外框 · src/countries/kr/useKrTransportLayers.ts
   "krNationalParks/kr-national-parks-line": {"width": "keep", "opacity": "keep", "outline": "coverage"}, // 國立公園外框 · src/countries/kr/useKrDataLayers.ts
+  "krCatchments/kr-catchments-line": {"width": "keep", "opacity": "keep", "outline": "coverage"}, // 集水區外框 · src/countries/kr/useKrDataLayers.ts
   "krMarineProtectedAreas/kr-marine-protected-areas-line": {"width": "keep", "opacity": "keep", "outline": "coverage"}, // 海洋保護區外框 · src/countries/kr/useKrDataLayers.ts
   "krNationalRoads/kr-national-roads-line": {"width": "standard", "opacity": "standard"}, // 一般國道（單一類，標準階）· src/countries/kr/useKrTransportLayers.ts
   "krRailLines/kr-rail-lines-line": {"width": "keep", "opacity": "keep"}, // 寬、透明度依 line_class（幹線強調、地鐵輕軌標準、側線細）· src/countries/kr/useKrTransportLayers.ts
@@ -419,6 +420,7 @@ export const HOOK_FILL_TIERS: Readonly<Record<string, FillTier | "keep">> = {
   "jpNationalForests/jp-national-forests-fill": "coverage", // src/countries/jp/useJpNationalForestsLayer.ts
   "krPorts/kr-ports-fill": "coverage", // 港灣區面 · src/countries/kr/useKrTransportLayers.ts
   "krNationalParks/kr-national-parks-fill": "coverage", // 國立公園面 · src/countries/kr/useKrDataLayers.ts
+  "krCatchments/kr-catchments-fill": "coverage", // 集水區面 · src/countries/kr/useKrDataLayers.ts
   "krMarineProtectedAreas/kr-marine-protected-areas-fill": "coverage", // 海洋保護區面 · src/countries/kr/useKrDataLayers.ts
   "krOilGas/kr-oil-gas-fill": "coverage", // 油氣設施面（依類型色）· src/countries/kr/useKrEnergyLayers.ts
   "caPopulationCentres/ca-population-centres-fill": "coverage", // 人口中心面（依規模色）· src/countries/ca/useCaEnergyLayers.ts

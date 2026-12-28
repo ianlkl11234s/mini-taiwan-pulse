@@ -36,6 +36,20 @@ export interface CountryPackConfig {
 }
 
 export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
+  MO: {
+    dir: "mo",
+    nameZh: "澳門",
+    dedicated: [],
+    rename: {},
+    keyType: "MoLayerKey",
+  },
+  HK: {
+    dir: "hk",
+    nameZh: "香港",
+    dedicated: [],
+    rename: {},
+    keyType: "HkLayerKey",
+  },
   LA: {
     dir: "la",
     nameZh: "寮國",

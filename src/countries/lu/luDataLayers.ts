@@ -595,7 +595,7 @@ export const LU_DATA_SPECS: readonly LuLayerSpec[] = [
     license: CC0_L, fetchedAt: LU_FETCHED_AT, opacity: 0.6, loading: loading("1995 年 Alzette 洪水實際範圍", "1995 Alzette flood extent", "1995 年 Alzette 洪水の実績範囲"),
   },
   {
-    key: "luEarthquakes", file: "lu_earthquakes.pmtiles", sourceId: "lu-earthquakes", srcMinzoom: 5, srcMaxzoom: 14, color: "#d749c7", count: 33,
+    key: "luEarthquakes", file: "lu_earthquakes.pmtiles", sourceId: "lu-earthquakes", srcMinzoom: 5, srcMaxzoom: 12, color: "#d749c7", count: 33,
     parts: [
       point("lu-earthquakes-circle", "events", 5, mapGetter("evtype", QUAKE_MAP), { size: { prop: "mag", title: l3("規模", "Magnitude", "マグニチュード"), bands: [{ min: 0, radius: 4, label: "<2" }, { min: 2, radius: 6, label: "2–2.9" }, { min: 3, radius: 9, label: "≥3" }] } }),
       point("lu-seismic-stations-circle", "stations", 6, constGetter("station"), { hollow: { label: l3("監測站", "Station", "観測点") } }),
@@ -615,7 +615,7 @@ export const LU_DATA_SPECS: readonly LuLayerSpec[] = [
     license: UNSTATED, fetchedAt: LU_FETCHED_AT, loading: loading("地震", "earthquakes", "地震"),
   },
   {
-    key: "luMines", file: "lu_mines.pmtiles", sourceId: "lu-mines", srcMinzoom: 6, srcMaxzoom: 14, color: "#ffa41b", count: 45,
+    key: "luMines", file: "lu_mines.pmtiles", sourceId: "lu-mines", srcMinzoom: 6, srcMaxzoom: 12, color: "#ffa41b", count: 45,
     parts: [
       fill("lu-mines-minette-fill", "minette", 6, constGetter("minette"), { fillOpacity: 0.25 }),
       fill("lu-mines-underground-fill", "underground", 7, propGetter("type")),

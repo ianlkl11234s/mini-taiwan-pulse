@@ -10,6 +10,33 @@ import mapboxgl from "mapbox-gl";
 import { PmTilesSource } from "mapbox-pmtiles/dist/mapbox-pmtiles.js";
 import { PMTILES_SOURCE_TYPE } from "./pmtilesConstants";
 
+/**
+ * mapbox-pmtiles 的 `load()` 無條件用檔頭 `maxZoom` 蓋掉來源設定，呼叫端傳的 `maxzoom` 從來沒有效果。
+ * 同一個檔裡各子圖層切到的層級不同時（例：一層到 z10、另一層到 z12），放大超過較小者後那一層會整個消失。
+ * 呼叫端有給 maxzoom、且介於檔頭 minZoom 與 maxZoom 之間時以呼叫端為準（Mapbox 改用該層圖磚過度放大），否則維持檔頭值。
+ */
+export function capHeaderMaxzoom<H extends { minZoom: number; maxZoom: number }>(header: H, maxzoom: unknown): H {
+  return typeof maxzoom === "number" && maxzoom >= header.minZoom && maxzoom < header.maxZoom
+    ? { ...header, maxZoom: maxzoom }
+    : header;
+}
+
+type CapInternals = {
+  _implementation?: { maxzoom?: number };
+  _instance: { getHeader: () => Promise<{ minZoom: number; maxZoom: number }> };
+};
+
+export class CappedPmTilesSource extends (PmTilesSource as new (...args: unknown[]) => object) {
+  load(callback?: unknown): Promise<unknown> {
+    const { _implementation, _instance } = this as unknown as CapInternals;
+    // 套件的 load() 只從 `_instance.getHeader()` 取層級，`tileBounds` 與 `maxzoom` 都由它派生；圖磚讀取不經過這裡。
+    const getHeader = _instance.getHeader.bind(_instance);
+    _instance.getHeader = async () => capHeaderMaxzoom(await getHeader(), _implementation?.maxzoom);
+    const parentLoad = (PmTilesSource as unknown as { prototype: { load: (cb?: unknown) => Promise<unknown> } }).prototype.load;
+    return parentLoad.call(this, callback);
+  }
+}
+
 let registered = false;
 
 export function registerPmtilesSourceTypeOnce(): void {
@@ -26,7 +53,7 @@ export function registerPmtilesSourceTypeOnce(): void {
     const Style = (mapboxgl as unknown as {
       Style: { setSourceType: (type: string, impl: unknown) => void };
     }).Style;
-    Style.setSourceType(actualType, PmTilesSource);
+    Style.setSourceType(actualType, CappedPmTilesSource);
   } catch {
     // 已註冊過（mapbox 重複註冊會 throw），忽略
   }

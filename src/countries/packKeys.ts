@@ -31,6 +31,8 @@ import type { BnLayerKey } from "./bn/keys";
 import type { MyDataKey } from "./my/keys";
 import type { FrLayerKey } from "./fr/keys";
 import type { LaLayerKey } from "./la/keys";
+import type { MoLayerKey } from "./mo/keys";
+import type { HkLayerKey } from "./hk/keys";
 export type PackLayerKey =
   | never
   | CnLayerKey
@@ -59,7 +61,9 @@ export type PackLayerKey =
   | BnLayerKey
   | MyDataKey
   | InLayerKey
-  | LaLayerKey;
+  | LaLayerKey
+  | MoLayerKey
+  | HkLayerKey;
 
 import type { CnPopupType } from "./cn/popupTypes";
 import type { GbPopupType } from "./gb/popupTypes";
@@ -88,6 +92,8 @@ import type { MyPopupType } from "./my/popupTypes";
 import type { InLayerKey } from "./in/keys";
 import type { InPopupType } from "./in/popupTypes";
 import type { LaPopupType } from "./la/popupTypes";
+import type { MoPopupType } from "./mo/popupTypes";
+import type { HkPopupType } from "./hk/popupTypes";
 import type { FrPopupType } from "./fr/popupTypes";
 export type PackPopupType =
   | never
@@ -117,4 +123,6 @@ export type PackPopupType =
   | BnPopupType
   | MyPopupType
   | InPopupType
-  | LaPopupType;
+  | LaPopupType
+  | MoPopupType
+  | HkPopupType;

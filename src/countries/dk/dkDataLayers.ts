@@ -766,7 +766,7 @@ export const DK_DATA_SPECS: readonly DkLayerSpec[] = [
     popupNotes: [NEAREST], sourceOrg: OSM, sourceUrl: OSM_URL, license: ODBL, fetchedAt: DK_FETCHED_AT, loading: loading("回收點", "recycling points", "回収拠点"),
   },
   {
-    key: "dkWasteFacilitiesOsm", file: "dk_waste_facilities_osm.pmtiles", sourceId: "dk-waste-facilities-osm", srcMinzoom: 4, srcMaxzoom: 14, color: "#94a3b8", count: 60,
+    key: "dkWasteFacilitiesOsm", file: "dk_waste_facilities_osm.pmtiles", sourceId: "dk-waste-facilities-osm", srcMinzoom: 4, srcMaxzoom: 13, color: "#94a3b8", count: 60,
     parts: [fill("dk-waste-facilities-osm-landfill-fill", "landfill", 4, constGetter("landfill"), { lowZoomHalo: { maxzoom: 9 } }), point("dk-waste-facilities-osm-transfer-circle", "transfer", 4, constGetter("transfer"))],
     cats: [idc("transfer", AMBER, "轉運站", "Transfer station", "中継施設", { parts: ["dk-waste-facilities-osm-transfer-circle"] }), idc("landfill", GREY, "掩埋場", "Landfill", "埋立地", { parts: ["dk-waste-facilities-osm-landfill-fill"] })],
     title: { props: ["name", "operator"], fallback: l3("廢棄物設施", "Waste facility", "廃棄物施設") }, fields: [OP, ...KO_FIELDS],

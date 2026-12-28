@@ -3594,7 +3594,7 @@ const STATIC_LAYER_MANIFEST = {
     country: "TW", section: { theme: "交通 Move", group: "路網結構 Network Structures" },
     ...layerName({ zh: "彰化縣道路號誌" }), color: "#84cc16", icon: Network,
     upstream: { status: "verified", datasets: [{ datasetId: "roadside_facilities", confidence: "HIGH" }], processing: "彰化縣官方號誌清冊點；不推定路口中心或即時燈態。" }, dataClass: "B",
-    source: { kind: "pmtiles", sourceId: "changhua-traffic-signals", url: "./network_structures/changhua_traffic_signals_20260924.pmtiles", sourceLayer: "changhua_traffic_signals", minzoom: 7, maxzoom: 15 },
+    source: { kind: "pmtiles", sourceId: "changhua-traffic-signals", url: "./network_structures/changhua_traffic_signals_20260924.pmtiles", sourceLayer: "changhua_traffic_signals", minzoom: 7, maxzoom: 16 },
     legend: "changhuaTrafficSignals", popup: "changhuaTrafficSignals", params: { count: 2, kinds: ["slider", "slider"] },
     description: "彰化縣 3,448 個可定位號誌清冊點；非獨立路口數，也沒有即時燈態。",
     topics: ["交通", "號誌", "路口", "彰化"],

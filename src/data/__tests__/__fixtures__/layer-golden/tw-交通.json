@@ -2234,7 +2234,7 @@
         }
       ],
       "pmtiles": {
-        "maxzoom": 15,
+        "maxzoom": 16,
         "minzoom": 7,
         "sourceLayer": "changhua_traffic_signals"
       },

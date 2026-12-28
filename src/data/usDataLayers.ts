@@ -969,7 +969,7 @@ export const US_WAVE2_SPECS: readonly UsLayerSpec[] = [
     license: l3("聯邦資料公有領域；存檔部分 CC BY 4.0", "Federal data: public domain; archive records: CC BY 4.0", "連邦データはパブリックドメイン、アーカイブ分は CC BY 4.0"), loading: loading("美國警察機關載入中", "Loading U.S. police agencies", "米国の警察機関を読み込み中"),
   },
   {
-    key: "usCourtsPrisons", file: "us_courts_prisons.pmtiles", sourceId: "us-courts-prisons", srcMinzoom: 3, srcMaxzoom: 13, color: "#fb923c", count: 11_439, fetchedAt: US_WAVE2_FETCHED_AT,
+    key: "usCourtsPrisons", file: "us_courts_prisons.pmtiles", sourceId: "us-courts-prisons", srcMinzoom: 3, srcMaxzoom: 12, color: "#fb923c", count: 11_439, fetchedAt: US_WAVE2_FETCHED_AT,
     parts: [
       prisonArea("us-prison-areas-fill", "fill"), prisonArea("us-prison-areas-line", "line"),
       point("us-prisons-circle", "prisons", 3, propGetter("facility"), MEDIUM_DENSE),

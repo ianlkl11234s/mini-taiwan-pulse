@@ -15,6 +15,8 @@ import type { BnLayerKey } from "../countries/bn/keys";
 import type { MyDataKey } from "../countries/my/keys";
 import type { InLayerKey } from "../countries/in/keys";
 import type { LaLayerKey } from "../countries/la/keys";
+import type { MoLayerKey } from "../countries/mo/keys";
+import type { HkLayerKey } from "../countries/hk/keys";
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
 import type { UsDataKey } from '../data/usDataKeys';
 import type { UstAreaKey, UstDataKey, UstMetricKey } from '../data/ustDataKeys';
@@ -1173,7 +1175,7 @@ export interface FeatureInfo {
 
 // ── 圖層控制 ──
 
-export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | InLayerKey | LaLayerKey | SgLayerKey | KhLayerKey | TlLayerKey | BnLayerKey | MyDataKey | UstAreaKey | UstDataKey | UstMetricKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
+export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | InLayerKey | LaLayerKey | MoLayerKey | HkLayerKey | SgLayerKey | KhLayerKey | TlLayerKey | BnLayerKey | MyDataKey | UstAreaKey | UstDataKey | UstMetricKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
   usAdminBoundaries: boolean;
   usPopulation: boolean;
   usCountySocioeconomic: boolean;

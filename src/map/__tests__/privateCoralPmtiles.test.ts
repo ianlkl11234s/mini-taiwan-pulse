@@ -76,6 +76,13 @@ describe("PrivateCoralFetchSource", () => {
     await expect(oversized.getBytes(0, MAX_PRIVATE_CORAL_RANGE_BYTES + 1)).rejects.toThrow("refused invalid Range");
   });
 
+  it("給了 fileSize 時首讀夾到檔尾（小圖磚不會要到超出檔案的 Range）", async () => {
+    const fetchFn = vi.fn(async () => new Response(new Uint8Array(6564), { status: 206, headers: { "Content-Range": "bytes 0-6563/6564" } }));
+    const source = new __test__.PrivateCoralFetchSource(URL, () => "token", fetchFn, undefined, 6564);
+    await expect(source.getBytes(0, 16384)).resolves.toMatchObject({ data: expect.any(ArrayBuffer) });
+    expect(fetchFn).toHaveBeenCalledWith(URL, expect.objectContaining({ headers: expect.objectContaining({ Range: "bytes=0-6563" }) }));
+  });
+
   it("呼叫端 abort 會取消 fetch，並在完成後移除 signal listener", async () => {
     const external = new AbortController();
     const removeEventListener = vi.spyOn(external.signal, "removeEventListener");

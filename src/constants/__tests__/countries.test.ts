@@ -713,3 +713,62 @@ describe("countries", () => {
     expect(COUNTRIES.find((c) => c.code === "ID")!.timeZones).toEqual(["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"]);
   });
 });
+
+// 澳門第 0–11 波（2026-12-27，站主限定）：矩形框不得把橫琴、珠海、香港判成澳門。MO 排在 CN 之前。
+describe("澳門判國框", () => {
+  it.each([
+    ["澳門半島（議事亭前地）", 113.5397, 22.1936],
+    ["氹仔舊城", 113.5575, 22.1535],
+    ["路環市區", 113.5510, 22.1165],
+  ] as const)("%s → MO", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("MO");
+  });
+  it.each([
+    ["橫琴", 113.5300, 22.1250],
+    ["珠海拱北", 113.5495, 22.2230],
+    ["珠海灣仔", 113.5265, 22.1900],
+    ["香港", 114.17, 22.30],
+  ] as const)("%s 不判成 MO", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("MO");
+  });
+  it("澳門站主限定：非站主的國家選單不列、網址帶 MO 退回台灣", () => {
+    expect(visibleCountries(false).map((c) => c.code)).not.toContain("MO");
+    expect(visibleCountries(true).map((c) => c.code)).toContain("MO");
+    expect(countryForViewer("MO", false)).toBe("TW");
+    expect(countryForViewer("MO", true)).toBe("MO");
+  });
+});
+
+// 香港（2026-12-28，站主限定）：分段矩形框不得把深圳、珠海、澳門判成香港。HK 排在 CN 之前。
+describe("香港判國框", () => {
+  it.each([
+    ["中環", 114.158, 22.282],
+    ["尖沙咀", 114.172, 22.297],
+    ["元朗", 114.035, 22.445],
+    ["上水", 114.128, 22.502],
+    ["赤鱲角機場", 113.915, 22.308],
+    ["大澳", 113.862, 22.253],
+    ["長洲", 114.029, 22.209],
+    ["西貢市", 114.272, 22.382],
+  ] as const)("%s → HK", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("HK");
+  });
+  it.each([
+    ["深圳福田", 114.055, 22.541],
+    ["深圳羅湖", 114.12, 22.548],
+    ["深圳蛇口", 113.92, 22.485],
+    ["深圳鹽田", 114.27, 22.59],
+    ["深圳南澳", 114.48, 22.54],
+    ["內伶仃島", 113.80, 22.41],
+    ["珠海市區", 113.57, 22.27],
+    ["澳門", 113.54, 22.19],
+  ] as const)("%s 不判成 HK", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("HK");
+  });
+  it("香港站主限定：非站主的國家選單不列、網址帶 HK 退回台灣", () => {
+    expect(visibleCountries(false).map((c) => c.code)).not.toContain("HK");
+    expect(visibleCountries(true).map((c) => c.code)).toContain("HK");
+    expect(countryForViewer("HK", false)).toBe("TW");
+    expect(countryForViewer("HK", true)).toBe("HK");
+  });
+});

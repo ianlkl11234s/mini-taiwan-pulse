@@ -30,6 +30,8 @@ export const KR_W8_FETCHED_AT = "2026-11-10";
 /** 第 9 波（2026-11-10 重開授權頁）。 */
 export const KR_W9_FETCHED_AT = "2026-11-10";
 const KOGL4_LICENSE = "공공누리 제4유형（출처표시・상업적 이용금지・변경금지）";
+/** 集水區 CAMELS-KR（2026-12-27 下載）。 */
+export const KR_CAMELS_FETCHED_AT = "2026-12-27";
 /** 第 10 波（2026-11-13 下載時重讀授權頁）。 */
 export const KR_W10_FETCHED_AT = "2026-11-13";
 const KR_YN: Readonly<Record<string, L3>> = { Y: { zh: "有", en: "Yes", ja: "あり" }, N: { zh: "無", en: "No", ja: "なし" } };
@@ -203,6 +205,41 @@ export const KR_DATA_SPECS: readonly KrLayerSpec[] = [
     popupNotes: [],
     sourceOrg: "해양환경공단 해양보호구역 공간정보 (공공데이터포털)", sourceUrl: DG("15136101"), license: KR_PLATFORM_LICENSE, fetchedAt: KR_FETCHED_AT,
     loading: l3("南韓海洋保護區載入中", "Loading South Korea marine protected areas", "韓国の海洋保護区域を読み込み中"),
+  },
+  {
+    // 集水區層層包含；圖磚已把每塊地只歸最小的一區（屬性仍是整個上游的數字），所以面不重疊、顏色不會混。
+    key: "krCatchments", file: "kr_catchments_camels.pmtiles", sourceLayer: "kr_catchments_camels", geom: "polygon", layerId: "kr-catchments-fill", outlineId: "kr-catchments-line",
+    srcMinzoom: 4, srcMaxzoom: 12, minzoom: 4, color: "#3b82f6", count: 282,
+    catProp: "res_class",
+    cats: [
+      { id: "none", values: ["0"], color: "#22c55e", label: l3("上游沒有水庫或水壩", "No reservoirs or dams upstream", "上流にダム・貯水池なし") },
+      { id: "few", values: ["1-9"], color: "#7dd3fc", label: l3("1–9 座", "1–9", "1〜9か所") },
+      { id: "some", values: ["10-49"], color: "#3b82f6", label: l3("10–49 座", "10–49", "10〜49か所") },
+      { id: "many", values: ["50+"], color: "#7c3aed", label: l3("50 座以上", "50 or more", "50か所以上") },
+    ],
+    title: { props: ["name"], fallback: l3("集水區", "Catchment", "集水域") },
+    fields: [
+      { prop: "area_km2", label: l3("集水面積", "Catchment area", "集水面積"), kind: "num", unit: "km²", digits: 1 },
+      { prop: "reservoirs", label: l3("區內水庫與水壩", "Reservoirs and dams", "ダム・貯水池"), kind: "num", digits: 0 },
+      { prop: "dams", label: l3("水壩", "Dams", "ダム名") },
+      { prop: "pop_2024", label: l3("人口（2024）", "Population (2024)", "人口（2024年）"), kind: "num", digits: 0 },
+      { prop: "forest", label: l3("森林", "Forest", "森林"), kind: "num", unit: "%", digits: 0 },
+      { prop: "agri", label: l3("農地", "Farmland", "農地"), kind: "num", unit: "%", digits: 0 },
+      { prop: "urban", label: l3("都市", "Urban", "市街地"), kind: "num", unit: "%", digits: 0 },
+      { prop: "rain_mm", label: l3("年雨量（1981–2020 平均）", "Annual rainfall (1981–2020 mean)", "年降水量（1981〜2020年平均）"), kind: "num", unit: "mm", digits: 0 },
+      { prop: "flow_mean", label: l3("實測平均流量", "Mean observed flow", "実測平均流量"), kind: "num", unit: "m³/s", digits: 2 },
+      { prop: "flow_check", label: l3("流量檢查", "Flow check", "流量の確認"), map: { ok: l3("未超過雨量", "Does not exceed rainfall", "降水量を超えない"), exceeds_rain: l3("流量比雨量還多，不可信，不顯示", "Exceeds rainfall; not reliable, not shown", "降水量を上回るため信頼できず非表示") } },
+      { prop: "flow_days", label: l3("有流量的天數", "Days with flow data", "流量データの日数"), kind: "num", digits: 0 },
+      { prop: "flow_from", label: l3("流量起始年", "Flow data from", "流量データ開始年"), kind: "year" },
+      { prop: "flow_to", label: l3("流量結束年", "Flow data to", "流量データ終了年"), kind: "year" },
+      { prop: "outside_pct", label: l3("越過軍事分界線的面積", "Area beyond the Military Demarcation Line", "軍事境界線を越える面積"), kind: "num", unit: "%", digits: 0 },
+    ],
+    legendNotes: [l3("水文測站的上游集水範圍；大區包含小區，地圖只塗最小的一區，數字不可加總", "Area upstream of each gauging station. Catchments are nested: only the smallest is coloured, and values must not be summed", "水文観測所の上流集水域。区域は入れ子で、地図では最小の区域だけを塗る。数値は合計できない"),
+                  l3("不是全國流域圖：只有 282 個測站，仁川與濟州沒有", "Not a national basin map: 282 stations only, none in Incheon or Jeju", "全国の流域図ではない（282観測所のみ、仁川・済州はなし）")],
+    popupNotes: [l3("數字是測站上游的整個範圍，可能比地圖上這一塊大", "Values cover everything upstream of the station, which can be larger than the area coloured here", "数値は観測所の上流全体のもので、地図上の色の範囲より広い場合がある"),
+                 l3("越過軍事分界線的集水區不顯示人口（只有南韓統計）", "Population is omitted for catchments crossing the Military Demarcation Line (South Korean statistics only)", "軍事境界線を越える集水域は人口を表示しない（韓国側の統計のみ）")],
+    sourceOrg: "Lee, Jung & Ahn (2026), CAMELS-KR (Zenodo)", sourceUrl: "https://doi.org/10.5281/zenodo.25275935", license: "CC BY 4.0", fetchedAt: KR_CAMELS_FETCHED_AT,
+    loading: l3("南韓河川集水區載入中", "Loading South Korea river catchments", "韓国の河川集水域を読み込み中"),
   },
   // ───────────── 第 4 波：公共運輸與道路設施 ─────────────
   {

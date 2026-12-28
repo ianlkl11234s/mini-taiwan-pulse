@@ -47,6 +47,7 @@ export const KrCoastalErosionFacilitiesHost = makeKrDataHost("krCoastalErosionFa
 export const KrRiversOsmHost = makeKrDataHost("krRiversOsm", 0.85);
 export const KrMarinePollutionIncidentsHost = makeKrDataHost("krMarinePollutionIncidents", 0.8);
 export const KrMarineEnvSitesHost = makeKrDataHost("krMarineEnvSites", 0.85);
+export const KrCatchmentsHost = makeKrDataHost("krCatchments", 0.45);
 export const KrMarineProtectedAreasHost = makeKrDataHost("krMarineProtectedAreas", 0.7);
 export const KrPublicBicycleStationsHost = makeKrDataHost("krPublicBicycleStations", 0.8);
 export const KrSeoulSubwayCongestionHost = makeKrDataHost("krSeoulSubwayCongestion", 0.85);
