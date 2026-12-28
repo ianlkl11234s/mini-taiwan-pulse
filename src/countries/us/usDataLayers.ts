@@ -6,12 +6,12 @@
  * 資料、處理、授權原句見 taipei-gis-analytics `docs/topic-research/us_opendata/waves/` 與各 `_manifest.json`。
  * 授權空白來源照常上線、圖例寫「授權未明示」；HIFLD 存檔標「HIFLD 存檔 2025-08」（使用者 2026-11-21）。
  */
-import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "./intlLayerShared";
-import type { UsDataKey } from "./usDataKeys";
-import type { LayerSourceInfo } from "./layerSourceInfo";
+import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "../../data/intlLayerShared";
+import type { UsDataKey } from "./keys";
+import type { LayerSourceInfo } from "../../data/layerSourceInfo";
 
-export type { L3 } from "./intlLayerShared";
-export { pickL3, phText } from "./intlLayerShared";
+export type { L3 } from "../../data/intlLayerShared";
+export { pickL3, phText } from "../../data/intlLayerShared";
 
 export interface UsLayerSpec extends PhLayerSpec<UsDataKey> {
   /** 類別多選的預設選取（類別 id）；省略＝全選 */

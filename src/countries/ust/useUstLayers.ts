@@ -1,12 +1,12 @@
 import type { AnyLayer, Map as MapboxMap } from "mapbox-gl";
-import { hookFillPaint, hookLineLayout, hookLinePaint } from "../map/lineFillSpec";
-import { BOUNDARY_GRAY, MAP_SEAM } from "../map/mapStyleScale";
-import { paletteRamp, resampleRamp } from "../map/palettes";
-import { paramDefault } from "../data/layerParamsSpec";
+import { hookFillPaint, hookLineLayout, hookLinePaint } from "../../map/lineFillSpec";
+import { BOUNDARY_GRAY, MAP_SEAM } from "../../map/mapStyleScale";
+import { paletteRamp, resampleRamp } from "../../map/palettes";
+import { paramDefault } from "../../data/layerParamsSpec";
 import {
   UST_ADMIN_COLOR, UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DENSITY_BREAKS, UST_DENSITY_PROP, UST_NAME, UST_NOT_COVERED_COLOR, UST_POP_LEVELS, type UstCc, type UstLevel,
-} from "../data/ustDataLayers";
-import { useGbPmtilesLayers, type SourceSpec } from "./intlPmtilesLayers";
+} from "./ustDataLayers";
+import { useGbPmtilesLayers, type SourceSpec } from "../../hooks/intlPmtilesLayers";
 
 /**
  * 美國屬地第 0 波（2026-11-25）：波多黎各、關島的行政邊界與人口密度（層級 select）。靜態 PMTiles、不訂閱時間。比照 `useIdLayers.ts`。

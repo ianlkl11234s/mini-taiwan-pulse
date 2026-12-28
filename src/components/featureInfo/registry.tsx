@@ -1,11 +1,4 @@
 import { extensibleRecord } from "../../countries/slots";
-import { US_DATA_PANELS, UsAdminBoundariesPanel, UsCountyHousingPanel, UsCountyRiskPanel, UsCountyBusinessPanel, UsCountyLivestockPanel, UsCountySocioeconomicPanel, UsNibrsCountyPanel, UsPresident2024Panel, UsLegislativePanel, UsPopulationPanel } from "./usPanels";
-import { US_DATA_SPECS } from "../../data/usDataLayers";
-import type { UsDataKey } from "../../data/usDataKeys";
-import { UST_AREA_PANELS, UST_DATA_PANELS, UST_METRIC_PANELS } from "./ustPanels";
-import { UST_DATA_SPECS } from "../../data/ustDataLayers";
-import { UST_METRIC_SPECS } from "../../data/ustMetricLayers";
-import type { UstDataKey, UstMetricKey } from "../../data/ustDataKeys";
 import type { PackPopupType } from "../../countries/packKeys";
 import { RegionalStatisticsPanel } from "./regionalStatisticsPanel";
 import { HistoricalFlightTrailPanel } from "./historicalFlightPanels";
@@ -187,23 +180,7 @@ export interface PanelProps {
  *    W2 popup 補強已接上 panel（見 docs/features/layer-manifest/no-popup-audit.md §5）。
  */
 /** popup 元件登記簿；國家包載入後原地併入（B1 P5a，`src/countries/<cc>/panels.tsx`）。 */
-const UST_HEADER_LABELS = Object.fromEntries(UST_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`.replace(/（(未命名|名稱未提供)）| \((unnamed|name not provided)\)/g, "")])) as Record<UstDataKey, string>;
-const US_HEADER_LABELS = Object.fromEntries(US_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`])) as Record<UsDataKey, string>;
 export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelProps>>> = extensibleRecord("featurePanels", {
-  usAdminBoundaries: UsAdminBoundariesPanel,
-  usPopulation: UsPopulationPanel,
-  usCountySocioeconomic: UsCountySocioeconomicPanel,
-  usCountyHousing: UsCountyHousingPanel,
-  usCountyRisk: UsCountyRiskPanel,
-  usCountyBusiness: UsCountyBusinessPanel,
-  usCountyLivestock: UsCountyLivestockPanel,
-  usNibrsCounty: UsNibrsCountyPanel,
-  usPresident2024: UsPresident2024Panel,
-  usLegislativeDistricts: UsLegislativePanel,
-  ...US_DATA_PANELS,
-  ...UST_AREA_PANELS,
-  ...UST_DATA_PANELS,
-  ...UST_METRIC_PANELS,
   submarineCable: SubmarineCablePanel,
   landingStation: LandingStationPanel,
   internetExchangePoint: InternetExchangePointPanel,
@@ -668,23 +645,6 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
 
 /** popup 標題登記簿；國家包的 popup 類型在包載入後併入（型別上先排除，見 `PackPopupType`）。 */
 export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
-  usAdminBoundaries: "行政邊界 Administrative Boundaries",
-  usPopulation: "人口密度 Population Density",
-  usCountySocioeconomic: "郡社經指標 County Socioeconomics",
-  usCountyHousing: "郡住宅指標 County Housing",
-  usCountyRisk: "郡災害風險與宣告 County Hazard Risk",
-  usCountyBusiness: "郡事業單位 County Businesses",
-  usCountyLivestock: "郡畜牧 County Livestock",
-  usNibrsCounty: "各郡犯罪通報 County Crime Reporting",
-  usPresident2024: "2024 總統選舉 2024 Presidential Election",
-  usLegislativeDistricts: "國會與州議會選區 Legislative Districts",
-  ...US_HEADER_LABELS,
-  prAdminBoundaries: "行政邊界 Administrative Boundaries",
-  guAdminBoundaries: "行政邊界 Administrative Boundaries",
-  prPopulation: "人口密度 Population Density",
-  guPopulation: "人口密度 Population Density",
-  ...UST_HEADER_LABELS,
-  ...Object.fromEntries(UST_METRIC_SPECS.map((s) => [s.key, `${s.titleFallback.zh} ${s.titleFallback.en}`])) as Record<UstMetricKey, string>,
   jpWaterFloodHazard: "洪水浸水想定（最大規模）",
   soilLiquefactionPotential: "土壤液化潛勢",
   weakSoilClay0To5: "弱層黏土 0–5m",

@@ -6,12 +6,10 @@
  * 依 system-inventory §6 預設（站主 11-24 以選項同意，待正式確認）：關島排除明標 FOUO 的層，其餘 GovGuamGIS 圖例註明「授權未明示」；聯邦資料為公有領域。
  * 不畫海域主張線。
  */
-import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote } from "./intlLayerShared";
-import type { UstAreaKey, UstDataKey } from "./ustDataKeys";
-import type { LayerSourceInfo } from "./layerSourceInfo";
-import type { PhPart } from "./intlLayerShared";
-import { PH_CAT_OTHER_ID } from "./intlLayerShared";
-import { l3Option } from "./intlLayerShared";
+import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote } from "../../data/intlLayerShared";
+import type { UstAreaKey, UstDataKey } from "./keys";
+import type { LayerSourceInfo } from "../../data/layerSourceInfo";
+import type { PhPart } from "../../data/intlLayerShared";
 import { w23SpecsFor } from "./ustW23Specs";
 import { w48SpecsFor } from "./ustW48Specs";
 
@@ -24,12 +22,9 @@ const POLY = ["==", ["geometry-type"], "Polygon"] as unknown[];
 const cat = (id: string, values: readonly string[], color: string, zh: string, en: string, ja: string, extra: Partial<PhCat> = {}): PhCat =>
   ({ id, values, color, label: l3(zh, en, ja), ...extra });
 const point = (id: string, sourceLayer: string, minzoom: number, c: PhCatGetter, extra: Partial<PhPart> = {}): PhPart => ({ id, sourceLayer, geom: "point", minzoom, cat: c, ...extra });
-/** 類別多選選項（zh 標籤；layerParamsSpec 用）。 */
-export const ustCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
-  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];
 
-export type { L3 } from "./intlLayerShared";
-export { pickL3, phText } from "./intlLayerShared";
+export type { L3 } from "../../data/intlLayerShared";
+export { pickL3, phText } from "../../data/intlLayerShared";
 
 export type UstCc = "pr" | "gu";
 export const UST_FETCHED_AT = "2026-11-25";

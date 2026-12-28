@@ -3,7 +3,7 @@ import type { PhLayerSpec, PhPart } from "../../data/intlLayerShared";
 import { lineOpacityExpr, lineWidthExpr } from "../intlPhSpecLayers";
 
 // Codex review #1568：bn-cadastre-line 的 lowZoomLine.zoom=14 讓 interpolate stops 變 [14,10,14]，Mapbox 整層拒收。
-const modules = import.meta.glob(["../../countries/*/*{Layers,Specs}.ts", "../../data/usDataLayers.ts", "../../data/ustDataLayers.ts"], { eager: true });
+const modules = import.meta.glob(["../../countries/*/*{Layers,Specs}.ts"], { eager: true });
 
 function collectSpecs(): Map<string, PhLayerSpec<string>> {
   const found = new Map<string, PhLayerSpec<string>>();

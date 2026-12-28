@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { US_DATA_SPECS } from "../usDataLayers";
+import { US_DATA_SPECS } from "../../countries/us/usDataLayers";
 
 const CJK = /[぀-ヿ㐀-鿿]/;
 
