@@ -84,6 +84,7 @@
 8. **Disk IO 要看 pg_stat_io**：pg_stat_statements 看不到 autovacuum（實測約佔讀取 58%）；前端 anon RPC 全部加起來只有約 0.7 GB／天，壓力在 collector 寫入與 cron。→ gis-platform `docs/research/2026-10-12-disk-io-round2.md`（正本在 gis-platform，本 repo 只有 BACKLOG DIO-*）
 9. **前端只讀預算結果、預算表要有讀者、排程只算增量、監控不掃表**（DB 效能鐵則 R1–R4，2026-11-09 減量大掃除：每天約 140 GB 讀、400 GB temp 寫，大多是沒人讀的表在算、讀的人自己重算）；規則寫了沒人擋就會再犯，所以 gis-platform CI 擋新 migration、data-collectors 每週一體檢。→ [supabase-optimization §0](./supabase-optimization.md#0-db-效能鐵則2026-11-09-減量大掃除後設立正本)
 10. **一次加很多圖層時，Mapbox 每加一個就序列化整份樣式**，成本是平方級，開站因此連續卡約 4 秒。省的是重複計算，不是檢查：跳過檢查的版本一樣快，但一個壞圖層會讓後面全部不載入。→ [2026-12-23 前端效能實驗](./audit/2026-12-23-frontend-perf/README.md)
+11. **開站下載量快到上限時，先找「還沒搬成國家包的國家」這種整塊的東西**：2026-12-28 把美國、波多黎各、關島改成選到才下載，本機打包 gzip 少約 210 KB（+9.1% → +2.3%），比逐一削欄位安全。還能省的：統計圖層的版次清單約 143 KB、圖層登記的上游欄位約 97 KB、h3-js 65 KB；前兩者有開站時的讀者，要先改讀取方式。→ [ci.md §10](./ci.md)、mini #1721
 
 ## 5. AI、Agent 與 MCP 分析
 
@@ -202,6 +203,7 @@
 11. **收集器換機器（主機 → HiCloud VM）時，要找出讀它本機原始檔的下游**：聲景每日段讀主機 `/data/river_water_level/`，水利署收集器 11-30 搬走後，每日檔 natural 族連續被暫擋、即時河川族一直是 `no_new_data`，只有一行 WARNING。搬機前 `git grep` 收集器名稱找 `RawSource`／`LOCAL_DATA_DIR` 讀者；下游改讀 S3 歸檔時，排程要晚於 VM 的歸檔時間（03:37 → 每日段改 04:10）。→ [REFLECTIONS 2026-12-18](../.claude/memory/REFLECTIONS.md)
 12. **重算最舊的一天前，先看那天的資料是不是已被保留期吃掉一部分**：12-17 船位 06-20、12-18 ISR 11-18 兩次都是「重算反而變少」，因為那天最早幾小時已被清掉。重算前跑 data-collectors `scripts/check_day_complete.py --table <表> --ts <時間欄> --start … --end …`（有不完整日 exit 1）；衛星過境回補 `backfill_satellite_passes.py` 已內建跳過（`--refresh-isr` 連 ISR 一起重算）。不完整的日子保留舊值。→ [REFLECTIONS 2026-12-18](../.claude/memory/REFLECTIONS.md)
 13. **用 HDF5、eccodes、GDAL 等原生函式庫的收集器放子行程跑**：在主程序和其他執行緒一起讀寫 NetCDF，曾讓整個容器 segfault、全部收集器重啟（12-18）；部署後要比對 `RestartCount`，healthy 看不出來。→ data-collectors `utils/isolated_task.py`、[INCIDENTS](../.claude/memory/INCIDENTS.md) 2026-12-18
+14. **國外來源的座標、站名、逐期數字都要拿第二份來源比過**：寮國 20 座電廠 6 座標錯、香港港鐵站漏 58 筆、消防召喚 2025 年起每月同一組填充值。整國落地與站主限定國家的完整步驟 → analytics `.claude/skills/pulse-layer-release/references/country-landing.md` §5g
 
 ## 9. 工作流程、git 與發布
 
