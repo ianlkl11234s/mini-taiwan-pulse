@@ -6183,6 +6183,693 @@
   "datasets": []
  },
  {
+  "key": "hkAdminBoundaries",
+  "country": "HK",
+  "datasets": [
+   "hk_admin_boundaries"
+  ]
+ },
+ {
+  "key": "hkAed",
+  "country": "HK",
+  "datasets": [
+   "hk_aed"
+  ]
+ },
+ {
+  "key": "hkAircraftNoise",
+  "country": "HK",
+  "datasets": [
+   "hk_aircraft_noise"
+  ]
+ },
+ {
+  "key": "hkAirports",
+  "country": "HK",
+  "datasets": [
+   "hk_airports"
+  ]
+ },
+ {
+  "key": "hkAnimalServices",
+  "country": "HK",
+  "datasets": [
+   "hk_animal_services"
+  ]
+ },
+ {
+  "key": "hkArtificialReefs",
+  "country": "HK",
+  "datasets": [
+   "hk_artificial_reefs"
+  ]
+ },
+ {
+  "key": "hkBankBranches",
+  "country": "HK",
+  "datasets": [
+   "hk_bank_branches"
+  ]
+ },
+ {
+  "key": "hkBeachWater",
+  "country": "HK",
+  "datasets": [
+   "hk_beach_water"
+  ]
+ },
+ {
+  "key": "hkBorderControl",
+  "country": "HK",
+  "datasets": [
+   "hk_border_control"
+  ]
+ },
+ {
+  "key": "hkBuildingAge",
+  "country": "HK",
+  "datasets": [
+   "hk_building_age"
+  ]
+ },
+ {
+  "key": "hkBuildings",
+  "country": "HK",
+  "datasets": [
+   "hk_buildings"
+  ]
+ },
+ {
+  "key": "hkBurialGrounds",
+  "country": "HK",
+  "datasets": [
+   "hk_burial_grounds"
+  ]
+ },
+ {
+  "key": "hkCampsites",
+  "country": "HK",
+  "datasets": [
+   "hk_campsites"
+  ]
+ },
+ {
+  "key": "hkCareServices",
+  "country": "HK",
+  "datasets": [
+   "hk_care_services"
+  ]
+ },
+ {
+  "key": "hkCargoWorkingAreas",
+  "country": "HK",
+  "datasets": [
+   "hk_cargo_working_areas"
+  ]
+ },
+ {
+  "key": "hkContours",
+  "country": "HK",
+  "datasets": [
+   "hk_terrain_contour"
+  ]
+ },
+ {
+  "key": "hkCorrectional",
+  "country": "HK",
+  "datasets": [
+   "hk_correctional"
+  ]
+ },
+ {
+  "key": "hkCountryParkAttractions",
+  "country": "HK",
+  "datasets": [
+   "hk_country_park_attractions"
+  ]
+ },
+ {
+  "key": "hkCountryParks",
+  "country": "HK",
+  "datasets": [
+   "hk_country_parks"
+  ]
+ },
+ {
+  "key": "hkCultureFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_culture_facilities"
+  ]
+ },
+ {
+  "key": "hkDcConstituencies",
+  "country": "HK",
+  "datasets": [
+   "hk_dc_constituencies"
+  ]
+ },
+ {
+  "key": "hkDrainage",
+  "country": "HK",
+  "datasets": [
+   "hk_drainage"
+  ]
+ },
+ {
+  "key": "hkDrugTreatment",
+  "country": "HK",
+  "datasets": [
+   "hk_drug_treatment"
+  ]
+ },
+ {
+  "key": "hkDttCoverage",
+  "country": "HK",
+  "datasets": [
+   "hk_dtt_coverage"
+  ]
+ },
+ {
+  "key": "hkElderlyResidential",
+  "country": "HK",
+  "datasets": [
+   "hk_elderly_residential"
+  ]
+ },
+ {
+  "key": "hkEstablishments",
+  "country": "HK",
+  "datasets": [
+   "hk_establishments"
+  ]
+ },
+ {
+  "key": "hkFarmland",
+  "country": "HK",
+  "datasets": [
+   "hk_farmland"
+  ]
+ },
+ {
+  "key": "hkFarms",
+  "country": "HK",
+  "datasets": [
+   "hk_farms"
+  ]
+ },
+ {
+  "key": "hkFehdFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_fehd_facilities"
+  ]
+ },
+ {
+  "key": "hkFireCalls",
+  "country": "HK",
+  "datasets": [
+   "hk_fire_calls"
+  ]
+ },
+ {
+  "key": "hkFireStations",
+  "country": "HK",
+  "datasets": [
+   "hk_fire_stations"
+  ]
+ },
+ {
+  "key": "hkFishCultureZones",
+  "country": "HK",
+  "datasets": [
+   "hk_fish_culture_zones"
+  ]
+ },
+ {
+  "key": "hkFloodProneAreas",
+  "country": "HK",
+  "datasets": [
+   "hk_flood_prone_areas"
+  ]
+ },
+ {
+  "key": "hkFuelStations",
+  "country": "HK",
+  "datasets": [
+   "hk_fuel_stations"
+  ]
+ },
+ {
+  "key": "hkFuneralFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_funeral_facilities"
+  ]
+ },
+ {
+  "key": "hkGazetteer",
+  "country": "HK",
+  "datasets": [
+   "hk_gazetteer"
+  ]
+ },
+ {
+  "key": "hkGeology",
+  "country": "HK",
+  "datasets": [
+   "hk_geology"
+  ]
+ },
+ {
+  "key": "hkHarbourLimit",
+  "country": "HK",
+  "datasets": [
+   "hk_harbour_limit"
+  ]
+ },
+ {
+  "key": "hkHealthFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_health_facilities"
+  ]
+ },
+ {
+  "key": "hkHeritage",
+  "country": "HK",
+  "datasets": [
+   "hk_heritage"
+  ]
+ },
+ {
+  "key": "hkHikingTrails",
+  "country": "HK",
+  "datasets": [
+   "hk_hiking_trails"
+  ]
+ },
+ {
+  "key": "hkHillsideWorks",
+  "country": "HK",
+  "datasets": [
+   "hk_hillside_works"
+  ]
+ },
+ {
+  "key": "hkHosTransactions2024",
+  "country": "HK",
+  "datasets": [
+   "hk_hos_transactions_2024"
+  ]
+ },
+ {
+  "key": "hkHotels",
+  "country": "HK",
+  "datasets": [
+   "hk_hotels"
+  ]
+ },
+ {
+  "key": "hkHousingProgramme",
+  "country": "HK",
+  "datasets": [
+   "hk_housing_programme"
+  ]
+ },
+ {
+  "key": "hkIndustrialLand",
+  "country": "HK",
+  "datasets": [
+   "hk_industrial_land"
+  ]
+ },
+ {
+  "key": "hkJunctionBlacksites",
+  "country": "HK",
+  "datasets": [
+   "hk_junction_blacksites"
+  ]
+ },
+ {
+  "key": "hkKindergartens",
+  "country": "HK",
+  "datasets": [
+   "hk_kindergartens"
+  ]
+ },
+ {
+  "key": "hkLandSales",
+  "country": "HK",
+  "datasets": [
+   "hk_land_sales"
+  ]
+ },
+ {
+  "key": "hkLandslides",
+  "country": "HK",
+  "datasets": [
+   "hk_landslides"
+  ]
+ },
+ {
+  "key": "hkLivestockFarms",
+  "country": "HK",
+  "datasets": [
+   "hk_livestock_farms"
+  ]
+ },
+ {
+  "key": "hkLots",
+  "country": "HK",
+  "datasets": [
+   "hk_lots"
+  ]
+ },
+ {
+  "key": "hkMarkets",
+  "country": "HK",
+  "datasets": [
+   "hk_markets"
+  ]
+ },
+ {
+  "key": "hkMeteredParking",
+  "country": "HK",
+  "datasets": [
+   "hk_metered_parking"
+  ]
+ },
+ {
+  "key": "hkNavigation",
+  "country": "HK",
+  "datasets": [
+   "hk_navigation"
+  ]
+ },
+ {
+  "key": "hkOilStorage",
+  "country": "HK",
+  "datasets": [
+   "hk_oil_storage"
+  ]
+ },
+ {
+  "key": "hkOzpPlanningAreas",
+  "country": "HK",
+  "datasets": [
+   "hk_ozp_planning_areas"
+  ]
+ },
+ {
+  "key": "hkParks",
+  "country": "HK",
+  "datasets": [
+   "hk_parks"
+  ]
+ },
+ {
+  "key": "hkPedestrianFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_pedestrian_facilities"
+  ]
+ },
+ {
+  "key": "hkPolice",
+  "country": "HK",
+  "datasets": [
+   "hk_police"
+  ]
+ },
+ {
+  "key": "hkPopulation",
+  "country": "HK",
+  "datasets": [
+   "hk_population_2021"
+  ]
+ },
+ {
+  "key": "hkPostOffices",
+  "country": "HK",
+  "datasets": [
+   "hk_post_offices"
+  ]
+ },
+ {
+  "key": "hkPowerGridOsm",
+  "country": "HK",
+  "datasets": [
+   "hk_power_grid_osm"
+  ]
+ },
+ {
+  "key": "hkPowerPlants",
+  "country": "HK",
+  "datasets": [
+   "hk_power_plants"
+  ]
+ },
+ {
+  "key": "hkPresaleConsents",
+  "country": "HK",
+  "datasets": [
+   "hk_presale_consents"
+  ]
+ },
+ {
+  "key": "hkPriorityConservation",
+  "country": "HK",
+  "datasets": [
+   "hk_priority_conservation"
+  ]
+ },
+ {
+  "key": "hkPublicHousing",
+  "country": "HK",
+  "datasets": [
+   "hk_public_housing"
+  ]
+ },
+ {
+  "key": "hkPublicOpenSpace",
+  "country": "HK",
+  "datasets": [
+   "hk_public_open_space"
+  ]
+ },
+ {
+  "key": "hkRaingauges",
+  "country": "HK",
+  "datasets": [
+   "hk_raingauges"
+  ]
+ },
+ {
+  "key": "hkRecyclingPoints",
+  "country": "HK",
+  "datasets": [
+   "hk_recycling_points"
+  ]
+ },
+ {
+  "key": "hkRedTide",
+  "country": "HK",
+  "datasets": [
+   "hk_red_tide"
+  ]
+ },
+ {
+  "key": "hkRoadStructures",
+  "country": "HK",
+  "datasets": [
+   "hk_road_structures"
+  ]
+ },
+ {
+  "key": "hkRoads",
+  "country": "HK",
+  "datasets": [
+   "hk_roads"
+  ]
+ },
+ {
+  "key": "hkRvdValuation",
+  "country": "HK",
+  "datasets": [
+   "hk_rvd_valuation"
+  ]
+ },
+ {
+  "key": "hkSchoolNets",
+  "country": "HK",
+  "datasets": [
+   "hk_school_nets"
+  ]
+ },
+ {
+  "key": "hkSchoolPremises",
+  "country": "HK",
+  "datasets": [
+   "hk_school_premises"
+  ]
+ },
+ {
+  "key": "hkSchools",
+  "country": "HK",
+  "datasets": [
+   "hk_schools"
+  ]
+ },
+ {
+  "key": "hkSeawallsOsm",
+  "country": "HK",
+  "datasets": [
+   "hk_seawalls_osm"
+  ]
+ },
+ {
+  "key": "hkSewageFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_sewage_facilities"
+  ]
+ },
+ {
+  "key": "hkShorelineCleanliness",
+  "country": "HK",
+  "datasets": [
+   "hk_shoreline_cleanliness"
+  ]
+ },
+ {
+  "key": "hkSlopes",
+  "country": "HK",
+  "datasets": [
+   "hk_slopes"
+  ]
+ },
+ {
+  "key": "hkSocialServiceCentres",
+  "country": "HK",
+  "datasets": [
+   "hk_social_service_centres"
+  ]
+ },
+ {
+  "key": "hkSportsVenues",
+  "country": "HK",
+  "datasets": [
+   "hk_sports_venues"
+  ]
+ },
+ {
+  "key": "hkTemples",
+  "country": "HK",
+  "datasets": [
+   "hk_temples"
+  ]
+ },
+ {
+  "key": "hkTemporaryShelters",
+  "country": "HK",
+  "datasets": [
+   "hk_temporary_shelters"
+  ]
+ },
+ {
+  "key": "hkTerrain",
+  "country": "HK",
+  "datasets": [
+   "hk_terrain_relief",
+   "hk_terrain_hillshade"
+  ]
+ },
+ {
+  "key": "hkTideStations",
+  "country": "HK",
+  "datasets": [
+   "hk_tide_stations"
+  ]
+ },
+ {
+  "key": "hkTrafficFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_traffic_facilities"
+  ]
+ },
+ {
+  "key": "hkTrailFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_trail_facilities"
+  ]
+ },
+ {
+  "key": "hkTramFerry",
+  "country": "HK",
+  "datasets": [
+   "hk_tram_ferry"
+  ]
+ },
+ {
+  "key": "hkTransitStops",
+  "country": "HK",
+  "datasets": [
+   "hk_transit_stops"
+  ]
+ },
+ {
+  "key": "hkTrees",
+  "country": "HK",
+  "datasets": [
+   "hk_trees"
+  ]
+ },
+ {
+  "key": "hkTyphoonTracks",
+  "country": "HK",
+  "datasets": [
+   "hk_typhoon_tracks"
+  ]
+ },
+ {
+  "key": "hkVillages",
+  "country": "HK",
+  "datasets": [
+   "hk_villages"
+  ]
+ },
+ {
+  "key": "hkWasteFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_waste_facilities"
+  ]
+ },
+ {
+  "key": "hkWaterSupply",
+  "country": "HK",
+  "datasets": [
+   "hk_water_supply"
+  ]
+ },
+ {
+  "key": "hkWetlands",
+  "country": "HK",
+  "datasets": [
+   "hk_wetlands"
+  ]
+ },
+ {
+  "key": "hkWoodland",
+  "country": "HK",
+  "datasets": [
+   "hk_woodland"
+  ]
+ },
+ {
   "key": "iOceanFishing",
   "country": "TW",
   "datasets": [

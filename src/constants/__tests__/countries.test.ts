@@ -738,3 +738,37 @@ describe("澳門判國框", () => {
     expect(countryForViewer("MO", true)).toBe("MO");
   });
 });
+
+// 香港（2026-12-28，站主限定）：分段矩形框不得把深圳、珠海、澳門判成香港。HK 排在 CN 之前。
+describe("香港判國框", () => {
+  it.each([
+    ["中環", 114.158, 22.282],
+    ["尖沙咀", 114.172, 22.297],
+    ["元朗", 114.035, 22.445],
+    ["上水", 114.128, 22.502],
+    ["赤鱲角機場", 113.915, 22.308],
+    ["大澳", 113.862, 22.253],
+    ["長洲", 114.029, 22.209],
+    ["西貢市", 114.272, 22.382],
+  ] as const)("%s → HK", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("HK");
+  });
+  it.each([
+    ["深圳福田", 114.055, 22.541],
+    ["深圳羅湖", 114.12, 22.548],
+    ["深圳蛇口", 113.92, 22.485],
+    ["深圳鹽田", 114.27, 22.59],
+    ["深圳南澳", 114.48, 22.54],
+    ["內伶仃島", 113.80, 22.41],
+    ["珠海市區", 113.57, 22.27],
+    ["澳門", 113.54, 22.19],
+  ] as const)("%s 不判成 HK", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("HK");
+  });
+  it("香港站主限定：非站主的國家選單不列、網址帶 HK 退回台灣", () => {
+    expect(visibleCountries(false).map((c) => c.code)).not.toContain("HK");
+    expect(visibleCountries(true).map((c) => c.code)).toContain("HK");
+    expect(countryForViewer("HK", false)).toBe("TW");
+    expect(countryForViewer("HK", true)).toBe("HK");
+  });
+});

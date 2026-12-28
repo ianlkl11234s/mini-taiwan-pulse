@@ -69,6 +69,24 @@ const PINNED = [
   "moSoil", "moSports", "moParks", "moTrails", "moTrailPavilions", "moCultureFacilities",
   "moHeritage", "moWorldHeritage", "moCemeteries", "moStayEat", "moShops", "moWalkingTour",
   "moCasinos", "moReligion", "moTerrain",
+  // 香港 99 層（2026-12-28，整國站主限定，私人 owner-data 圖磚；gis-platform gated_layers 待補）
+  "hkAdminBoundaries", "hkBuildings", "hkLots", "hkGazetteer", "hkVillages", "hkOzpPlanningAreas",
+  "hkDcConstituencies", "hkHarbourLimit", "hkContours", "hkPublicOpenSpace", "hkPopulation", "hkEstablishments",
+  "hkBuildingAge", "hkHosTransactions2024", "hkHousingProgramme", "hkLandSales", "hkPresaleConsents", "hkPublicHousing",
+  "hkRvdValuation", "hkIndustrialLand", "hkRoads", "hkTransitStops", "hkTramFerry", "hkPedestrianFacilities",
+  "hkRoadStructures", "hkBorderControl", "hkAirports", "hkCargoWorkingAreas", "hkMeteredParking", "hkTrafficFacilities",
+  "hkJunctionBlacksites", "hkPowerPlants", "hkPowerGridOsm", "hkFuelStations", "hkOilStorage", "hkBankBranches",
+  "hkPostOffices", "hkFehdFacilities", "hkMarkets", "hkBurialGrounds", "hkFuneralFacilities", "hkTemples",
+  "hkDrainage", "hkWaterSupply", "hkSeawallsOsm", "hkFloodProneAreas", "hkTyphoonTracks", "hkLandslides",
+  "hkSlopes", "hkFireCalls", "hkFireStations", "hkGeology", "hkHillsideWorks", "hkTemporaryShelters",
+  "hkPolice", "hkCorrectional", "hkAed", "hkDrugTreatment", "hkHealthFacilities", "hkCareServices",
+  "hkElderlyResidential", "hkSocialServiceCentres", "hkSchools", "hkKindergartens", "hkSchoolPremises", "hkSchoolNets",
+  "hkAircraftNoise", "hkRaingauges", "hkRecyclingPoints", "hkSewageFacilities", "hkShorelineCleanliness", "hkWasteFacilities",
+  "hkBeachWater", "hkArtificialReefs", "hkFishCultureZones", "hkNavigation", "hkTideStations", "hkRedTide",
+  "hkCountryParks", "hkPriorityConservation", "hkWetlands", "hkWoodland", "hkTrees",
+  "hkFarmland", "hkFarms", "hkLivestockFarms", "hkAnimalServices", "hkParks", "hkSportsVenues",
+  "hkHikingTrails", "hkTrailFacilities", "hkCultureFacilities", "hkHeritage", "hkCampsites", "hkCountryParkAttractions",
+  "hkHotels", "hkDttCoverage", "hkTerrain",
 ].sort();
 
 describe("站主限定名單（manifest OWNER_ONLY ⇔ GATED_LAYERS）", () => {
