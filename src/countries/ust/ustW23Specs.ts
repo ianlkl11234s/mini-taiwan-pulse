@@ -5,9 +5,9 @@
  * 子圖層 id 寫成字面值（gisClickRegistry 測試以字面比對）。
  * 分級面（社經、州長選舉、犯罪、風險、地勢等單一指標）另見 `ustMetricLayers.ts`。
  */
-import type { L3, PhCat, PhCatGetter, PhField, PhNote, PhPart } from "./intlLayerShared";
+import type { L3, PhCat, PhCatGetter, PhField, PhNote, PhPart } from "../../data/intlLayerShared";
 import type { UstCc, UstLayerSpec } from "./ustDataLayers";
-import type { UstDataKey } from "./ustDataKeys";
+import type { UstDataKey } from "./keys";
 
 export const UST_W23_FETCHED_AT = "2026-12-24";
 

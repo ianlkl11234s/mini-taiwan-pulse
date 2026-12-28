@@ -1,6 +1,4 @@
 import { countrySlot, slottedList } from "../countries/slots";
-import { UST_DATA_KEYS, UST_METRIC_KEYS } from "../data/ustDataKeys";
-import { UstAdminBoundariesLegend, UstDataLegend, UstMetricLegend, UstPopulationLegend } from "./legend/ustLegends";
 import { COMPARISON_ENABLED_RECIPES } from "../data/comparisonStatisticsRecipes";
 import { JP_MEDICAL_AREA_LEVELS, JP_MEDICAL_CARE_GROUPS, JP_MEDICAL_CATEGORIES } from "../data/jpMedicalTypes";
 import { StatisticsLegend } from "./sidebar/StatisticsDetails";
@@ -362,13 +360,17 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("LA", 1), // 寮國國家包（src/countries/la/）
   countrySlot("MO", 1), // 澳門國家包（src/countries/mo/）
   countrySlot("HK", 1), // 香港國家包（src/countries/hk/）
-  // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）
-  { id: "prAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="pr" /> },
-  { id: "prPopulation", render: () => <UstPopulationLegend cc="pr" /> },
-  { id: "guAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="gu" /> },
-  { id: "guPopulation", render: () => <UstPopulationLegend cc="gu" /> },
-  ...UST_DATA_KEYS.map((key) => ({ id: key, render: () => <UstDataLegend layerKey={key} /> })),
-  ...UST_METRIC_KEYS.map((key) => ({ id: key, render: () => <UstMetricLegend layerKey={key} /> })),
+  // 美國屬地國家包（src/countries/pr、gu）
+  countrySlot("PR", 1),
+  countrySlot("GU", 1),
+  countrySlot("PR", 2),
+  countrySlot("GU", 2),
+  countrySlot("PR", 3),
+  countrySlot("GU", 3),
+  countrySlot("PR", 4),
+  countrySlot("GU", 4),
+  countrySlot("PR", 5),
+  countrySlot("GU", 5),
   countrySlot("VN", 2), // 越南國家包（src/countries/vn/）
   countrySlot("CA", 2), // 加拿大國家包（src/countries/ca/）
   countrySlot("CN", 1), // 中國國家包（src/countries/cn/）

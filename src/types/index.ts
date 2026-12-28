@@ -20,7 +20,7 @@ import type { MoLayerKey } from "../countries/mo/keys";
 import type { HkLayerKey } from "../countries/hk/keys";
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
 import type { UsDataKey } from '../countries/us/keys';
-import type { UstAreaKey, UstDataKey, UstMetricKey } from '../data/ustDataKeys';
+import type { UstAreaKey, UstDataKey, UstMetricKey } from '../countries/ust/keys';
 import type { JpLayerKey } from "../countries/jp/keys";
 import type { IdLayerKey } from "../countries/id/keys";
 import type { VnLayerKey } from "../countries/vn/keys";
