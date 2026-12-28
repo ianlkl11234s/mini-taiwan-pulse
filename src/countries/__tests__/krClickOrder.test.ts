@@ -12,4 +12,16 @@ describe("南韓點擊順序", () => {
       expect(ski, broad).toBeLessThan(types.indexOf(broad));
     }
   });
+
+  // Codex review #1716：集水區鋪滿全國，排在較小的面之前會讓同開時點不到墓園、工業區等
+  it("河川集水區（krCatchments）排在較小的面之後", () => {
+    const types: string[] = Object.keys(KR_PACK_CLICK_SLOTS).map(Number).sort((a, b) => a - b)
+      .flatMap((k) => KR_PACK_CLICK_SLOTS[k]!.map((e) => e.type));
+    const catchments = types.indexOf("krCatchments");
+    expect(catchments).toBeGreaterThanOrEqual(0);
+    for (const small of ["krMarineProtectedAreas", "krNationalParks", "krCemeteriesOsm", "krIndustrialComplexes", "krFishingGrounds", "krSeoulZoning"]) {
+      expect(types.indexOf(small), small).toBeGreaterThanOrEqual(0);
+      expect(catchments, small).toBeGreaterThan(types.indexOf(small));
+    }
+  });
 });

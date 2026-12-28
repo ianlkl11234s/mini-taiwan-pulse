@@ -77,12 +77,13 @@ export const KR_PACK_CLICK_SLOTS: Readonly<Record<number, readonly GisLayerEntry
   ...KR_FILL_AREA_CLICKS, // 補洞：遺產範圍、空域、高中共同學區、協定水域
   // 南韓面層（海洋保護區、國家公園、墓園、工業區、漁場、首爾分區）：排在所有點、線之後，避免吃掉點擊
   { layers: ["kr-marine-protected-areas-fill"], type: "krMarineProtectedAreas" },
-  { layers: ["kr-catchments-fill"], type: "krCatchments" },
   { layers: ["kr-national-parks-fill"], type: "krNationalParks" },
   { layers: ["kr-cemeteries-osm-fill"], type: "krCemeteriesOsm" },
   { layers: ["kr-industrial-complexes-fill"], type: "krIndustrialComplexes" },
   { layers: ["kr-fishing-grounds-fill"], type: "krFishingGrounds" },
   { layers: ["kr-seoul-zoning-fill"], type: "krSeoulZoning" },
+  // 集水區 282 區鋪滿全國：排在上面較小的面之後，同開時墓園、工業區、國家公園等仍點得到（Codex review #1716）
+  { layers: ["kr-catchments-fill"], type: "krCatchments" },
   // 南韓 KRH-1：垃圾排出規則（掛行政界 sgg 面）排在行政界之前，同開時先命中規則；生態自然圖 17 個 시·도 分片＋空錨點
   { layers: [...KR_WASTE_CLICK_LAYER_IDS], type: "krWasteDisposalRules" },
   { layers: [...KR_ECO_CLICK_LAYER_IDS], type: "krEcologyNaturalness" },
