@@ -3,7 +3,7 @@ import type { PhLayerSpec } from "../intlLayerShared";
 
 // Codex review #1246 r4683973908、#1312 r4747569723：類別 values 必須是 getter 實際會輸出的值。
 // getter 把來源值正規化（例 spur→branch、VP→old）後，values 還寫原始值 → 上色落到 fallback、部分勾選時整類被濾掉。
-const modules = import.meta.glob(["../../countries/*/*Layers.ts", "../usDataLayers.ts", "../ustDataLayers.ts"], { eager: true });
+const modules = import.meta.glob(["../../countries/*/*Layers.ts"], { eager: true });
 
 function isSpec(v: unknown): v is PhLayerSpec<string> {
   return !!v && typeof v === "object" && Array.isArray((v as PhLayerSpec).parts) && Array.isArray((v as PhLayerSpec).cats)

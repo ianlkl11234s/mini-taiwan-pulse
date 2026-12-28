@@ -306,3 +306,7 @@ const NOISE_RAMP_MIN_DB = Number(NOISE_CAPTURE_COLOR_EXPR[3]);
 const NOISE_RAMP_STEP = 2.5;
 const NOISE_FINE = resampleRamp(NOISE_RAMP, (NOISE_RAMP.length - 1) * (10 / NOISE_RAMP_STEP) + 1);
 export const noiseColorAt = (db: number) => NOISE_FINE[Math.round((db - NOISE_RAMP_MIN_DB) / NOISE_RAMP_STEP)]!;
+
+/** 類別多選選項（順序＝規格 cats＋「其他」＝bitmask）；美國、美國屬地的參數規格共用。 */
+export const specCatOptions = (spec: PhLayerSpec<string>): { value: string; label: string }[] =>
+  [...spec.cats.map((c) => l3Option(c.id, c.label)), ...(spec.otherLabel ? [l3Option(PH_CAT_OTHER_ID, spec.otherLabel)] : [])];

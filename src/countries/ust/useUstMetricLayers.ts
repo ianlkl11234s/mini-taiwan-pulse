@@ -1,13 +1,13 @@
 // 美國屬地分級面（第 2–3 波，2026-12-24）：一支 PMTiles、一個指標上色；缺值畫灰「無資料」。
 import type { AnyLayer } from "mapbox-gl";
-import { UST_NOT_COVERED_COLOR } from "../data/ustDataLayers";
-import type { UstMetric, UstMetricSpec } from "../data/ustMetricLayers";
-import { hookFillPaint, hookLineLayout, hookLinePaint } from "../map/lineFillSpec";
-import { MAP_SEAM } from "../map/mapStyleScale";
-import { paletteRamp, resampleRamp } from "../map/palettes";
-import { paramDefault } from "../data/layerParamsSpec";
-import { useGbPmtilesLayers, type LayerBuild } from "./intlPmtilesLayers";
-import { NONE, setPaint, type Expr, type MapRef } from "./intlPhSpecLayers";
+import { UST_NOT_COVERED_COLOR } from "./ustDataLayers";
+import type { UstMetric, UstMetricSpec } from "./ustMetricLayers";
+import { hookFillPaint, hookLineLayout, hookLinePaint } from "../../map/lineFillSpec";
+import { MAP_SEAM } from "../../map/mapStyleScale";
+import { paletteRamp, resampleRamp } from "../../map/palettes";
+import { paramDefault } from "../../data/layerParamsSpec";
+import { useGbPmtilesLayers, type LayerBuild } from "../../hooks/intlPmtilesLayers";
+import { NONE, setPaint, type Expr, type MapRef } from "../../hooks/intlPhSpecLayers";
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 

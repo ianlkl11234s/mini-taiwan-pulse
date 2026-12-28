@@ -34,6 +34,7 @@ import type { LaLayerKey } from "./la/keys";
 import type { MoLayerKey } from "./mo/keys";
 import type { HkLayerKey } from "./hk/keys";
 import type { UsLayerKey } from "./us/keys";
+import type { UstAreaKey, UstDataKey, UstMetricKey } from "./ust/keys";
 export type PackLayerKey =
   | never
   | CnLayerKey
@@ -65,7 +66,10 @@ export type PackLayerKey =
   | LaLayerKey
   | MoLayerKey
   | HkLayerKey
-  | UsLayerKey;
+  | UsLayerKey
+  | UstAreaKey
+  | UstDataKey
+  | UstMetricKey;
 
 import type { CnPopupType } from "./cn/popupTypes";
 import type { GbPopupType } from "./gb/popupTypes";
@@ -129,4 +133,7 @@ export type PackPopupType =
   | LaPopupType
   | MoPopupType
   | HkPopupType
-  | UsPopupType;
+  | UsPopupType
+  | UstAreaKey
+  | UstDataKey
+  | UstMetricKey;

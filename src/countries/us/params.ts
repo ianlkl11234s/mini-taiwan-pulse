@@ -2,9 +2,8 @@
 // ⚠️ 只能經 src/countries/packs.ts 的 ensureCountryPack 動態載入，不可從國家目錄以外靜態 import（lint 擋）。
 import type { UsLayerKey } from "./keys";
 import type { LayerParamSpec } from "../../data/layerParamsSpec";
-import { l3Option } from "../../data/intlLayerShared";
+import { l3Option, specCatOptions } from "../../data/intlLayerShared";
 import { categoryMultiSelect, heatmapPalette, opacitySlider, scaleSlider, serializeMultiSelectValues } from "../../data/layerParamsSpec";
-import { ustCatOptions } from "../../data/ustDataLayers";
 import { densePointOpacity } from "../../map/mapStyleScale";
 import { US_ADMIN_LEVELS, US_BUSINESS_METRICS, US_DATA_SPECS, US_HOUSING_METRICS, US_LEGIS_LEVELS, US_LIVESTOCK_METRICS, US_NIBRS_METRICS, US_POP_LEVELS, US_RISK_METRICS, US_SOCIO_METRICS } from "./usDataLayers";
 
@@ -88,7 +87,7 @@ export const US_PACK_PARAMS = {
     const hasPoint = spec.parts.some((p) => p.geom === "point");
     const pointOnly = spec.parts.every((p) => p.geom === "point");
     return [spec.key, [
-      categoryMultiSelect(spec.key, ustCatOptions(spec), spec.defaultCats ? serializeMultiSelectValues([...spec.defaultCats]) : undefined),
+      categoryMultiSelect(spec.key, specCatOptions(spec), spec.defaultCats ? serializeMultiSelectValues([...spec.defaultCats]) : undefined),
       ...(spec.heat ? [heatmapPalette(spec.key)] : []),
       opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
       ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),

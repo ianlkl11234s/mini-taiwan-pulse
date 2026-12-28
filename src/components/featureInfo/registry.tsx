@@ -1,8 +1,4 @@
 import { extensibleRecord } from "../../countries/slots";
-import { UST_AREA_PANELS, UST_DATA_PANELS, UST_METRIC_PANELS } from "./ustPanels";
-import { UST_DATA_SPECS } from "../../data/ustDataLayers";
-import { UST_METRIC_SPECS } from "../../data/ustMetricLayers";
-import type { UstDataKey, UstMetricKey } from "../../data/ustDataKeys";
 import type { PackPopupType } from "../../countries/packKeys";
 import { RegionalStatisticsPanel } from "./regionalStatisticsPanel";
 import { HistoricalFlightTrailPanel } from "./historicalFlightPanels";
@@ -184,11 +180,7 @@ export interface PanelProps {
  *    W2 popup 補強已接上 panel（見 docs/features/layer-manifest/no-popup-audit.md §5）。
  */
 /** popup 元件登記簿；國家包載入後原地併入（B1 P5a，`src/countries/<cc>/panels.tsx`）。 */
-const UST_HEADER_LABELS = Object.fromEntries(UST_DATA_SPECS.map((s) => [s.key, `${s.title.fallback.zh} ${s.title.fallback.en}`.replace(/（(未命名|名稱未提供)）| \((unnamed|name not provided)\)/g, "")])) as Record<UstDataKey, string>;
 export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelProps>>> = extensibleRecord("featurePanels", {
-  ...UST_AREA_PANELS,
-  ...UST_DATA_PANELS,
-  ...UST_METRIC_PANELS,
   submarineCable: SubmarineCablePanel,
   landingStation: LandingStationPanel,
   internetExchangePoint: InternetExchangePointPanel,
@@ -653,12 +645,6 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
 
 /** popup 標題登記簿；國家包的 popup 類型在包載入後併入（型別上先排除，見 `PackPopupType`）。 */
 export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
-  prAdminBoundaries: "行政邊界 Administrative Boundaries",
-  guAdminBoundaries: "行政邊界 Administrative Boundaries",
-  prPopulation: "人口密度 Population Density",
-  guPopulation: "人口密度 Population Density",
-  ...UST_HEADER_LABELS,
-  ...Object.fromEntries(UST_METRIC_SPECS.map((s) => [s.key, `${s.titleFallback.zh} ${s.titleFallback.en}`])) as Record<UstMetricKey, string>,
   jpWaterFloodHazard: "洪水浸水想定（最大規模）",
   soilLiquefactionPotential: "土壤液化潛勢",
   weakSoilClay0To5: "弱層黏土 0–5m",

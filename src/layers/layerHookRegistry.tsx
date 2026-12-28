@@ -60,7 +60,6 @@ import {
 } from "./hosts/hazardHosts";
 import { BridgeResilienceHost, BssBridgeHost } from "./hosts/bridgeHosts";
 import { BusCrowdingSimHost } from "./hosts/busCrowdingSimHost";
-import { GuAdminHost, GuPopulationHost, PrAdminHost, PrPopulationHost, UST_DATA_HOSTS, UST_METRIC_HOSTS } from "./hosts/ustHosts";
 import { TransitReachGridHost, TransitReachPlaybackHost } from "./hosts/transitReachHosts";
 import { HistoricalMapSinicaHost } from "./hosts/historicalMapHosts";
 import { CountyMigrationFlowsHost } from "./hosts/countyMigrationHosts";
@@ -290,13 +289,17 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   countrySlot("MO", 1), // 澳門國家包（src/countries/mo/）
   countrySlot("HK", 1), // 香港國家包（src/countries/hk/）
   countrySlot("FR", 1), // 法國國家包（src/countries/fr/）
-  // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口、規格驅動 8×2 層
-  { id: "usePrAdminLayers", keys: ["prAdminBoundaries"], Host: PrAdminHost },
-  { id: "usePrPopulationLayers", keys: ["prPopulation"], Host: PrPopulationHost },
-  { id: "useGuAdminLayers", keys: ["guAdminBoundaries"], Host: GuAdminHost },
-  { id: "useGuPopulationLayers", keys: ["guPopulation"], Host: GuPopulationHost },
-  ...Object.entries(UST_DATA_HOSTS).map(([key, Host]) => ({ id: `use${key[0]!.toUpperCase()}${key.slice(1)}Layer`, keys: [key as keyof typeof UST_DATA_HOSTS], Host })),
-  ...Object.entries(UST_METRIC_HOSTS).map(([key, Host]) => ({ id: `use${key[0]!.toUpperCase()}${key.slice(1)}Layer`, keys: [key as keyof typeof UST_METRIC_HOSTS], Host })),
+  // 美國屬地國家包（src/countries/pr、gu）：行政邊界與人口、規格驅動層（三段）、分級面，兩地交錯
+  countrySlot("PR", 1),
+  countrySlot("GU", 1),
+  countrySlot("PR", 2),
+  countrySlot("GU", 2),
+  countrySlot("PR", 3),
+  countrySlot("GU", 3),
+  countrySlot("PR", 4),
+  countrySlot("GU", 4),
+  countrySlot("PR", 5),
+  countrySlot("GU", 5),
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("PH", 2), // 菲律賓國家包（src/countries/ph/）
