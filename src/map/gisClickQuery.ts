@@ -67,7 +67,7 @@ export function* gisHitCandidates(map: MapboxMap, point: Point): Generator<GisHi
     });
     if (existingIds.length === 0) continue;
     // 小格網面只查點擊點，不讓 POI 容錯框內的鄰格搶走（清單見 EXACT_POINT_HIT_TYPES）
-    const hitTarget = gisHitTarget<PointLike>(type, point, bbox);
+    const hitTarget = gisHitTarget<PointLike>(type, point, bbox, existingIds);
     // 統計面以點擊點落在哪個多邊形為準（低縮放時容錯框會先命中鄰區）；比例圓保留容錯框
     // 半透明線層畫面上是先畫的在上面，Mapbox 查詢卻把後畫的排前面 → 同層重疊時改成畫面最上面那筆在前（LINESORT-1）
     const queried = type === "regionalStatistic"
