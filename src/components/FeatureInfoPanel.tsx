@@ -11,7 +11,7 @@ import { TH_DATA_KEYS } from "../countries/th/keys";
 import { ID_DATA_KEYS } from "../countries/id/keys";
 import { CN_DATA_KEYS } from "../countries/cn/keys";
 import { UST_AREA_KEYS, UST_DATA_KEYS, UST_METRIC_KEYS } from "../data/ustDataKeys";
-import { US_DATA_KEYS } from "../data/usDataKeys";
+import { US_DATA_KEYS } from "../countries/us/keys";
 import { NO_DATA_KEYS } from "../countries/no/keys";
 import { EE_DATA_KEYS } from "../countries/ee/keys";
 import { NL_DATA_KEYS } from "../countries/nl/keys";

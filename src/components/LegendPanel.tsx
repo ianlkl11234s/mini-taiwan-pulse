@@ -1,6 +1,4 @@
 import { countrySlot, slottedList } from "../countries/slots";
-import { US_DATA_KEYS } from "../data/usDataKeys";
-import { UsAdminBoundariesLegend, UsCountyHousingLegend, UsCountyRiskLegend, UsCountyBusinessLegend, UsCountyLivestockLegend, UsCountySocioeconomicLegend, UsDataLegend, UsNibrsCountyLegend, UsPresident2024Legend, UsLegislativeLegend, UsPopulationLegend } from "./legend/usLegends";
 import { UST_DATA_KEYS, UST_METRIC_KEYS } from "../data/ustDataKeys";
 import { UstAdminBoundariesLegend, UstDataLegend, UstMetricLegend, UstPopulationLegend } from "./legend/ustLegends";
 import { COMPARISON_ENABLED_RECIPES } from "../data/comparisonStatisticsRecipes";
@@ -345,17 +343,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("ID", 1), // 印尼國家包（src/countries/id/）
-  { id: "usAdminBoundaries", render: () => <UsAdminBoundariesLegend /> },
-  { id: "usPopulation", render: () => <UsPopulationLegend /> },
-  { id: "usCountySocioeconomic", render: () => <UsCountySocioeconomicLegend /> },
-  { id: "usCountyHousing", render: () => <UsCountyHousingLegend /> },
-  { id: "usCountyRisk", render: () => <UsCountyRiskLegend /> },
-  { id: "usCountyBusiness", render: () => <UsCountyBusinessLegend /> },
-  { id: "usCountyLivestock", render: () => <UsCountyLivestockLegend /> },
-  { id: "usNibrsCounty", render: () => <UsNibrsCountyLegend /> },
-  { id: "usPresident2024", render: () => <UsPresident2024Legend /> },
-  { id: "usLegislativeDistricts", render: () => <UsLegislativeLegend /> },
-  ...US_DATA_KEYS.map((key) => ({ id: key, render: () => <UsDataLegend layerKey={key} /> })),
+  countrySlot("US", 1), // 美國國家包（src/countries/us/）
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
   countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）
