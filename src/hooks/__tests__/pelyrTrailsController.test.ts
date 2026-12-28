@@ -88,6 +88,43 @@ describe("航跡載入控制", () => {
     stop();
   });
 
+  it("路線算到一半圖層被關掉：重開後即使沒有新輪次，也會把沒算完的船補算", async () => {
+    mocks.trails.mockResolvedValueOnce(payload("2026-12-24T03:40:00Z", 3510000));
+    const stop1 = startPelyrTrails(cb(), 1000);
+    await flush();
+    let finish!: (v: Map<string, unknown>) => void;
+    mocks.route.mockImplementationOnce(() => new Promise((r) => { finish = r; }));
+    mocks.trails.mockResolvedValueOnce(payload("2026-12-24T03:50:00Z", 3511000));
+    await vi.advanceTimersByTimeAsync(1000);
+    stop1(); // 關圖層；路線結果被丟棄
+    finish(new Map());
+    await flush();
+    mocks.route.mockClear();
+    mocks.trails.mockResolvedValue({ meta: { latest_collected_at: "2026-12-24T03:50:00Z" }, rounds: [], vessels: [] });
+    const stop2 = startPelyrTrails(cb(), 1000);
+    await flush();
+    expect(mocks.route).toHaveBeenCalledTimes(1);
+    expect((mocks.route.mock.calls[0]![0] as [string, unknown][]).map(([m]) => m)).toEqual(["799999001"]);
+    stop2();
+  });
+
+  it("算路線拋錯：待算的船放回去，下次輪詢再算", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    mocks.trails.mockResolvedValueOnce(payload("2026-12-24T03:40:00Z", 3510000));
+    const stop = startPelyrTrails(cb(), 1000);
+    await flush();
+    mocks.route.mockRejectedValueOnce(new Error("boom"));
+    mocks.trails.mockResolvedValueOnce(payload("2026-12-24T03:50:00Z", 3511000));
+    await vi.advanceTimersByTimeAsync(1000);
+    mocks.route.mockClear();
+    mocks.trails.mockResolvedValue({ meta: { latest_collected_at: "2026-12-24T03:50:00Z" }, rounds: [], vessels: [] });
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(mocks.route).toHaveBeenCalledTimes(1);
+    expect((mocks.route.mock.calls[0]![0] as [string, unknown][]).map(([m]) => m)).toEqual(["799999001"]);
+    warn.mockRestore();
+    stop();
+  });
+
   it("換到已結束的日子只載一次；切換途中較慢的舊日期不會蓋掉新日期", async () => {
     let finishToday!: (v: unknown) => void;
     mocks.trails.mockImplementation((d: string) => d === "2026-12-24"

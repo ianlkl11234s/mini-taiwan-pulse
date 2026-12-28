@@ -144,6 +144,11 @@ export function takeUnrouted(day: PelyrDay): [string, TrailPoint[]][] {
   return out;
 }
 
+/** 路線沒算成（中途停止或失敗）時放回待檢查，下次輪詢再算；快取裡的航跡不會永遠停在直線 */
+export function restoreUnrouted(day: PelyrDay, taken: readonly [string, TrailPoint[]][]): void {
+  for (const [mmsi] of taken) day.unrouted.add(mmsi);
+}
+
 /** 套用繞行結果。同一艘船被切開時會有多個同 mmsi 的航段，時間不重疊。 */
 export function applyPelyrRoutes(day: PelyrDay, routed: ReadonlyMap<string, TrailPoint[][]>): void {
   for (const [mmsi, pieces] of routed) {
