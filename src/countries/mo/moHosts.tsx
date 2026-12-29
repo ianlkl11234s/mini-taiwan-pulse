@@ -1,6 +1,6 @@
 // 澳門 Layer Host：一個 key 一個 Host，重用 usePhDataLayer；圖磚全部走站主限定 owner-data（useOwnerPmtilesAccess）。
 // 未登入／非站主／sidecar 尚未收錄 → 不掛任何 source（不退回公開 ./world/）。撤權時移除 layer 與 source。
-import { usePhDataLayer } from "../../hooks/intlPhSpecLayers";
+import { phGeneratedLayerIds, usePhDataLayer } from "../../hooks/intlPhSpecLayers";
 import { resetOwnerPmtilesAccessProbes, useOwnerPmtilesSource, useOwnerRevokeCleanup } from "../../hooks/useOwnerPmtilesAccess";
 import { registerOwnerGateReset } from "../../lib/ownerGateRevoke";
 import { bumpHostRender, type LayerHostComponent } from "../../layers/layerHostDeps";
@@ -19,7 +19,7 @@ function makeMoDataHost(key: MoDataKey): LayerHostComponent {
   const spec = MO_SPEC_BY_KEY[key];
   const hookId = `useMo${key.slice(2)}Layer`;
   const asset = moAsset(spec.file) as OwnerDataAssetName;
-  const layerIds = spec.parts.flatMap((part) => (part.lowZoomHalo ? [part.id, `${part.id}-halo`] : [part.id]));
+  const layerIds = phGeneratedLayerIds(spec);
   const sourceIds = [spec.sourceId];
   const MoDataHost: LayerHostComponent = ({ deps }) => {
     bumpHostRender(hookId);
