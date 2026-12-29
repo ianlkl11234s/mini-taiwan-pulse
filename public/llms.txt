@@ -70,6 +70,7 @@
 - [NOAA 衛星雪覆蓋：日本 2004–2026 雪況動畫](https://mini-taiwan-pulse.itsmigu.com/blog/jp-snow-cover-2026/)：NOAA/NSIDC 每日衛星雪冰分析的介紹、歷年 12 月 4 日與近兩年逐日兩支動畫的看法，以及 2026 年 11 月到 12 月初日本雪覆蓋的變化。
 - [台灣人有多愛 8？用 150 萬筆房屋成交價看數字偏好](https://mini-taiwan-pulse.itsmigu.com/blog/taiwan-lucky-number-eight/)：888 萬與 444 萬的成交筆數、12 種可以自己選的數字、五個地方的房價尾數，以及親友交易裡的 220 萬與 244 萬。
 - [國道看板都在講什麼？205 天的標語，北中南講法不一樣](https://mini-taiwan-pulse.itsmigu.com/blog/taiwan-freeway-signs/)：1,171 塊國道電子看板播過的標語、四個轄區的不同講法、播放時段，以及講過最多種和只講一兩句的看板。
+- [把冷空氣畫出來：台灣與日本的 2026 年底寒流](https://mini-taiwan-pulse.itsmigu.com/blog/cold-air-taiwan-japan-2026/)：用 GFS 模式與台日測站資料做的立體動畫，說明怎麼界定冷空氣，以及臺北與高雄的溫差、臺北比那霸冷、鳥取大山積雪增加等觀察。
 
 ## 程式碼與文件
 
