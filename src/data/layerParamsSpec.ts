@@ -5184,6 +5184,8 @@ const STATIC_LAYER_PARAMS_SPEC = {
   disusedRailways: [
     opacitySlider("disusedRailwaysOpacity", 0.9),
   ],
+  tunnelSystem: [opacitySlider("tunnelSystemOpacity", 0.9), scaleSlider("tunnelSystemScale", 1)],
+  tunnelVents: [opacitySlider("tunnelVentsOpacity", 0.95), scaleSlider("tunnelVentsScale", 1)],
   hakkaLivingSchools: [opacitySlider("hakkaLivingSchoolsOpacity", 0.9), scaleSlider("hakkaLivingSchoolsScale", 1)],
   sandGravelPlants: [opacitySlider("sandGravelPlantsOpacity", 0.9), scaleSlider("sandGravelPlantsScale", 1)],
   countyWelfarePoints: [opacitySlider("countyWelfarePointsOpacity", 0.9), scaleSlider("countyWelfarePointsScale", 1)],

@@ -623,6 +623,7 @@ export const G53_SELF_FOOTER_KEYS = [
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights",
   // 台灣圖層補洞第二批（2026-12-23）
   "volcanoHazardPotential", "nationalParkZoning", "feederHostingCapacity", "trafficSignalsMultiCity", "coastOilSensitivity", "irrigationWaterQuality", "droughtWells", "legislativeDistricts11", "eastScreenlineTraffic", "disusedRailways",
+  "tunnelSystem", "tunnelVents",
   "indigenousTraditionalTerritory",
   // 台灣圖層補洞第一批（2026-12-23）
   "pollutionPetitionHotspots", "airQualityZones", "airPollutionControlZones", "nationalParkHazardSpots", "publicArtworks", "indigenousReservedLand", "coolingSpots", "hakkaSites", "lifeJacketStations", "groundwaterRechargeZones", "geologicalHeritageZones",
@@ -1089,6 +1090,23 @@ export const DISUSED_RAILWAYS_OPTIONS: readonly AtlasOption[] = [
   { value: "已拆除或廢棄", label: "已拆除或廢棄", color: "#fbbf24" },
   { value: "停用（軌道仍在）", label: "停用（軌道仍在）", color: "#22d3ee" },
 ];
+/** 隧道與地下路段分類（上游 category；英日文 enum.atlasTunnelKind.*） */
+export const TUNNEL_KIND_OPTIONS: readonly AtlasOption[] = [
+  { value: "road", label: "公路隧道", color: "#f59e0b" },
+  { value: "rail", label: "臺鐵與林鐵隧道", color: "#38bdf8" },
+  { value: "hsr", label: "高鐵隧道", color: "#f472b6" },
+  { value: "metro", label: "捷運與輕軌地下段", color: "#4ade80" },
+  { value: "gallery", label: "明隧道（防落石棚）", color: "#f87171" },
+  { value: "slow", label: "步道與自行車隧道", color: "#c084fc" },
+  { value: "rail_disused", label: "停用鐵道隧道", color: "#94a3b8" },
+];
+/** 通風口所屬設施（上游 facility；英日文 enum.atlasVentFacility.*） */
+export const TUNNEL_VENT_OPTIONS: readonly AtlasOption[] = [
+  { value: "road_tunnel", label: "公路隧道豎井", color: "#f59e0b" },
+  { value: "rail_tunnel", label: "地下軌道附近的通風口", color: "#22d3ee" },
+  { value: "power_tunnel", label: "電力電纜隧道通風口", color: "#facc15" },
+  { value: "unknown", label: "用途不明的通風口", color: "#94a3b8" },
+];
 /** 傳統領域圖磚的 status 值 */
 export const TERRITORY_STATUS = { announced: "已公告", revoked: "公告後撤銷", survey: "早年調查（未公告）" } as const;
 /** 原住民族傳統領域的三種狀態（英日文 enum.atlasTerrStatus.*）；法律意義不同，不可合併計算 */
@@ -1286,6 +1304,8 @@ export const ATLAS_NOTES = {
   droughtWells: "枯水期可以抽地下水支援供水的公有水井。位置與井深來自水利署地理資訊倉儲中心；設計與實際出水量的單位來源沒有寫明，卡片照原數字顯示。來源沒有更新日期，也沒有標示授權，不代表現在正在抽水。",
   legislativeDistricts11: "2024 年第 11 屆區域立法委員的 73 個選舉區。中選會只公布文字範圍，這裡用內政部村里界拼成圖形；選舉後改編的里（桃園市 6 里）以接壤最長的選舉區補上，邊界僅供參考。原住民與不分區立委沒有地理範圍，不在圖層裡。",
   eastScreenlineTraffic: "交通部運輸需求模式的屏柵線調查，2021 到 2022 年平日與假日各調查一天，雙向合計，每種車都算一輛。這是單日數字，不是年平均；各點的調查日與方法（人工、國道電子收費感應、公路局）不同，比較時要留意。只有東部與通往東部的公路。",
+  tunnelSystem: "全臺 640 座隧道與地下路段。國道、省道、臺鐵、高鐵、捷運的位置來自內政部國土測繪中心 2026 年 11 月前後的通用電子地圖；縣市道路、步道與停用鐵道多半只有 OpenStreetMap 有，所以可能不齊。長度是圖上單孔長度，雙孔不相加；國道與台2己線另列高速公路局公布的長度，兩者可能不同。",
+  tunnelVents: "64 處通風設施。公路隧道 7 處逐一對過空拍影像，其中草埔隧道 1 處是推定；雪山隧道一號排氣井還沒找到位置。其餘 57 處來自 OpenStreetMap，集中在臺北，因為那裡有人畫，不代表其他地方沒有。附近的地下軌道是用距離推算，不是實際歸屬。",
   disusedRailways: "OpenStreetMap 志工標註的鐵道舊線，包含糖鐵、林鐵與改線後的路段：已拆除或廢棄約 1,191 公里、停用但軌道還在約 184 公里。有些已改成自行車道。不完整，沒畫出來不代表沒有，現場也可能已經沒有遺跡。",
   hakkaLivingSchools: "客家委員會客語生活學校（來源 4,766 列為「學校×年度」，105–114 年度逐年名單），校名正規化並依同縣市、同學制、同座標合併後 822 校，715 校依地址定位上圖，另有 107 筆（校）地址無法定位、未上圖（多為只有校名或鄉間門牌），不補座標。位置依地址推定，不是官方座標。附設幼兒園與本校視為不同單位；同校不同寫法已合併，少數可能殘留重複。「名單年度」是該校出現在名單的年度，不等於目前仍參與。與「客家文化重點發展區」（鄉鎮面）是不同資料，可疊合對照。",
   sandGravelPlants: "經濟部地質調查及礦業管理中心砂石碎解洗選場名冊來源 328 列，243 處依地址定位上圖，另有 85 筆地址無法定位、未上圖（鄉間「村＋號」門牌多半只能到村），不補座標。位置依地址推定，不是官方座標。來源涵蓋 16 縣市，沒有臺北、基隆、嘉義市、澎湖、金門、連江的場址。登記類別依來源欄位；事業單位名稱為公司或行號，不含個人資料。",

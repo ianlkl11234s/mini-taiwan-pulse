@@ -3733,6 +3733,8 @@ droughtWells,公有抗旱井 Public Drought Wells,TW,臺灣圖層,水資源 Wate
 legislativeDistricts11,立委選舉區（第 11 屆） Legislative Districts (11th),TW,臺灣圖層,政治 Politics,pmtiles,verified,legislative_districts_11,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,第 11 屆區域立法委員 73 個選舉區的範圍，點選看包含哪些鄉鎮市區。
 eastScreenlineTraffic,東部公路車流量調查點 Eastern Highway Traffic Counts,TW,臺灣圖層,交通 Move,pmtiles,verified,screenline_traffic,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,宜蘭、花蓮、臺東與通往東部的公路 66 個調查點，平日與假日一天的車流量。
 disusedRailways,廢棄與停用鐵道 Disused & Abandoned Railways,TW,臺灣圖層,交通 Move,pmtiles,verified,disused_railways,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"糖鐵、林鐵與改線後的鐵道舊線，約 1,376 公里，許多已改成自行車道。"
+tunnelSystem,隧道與地下路段 Tunnels & Underground Sections,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,全臺公路、臺鐵、高鐵、捷運的隧道與地下路段，加上明隧道、步道與停用鐵道隧道共 640 座。
+tunnelVents,隧道與地下設施通風口 Tunnel & Underground Vents,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,雪山、八卦山等隧道的通風豎井，以及都會區地下軌道附近的通風口，共 64 處。
 hkAdminBoundaries,18 區界線 District Boundaries,HK,香港,底圖,custom,verified,hk_admin_boundaries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港 18 區界線與 2021 普查人口
 hkBuildings,建物輪廓 Buildings,HK,香港,底圖,custom,verified,hk_buildings,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,地政總署建物面約 34 萬個（放大才顯示）
 hkLots,地段 Land Lots,HK,香港,底圖,custom,verified,hk_lots,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,約 37.5 萬個地段面（放大才顯示）

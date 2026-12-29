@@ -389,7 +389,7 @@ import {
   SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, securitiesFuturesFilter,
   atlasMultiSelectFilter, atlasYearFilter, ecoLevelColorExpr, ecologyColorExpr, emergencyBayColorExpr, flaggedColorExpr,
   AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, petitionCountColorExpr, petitionPeriodFilter, airControlColorExpr,
-  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
+  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, alishanRailColorExpr, mountainMobileColorExpr, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, airportSurfaceColorExpr, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, freewayRoadkillPeriodFilter, freewayRoadkillPeriodWeight, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, B7_COUNTY_COVERAGE, welfareUncoveredCounties, STREETLIGHT_GRID_STEPS, streetlightLedColorExpr, ATLAS_OTHER_COLOR, type B7CoverageKey, GOV_HR_BRANCH_COLOR, GOV_HR_BRANCH_FILTER_INDEX, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, vegClassFilter, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   pollutionZoneColorExpr, pollutionZoneStatusFilter, landslideEventColorExpr, landslideEventFilter,
   DEBRIS_RISK_OPTIONS,
@@ -12899,6 +12899,17 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
       paint: (_dark, p) => ({ "line-color": matchColorExpr("status", DISUSED_RAILWAYS_OPTIONS), "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1.2, 10, 2.5, 14, 5], "line-opacity": p?.disusedRailwaysOpacity ?? 0.9 }),
     }],
   },
+  // 隧道系統（2026-12-30）
+  {
+    id: "tunnelSystem", sourceUrl: "./geo/tunnel_lines_20261230.pmtiles", sourceId: "tunnel-system",
+    pmtiles: { sourceLayer: "tunnel_lines", minzoom: 5, maxzoom: 14 },
+    attribution: `內政部國土測繪中心 通用電子地圖（data.gov.tw 73232、73220、73221、73222、73229）；交通部高速公路局（95069）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["line"],
+    layers: [{
+      suffix: "line", type: "line", layout: { "line-join": "round", "line-cap": "round" },
+      paint: (_dark, p) => ({ "line-color": matchColorExpr("category", TUNNEL_KIND_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.tunnelSystemScale ?? 1), "line-opacity": p?.tunnelSystemOpacity ?? 0.9 }),
+    }],
+  },
+  publicLifePointOverlay("tunnelVents", "./geo/tunnel_vents_20261230.pmtiles", "tunnel-vents", matchColorExpr("facility", TUNNEL_VENT_OPTIONS), { sourceLayer: "tunnel_vents", minzoom: 5, maxzoom: 14 }, "© OpenStreetMap contributors（ODbL）；公路隧道豎井另對照高速公路局論文與國土測繪中心正射影像", [4, 9]),
   // 台灣圖層延伸 B7（2026-11-21）
   publicLifePointOverlay("hakkaLivingSchools", "./indigenous_rural/hakka_living_schools_v1.pmtiles", "hakka-living-schools", matchColorExpr("school_kind", HAKKA_SCHOOL_KIND_OPTIONS), { sourceLayer: "hakka_living_schools", minzoom: 4, maxzoom: 14 }, `客家委員會 客語生活學校（data.gov.tw 162475，地址定位）· ${OGDL_ATTR}`, [4, 8]),
   publicLifePointOverlay("sandGravelPlants", "./industrial_zone/sand_gravel_plants_v1.pmtiles", "sand-gravel-plants", matchColorExpr("registration", SAND_GRAVEL_REG_OPTIONS), { sourceLayer: "sand_gravel_plants", minzoom: 4, maxzoom: 14 }, `經濟部地質調查及礦業管理中心 砂石碎解洗選場（data.gov.tw 32708，地址定位）· ${OGDL_ATTR}`, [4, 8]),

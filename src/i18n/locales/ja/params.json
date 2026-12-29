@@ -3570,5 +3570,16 @@
   "param.eastScreenlineTraffic.10,000–19,999 輛": "10,000–19,999 台",
   "param.eastScreenlineTraffic.20,000 輛以上": "20,000 台以上",
   "param.disusedRailways.已拆除或廢棄": "撤去・廃止",
-  "param.disusedRailways.停用（軌道仍在）": "休止（線路は残存）"
+  "param.disusedRailways.停用（軌道仍在）": "休止（線路は残存）",
+  "param.tunnelSystem.公路隧道": "道路トンネル",
+  "param.tunnelSystem.臺鐵與林鐵隧道": "在来線・森林鉄道トンネル",
+  "param.tunnelSystem.高鐵隧道": "高速鉄道トンネル",
+  "param.tunnelSystem.捷運與輕軌地下段": "MRT・ライトレール地下区間",
+  "param.tunnelSystem.明隧道（防落石棚）": "落石覆い（ロックシェッド）",
+  "param.tunnelSystem.步道與自行車隧道": "歩道・自転車トンネル",
+  "param.tunnelSystem.停用鐵道隧道": "廃線トンネル",
+  "param.tunnelVents.公路隧道豎井": "道路トンネルの立坑",
+  "param.tunnelVents.地下軌道附近的通風口": "地下線路付近の換気口",
+  "param.tunnelVents.電力電纜隧道通風口": "電力ケーブルトンネルの換気口",
+  "param.tunnelVents.用途不明的通風口": "用途不明の換気口"
 }

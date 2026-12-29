@@ -1,5 +1,5 @@
 {
-  "count": 69,
+  "count": 71,
   "gisLayers": {
     "airport": {
       "layers": [
@@ -472,6 +472,19 @@
         "traffic-signals-multi-glow"
       ],
       "type": "trafficSignalsMultiCity"
+    },
+    "tunnelSystem": {
+      "layers": [
+        "tunnel-system-line"
+      ],
+      "type": "tunnelSystem"
+    },
+    "tunnelVents": {
+      "layers": [
+        "tunnel-vents-circle",
+        "tunnel-vents-glow"
+      ],
+      "type": "tunnelVents"
     },
     "youbikeFullness": {
       "layers": [
@@ -9204,6 +9217,325 @@
       ],
       "sourceId": "traffic-signals-multi",
       "sourceUrl": "./road/traffic_signals_multi_20261223.pmtiles"
+    },
+    "tunnelSystem": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "tunnelSystem",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "category"
+                ],
+                "road",
+                "#f59e0b",
+                "rail",
+                "#38bdf8",
+                "hsr",
+                "#f472b6",
+                "metro",
+                "#4ade80",
+                "gallery",
+                "#f87171",
+                "slow",
+                "#c084fc",
+                "rail_disused",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "category"
+                ],
+                "road",
+                "#f59e0b",
+                "rail",
+                "#38bdf8",
+                "hsr",
+                "#f472b6",
+                "metro",
+                "#4ade80",
+                "gallery",
+                "#f87171",
+                "slow",
+                "#c084fc",
+                "rail_disused",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
+            }
+          },
+          "suffix": "line",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 5,
+        "sourceLayer": "tunnel_lines"
+      },
+      "rebuildOnParamChange": [
+        "line"
+      ],
+      "sourceId": "tunnel-system",
+      "sourceUrl": "./geo/tunnel_lines_20261230.pmtiles"
+    },
+    "tunnelVents": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "tunnelVents",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "facility"
+                ],
+                "road_tunnel",
+                "#f59e0b",
+                "rail_tunnel",
+                "#22d3ee",
+                "power_tunnel",
+                "#facc15",
+                "unknown",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2,
+                5,
+                7.2,
+                12,
+                16.2
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "facility"
+                ],
+                "road_tunnel",
+                "#f59e0b",
+                "rail_tunnel",
+                "#22d3ee",
+                "power_tunnel",
+                "#facc15",
+                "unknown",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                2,
+                5,
+                7.2,
+                12,
+                16.2
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "facility"
+                ],
+                "road_tunnel",
+                "#f59e0b",
+                "rail_tunnel",
+                "#22d3ee",
+                "power_tunnel",
+                "#facc15",
+                "unknown",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.95,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.4,
+                5,
+                4,
+                12,
+                9
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.95,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "facility"
+                ],
+                "road_tunnel",
+                "#f59e0b",
+                "rail_tunnel",
+                "#22d3ee",
+                "power_tunnel",
+                "#facc15",
+                "unknown",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.95,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.4,
+                5,
+                4,
+                12,
+                9
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.95,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 5,
+        "sourceLayer": "tunnel_vents"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "tunnel-vents",
+      "sourceUrl": "./geo/tunnel_vents_20261230.pmtiles"
     }
   },
   "params": {
@@ -12588,6 +12920,117 @@
         "step": 0.05,
         "value": 0.75,
         "valueText": "0.75"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "tunnelSystem": [
+      {
+        "label": "種類",
+        "options": [
+          {
+            "label": "公路隧道",
+            "value": "road"
+          },
+          {
+            "label": "臺鐵與林鐵隧道",
+            "value": "rail"
+          },
+          {
+            "label": "高鐵隧道",
+            "value": "hsr"
+          },
+          {
+            "label": "捷運與輕軌地下段",
+            "value": "metro"
+          },
+          {
+            "label": "明隧道（防落石棚）",
+            "value": "gallery"
+          },
+          {
+            "label": "步道與自行車隧道",
+            "value": "slow"
+          },
+          {
+            "label": "停用鐵道隧道",
+            "value": "rail_disused"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "road",
+          "rail",
+          "hsr",
+          "metro",
+          "gallery",
+          "slow",
+          "rail_disused"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "tunnelVents": [
+      {
+        "label": "設施種類",
+        "options": [
+          {
+            "label": "公路隧道豎井",
+            "value": "road_tunnel"
+          },
+          {
+            "label": "地下軌道附近的通風口",
+            "value": "rail_tunnel"
+          },
+          {
+            "label": "電力電纜隧道通風口",
+            "value": "power_tunnel"
+          },
+          {
+            "label": "用途不明的通風口",
+            "value": "unknown"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "road_tunnel",
+          "rail_tunnel",
+          "power_tunnel",
+          "unknown"
+        ]
+      },
+      {
+        "label": "透明度 0.95",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.95,
+        "valueText": "0.95"
       },
       {
         "label": "大小 1.0",

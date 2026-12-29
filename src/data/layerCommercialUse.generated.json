@@ -2339,6 +2339,8 @@
 "transitReachPlayback": "allowed",
 "triangulationPoints": "allowed",
 "tsunamiSirens": "allowed",
+"tunnelSystem": "allowed",
+"tunnelVents": "allowed",
 "twAccidentHotspots": "allowed",
 "twCoralBleachingHeatStress": "allowed",
 "twCountyMigrationFlows": "allowed",

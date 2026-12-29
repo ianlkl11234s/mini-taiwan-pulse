@@ -1609,5 +1609,7 @@
   "layer.droughtWells": "Public Drought Wells",
   "layer.legislativeDistricts11": "Legislative Districts (11th)",
   "layer.eastScreenlineTraffic": "Eastern Highway Traffic Counts",
-  "layer.disusedRailways": "Disused & Abandoned Railways"
+  "layer.disusedRailways": "Disused & Abandoned Railways",
+  "layer.tunnelSystem": "Tunnels & Underground Sections",
+  "layer.tunnelVents": "Tunnel & Underground Vents"
 }

@@ -271,6 +271,29 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       { value: "停用（軌道仍在）", zh: "停用（軌道仍在）" },
     ],
   },
+  tunnelSystem: {
+    property: "category",
+    label: "種類",
+    options: [
+      { value: "road", zh: "公路隧道" },
+      { value: "rail", zh: "臺鐵與林鐵隧道" },
+      { value: "hsr", zh: "高鐵隧道" },
+      { value: "metro", zh: "捷運與輕軌地下段" },
+      { value: "gallery", zh: "明隧道（防落石棚）" },
+      { value: "slow", zh: "步道與自行車隧道" },
+      { value: "rail_disused", zh: "停用鐵道隧道" },
+    ],
+  },
+  tunnelVents: {
+    property: "facility",
+    label: "設施種類",
+    options: [
+      { value: "road_tunnel", zh: "公路隧道豎井" },
+      { value: "rail_tunnel", zh: "地下軌道附近的通風口" },
+      { value: "power_tunnel", zh: "電力電纜隧道通風口" },
+      { value: "unknown", zh: "用途不明的通風口" },
+    ],
+  },
   hakkaLivingSchools: {
     property: "school_kind",
     label: "學制",
