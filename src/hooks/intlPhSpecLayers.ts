@@ -157,6 +157,18 @@ export function lineOpacityExpr(part: PhPart, op: number): Expr | number {
 }
 
 export const phHeatmapId = (spec: PhLayerSpec<string>) => `${spec.parts[0]!.id.replace(/-circle$/, "")}-heatmap`;
+/** 點 part 的 heatmap id：只有一個點 part 時沿用 phHeatmapId，多個點 part 各自一層 */
+function phPartHeatmapId(spec: PhLayerSpec<string>, part: PhPart): string {
+  return spec.parts.filter((x) => x.geom === "point").length > 1 ? `${part.id.replace(/-circle$/, "")}-heatmap` : phHeatmapId(spec);
+}
+/** usePhDataLayer 會建立的所有 layer id（part、低縮放光暈、heatmap）；撤權清除要全部移掉，source 才移得掉 */
+export function phGeneratedLayerIds(spec: PhLayerSpec<string>): string[] {
+  return spec.parts.flatMap((part) => [
+    ...(spec.heat && part.geom === "point" ? [phPartHeatmapId(spec, part)] : []),
+    part.id,
+    ...(part.lowZoomHalo ? [`${part.id}-halo`] : []),
+  ]);
+}
 
 export function phSourceSpec(spec: PhLayerSpec<string>): SourceSpec {
   return { id: spec.sourceId, file: spec.file, minzoom: spec.srcMinzoom, maxzoom: spec.srcMaxzoom, attribution: phText(spec.sourceOrg), loading: spec.loading.zh };
@@ -178,7 +190,7 @@ export function usePhDataLayer(mapRef: MapRef, spec: PhLayerSpec<string>, visibl
       const pointsFrom = spec.heat && part.geom === "point" ? densePointsFromZoom(spec.count, part.minzoom) : part.minzoom;
       if (spec.heat && part.geom === "point") {
         builds.push(gbHeatmapBuild({
-          id: spec.parts.filter((x) => x.geom === "point").length > 1 ? `${part.id.replace(/-circle$/, "")}-heatmap` : phHeatmapId(spec), key: spec.key, sourceId: source.id, sourceLayer: part.sourceLayer, maxzoom: heatmapMaxzoom(pointsFrom), filter,
+          id: phPartHeatmapId(spec, part), key: spec.key, sourceId: source.id, sourceLayer: part.sourceLayer, maxzoom: heatmapMaxzoom(pointsFrom), filter,
           isDark, opacityScale: clamp01(opacity) / def, intensity: spec.heat.intensity,
         }));
       }
