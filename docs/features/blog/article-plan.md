@@ -50,7 +50,7 @@
 | K | Monitor 介面與 prompt 寫法 | making | 候選 | 2026-06-17、08-18、08-24 與之後的貼文 | 即時監控儀表板、AI 繪圖 prompt | — | 不一定要嵌圖 | |
 | L | 台灣人有多愛 8？用 150 萬筆房屋成交價看數字偏好（taiwan-lucky-number-eight） | analysis | 已合併 develop（#1668，未發版） | 2026-12-23 主文＋三則續文 | 數字偏好、房價尾數、888 萬 | 無；數字出自寫文素材包 BRIEF 與 geo-findings 深挖 2026-12-number-eight | 不嵌地圖，全為靜態圖 | #1668 |
 | M | 國道看板都在講什麼？205 天的標語，北中南講法不一樣（taiwan-freeway-signs） | analysis | 站主已確認，等合併 develop（未發版） | 2026-12-24 主文＋一則續文 | 國道標語、電子看板、保持車距 | 無；數字出自 geo-findings GF240（已換人重算） | 不嵌地圖，全為靜態圖 | |
-| N | 把冷空氣畫出來：台灣與日本的 2026 年底寒流（cold-air-taiwan-japan-2026） | making | 站主已確認，等合併 develop（未發版） | 2026-12-29 主文 | 寒流、冷空氣、日本大雪、鳥取大山 | 無；數字出自 map-atelier 2026-12-cold-surge 與寫文素材包 | 不嵌地圖；影片 1 支、動畫畫面 3 張 | |
+| N | 把冷空氣畫出來：台灣與日本的 2026 年底寒流（cold-air-taiwan-japan-2026） | making | 已合併 develop（#1727，未發版） | 2026-12-29 主文 | 寒流、冷空氣、日本大雪、鳥取大山 | 無；數字出自 map-atelier 2026-12-cold-surge 與寫文素材包 | 不嵌地圖；影片 1 支、動畫畫面 3 張 | |
 
 建議順序：A（完成）→ B（已合併）→ G1、G2、G3（撰寫中）→ F1～F5 → C2 → I／J（分析）→ E／K（製作）→ H → D。
 
@@ -125,4 +125,4 @@
 - 2026-12-09：Day 28 開寫（草稿，待站主確認；分支 docs/blog-day28-feeling，未開 PR；Threads Dguh4ifgM5F 主文＋續文）。
 - 2026-12-23：新增 analysis 文章「台灣人有多愛 8」（taiwan-lucky-number-eight，Threads DhSlBDaj0v1 主文＋三則續文），站主確認後隨 #1668 合併進 develop，等下次發版。
 - 2026-12-24：新增 analysis 文章「國道看板都在講什麼」（taiwan-freeway-signs，Threads DhU4rFaE1Ci 主文＋續文），站主確認後合併進 develop，等下次發版。
-- 2026-12-29：新增 making 文章「把冷空氣畫出來」（cold-air-taiwan-japan-2026，Threads DhiBx0JExTB 主文），站主確認後合併進 develop，等下次發版。
+- 2026-12-29：新增 making 文章「把冷空氣畫出來」（cold-air-taiwan-japan-2026，Threads DhiBx0JExTB 主文），站主確認後合併進 develop（#1727），等下次發版；發版後到正式站開文章頁驗收。
