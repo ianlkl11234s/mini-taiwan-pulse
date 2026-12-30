@@ -2,7 +2,8 @@
 /**
  * Cloudflare Workers 當日（UTC）請求數告警（CFW-1）。由 .github/workflows/workers-usage.yml 每 2 小時呼叫。
  *
- * 使用者 2026-11-10 決定：不升級付費、不改圖磚直連；只在當日請求數超過免費額度 10 萬的 6 成時發 Telegram。
+ * 2026-12-30 起是付費版（每月含 1,000 萬次，超過每百萬 US$0.30）。當日請求數超過「含量的每日平均」33 萬時發 Telegram，
+ * 用來發現流量暴增；偶爾一天超過不會多收費，整月合計超過才會。
  * 額度是帳號層級（同帳號所有 Worker 合計，包含 13 個靜態站），所以不篩 scriptName，加總全部。
  * 主站 run_worker_first，靜態資產請求也會進 Worker、算在 invocations 裡（以 Cloudflare 後台 Metrics 對帳為準）。
  *
@@ -20,8 +21,8 @@ import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 export const ENDPOINT = "https://api.cloudflare.com/client/v4/graphql";
-export const DAILY_LIMIT = 100000; // Workers Free：每日 10 萬請求，UTC 00:00 重置
-export const ALERT_RATIO = 0.6;
+export const DAILY_LIMIT = 330000; // Workers Paid：每月 1,000 萬 ÷ 30 天
+export const ALERT_RATIO = 1;
 
 const QUERY = `query WorkersDaily($accountTag: string, $start: string, $end: string) {
   viewer {

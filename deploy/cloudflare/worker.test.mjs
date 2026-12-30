@@ -460,3 +460,49 @@ test('live-rpc：失敗不快取；名單外、參數不合、缺 key、非 GET 
   assert.equal((await liveEnv({ method: 'POST' }).get(SHIP)).status, 405);
   assert.equal(e.calls.length, 1);
 });
+
+test('live-rpc：太舊的先等新的；資料庫掛掉才退回舊的', async () => {
+  const e = liveEnv({ upstream: async () => new Response('[1]') });
+  await e.get('get_rain_gauge_latest');
+  e.st.now += 11 * 60_000; e.st.upstream = async () => new Response('x', { status: 522 });
+  let r = await e.get('get_rain_gauge_latest');
+  assert.equal(r.status, 200); assert.equal(r.headers.get('x-pulse-cache'), 'old'); assert.equal(await r.text(), '[1]');
+  e.st.upstream = async () => new Response('[2]');
+  r = await e.get('get_rain_gauge_latest');
+  assert.equal(r.headers.get('x-pulse-cache'), 'miss'); assert.equal(await r.text(), '[2]');
+});
+
+test('live-rpc：已過完的日子快取較久，今天與昨天照一般時間', async () => {
+  for (const [date, expected] of [['2026-12-28', 'hit'], ['2026-12-29', 'stale'], ['2026-12-30', 'stale']]) {
+    const e = liveEnv(); const q = `get_road_events_day?target_date=${date}`;
+    await e.get(q); e.st.now += 6 * 60_000;
+    assert.equal((await e.get(q)).headers.get('x-pulse-cache'), expected, date);
+  }
+});
+
+test('live-rpc：時刻表轉成固定的資料表查詢，不能帶別的條件', async () => {
+  const e = liveEnv();
+  assert.equal((await e.get('rail_schedule?system=tra_daily&schedule_date=2026-12-30')).status, 200);
+  assert.equal((await e.get('rail_schedule?system=trtc_fixed&schedule_date=')).status, 200);
+  assert.equal((await e.get('rail_dates?system=tra_daily&limit=30')).status, 200);
+  assert.deepEqual(e.calls.map((c) => decodeURIComponent(new URL(c.url).pathname + new URL(c.url).search)), [
+    '/rest/v1/daily_schedules?system=eq.tra_daily&select=data&schedule_date=eq.2026-12-30',
+    '/rest/v1/daily_schedules?system=eq.trtc_fixed&select=data',
+    '/rest/v1/daily_schedules?system=eq.tra_daily&select=schedule_date&order=schedule_date.desc&limit=30',
+  ]);
+  assert.equal(e.calls[0].headers.get('accept-profile'), 'reference');
+  for (const q of ['rail_schedule?system=a.b&schedule_date=', 'rail_schedule?system=tra_daily', 'get_road_excavation_day?p_date=2026-12-30&p_with_geom=true', 'get_waste_trails?p_cities={x}&p_since_minutes=60', 'get_uswg_latest?p_hours=48']) assert.equal((await e.get(q)).status, 400, q);
+  assert.equal(e.calls.length, 3);
+});
+
+test('/assets/ 有預先壓好的 .br：瀏覽器收 br 才送，類型要對；否則送原檔', async () => {
+  const files = { '/assets/a.js': 'raw', '/assets/a.js.br': 'packed', '/assets/a.css': 'raw', '/assets/a.css.br': 'packed', '/assets/b.js': 'raw' };
+  const env = { ASSETS: { fetch: async (r) => { const f = files[new URL(r.url).pathname]; return f ? new Response(f, { headers: { etag: '"1"' } }) : new Response('', { status: 404 }); } } };
+  const get = (path, headers, cf) => { const r = new Request('https://pulse.example' + path, { headers }); if (cf) Object.defineProperty(r, 'cf', { value: cf }); return worker.fetch(r, env); };
+  const br = { 'accept-encoding': 'gzip, br' };
+  for (const [path, type] of [['/assets/a.js', 'text/javascript; charset=utf-8'], ['/assets/a.css', 'text/css; charset=utf-8']]) {
+    const r = await get(path, br);
+    assert.equal(await r.text(), 'packed'); assert.equal(r.headers.get('content-encoding'), 'br'); assert.equal(r.headers.get('content-type'), type); assert.match(r.headers.get('cache-control'), /immutable/);
+  }
+  for (const r of [await get('/assets/b.js', br), await get('/assets/a.js', {}), await get('/assets/a.js', { ...br, range: 'bytes=0-1' }), await get('/assets/a.js', br, { clientAcceptEncoding: 'gzip' })]) assert.equal(r.headers.get('content-encoding'), null);
+});

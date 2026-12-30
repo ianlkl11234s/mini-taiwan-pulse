@@ -1,3 +1,4 @@
+import { cachedRpc } from "../lib/cachedRpc";
 import { supabase } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { cachedOnce, cachedByKey } from "../lib/loaderCache";
@@ -63,7 +64,7 @@ async function fetchGroundwaterLatestUncached(): Promise<GroundwaterLatestRow[]>
   const { data, error } = await withLoading(
     "groundwater-latest",
     "地下水井最新",
-    supabase.rpc("get_groundwater_latest"),
+    cachedRpc("get_groundwater_latest"),
   );
   if (error) throw new Error(`get_groundwater_latest: ${error.message}`);
   return (data ?? []) as GroundwaterLatestRow[];

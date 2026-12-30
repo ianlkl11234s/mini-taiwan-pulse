@@ -1,3 +1,4 @@
+import { cachedRpc } from "../lib/cachedRpc";
 import { supabase } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { cachedOnce, cachedByKey } from "../lib/loaderCache";
@@ -206,7 +207,7 @@ async function fetchRoadEventsDayUncached(date: string): Promise<RoadEvent[]> {
   const { data, error } = await withLoading(
     `road-events:${date}`,
     `即時路況 ${date}`,
-    supabase.rpc("get_road_events_day", { target_date: date }),
+    cachedRpc("get_road_events_day", { target_date: date }),
   );
   if (error) throw new Error(`get_road_events_day(${date}): ${error.message}`);
 

@@ -1,3 +1,4 @@
+import { cachedRpc } from "../lib/cachedRpc";
 import { supabase } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { cachedOnce, cachedByKey } from "../lib/loaderCache";
@@ -279,7 +280,7 @@ async function fetchSegmentsDayUncached(date: string): Promise<ParkingDayData> {
   const { data, error } = await withLoading(
     `parking:onstreet:${date}`,
     `路邊停車 ${date} 回放`,
-    supabase.rpc("get_parking_segments_day", { target_date: date }),
+    cachedRpc("get_parking_segments_day", { target_date: date }),
   );
   if (error) throw new Error(`get_parking_segments_day(${date}): ${error.message}`);
   const rows = (data ?? []) as ParkingSegmentDayRow[];
@@ -332,7 +333,7 @@ async function fetchLotsDayUncached(date: string): Promise<ParkingDayData> {
   const { data, error } = await withLoading(
     `parking:offstreet:${date}`,
     `場外停車 ${date} 回放`,
-    supabase.rpc("get_parking_lots_day", { target_date: date }),
+    cachedRpc("get_parking_lots_day", { target_date: date }),
   );
   if (error) throw new Error(`get_parking_lots_day(${date}): ${error.message}`);
   const rows = (data ?? []) as ParkingLotDayRow[];

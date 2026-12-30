@@ -1,3 +1,4 @@
+import { cachedRpc } from "../lib/cachedRpc";
 import { supabase } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import {
@@ -112,7 +113,7 @@ async function fetchDayUncached(date: string): Promise<ExcavationDay> {
   const { data, error } = await withLoading(
     `road-excavation:${date}`,
     `道路挖掘施工 ${date}`,
-    supabase.rpc("get_road_excavation_day", { p_date: date, p_bbox: null, p_with_geom: false }),
+    cachedRpc("get_road_excavation_day", { p_date: date, p_bbox: null, p_with_geom: false }),
   );
   if (error) throw new Error(`get_road_excavation_day(${date}): ${error.message}`);
   return parseExcavationDay(date, data);

@@ -8,6 +8,7 @@
 
 import type { BusRouteData, BusPosition, BusDateInfo, BusTrail, TrailPoint } from "../types";
 import { TOURIST_SHUTTLE_ROUTES_JSON } from "../types";
+import { cachedRpc } from "../lib/cachedRpc";
 import { supabase, supabaseConfigured } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { dedupRpc } from "../lib/rpcDebounce";
@@ -118,7 +119,7 @@ export async function fetchTouristShuttleTrails(date: string): Promise<BusTrail[
   const result = await withLoading(
     `tourist-shuttle-trails:${date}`,
     `台灣好行軌跡 ${date}`,
-    supabase.rpc("get_tourist_shuttle_trails", { target_date: date }),
+    cachedRpc("get_tourist_shuttle_trails", { target_date: date }),
   );
 
   if (result.error) {

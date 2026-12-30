@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { MapPin } from "lucide-react";
+import { cachedRpc } from "../../../lib/cachedRpc";
 import { supabase } from "../../../lib/supabase";
 import { withLoading } from "../../../lib/loadingRegistry";
 import { cachedOnce } from "../../../lib/loaderCache";
@@ -28,15 +29,15 @@ import {
 
 const empty: never[] = [];
 const DAY = 86400000;
-function snapshot<T>(name: string, label: string, minutes: number) {
+function snapshot<T>(name: string, label: string, minutes: number, query: () => PromiseLike<{ data: unknown; error: unknown }> = () => supabase.rpc(name)) {
   return cachedOnce(async () => {
-    const { data, error } = await withLoading("water:" + name, label, supabase.rpc(name));
+    const { data, error } = await withLoading("water:" + name, label, query());
     if (error) throw error;
     if (!Array.isArray(data)) throw new Error("水情格式不符");
     return data as T[];
   }, minutes * 60000);
 }
-export const readRiver = snapshot<River>("get_river_water_level_latest", "河川水位", 5);
+export const readRiver = snapshot<River>("get_river_water_level_latest", "河川水位", 5, () => cachedRpc("get_river_water_level_latest"));
 const readStorage = snapshot<ReservoirStatus>("get_reservoir_status_latest", "水庫現況", 10);
 export const readWarning = snapshot<Drought>("get_drought_alert_latest", "水利署水情燈號", 60);
 const readIndex = cachedOnce(
