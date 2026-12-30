@@ -1,4 +1,5 @@
-import { supabase, todayTaiwan } from "../lib/supabase";
+import { cachedRpc } from "../lib/cachedRpc";
+import { todayTaiwan } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { keyedThunkCache } from "../lib/loaderCache";
 
@@ -41,13 +42,13 @@ async function fetchFromSupabase(
   const { data, error } = await withLoading(
     `youbike-h3:${date}:r${resolution}`,
     `YouBike ${date}`,
-    supabase.rpc("get_youbike_h3_snapshots", {
+    cachedRpc("get_youbike_h3_snapshots", {
       target_date: date,
       h3_resolution: resolution,
     }),
   );
 
-  if (error || !data || data.length === 0) {
+  if (error || !Array.isArray(data) || data.length === 0) {
     throw new Error(
       `get_youbike_h3_snapshots(${date}, res${resolution}): ${error?.message ?? "empty result"}`,
     );

@@ -9,6 +9,7 @@
  * 群組短形 key：earthquake / weather / flood / transit / lifeline / safety
  */
 
+import { cachedRpc } from "../lib/cachedRpc";
 import { supabase } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { cachedOnce, keyedThunkCache } from "../lib/loaderCache";
@@ -270,7 +271,7 @@ async function _fetchAlertSeries24hRaw(): Promise<AlertSeriesPoint[]> {
     const { data, error } = await withLoading(
       "alert-series-24h",
       "警報 24h",
-      supabase.rpc("get_alert_series_24h"),
+      cachedRpc("get_alert_series_24h"),
     );
     if (error) throw error;
     const rows = (data ?? []) as SeriesRaw[];

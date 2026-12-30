@@ -3,6 +3,7 @@
  * 優先順序：Supabase → 本地
  */
 
+import { fetchShared } from "../lib/cachedRpc";
 import { withLoading } from "../lib/loadingRegistry";
 import { keyedThunkCache } from "../lib/loaderCache";
 
@@ -35,6 +36,12 @@ async function fetchSupabaseScheduleInner(
   date: string,
 ): Promise<unknown | null> {
   for (const suffix of ["_daily", "_fixed"]) {
+    const shared = await fetchShared("rail_schedule", { system: `${system}${suffix}`, schedule_date: suffix === "_daily" ? date : "" });
+    if (shared) {
+      const rows = shared.data as { data: unknown }[] | null;
+      if (rows?.length) return rows[0]!.data;
+      continue;
+    }
     const params = new URLSearchParams({
       system: `eq.${system}${suffix}`,
       select: "data",
@@ -80,6 +87,8 @@ async function fetchSupabaseDatesInner(
   system: string,
   days: number,
 ): Promise<string[]> {
+  const shared = await fetchShared("rail_dates", { system: `${system}_daily`, limit: days });
+  if (shared) return ((shared.data as { schedule_date: string }[] | null) ?? []).map((r) => r.schedule_date);
   const params = new URLSearchParams({
     system: `eq.${system}_daily`,
     select: "schedule_date",
