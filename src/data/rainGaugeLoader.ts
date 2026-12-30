@@ -1,3 +1,4 @@
+import { cachedRpc } from "../lib/cachedRpc";
 import { supabase } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { cachedByKey } from "../lib/loaderCache";
@@ -54,7 +55,7 @@ export async function fetchRainGaugeLatest(): Promise<RainGaugeLatestRow[]> {
   const { data, error } = await withLoading(
     "rain-gauge-latest-bridge",
     "橋梁參考雨量",
-    supabase.rpc("get_rain_gauge_latest"),
+    cachedRpc("get_rain_gauge_latest"),
   );
   if (error) throw new Error(`get_rain_gauge_latest: ${error.message}`);
   return (data ?? []) as RainGaugeLatestRow[];

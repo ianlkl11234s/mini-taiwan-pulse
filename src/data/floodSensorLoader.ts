@@ -1,3 +1,4 @@
+import { cachedRpc } from "../lib/cachedRpc";
 import { supabase } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { cachedOnce, cachedByKey } from "../lib/loaderCache";
@@ -38,7 +39,7 @@ async function fetchFloodSensorLatestUncached(): Promise<FloodSensorRow[]> {
   const { data, error } = await withLoading(
     "flood-sensor-latest",
     "淹水感測器 即時",
-    supabase.rpc("get_uswg_latest", {
+    cachedRpc("get_uswg_latest", {
       p_county_code: null,
       p_hours: 6,
       p_min_value: null,
@@ -81,7 +82,7 @@ async function fetchFloodSensorDayUncached(dateKey: string): Promise<FloodSensor
     const { data, error } = await withLoading(
       `flood-sensor-day-${dateKey}-${i}`,
       `淹水感測器 ${dateKey} (${i + 1})`,
-      supabase.rpc("get_uswg_day", { target_date: dateKey, p_offset: offset }),
+      cachedRpc("get_uswg_day", { target_date: dateKey, p_offset: offset }),
     );
     if (error) throw new Error(`get_uswg_day(${dateKey}) offset ${offset}: ${error.message}`);
     const rows = (data ?? []) as FloodSensorDayRow[];
