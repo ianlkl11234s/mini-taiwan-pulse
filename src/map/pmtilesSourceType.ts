@@ -22,12 +22,56 @@ export function capHeaderMaxzoom<H extends { minZoom: number; maxZoom: number }>
 }
 
 type CapInternals = {
-  _implementation?: { maxzoom?: number };
+  _implementation?: { maxzoom?: number; deferHeader?: boolean };
   _instance: { getHeader: () => Promise<{ minZoom: number; maxZoom: number }> };
 };
 
+type DeferInternals = CapInternals & {
+  _loaded: boolean;
+  minzoom: number;
+  maxzoom: number;
+  header?: unknown;
+  fire: (event: { type: string; dataType: string; sourceDataType: string }) => void;
+};
+
+const parentHasTile = (PmTilesSource as unknown as { prototype: { hasTile: (id: unknown) => boolean } }).prototype.hasTile;
+
+/**
+ * `deferHeader`：來源建立時先不讀檔頭，等第一次有「看得見的圖層」要圖磚才讀。
+ * 站上每個 PMTiles 疊圖開站就會建立來源（圖層本身隱藏），不延後的話訪客什麼都沒開也要發一百多個請求。
+ * Mapbox 只替有可見圖層的來源呼叫 `hasTile`，所以拿它當「被用到了」的訊號；
+ * 讀完檔頭後套件會自己發 metadata／content 事件，Mapbox 收到就重算圖磚。
+ */
 export class CappedPmTilesSource extends (PmTilesSource as new (...args: unknown[]) => object) {
+  private headerRequested = false;
+
   load(callback?: unknown): Promise<unknown> {
+    const self = this as unknown as DeferInternals;
+    if (self._implementation?.deferHeader && !this.headerRequested) {
+      // 先回報「已載入、沒有圖磚」：否則 map 的 idle 會一直等這個來源。
+      self.minzoom = 0;
+      self.maxzoom = 22;
+      self._loaded = true;
+      return Promise.resolve().then(() => {
+        if (!this.headerRequested) self.fire({ type: "data", dataType: "source", sourceDataType: "metadata" });
+      });
+    }
+    return this.loadHeader(callback);
+  }
+
+  hasTile(tileID: unknown): boolean {
+    const self = this as unknown as DeferInternals;
+    if (self._implementation?.deferHeader && !self.header) {
+      if (!this.headerRequested) {
+        this.headerRequested = true;
+        void this.loadHeader();
+      }
+      return false; // 檔頭還沒到（或讀取失敗）：沒有圖磚可要
+    }
+    return parentHasTile.call(this, tileID);
+  }
+
+  private loadHeader(callback?: unknown): Promise<unknown> {
     const { _implementation, _instance } = this as unknown as CapInternals;
     // 套件的 load() 只從 `_instance.getHeader()` 取層級，`tileBounds` 與 `maxzoom` 都由它派生；圖磚讀取不經過這裡。
     const getHeader = _instance.getHeader.bind(_instance);
