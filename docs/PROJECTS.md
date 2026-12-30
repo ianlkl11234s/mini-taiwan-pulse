@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場用 `npm run resume -- <ID 或主題>` 定位，需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-31（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-31 v2.83.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
+> 最後盤點：2026-12-31（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-31 v2.83.1。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -96,6 +96,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | 2026-12-23（待 pulse-host 日報；原 12-10） | 〔進度 2026-12-08：`warehouse-archive/` 舊版本保留 30→1 天（lifecycle 備份 collectors `docs/aws-lifecycle-backups/2026-12-08-before-warehouse-noncurrent-1d.json`），121.3 GB 舊版本已手動永久刪除、現行 2 版 22.5 GB 保留；日報 12-08 為 228 GB，預期 12-10 前後降到約 110 GB〕 S3 用量回看：日報 136 GB、週增 +101% 是含舊版本（`warehouse-archive` 約 56.8 GiB、`r2-mirror` 約 8 GiB）；舊版本 30 天過期後應回到約 95 GiB；`r2-mirror` 用途未查 〔2026-12-16：部分查到。`pulse-secret-run s3-list`：`warehouse-archive/` 現行 2 版共 22.5 GB（與 12-08 記的 22.5 GB 一致）、lifecycle 規則 noncurrent 1 天；`r2-mirror/` 前 5,000 物件約 349 MB，超過上限沒列完。沒查到：日報 S3 總量是否回到約 95 GiB（pulse-host 未連上）、`r2-mirror` 用途（仍未查）〕 | Claude | ST-3、CHK-1223 |
 | 抽驗前不要清空垃圾桶 | 泰國原始檔（analytics worktree `th-wave0-1` 的 `data/raw` 約 1.4 GB）要先抽驗 S3 `analytics-raw/` 有完整副本，確認後才可清空垃圾桶 | 使用者 | RAWARC-1 |
 | 2026-12-24（原 2026-12-19，pulse-host 登入過期） | 看 08:00 pulse-host 的 Pulse 日報（data-collectors #270 部署後第一份）：台電 3 支、水利署收集器不在「現在還壞的」、在「昨天壞過、已恢復」出現一次；空品微型感測器改列「已知、不用處理」；臺中市微型感測器若上游仍不通維持紅燈。符合就關 COL-PWR-WRA-1。另看 07:45 系統巡檢是否還列「歸檔落後」（collectors #269 12-08 已部署，12-09 仍列） 〔2026-12-16：不關 COL-PWR-WRA-1。pulse-host 日報沒讀到（未連上）；唯讀正式庫：`live.power_system_status` 最新 12-15 17:00Z、`live.river_water_level` 最新 16:40Z（查詢時 17:06Z），寫入正常；系統巡檢 12-10～12-15 報告都沒再列台電、水利署收集器失敗，空品微感測器與臺中微感測已照預期改列已知／恢復。另發現真問題：VM 台電歸檔 `/var/log/taipower/archive.log` 12-12～12-15 連續 4 晚 `--_child-archive 超過 120s，已中止`；S3 `power_taipower/archives/` 最後只到 2026-12-12（12-14 03:30 寫入），本機 `/var/lib/taipower/data/` 三類資料 12-09～12-15 目錄都沒清，VM 健康報告 12-15 已列「power_taipower／nuclear_radiation／lightning_events 有日期目錄超過保留天數未清：2026-12-09」。資料還在本機、沒有遺失；`nuclear_radiation`、`lightning_events` 上傳到 12-14。水利署 12-15 歸檔 上傳 5、失敗 0。12-16 早巡檢（採 12-15 日報）仍列 wra_drought_alert S3 有動但 DB 停寫，另追。修法（調高 `TAIPOWER_CHILD_TIMEOUT_SEC` 或查為什麼變慢）要動 VM 環境，沒動〕 〔進度 2026-12-22：日報未讀；12-20～22 巡檢仍列 wra_drought_alert「S3 有動、DB 停寫」，不關〕 | Claude | COL-PWR-WRA-1 |
+| 2027-01-03 | 網站承載力優化（v2.83.0／v2.83.1）經過一次尖峰後複查：(1) 資料庫沒有連線失敗、收集器沒有大量暫存；(2) `pg_stat_statements` 訪客端前幾名不再是船舶航跡；(3) Cloudflare 每日請求數與首頁載入次數的比例下降 | agent | PERF-CAP-1 |
 | 2027-01 | Supabase 還原到新專案演練（BKP-1）：會產生費用，要使用者在 Supabase 後台操作；站主 2026-11-30 決定延到 2027-01 | 使用者 | BKP-1 |
 | 2027-03 初 | 確認 2026-09 月檔從公開空間移除（公開網址回 404）、S3 正本仍在、沒有被 mini 每日同步補回（#1242 已排除月檔）；GNEWS-9 站主 11-30 決定 S3 月檔永久保存，S3 不設到期 | Claude | — |
 | 2027-03 前 | intel 三表每月匯出 S3 排程（另一 worker 進行中） | Claude | WA-13 |
