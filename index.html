@@ -10,6 +10,8 @@
       addEventListener("error", function (e) {
         var el = e.target;
         if (!el || el.tagName !== "SCRIPT" || el.type !== "module") return;
+        // 只管自己網站的啟動檔：Cloudflare 會在頁尾注入同樣是 module 的流量統計，被擋廣告工具擋下時不可重整
+        if (el.src.indexOf(location.origin + "/") !== 0) return;
         var KEY = "pulse.bootRetry", now = Date.now(), n = 0;
         try {
           var saved = JSON.parse(sessionStorage.getItem(KEY) || "{}");
