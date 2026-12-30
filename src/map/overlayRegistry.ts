@@ -644,11 +644,14 @@ function publicLifePointOverlay(
     dense?: { pointsFromZoom: number; intensity: number; weight?: (params?: Record<string, number>) => unknown };
     /** circle-sort-key（值大者畫在上層），例如讓少數嚴重事件不被大量輕微事件蓋住。 */
     sortKey?: unknown;
+    /** 符合條件的點畫成空心圓（例：位置只是推定），圖例用 `ring` 列對應。 */
+    hollow?: unknown[];
   },
 ): OverlayConfig {
   const paramFilter = options?.filter;
   const sortLayout = options?.sortKey === undefined ? {} : { layout: { "circle-sort-key": options.sortKey } };
   const filterProps = paramFilter ? { filter: paramFilter } : {};
+  const hollow = options?.hollow;
   const dense = options?.dense;
   const pointMinzoom = dense ? { minzoom: dense.pointsFromZoom } : {};
   // 透明度 fallback 跟滑桿預設一致（P-3 依點數分階）
@@ -684,12 +687,12 @@ function publicLifePointOverlay(
     { suffix: "glow", type: "circle", ...pointMinzoom, paint: (_dark, p) => {
       const scale = p?.[`${id}Scale`] ?? 1;
       const opacity = p?.[`${id}Opacity`] ?? opacityDefault;
-      return { "circle-color": color, "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, Math.max(.9, radius[0] * .5) * scale, 5, radius[0] * 1.8 * scale, 12, radius[1] * 1.8 * scale], "circle-blur": .8, "circle-opacity": opacity * .28 };
+      return { "circle-color": color, "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, Math.max(.9, radius[0] * .5) * scale, 5, radius[0] * 1.8 * scale, 12, radius[1] * 1.8 * scale], "circle-blur": .8, "circle-opacity": hollow ? ["case", hollow, 0, opacity * .28] : opacity * .28 };
     }, ...sortLayout, ...filterProps },
     { suffix: "circle", type: "circle", ...pointMinzoom, paint: (dark, p) => {
       const scale = p?.[`${id}Scale`] ?? 1;
       const opacity = p?.[`${id}Opacity`] ?? opacityDefault;
-      return { "circle-color": color, "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, Math.max(.7, radius[0] * .35) * scale, 5, radius[0] * scale, 12, radius[1] * scale], "circle-opacity": opacity, "circle-stroke-color": dark ? "#0f172a" : "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 0, .25, 5, .6, 12, 1.2], "circle-stroke-opacity": opacity };
+      return { "circle-color": color, "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, Math.max(.7, radius[0] * .35) * scale, 5, radius[0] * scale, 12, radius[1] * scale], "circle-opacity": hollow ? ["case", hollow, opacity * .15, opacity] : opacity, "circle-stroke-color": hollow ? ["case", hollow, color, dark ? "#0f172a" : "#fff"] : dark ? "#0f172a" : "#fff", "circle-stroke-width": hollow ? ["interpolate", ["linear"], ["zoom"], 0, ["case", hollow, .5, .25], 5, ["case", hollow, 1.2, .6], 12, ["case", hollow, 2.4, 1.2]] : ["interpolate", ["linear"], ["zoom"], 0, .25, 5, .6, 12, 1.2], "circle-stroke-opacity": opacity };
     }, ...sortLayout, ...filterProps },
     ...labelLayers,
   ] };
@@ -12909,7 +12912,7 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
       paint: (_dark, p) => ({ "line-color": matchColorExpr("category", TUNNEL_KIND_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.tunnelSystemScale ?? 1), "line-opacity": p?.tunnelSystemOpacity ?? 0.9 }),
     }],
   },
-  publicLifePointOverlay("tunnelVents", "./geo/tunnel_vents_20261230b.pmtiles", "tunnel-vents", matchColorExpr("facility", TUNNEL_VENT_OPTIONS), { sourceLayer: "tunnel_vents", minzoom: 5, maxzoom: 14 }, "© OpenStreetMap contributors（ODbL）；公路隧道豎井另對照高速公路局論文與國土測繪中心正射影像", [4, 9]),
+  publicLifePointOverlay("tunnelVents", "./geo/tunnel_vents_20261230b.pmtiles", "tunnel-vents", matchColorExpr("facility", TUNNEL_VENT_OPTIONS), { sourceLayer: "tunnel_vents", minzoom: 5, maxzoom: 14 }, "© OpenStreetMap contributors（ODbL）；公路隧道豎井另對照高速公路局論文與國土測繪中心正射影像；高雄鐵路地下化由國土測繪中心正射影像判讀", [4, 9], { hollow: ["==", ["get", "confidence"], "inferred"] }),
   // 台灣圖層延伸 B7（2026-11-21）
   publicLifePointOverlay("hakkaLivingSchools", "./indigenous_rural/hakka_living_schools_v1.pmtiles", "hakka-living-schools", matchColorExpr("school_kind", HAKKA_SCHOOL_KIND_OPTIONS), { sourceLayer: "hakka_living_schools", minzoom: 4, maxzoom: 14 }, `客家委員會 客語生活學校（data.gov.tw 162475，地址定位）· ${OGDL_ATTR}`, [4, 8]),
   publicLifePointOverlay("sandGravelPlants", "./industrial_zone/sand_gravel_plants_v1.pmtiles", "sand-gravel-plants", matchColorExpr("registration", SAND_GRAVEL_REG_OPTIONS), { sourceLayer: "sand_gravel_plants", minzoom: 4, maxzoom: 14 }, `經濟部地質調查及礦業管理中心 砂石碎解洗選場（data.gov.tw 32708，地址定位）· ${OGDL_ATTR}`, [4, 8]),

@@ -391,7 +391,7 @@ export const ATLAS_LEGENDS: Record<AtlasLayerKey, () => ReactNode> = {
   legislativeDistricts11: () => <AtlasLegend layer="legislativeDistricts11" en="Legislative Districts (11th)" kind="square" source={src("cec", ["170247"])} rows={single("legislativeDistricts11", "legend.atlas.legislativeDistricts11")} />,
   eastScreenlineTraffic: () => <AtlasLegend layer="eastScreenlineTraffic" en="Eastern Highway Traffic Counts" source={src("iotMotc", ["167694"])} domain="atlasScreenline" rows={EAST_SCREENLINE_TRAFFIC_OPTIONS} />,
   tunnelSystem: () => <AtlasLegend layer="tunnelSystem" en="Tunnels & Underground Sections" kind="line" source={src("nlsc", ["73232", "73220", "73221", "73222", "73229"])} license="popup.atlas.tunLicenseMixed" domain="atlasTunnelKind" rows={TUNNEL_KIND_OPTIONS} />,
-  tunnelVents: () => <AtlasLegend layer="tunnelVents" en="Tunnel & Underground Vents" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasVentFacility" rows={TUNNEL_VENT_OPTIONS} />,
+  tunnelVents: () => <AtlasLegend layer="tunnelVents" en="Tunnel & Underground Vents" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasVentFacility" rows={[...TUNNEL_VENT_OPTIONS, { labelKey: "legend.atlas.ventInferred", color: ATLAS_LAYER_COLORS.tunnelVents, ring: true }]} />,
   disusedRailways: () => <AtlasLegend layer="disusedRailways" en="Disused & Abandoned Railways" kind="line" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasRailDisused" rows={DISUSED_RAILWAYS_OPTIONS} />,
   // 台灣圖層補洞第一批（2026-12-23）
   pollutionPetitionHotspots: () => <PollutionPetitionLegend />,
