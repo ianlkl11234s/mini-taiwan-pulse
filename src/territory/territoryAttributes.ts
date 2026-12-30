@@ -15,11 +15,11 @@ import { categoricalColor, categoricalNeutral } from "../map/mapStyleScale";
 import { ATTR_TEXT_I18N } from "./attrNoteTranslations";
 import { TERRITORY_LOADING_LABEL } from "./territoryText";
 
-// 一對資產一起換版（S3／R2 只寫不覆蓋）：資料重產時兩個檔名的日期一起改
-export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261215.json";
+// 資產換版（S3／R2 只寫不覆蓋）：20261230 只換鄉鎮屬性（電信人口改 2025-09），格子圖磚內容沒變所以沿用 20261215
+export const TERRITORY_ATTRIBUTES_URL = "./geo/h3_territory/attributes_20261230.json";
 export const TERRITORY_PMTILES_URL = "./geo/h3_territory/tw_h3_grid_20261215.pmtiles";
-/** 鄉鎮／村里界面（圖層 town、village），和格子 PMTiles 同版一起換 */
-export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261215.pmtiles";
+/** 鄉鎮／村里界面（圖層 town、village），鄉鎮屬性有變就換版 */
+export const TERRITORY_ADMIN_PMTILES_URL = "./geo/h3_territory/tw_h3_admin_20261230.pmtiles";
 export const TERRITORY_SOURCE_LAYER = "cells";
 export const TERRITORY_RESOLUTIONS = [5, 6, 7, 8, 9] as const;
 export type TerritoryRes = (typeof TERRITORY_RESOLUTIONS)[number];

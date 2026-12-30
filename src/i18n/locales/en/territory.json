@@ -463,6 +463,8 @@
   "territory.profile.unit.chickenPp": "per person",
   "territory.profile.unit.m2pp": "m² per person",
   "territory.profile.asp.assetMean": "Township-total version: {v}% (the headline is the village median)",
+  "territory.profile.asp.telecomHist": "Nov 2020: {a}%; Nov 2023: {b}%",
+  "territory.profile.asp.telecomNight": "The night-time count is inferred from phone signals and is not the number of people living here",
   "territory.profile.asp.fireN": "{n} cases over 2022–2024",
   "territory.profile.asp.fireRespN": "Based on {n} cases with an arrival time",
   "territory.profile.asp.casN": "{n} casualties in 2025",
