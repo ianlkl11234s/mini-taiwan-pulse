@@ -72,6 +72,15 @@ function mergeGroups(base: StatisticsGroupSpec[], extra: StatisticsGroupSpec[]):
   return merged;
 }
 
+/** 把指定群組移到另一群組後面（電信人口緊接戶籍人口）。 */
+function moveGroupAfter(groups: StatisticsGroupSpec[], title: string, after: string): StatisticsGroupSpec[] {
+  const moved = groups.find((group) => group.title === title);
+  const rest = groups.filter((group) => group !== moved);
+  const index = rest.findIndex((group) => group.title === after);
+  if (!moved || index < 0) throw new Error(`statistics group not found: ${title} / ${after}`);
+  return [...rest.slice(0, index + 1), moved, ...rest.slice(index + 1)];
+}
+
 /** 戶籍人口→年齡結構→人口動態→遷徙→原住民→外來人口；「每月出生數（歷史快照）」併入「人口動態」末尾。 */
 function demographicsGroups(): StatisticsGroupSpec[] {
   const titles = [...new Set(DEMOGRAPHICS_ENABLED_STATISTICS_RECIPES.map(demographicsTabGroupTitle))];
@@ -92,10 +101,10 @@ const environmentKeys = (tabGroup: string) => ENVIRONMENT_ENABLED_STATISTICS_REC
 function buildThemeSpecs(comparisons: readonly ComparisonRecipeLike[], includeEducationMetrics: boolean): StatisticsThemeSpec[] {
   const themes: StatisticsThemeSpec[] = [
     // atlas 同標題群組併入既有群組末尾（例：台灣圖層延伸 B5 縣市間遷徙併入「遷徙」）
-    { title: "人口與教育 Population & Education", groups: mergeGroups([
+    { title: "人口與教育 Population & Education", groups: moveGroupAfter(mergeGroups([
       ...demographicsGroups(),
       { title: "教育與少子化", keys: [...EDUCATION_PRESENTATION_VIEW_KEYS, ...(includeEducationMetrics ? EDUCATION_METRIC_KEYS : [])] },
-    ], atlasGroups("人口與教育 Population & Education")) },
+    ], atlasGroups("人口與教育 Population & Education")), "電信人口", "戶籍人口") },
     { title: "醫療與長照 Health & Care", groups: [
       { title: "醫療與長照", keys: [
         "statsHealthHospitalCount", "statsHealthHospitalBedTotal", "statsHealthAcuteBedTotal", "statsHealthIcuBedTotal", "statsHealthHospiceBedTotal", "statsHealthHealthProfessionalTotal", "statsHealthWesternPhysicianCount", "statsHealthRegisteredNurseCount", "statsHealthNursingStaffListedAgeSexSum", "statsHealthCareWorkerListedSexSum", "statsHealthGeneralNursingHomeOpenBeds", "statsHealthPostpartumNursingHomeOpenBeds", "statsHealthPostpartumNursingHomeOpenInfantBeds", "statsHealthCareWorkerRegistration", "statsHealthMedicalInstitutionBedsPer10000Population", "statsHealthPracticingMedicalPersonnelPer10000Population",

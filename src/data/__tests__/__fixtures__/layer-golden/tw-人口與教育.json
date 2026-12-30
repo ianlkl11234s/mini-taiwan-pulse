@@ -1,5 +1,5 @@
 {
-  "count": 192,
+  "count": 206,
   "gisLayers": {},
   "overlays": {},
   "params": {
@@ -10203,6 +10203,912 @@
         "statusText": "尚未載入",
         "type": "linkedSelect",
         "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomCountyNightRegisteredRatio": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomCountyWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomCountyWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomCountyWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomCountyWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomCountyWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomCountyWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomCountyNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomCountyNightRegisteredRatio"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomCountyWeekdayDay": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomCountyWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomCountyWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomCountyWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomCountyWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomCountyWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomCountyWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomCountyNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomCountyWeekdayDay"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomCountyWeekdayDayNightRatio": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomCountyWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomCountyWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomCountyWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomCountyWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomCountyWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomCountyWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomCountyNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomCountyWeekdayDayNightRatio"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomCountyWeekdayNight": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomCountyWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomCountyWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomCountyWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomCountyWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomCountyWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomCountyWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomCountyNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomCountyWeekdayNight"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomCountyWeekendDay": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomCountyWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomCountyWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomCountyWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomCountyWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomCountyWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomCountyWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomCountyNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomCountyWeekendDay"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomCountyWeekendDayRatio": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomCountyWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomCountyWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomCountyWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomCountyWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomCountyWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomCountyWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomCountyNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomCountyWeekendDayRatio"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomCountyWeekendNight": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomCountyWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomCountyWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomCountyWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomCountyWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomCountyWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomCountyWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomCountyNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomCountyWeekendNight"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomTownshipNightRegisteredRatio": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomTownshipWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomTownshipWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomTownshipWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomTownshipWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomTownshipWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomTownshipWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomTownshipNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomTownshipNightRegisteredRatio"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomTownshipWeekdayDay": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomTownshipWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomTownshipWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomTownshipWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomTownshipWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomTownshipWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomTownshipWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomTownshipNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomTownshipWeekdayDay"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          },
+          {
+            "label": "點密度",
+            "value": "dots"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomTownshipWeekdayDayNightRatio": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomTownshipWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomTownshipWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomTownshipWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomTownshipWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomTownshipWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomTownshipWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomTownshipNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomTownshipWeekdayDayNightRatio"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomTownshipWeekdayNight": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomTownshipWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomTownshipWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomTownshipWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomTownshipWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomTownshipWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomTownshipWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomTownshipNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomTownshipWeekdayNight"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          },
+          {
+            "label": "點密度",
+            "value": "dots"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomTownshipWeekendDay": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomTownshipWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomTownshipWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomTownshipWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomTownshipWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomTownshipWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomTownshipWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomTownshipNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomTownshipWeekendDay"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          },
+          {
+            "label": "點密度",
+            "value": "dots"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomTownshipWeekendDayRatio": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomTownshipWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomTownshipWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomTownshipWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomTownshipWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomTownshipWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomTownshipWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomTownshipNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomTownshipWeekendDayRatio"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "透明度 0.55",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.55,
+        "valueText": "0.55"
+      }
+    ],
+    "statsTelecomTownshipWeekendNight": [
+      {
+        "label": "口徑",
+        "options": [
+          {
+            "label": "平日夜間停留人數",
+            "value": "statsTelecomTownshipWeekdayNight"
+          },
+          {
+            "label": "平日日間活動人數",
+            "value": "statsTelecomTownshipWeekdayDay"
+          },
+          {
+            "label": "假日夜間停留人數",
+            "value": "statsTelecomTownshipWeekendNight"
+          },
+          {
+            "label": "假日日間活動人數",
+            "value": "statsTelecomTownshipWeekendDay"
+          },
+          {
+            "label": "平日日間÷平日夜間",
+            "value": "statsTelecomTownshipWeekdayDayNightRatio"
+          },
+          {
+            "label": "假日日間÷平日日間",
+            "value": "statsTelecomTownshipWeekendDayRatio"
+          },
+          {
+            "label": "平日夜間÷戶籍人口",
+            "value": "statsTelecomTownshipNightRegisteredRatio"
+          }
+        ],
+        "status": "ready",
+        "type": "linkedSelect",
+        "value": "statsTelecomTownshipWeekendNight"
+      },
+      {
+        "label": "資料期別",
+        "options": [],
+        "status": "idle",
+        "statusText": "尚未載入",
+        "type": "linkedSelect",
+        "value": ""
+      },
+      {
+        "label": "呈現方式",
+        "options": [
+          {
+            "label": "面量圖",
+            "value": "choropleth"
+          },
+          {
+            "label": "比例圓",
+            "value": "circle"
+          },
+          {
+            "label": "點密度",
+            "value": "dots"
+          }
+        ],
+        "type": "select",
+        "value": "choropleth"
       },
       {
         "label": "透明度 0.55",

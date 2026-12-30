@@ -291,5 +291,21 @@
   "enum.statGroup.LED 路燈用電量（年）": "LED street lighting electricity (annual)",
   "enum.statGroup.包制路燈每千人用電量（年）": "Flat-rate street lighting electricity per 1,000 people (annual)",
   "enum.statGroup.表制路燈每千人用電量（年）": "Metered street lighting electricity per 1,000 people (annual)",
-  "enum.statGroup.LED 路燈每千人用電量（年）": "LED street lighting electricity per 1,000 people (annual)"
+  "enum.statGroup.LED 路燈每千人用電量（年）": "LED street lighting electricity per 1,000 people (annual)",
+  "enum.statGroup.電信人口 平日夜間停留人數（鄉鎮）": "Mobile-signal population: Weekday night-time presence (township)",
+  "enum.statGroup.電信人口（鄉鎮・手機訊號推估）": "Mobile-signal population (township, estimated)",
+  "enum.statGroup.電信人口 平日日間活動人數（鄉鎮）": "Mobile-signal population: Weekday daytime presence (township)",
+  "enum.statGroup.電信人口 假日夜間停留人數（鄉鎮）": "Mobile-signal population: Weekend night-time presence (township)",
+  "enum.statGroup.電信人口 假日日間活動人數（鄉鎮）": "Mobile-signal population: Weekend daytime presence (township)",
+  "enum.statGroup.電信人口 平日日間÷平日夜間（鄉鎮）": "Mobile-signal population: Weekday day ÷ weekday night (township)",
+  "enum.statGroup.電信人口 假日日間÷平日日間（鄉鎮）": "Mobile-signal population: Weekend day ÷ weekday day (township)",
+  "enum.statGroup.電信人口 平日夜間÷戶籍人口（鄉鎮）": "Mobile-signal population: Weekday night ÷ registered population (township)",
+  "enum.statGroup.電信人口 平日夜間停留人數（縣市）": "Mobile-signal population: Weekday night-time presence (county)",
+  "enum.statGroup.電信人口（縣市・手機訊號推估）": "Mobile-signal population (county, estimated)",
+  "enum.statGroup.電信人口 平日日間活動人數（縣市）": "Mobile-signal population: Weekday daytime presence (county)",
+  "enum.statGroup.電信人口 假日夜間停留人數（縣市）": "Mobile-signal population: Weekend night-time presence (county)",
+  "enum.statGroup.電信人口 假日日間活動人數（縣市）": "Mobile-signal population: Weekend daytime presence (county)",
+  "enum.statGroup.電信人口 平日日間÷平日夜間（縣市）": "Mobile-signal population: Weekday day ÷ weekday night (county)",
+  "enum.statGroup.電信人口 假日日間÷平日日間（縣市）": "Mobile-signal population: Weekend day ÷ weekday day (county)",
+  "enum.statGroup.電信人口 平日夜間÷戶籍人口（縣市）": "Mobile-signal population: Weekday night ÷ registered population (county)"
 }

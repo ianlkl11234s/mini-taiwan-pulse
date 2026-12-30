@@ -1611,5 +1611,19 @@
   "layer.eastScreenlineTraffic": "東部道路の交通量調査地点",
   "layer.disusedRailways": "廃線・休止線",
   "layer.tunnelSystem": "トンネルと地下区間",
-  "layer.tunnelVents": "トンネル・地下施設の換気口"
+  "layer.tunnelVents": "トンネル・地下施設の換気口",
+  "layer.statsTelecomTownshipWeekdayNight": "携帯信号人口：平日夜間の滞在人口（郷鎮）",
+  "layer.statsTelecomTownshipWeekdayDay": "携帯信号人口：平日日中の活動人口（郷鎮）",
+  "layer.statsTelecomTownshipWeekendNight": "携帯信号人口：休日夜間の滞在人口（郷鎮）",
+  "layer.statsTelecomTownshipWeekendDay": "携帯信号人口：休日日中の活動人口（郷鎮）",
+  "layer.statsTelecomTownshipWeekdayDayNightRatio": "携帯信号人口：平日日中÷平日夜間（郷鎮）",
+  "layer.statsTelecomTownshipWeekendDayRatio": "携帯信号人口：休日日中÷平日日中（郷鎮）",
+  "layer.statsTelecomTownshipNightRegisteredRatio": "携帯信号人口：平日夜間÷戸籍人口（郷鎮）",
+  "layer.statsTelecomCountyWeekdayNight": "携帯信号人口：平日夜間の滞在人口（県市）",
+  "layer.statsTelecomCountyWeekdayDay": "携帯信号人口：平日日中の活動人口（県市）",
+  "layer.statsTelecomCountyWeekendNight": "携帯信号人口：休日夜間の滞在人口（県市）",
+  "layer.statsTelecomCountyWeekendDay": "携帯信号人口：休日日中の活動人口（県市）",
+  "layer.statsTelecomCountyWeekdayDayNightRatio": "携帯信号人口：平日日中÷平日夜間（県市）",
+  "layer.statsTelecomCountyWeekendDayRatio": "携帯信号人口：休日日中÷平日日中（県市）",
+  "layer.statsTelecomCountyNightRegisteredRatio": "携帯信号人口：平日夜間÷戸籍人口（県市）"
 }
