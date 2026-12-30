@@ -9,7 +9,7 @@ import { CHILD_IDS, SECTION_DEFS } from "../townProfileSections";
 
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const root = join(__dirname, "../../..");
-const DATA = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
+const DATA = join(root, "public/geo/h3_territory/town_profiles_20261230.json");
 const HAS = existsSync(DATA);
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const NEW = ["daycare_n", "daycare_cap", "daycare_cap_100u2", "daycare_public_pct", "kg_n", "kg_cap", "kg_cap_100", "kg_pubnp_pct", "kg_quasi_pct", "co_setup_2025", "co_exit_2025", "co_net_2025", "co_net_13y", "liq_high_pct", "fault_dist_km"];
@@ -87,7 +87,7 @@ describe.skipIf(!HAS)("鄉鎮檔案第 8 批丙：實際資料（本機有檔才
   });
 
   it("育兒條件的位置文字和其他中性題同一套：高／低／並列", () => {
-    const details = JSON.parse(readFileSync(DATA.replace("town_profiles", "town_details"), "utf8")) as { towns: Parameters<typeof childRankText>[1] };
+    const details = JSON.parse(readFileSync(join(root, "public/geo/h3_territory/town_details_20261224.json"), "utf8")) as { towns: Parameters<typeof childRankText>[1] };
     const codeOf = (name: string) => Object.keys(file.towns).find((c) => file.towns[c]!.co + file.towns[c]!.tw === name)!;
     const text = (name: string, id: string, lang: "zh-TW" | "en" = "zh-TW") => childRankText(mk(lang), details.towns, codeOf(name), id);
     expect(text("新竹縣竹北市", "kg_pubnp_pct")).toBe("第 7 低");
