@@ -463,6 +463,8 @@
   "territory.profile.unit.chickenPp": "羽/人",
   "territory.profile.unit.m2pp": "㎡/人",
   "territory.profile.asp.assetMean": "郷鎮合計版 {v}%（上の数値は村里の中央値）",
+  "territory.profile.asp.telecomHist": "2020年11月は{a}%、2023年11月は{b}%",
+  "territory.profile.asp.telecomNight": "夜間人数は携帯電話の信号から推計した滞在人数で、ここに住む人の数ではありません",
   "territory.profile.asp.fireN": "2022〜2024年の3年間で{n}件",
   "territory.profile.asp.fireRespN": "到着時刻のある{n}件に基づく",
   "territory.profile.asp.casN": "2025年の死傷者{n}人",
