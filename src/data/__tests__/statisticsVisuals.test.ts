@@ -194,8 +194,9 @@ describe('getStatisticsVisual', () => {
     // 2026-12-19: +30 交通違規舉發（縣市；項目×指標一個側欄入口）。
     // 2026-12-19: +9 學校與升學（國小學生數、高中職畢業生升學率／未升學未就業比率）3＋終身學習（社區大學 4、補習班 2）6。
     // 2026-12-19: +27 其他能源（台電購入再生能源 4、風力／其他再生能源同意備案 5、太陽光電新核准 2、天然氣 4、加油站 4、桶裝瓦斯 1、路燈 7）。
-    expect(STATISTICS_KEYS).toHaveLength(1048);
-    expect(STATISTICS_RENDER_KEYS).toHaveLength(1060);
+    // 2026-12-30: +14 電信信令人口（鄉鎮／縣市 × 4 個人數＋3 個比率）。
+    expect(STATISTICS_KEYS).toHaveLength(1062);
+    expect(STATISTICS_RENDER_KEYS).toHaveLength(1074);
     const uncoveredRenderKeys = STATISTICS_RENDER_KEYS.filter(key => {
       const recipe = statisticsRenderRecipe(key);
       return getStatisticsVisual(key, recipe.label).icon === ChartNoAxesCombined;

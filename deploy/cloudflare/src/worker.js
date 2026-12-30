@@ -4,6 +4,8 @@
 // 氣候、GFW 由 sync-rotating.mjs 同步到 R2。新主機不供檔，所以檔案路徑絕不轉 ORIGIN（2026-11-06）。
 // 註解中的「nginx Lxxx」是 v2.22.1 的 nginx.conf 行號，僅供對照歷史。
 
+import { liveRpc } from './live-rpc.js';
+
 const R2_BASE = 'https://data.itsmigu.com/site';
 
 const HSTS = 'max-age=31536000';
@@ -166,7 +168,7 @@ export async function monitorFeed(req, name) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     let path;
     try { path = decodeURIComponent(url.pathname); } catch { return notFound(); }
@@ -178,6 +180,8 @@ export default {
     if (path === '/tools' || INTERNAL_PAGES.some((p) => path.startsWith(p))) return notFound();
 
     if (path.startsWith('/api/monitor/')) return monitorFeed(req, path.slice('/api/monitor/'.length));
+
+    if (path.startsWith('/api/live-rpc/')) return liveRpc(req, path.slice('/api/live-rpc/'.length), ctx);
 
     // /api/*：research-gateway 與私有 sidecar 只能轉回正式站
     if (path.startsWith('/api/')) return fromOrigin(req, env, url);

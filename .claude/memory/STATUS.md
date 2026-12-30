@@ -1,9 +1,14 @@
 # Status
 
-**最後更新**：2026-12-30 v2.81.1（前一版 v2.81.0 於 12-28）。
+**最後更新**：2026-12-30 v2.82.0（前一版 v2.81.2 於同日）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-12-22/STATUS-history.md`](../../docs/archive/2026-12-22/STATUS-history.md)（v2.80.0 以前）、[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2026-12-30：v2.81.2（hotfix）訪客暴增壓垮資料庫
+
+- 台北 20:23 起零星斷線、約 21:00 起連不上，站主 22:30 重啟後恢復。訪客端查詢以 `get_ship_trails` 最重（約占 anon 執行時間四成，每位訪客各查一次整天軌跡）。
+- 修正：船舶／航班／公車軌跡改走 Worker `/api/live-rpc/`（`deploy/cloudflare/src/live-rpc.js`，10 分鐘共用、舊資料保留 6 小時）。新增 RPC 要同時改 Worker 白名單與 `src/lib/cachedRpc.ts`。
 
 ## 2026-12-30：v2.81.1（hotfix）
 

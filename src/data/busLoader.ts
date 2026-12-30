@@ -5,6 +5,7 @@
 import type { BusRouteData, BusRouteGeometry, BusPosition, BusDateInfo, BusTrail, TrailPoint } from "../types";
 import { BusCity, BUS_CITY_CONFIG, BUS_INTERCITY_ROUTES_JSON } from "../types";
 import { supabase, supabaseConfigured } from "../lib/supabase";
+import { cachedRpc } from "../lib/cachedRpc";
 import { withLoading } from "../lib/loadingRegistry";
 import { dedupRpc } from "../lib/rpcDebounce";
 
@@ -171,7 +172,7 @@ export async function fetchBusDates(): Promise<BusDateInfo[]> {
 
 /** 單一城市 fetch，內部使用 */
 async function fetchBusTrailsForCity(date: string, city: BusCity): Promise<BusTrail[]> {
-  const { data, error } = await supabase.rpc("get_bus_trails", {
+  const { data, error } = await cachedRpc("get_bus_trails", {
     target_date: date,
     cities: [city],
   });
@@ -305,7 +306,7 @@ export async function fetchBusIntercityTrails(date: string): Promise<BusTrail[]>
   const result = await withLoading(
     `bus-intercity-trails:${date}`,
     `公路客運軌跡 ${date}`,
-    supabase.rpc("get_bus_intercity_trails", {
+    cachedRpc("get_bus_intercity_trails", {
       target_date: date,
       sub_authorities: null,
     }),

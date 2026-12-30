@@ -384,3 +384,79 @@ test('Monitor 公開來源：桃機與警戒水位讀 R2 快照，過期或沒�
     assert.equal((await feed(name, snap(null))).res.status, 502, name);
   }
 });
+
+// ── 大型軌跡 RPC 共用快取（live-rpc.js）──
+const { liveRpc } = await import('./src/live-rpc.js');
+const NOW = Date.parse('2026-12-30T14:00:00Z');
+const SHIP = 'get_ship_trails?target_date=2026-12-30';
+const tick = () => new Promise((r) => setImmediate(r));
+function liveEnv({ upstream = async () => new Response('[{"mmsi":"1"}]'), method = 'GET', headers = { apikey: 'anon', Authorization: 'Bearer user' } } = {}) {
+  const store = new Map(); const waits = []; const calls = []; const st = { now: NOW, upstream };
+  const cache = {
+    match: async (k) => { const e = store.get(k.url); return e && new Response(e.body, { headers: e.headers }); },
+    put: async (k, r) => { store.set(k.url, { body: await r.text(), headers: new Headers(r.headers) }); },
+    delete: async (k) => store.delete(k.url),
+  };
+  const get = async (q) => {
+    const real = globalThis.fetch;
+    const realNow = Date.now;
+    Date.now = () => st.now;
+    globalThis.fetch = async (u, init) => { calls.push({ url: String(u), headers: new Headers(init.headers) }); return st.upstream(); };
+    try {
+      const all = [];
+      for (const x of [].concat(q)) { all.push(liveRpc(new Request(`https://pulse.example/api/live-rpc/${x}`, { method, headers }), x.split('?')[0], { waitUntil: (p) => waits.push(p) }, { cache, now: () => st.now, wait: tick })); await tick(); }
+      const out = await Promise.all(all); await Promise.all(waits); return Array.isArray(q) ? out : out[0];
+    } finally { globalThis.fetch = real; Date.now = realNow; }
+  };
+  return { get, calls, st, store };
+}
+
+test('live-rpc：第一次查資料庫，之後共用同一份，不轉送使用者身分', async () => {
+  const e = liveEnv();
+  assert.equal((await e.get(SHIP)).headers.get('x-pulse-cache'), 'miss');
+  const r = await e.get(SHIP);
+  assert.equal(r.headers.get('x-pulse-cache'), 'hit');
+  assert.equal(await r.text(), '[{"mmsi":"1"}]');
+  assert.equal(e.calls.length, 1);
+  assert.equal(e.calls[0].url, 'https://utcmcikhvxnohbxchbrs.supabase.co/rest/v1/rpc/get_ship_trails?target_date=2026-12-30');
+  assert.equal(e.calls[0].headers.get('authorization'), null);
+});
+
+test('live-rpc：同時多人第一次進站，只查一次資料庫，其他人等那一份', async () => {
+  const e = liveEnv({ upstream: async () => { for (let i = 0; i < 8; i++) await tick(); return new Response('[1]'); } });
+  const rs = await e.get([SHIP, SHIP, SHIP]);
+  assert.deepEqual(rs.map((r) => r.headers.get('x-pulse-cache')), ['miss', 'wait', 'wait']);
+  assert.equal(e.calls.length, 1);
+});
+
+test('live-rpc：等太久就回 503，不再多查一次', async () => {
+  const e = liveEnv();
+  e.store.set('https://live-rpc.pulse.internal/get_ship_trails?target_date=2026-12-30&lock=1', { body: '1', headers: new Headers() });
+  assert.equal((await e.get(SHIP)).status, 503);
+  assert.equal(e.calls.length, 0);
+});
+
+test('live-rpc：過期先回舊的並背景更新；資料庫掛掉仍供應舊的', async () => {
+  const e = liveEnv();
+  await e.get(SHIP);
+  e.st.now += 11 * 60_000; e.st.upstream = async () => new Response('x', { status: 522 });
+  let r = await e.get(SHIP);
+  assert.equal(r.status, 200); assert.equal(r.headers.get('x-pulse-cache'), 'stale');
+  e.st.upstream = async () => new Response('[2]');
+  await e.get(SHIP);
+  r = await e.get(SHIP);
+  assert.equal(r.headers.get('x-pulse-cache'), 'hit'); assert.equal(await r.text(), '[2]');
+});
+
+test('live-rpc：失敗不快取；名單外、參數不合、缺 key、非 GET 都不碰資料庫', async () => {
+  const bad = liveEnv({ upstream: async () => new Response('x', { status: 500 }) });
+  assert.equal((await bad.get(SHIP)).status, 500);
+  assert.equal(bad.store.size, 0);
+  const e = liveEnv();
+  assert.equal((await e.get('delete_my_account')).status, 404);
+  for (const q of ['get_ship_trails', 'get_ship_trails?target_date=2020-01-01', 'get_ship_trails?target_date=abc', `${SHIP}&x=1`, 'get_ship_dates?select=a', 'get_bus_trails?target_date=2026-12-30&cities={a,b}']) assert.equal((await e.get(q)).status, 400, q);
+  assert.equal((await e.get('get_bus_trails?target_date=2026-12-30&cities={Taipei}')).status, 200);
+  assert.equal((await liveEnv({ headers: {} }).get(SHIP)).status, 401);
+  assert.equal((await liveEnv({ method: 'POST' }).get(SHIP)).status, 405);
+  assert.equal(e.calls.length, 1);
+});

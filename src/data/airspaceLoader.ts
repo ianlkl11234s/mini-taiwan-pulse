@@ -4,7 +4,8 @@
  */
 
 import type { Flight } from "../types";
-import { supabase, todayTaiwan } from "../lib/supabase";
+import { todayTaiwan } from "../lib/supabase";
+import { cachedRpc } from "../lib/cachedRpc";
 import { withLoading } from "../lib/loadingRegistry";
 // 解析邏輯與 `/embed` 回放共用（EM-16）。見 src/data/flightTrails.ts
 import { flightRowsToFlights, type FlightTrailRow } from "./flightTrails";
@@ -30,7 +31,7 @@ export async function fetchAirspaceDates(): Promise<AirspaceDateInfo[]> {
   const { data, error } = await withLoading(
     "airspace:dates",
     "航班日期",
-    supabase.rpc("get_flight_dates"),
+    cachedRpc("get_flight_dates"),
   );
   if (error) throw new Error(`Supabase get_flight_dates: ${error.message}`);
   return (data as { date: string; records: number; flights: number }[]).map((d) => ({
@@ -46,7 +47,7 @@ export async function fetchAirspaceDayArrow(date: string): Promise<AirspaceData>
   const { data, error } = await withLoading(
     `airspace:${date}`,
     `航班軌跡 ${date}`,
-    supabase.rpc("get_flight_trails", { target_date: date }),
+    cachedRpc("get_flight_trails", { target_date: date }),
   );
   if (error) throw new Error(`Supabase get_flight_trails: ${error.message}`);
 

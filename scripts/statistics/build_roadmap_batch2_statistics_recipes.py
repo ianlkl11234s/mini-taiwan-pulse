@@ -3,6 +3,7 @@
 
 Families (one output JSON each, atlas recipe schema in src/data/atlasStatisticsTypes.ts):
   financeAccess 金融服務據點與可及性（G10；docs/handoff/finance-access-statistics-recipes.json，11 recipes）
+  twTelecom    電信信令人口（鄉鎮／縣市 × 停留／活動人數 4＋比率 3＝14 recipes；docs/handoff/telecom-population-recipes.json）
   stateAssets  國有資產與國營事業資產（G16；docs/handoff/state-assets-statistics-recipes.json，23 recipes）
   culture      街頭藝人登記人數（G23；docs/handoff/culture-coin-street-performers-recipes.json，2 recipes）
   financeAccessExt 金融服務可及性延伸（G10 延伸；docs/handoff/finance-access-ext-statistics-recipes.json，10 recipes）
@@ -952,7 +953,41 @@ TW_ENERGY1_LAYERS = [
              ["LED÷(包制＋表制＋LED)；任一類缺值則標缺。", "LED 用電量常大於包制＋表制，視為獨立類別。"], "LED 用電量占路燈用電合計（包制＋表制＋LED）；任一類缺值則標缺。"),
 ]
 
+# ── 電信信令人口（twTelecom）（2026-12-30；analytics pipelines/demographics/telecom_signaling_population）──
+TC_GROUP = "電信人口"
+TC_TOWN_DAYUAN = "大園區 2020→2023 由 11.1 萬增為 26.7 萬，原因未查。"
+TC_NOTES = ["手機訊號推估，不等於常住或戶籍人口。", "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。"]
+TC_METRICS = [
+    ("WeekdayNight", "平日夜間停留人數", 0), ("WeekdayDay", "平日日間活動人數", 0), ("WeekendNight", "假日夜間停留人數", 0), ("WeekendDay", "假日日間活動人數", 0),
+    ("WeekdayDayNightRatio", "平日日間÷平日夜間", 1), ("WeekendDayRatio", "假日日間÷平日日間", 1), ("NightRegisteredRatio", "平日夜間÷戶籍人口", 1),
+]
+
+
+def tc_layer(level: str, level_label: str, metric: str, option: str, digits: int) -> dict:
+    notes = list(TC_NOTES)
+    if metric == "NightRegisteredRatio":
+        notes.append("分母為同年 12 月底戶籍人口。")
+    if level == "township":
+        notes.append(TC_TOWN_DAYUAN)
+    return dict(key=f"statsTelecom{level.capitalize()}{metric}", from_handoff=True, group=f"telecom{level.capitalize()}",
+                group_label=f"電信人口（{level_label}・手機訊號推估）", option_label=option, label=f"電信人口 {option}（{level_label}）",
+                subgroup=TC_GROUP, tab_group=TC_GROUP, visual="population", digits=digits, notes=notes, status={
+                    "missing": "無資料（手機訊號人數為 0，例如烏坵；不是 0 人）"},
+                source_title="內政部電信信令人口統計（SEGIS 行政區統計）", location_semantics="手機訊號推估的停留地，不是戶籍地或居住地。")
+
+
+TW_TELECOM_LAYERS = [tc_layer(level, label, *metric) for level, label in (("township", "鄉鎮"), ("county", "縣市")) for metric in TC_METRICS]
+
 FAMILIES: dict[str, dict] = {
+    "twTelecom": {
+        "file": "twTelecomStatisticsRecipes",
+        "handoff": "docs/handoff/telecom-population-recipes.json",
+        "theme_dir": "demographics",
+        "data_theme": "人口統計 Population Statistics",
+        "tab_theme": "人口與教育 Population & Education",
+        "observation_policy": {"observed_zero": "not used", "missing": "value null; the telecom count is 0 in the source (Wuqiu); no zero fill", "not_applicable": "registered population below 100 (none in current periods)", "suppressed": "not used"},
+        "layers": TW_TELECOM_LAYERS,
+    },
     "financeAccess": {
         "file": "financeAccessStatisticsRecipes",
         "handoff": "docs/handoff/finance-access-statistics-recipes.json",
