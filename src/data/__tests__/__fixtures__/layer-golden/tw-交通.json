@@ -9435,7 +9435,19 @@
                 "#94a3b8",
                 "#94a3b8"
               ],
-              "circle-opacity": 0.95,
+              "circle-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "confidence"
+                  ],
+                  "inferred"
+                ],
+                0.1425,
+                0.95
+              ],
               "circle-radius": [
                 "interpolate",
                 [
@@ -9451,7 +9463,34 @@
                 12,
                 9
               ],
-              "circle-stroke-color": "#0f172a",
+              "circle-stroke-color": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "confidence"
+                  ],
+                  "inferred"
+                ],
+                [
+                  "match",
+                  [
+                    "get",
+                    "facility"
+                  ],
+                  "road_tunnel",
+                  "#f59e0b",
+                  "rail_tunnel",
+                  "#22d3ee",
+                  "power_tunnel",
+                  "#facc15",
+                  "unknown",
+                  "#94a3b8",
+                  "#94a3b8"
+                ],
+                "#0f172a"
+              ],
               "circle-stroke-opacity": 0.95,
               "circle-stroke-width": [
                 "interpolate",
@@ -9462,11 +9501,47 @@
                   "zoom"
                 ],
                 0,
-                0.25,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "confidence"
+                    ],
+                    "inferred"
+                  ],
+                  0.5,
+                  0.25
+                ],
                 5,
-                0.6,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "confidence"
+                    ],
+                    "inferred"
+                  ],
+                  1.2,
+                  0.6
+                ],
                 12,
-                1.2
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "confidence"
+                    ],
+                    "inferred"
+                  ],
+                  2.4,
+                  1.2
+                ]
               ]
             },
             "light": {
@@ -9486,7 +9561,19 @@
                 "#94a3b8",
                 "#94a3b8"
               ],
-              "circle-opacity": 0.95,
+              "circle-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "confidence"
+                  ],
+                  "inferred"
+                ],
+                0.1425,
+                0.95
+              ],
               "circle-radius": [
                 "interpolate",
                 [
@@ -9502,7 +9589,34 @@
                 12,
                 9
               ],
-              "circle-stroke-color": "#fff",
+              "circle-stroke-color": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "confidence"
+                  ],
+                  "inferred"
+                ],
+                [
+                  "match",
+                  [
+                    "get",
+                    "facility"
+                  ],
+                  "road_tunnel",
+                  "#f59e0b",
+                  "rail_tunnel",
+                  "#22d3ee",
+                  "power_tunnel",
+                  "#facc15",
+                  "unknown",
+                  "#94a3b8",
+                  "#94a3b8"
+                ],
+                "#fff"
+              ],
               "circle-stroke-opacity": 0.95,
               "circle-stroke-width": [
                 "interpolate",
@@ -9513,11 +9627,47 @@
                   "zoom"
                 ],
                 0,
-                0.25,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "confidence"
+                    ],
+                    "inferred"
+                  ],
+                  0.5,
+                  0.25
+                ],
                 5,
-                0.6,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "confidence"
+                    ],
+                    "inferred"
+                  ],
+                  1.2,
+                  0.6
+                ],
                 12,
-                1.2
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "confidence"
+                    ],
+                    "inferred"
+                  ],
+                  2.4,
+                  1.2
+                ]
               ]
             }
           },
