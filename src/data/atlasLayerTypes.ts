@@ -1107,6 +1107,14 @@ export const TUNNEL_VENT_OPTIONS: readonly AtlasOption[] = [
   { value: "power_tunnel", label: "電力電纜隧道通風口", color: "#facc15" },
   { value: "unknown", label: "用途不明的通風口", color: "#94a3b8" },
 ];
+/** 隧道系統資訊卡：代碼 → 中文正本（英日文在 enums.atlas.json 的同名 domain） */
+export const TUNNEL_CODE_LABELS: Record<string, Record<string, string>> = {
+  atlasTunnelStructure: { tunnel: "隧道", underground: "地下化路段", gallery: "明隧道（防落石棚）", underpass: "地下道" },
+  atlasTunnelStatus: { open: "使用中", construction: "興建中", disused: "停用" },
+  atlasTunnelNameSource: { official: "官方圖資", osm: "OpenStreetMap", generated: "來源沒有名稱，以路線代稱" },
+  atlasVentRole: { intake: "進氣", exhaust: "排氣", unknown: "不明" },
+  atlasVentConfidence: { verified: "已對過空拍影像", inferred: "推定，尚無文件證實", construction: "興建中，位置為工地", osm: "OpenStreetMap 標記，未逐一核對" },
+};
 /** 傳統領域圖磚的 status 值 */
 export const TERRITORY_STATUS = { announced: "已公告", revoked: "公告後撤銷", survey: "早年調查（未公告）" } as const;
 /** 原住民族傳統領域的三種狀態（英日文 enum.atlasTerrStatus.*）；法律意義不同，不可合併計算 */

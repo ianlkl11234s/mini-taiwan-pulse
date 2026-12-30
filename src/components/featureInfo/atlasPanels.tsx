@@ -26,7 +26,7 @@ import {
   NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
   PUBLIC_ARTWORKS_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, COOLING_SPOTS_OPTIONS, AIR_CONTROL_CLASS_OPTIONS,
-  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
+  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, TUNNEL_CODE_LABELS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
@@ -2163,15 +2163,7 @@ function WraDisasterCctvPanel({ props }: Props) {
 
 /** 隧道系統（2026-12-30）：同一層混官方與 OSM，來源與授權逐筆指向 */
 const tunCounties: FillRow = { label: "popup.atlas.tunCounty", value: (p, i18n) => str(p.county).split("、").filter(Boolean).map((c) => placeName(c, i18n)).join(i18n.t("popup.common.listSeparator")) };
-/** 代碼 → 中文正本（英日文在 enums.atlas.json 的同名 domain） */
-const TUN_ZH: Record<string, Record<string, string>> = {
-  atlasTunnelStructure: { tunnel: "隧道", underground: "地下化路段", gallery: "明隧道（防落石棚）", underpass: "地下道" },
-  atlasTunnelStatus: { open: "使用中", construction: "興建中", disused: "停用" },
-  atlasTunnelNameSource: { official: "官方圖資", osm: "OpenStreetMap", generated: "來源沒有名稱，以路線代稱" },
-  atlasVentRole: { intake: "進氣", exhaust: "排氣", unknown: "不明" },
-  atlasVentConfidence: { verified: "已對過空拍影像", inferred: "推定，尚無文件證實", construction: "興建中，位置為工地", osm: "OpenStreetMap 標記，未逐一核對" },
-};
-const tunEnum = (label: StaticMessageKey, domain: string, field: string): FillRow => ({ label, value: (p, i18n) => enumOf(domain, p[field], TUN_ZH[domain]?.[str(p[field])] ?? "", i18n) });
+const tunEnum = (label: StaticMessageKey, domain: string, field: string): FillRow => ({ label, value: (p, i18n) => enumOf(domain, p[field], TUNNEL_CODE_LABELS[domain]?.[str(p[field])] ?? "", i18n) });
 const TunnelBase = fillPanel("tunnelSystem", (p) => str(p.name), [raw("popup.atlas.tunLine", "line_name"), tunEnum("popup.atlas.tunStructure", "atlasTunnelStructure", "structure"), amount("popup.atlas.tunLength", "length_m", "m"), amount("popup.atlas.tunPublished", "published_length_m", "m"), amount("popup.atlas.tunTubes", "tubes"), tunCounties, tunEnum("popup.atlas.tunStatus", "atlasTunnelStatus", "status"), tunEnum("popup.atlas.tunNameSource", "atlasTunnelNameSource", "name_source")], { field: "category", domain: "atlasTunnelKind", options: TUNNEL_KIND_OPTIONS });
 const VentBase = fillPanel("tunnelVents", (p) => str(p.name), [raw("popup.atlas.tunNear", "tunnel"), tunEnum("popup.atlas.tunRole", "atlasVentRole", "role"), amount("popup.atlas.tunDepth", "depth_m", "m", 1), amount("popup.atlas.tunDiameter", "inner_diameter_m", "m", 1), raw("popup.atlas.tunMileage", "mileage"), tunCounties, tunEnum("popup.atlas.tunConfidence", "atlasVentConfidence", "confidence")], { field: "facility", domain: "atlasVentFacility", options: TUNNEL_VENT_OPTIONS });
 const TUNNEL_DATASET: Record<string, string> = { nlsc_road: "73232", nlsc_rail: "73220", nlsc_hsr: "73221", nlsc_metro: "73222", nlsc_light_rail: "73229", freeway_mileage: "95069" };
