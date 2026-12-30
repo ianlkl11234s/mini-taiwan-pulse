@@ -494,3 +494,15 @@ test('live-rpc：時刻表轉成固定的資料表查詢，不能帶別的條件
   for (const q of ['rail_schedule?system=a.b&schedule_date=', 'rail_schedule?system=tra_daily', 'get_road_excavation_day?p_date=2026-12-30&p_with_geom=true', 'get_waste_trails?p_cities={x}&p_since_minutes=60', 'get_uswg_latest?p_hours=48']) assert.equal((await e.get(q)).status, 400, q);
   assert.equal(e.calls.length, 3);
 });
+
+test('/assets/ 有預先壓好的 .br：瀏覽器收 br 才送，類型要對；否則送原檔', async () => {
+  const files = { '/assets/a.js': 'raw', '/assets/a.js.br': 'packed', '/assets/a.css': 'raw', '/assets/a.css.br': 'packed', '/assets/b.js': 'raw' };
+  const env = { ASSETS: { fetch: async (r) => { const f = files[new URL(r.url).pathname]; return f ? new Response(f, { headers: { etag: '"1"' } }) : new Response('', { status: 404 }); } } };
+  const get = (path, headers, cf) => { const r = new Request('https://pulse.example' + path, { headers }); if (cf) Object.defineProperty(r, 'cf', { value: cf }); return worker.fetch(r, env); };
+  const br = { 'accept-encoding': 'gzip, br' };
+  for (const [path, type] of [['/assets/a.js', 'text/javascript; charset=utf-8'], ['/assets/a.css', 'text/css; charset=utf-8']]) {
+    const r = await get(path, br);
+    assert.equal(await r.text(), 'packed'); assert.equal(r.headers.get('content-encoding'), 'br'); assert.equal(r.headers.get('content-type'), type); assert.match(r.headers.get('cache-control'), /immutable/);
+  }
+  for (const r of [await get('/assets/b.js', br), await get('/assets/a.js', {}), await get('/assets/a.js', { ...br, range: 'bytes=0-1' }), await get('/assets/a.js', br, { clientAcceptEncoding: 'gzip' })]) assert.equal(r.headers.get('content-encoding'), null);
+});

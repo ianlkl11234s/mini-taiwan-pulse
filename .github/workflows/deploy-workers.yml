@@ -91,6 +91,8 @@ jobs:
         run: |
           ls dist/assets/main-*.js >/dev/null
           grep -l 'supabase.co' dist/assets/main-*.js || { echo '::error::main-*.js 沒有 supabase.co，VITE_SUPABASE_* 沒注入'; exit 1; }
+      - name: Precompress assets (brotli)
+        run: node scripts/deploy/precompress-assets.mjs
       - name: Deploy Worker
         id: deploy
         working-directory: deploy/cloudflare
@@ -122,6 +124,10 @@ jobs:
             echo "第 $i 次：首頁 $code、$main 尚未是 v$ver，10 秒後重試"; sleep 10
           done
           [ -n "$ok" ] || { echo "::error::2 分鐘內首頁仍不是 v$ver（最後 $code $main）"; exit 1; }
+          # 預先壓縮的程式檔：要標 br，而且解開後和未壓縮的一樣
+          enc=$(curl -sSf -H 'Accept-Encoding: br' -D - -o "$RUNNER_TEMP/main.br" "$URL$main" | tr -d '\r' | awk 'tolower($1)=="content-encoding:"{print $2}')
+          [ "$enc" = br ] || { echo "::error::$main 沒有送 brotli（content-encoding: ${enc:-無}）"; exit 1; }
+          node -e 'const fs=require("fs"),z=require("zlib");if(!z.brotliDecompressSync(fs.readFileSync(process.argv[1])).equals(fs.readFileSync(process.argv[2])))process.exit(1)' "$RUNNER_TEMP/main.br" "$RUNNER_TEMP/main.js" || { echo "::error::$main 的 brotli 內容和原檔不同"; exit 1; }
           for p in $RANGE_PATHS; do
             code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-15' "$URL$p")
             [ "$code" = 206 ] || { echo "::error::$p Range 回 $code（預期 206）"; exit 1; }
