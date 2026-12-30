@@ -1,4 +1,5 @@
 {
+  "legend.atlas.ventInferred": "Hollow circle: inferred, not confirmed by documents",
   "legend.atlas.flag": "Coordinates differ from reported county (suspect)",
   "legend.atlas.otherMultiEthnic": "Other / multiple groups",
   "legend.atlas.indigenousRegion": "Indigenous region (township)",

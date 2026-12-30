@@ -1971,9 +1971,9 @@ const STATIC_LAYER_MANIFEST = {
     key: "tunnelVents", country: "TW", section: { theme: "交通 Move", group: "道路設施 Road Facilities" }, ...layerName({ zh: "隧道與地下設施通風口", alt: "Tunnel & Underground Vents" }), expandable: true,
     color: ATLAS_LAYER_COLORS.tunnelVents, icon: Wind,
     upstream: { status: "verified", datasets: [{ datasetId: "tunnel_system", confidence: "MED" }], processing: "analytics pipelines/transportation/tunnel_system：公路隧道豎井人工核對（curated_shafts.csv），其餘為 OpenStreetMap 通風設施標記" },
-    dataClass: "B", source: { kind: "pmtiles", sourceId: "tunnel-vents", url: "./geo/tunnel_vents_20261230.pmtiles", sourceLayer: "tunnel_vents", minzoom: 5, maxzoom: 14 },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "tunnel-vents", url: "./geo/tunnel_vents_20261230b.pmtiles", sourceLayer: "tunnel_vents", minzoom: 5, maxzoom: 14 },
     legend: "tunnelVents", popup: "tunnelVents", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
-    description: "雪山、八卦山等隧道的通風豎井，以及都會區地下軌道附近的通風口，共 64 處。",
+    description: "雪山、八卦山等隧道的通風豎井，以及都會區地下軌道附近的通風口，共 84 處（含推定）。",
     topics: ["隧道", "通風", "豎井", "雪山隧道", "捷運"],
   },
   hakkaLivingSchools: {
