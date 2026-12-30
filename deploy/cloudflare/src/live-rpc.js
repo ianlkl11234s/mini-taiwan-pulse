@@ -38,6 +38,7 @@ const LIVE_RPC = {
   get_road_excavation_day: { ttl: DAILY, params: { p_date: day, p_with_geom: is('false') } },
   get_waste_trails: { ttl: LATEST, params: { p_cities: re(/^\{[一-龥]{3}(,[一-龥]{3}){0,21}\}$/), p_since_minutes: re(/^\d{1,3}$/) } },
   get_uswg_latest: { ttl: LATEST, params: { p_hours: is('6') } },
+  get_rain_gauge_day: { ttl: DAILY, params: { target_date: day } },
   get_rain_gauge_latest: { ttl: LATEST, params: {} },
   get_river_water_level_latest: { ttl: LATEST, params: {} },
   get_groundwater_latest: { ttl: DAILY, params: {} },
