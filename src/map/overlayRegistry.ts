@@ -644,7 +644,7 @@ function publicLifePointOverlay(
     dense?: { pointsFromZoom: number; intensity: number; weight?: (params?: Record<string, number>) => unknown };
     /** circle-sort-key（值大者畫在上層），例如讓少數嚴重事件不被大量輕微事件蓋住。 */
     sortKey?: unknown;
-    /** 符合條件的點畫成空心圓（例：位置只是推定），圖例用 `ring` 列對應。 */
+    /** 符合條件的點畫成空心圓（例：位置只是推定），圖例用 `hollow` 列對應。 */
     hollow?: unknown[];
   },
 ): OverlayConfig {

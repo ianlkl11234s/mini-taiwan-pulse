@@ -37,7 +37,7 @@ import type { StaticMessageKey } from "../../i18n/keys";
 
 type Swatch = "dot" | "square" | "line";
 /** 色塊列：`label` 是中文正本（有 `domain` 時以 `value` 查 enums.atlas.json 翻譯）；`labelKey` 是不屬於類別表的專用字。 */
-type Row = { color: string; label?: string; /** 這一列自己的色票形狀（預設跟 AtlasLegend 的 kind） */ swatch?: Swatch; /** 缺值斜線（未涵蓋縣市） */ hatch?: boolean; value?: string; labelKey?: StaticMessageKey; /** 空心圈（文化健康站：只到鄉鎮中心） */ ring?: boolean };
+type Row = { color: string; label?: string; /** 這一列自己的色票形狀（預設跟 AtlasLegend 的 kind） */ swatch?: Swatch; /** 缺值斜線（未涵蓋縣市） */ hatch?: boolean; value?: string; labelKey?: StaticMessageKey; /** 空心圈（文化健康站：只到鄉鎮中心） */ ring?: boolean; /** 空心圓，外框不透明（推定位置） */ hollow?: boolean };
 
 function swatchOf(kind: Swatch, color: string): ReactNode {
   if (kind === "square") return <SwatchSquare color={color} />;
@@ -85,7 +85,7 @@ function AtlasLegend({ layer, en, rows, kind = "dot", source, domain, title, lic
   return <div>
     <LegendTitle zh={heading} en={en} />
     {subtitle ? <LegendNote>{subtitle}</LegendNote> : null}
-    {rows.map((row, index) => <LegendRow key={`${index}-${row.value ?? row.label ?? row.labelKey}`} swatch={row.hatch ? <SwatchHatch kind="missing" /> : row.ring ? <SwatchDot color={row.color} opacity={0.15} stroke={row.color} strokeWidth={2} /> : swatchOf(row.swatch ?? kind, row.color)}>{labelOf(row)}</LegendRow>)}
+    {rows.map((row, index) => <LegendRow key={`${index}-${row.value ?? row.label ?? row.labelKey}`} swatch={row.hatch ? <SwatchHatch kind="missing" /> : row.ring ? <SwatchDot color={row.color} opacity={0.15} stroke={row.color} strokeWidth={2} /> : row.hollow ? <SwatchDot color="transparent" opacity={1} stroke={row.color} strokeWidth={2} /> : swatchOf(row.swatch ?? kind, row.color)}>{labelOf(row)}</LegendRow>)}
     {dense && <DenseHeatmapLegendRow layers={[layer]} />}
     {/* 來源與授權（含特殊授權）已在圖層「說明・來源」（layerSourceInfo）的，圖例只留說明 */}
     {layerSourceCovered(layer)
@@ -391,7 +391,7 @@ export const ATLAS_LEGENDS: Record<AtlasLayerKey, () => ReactNode> = {
   legislativeDistricts11: () => <AtlasLegend layer="legislativeDistricts11" en="Legislative Districts (11th)" kind="square" source={src("cec", ["170247"])} rows={single("legislativeDistricts11", "legend.atlas.legislativeDistricts11")} />,
   eastScreenlineTraffic: () => <AtlasLegend layer="eastScreenlineTraffic" en="Eastern Highway Traffic Counts" source={src("iotMotc", ["167694"])} domain="atlasScreenline" rows={EAST_SCREENLINE_TRAFFIC_OPTIONS} />,
   tunnelSystem: () => <AtlasLegend layer="tunnelSystem" en="Tunnels & Underground Sections" kind="line" source={src("nlsc", ["73232", "73220", "73221", "73222", "73229"])} license="popup.atlas.tunLicenseMixed" domain="atlasTunnelKind" rows={TUNNEL_KIND_OPTIONS} />,
-  tunnelVents: () => <AtlasLegend layer="tunnelVents" en="Tunnel & Underground Vents" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasVentFacility" rows={[...TUNNEL_VENT_OPTIONS, { labelKey: "legend.atlas.ventInferred", color: ATLAS_LAYER_COLORS.tunnelVents, ring: true }]} />,
+  tunnelVents: () => <AtlasLegend layer="tunnelVents" en="Tunnel & Underground Vents" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasVentFacility" rows={[...TUNNEL_VENT_OPTIONS, { labelKey: "legend.atlas.ventInferred", color: ATLAS_LAYER_COLORS.tunnelVents, hollow: true }]} />,
   disusedRailways: () => <AtlasLegend layer="disusedRailways" en="Disused & Abandoned Railways" kind="line" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasRailDisused" rows={DISUSED_RAILWAYS_OPTIONS} />,
   // 台灣圖層補洞第一批（2026-12-23）
   pollutionPetitionHotspots: () => <PollutionPetitionLegend />,
