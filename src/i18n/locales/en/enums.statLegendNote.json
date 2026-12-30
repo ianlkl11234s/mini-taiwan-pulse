@@ -570,5 +570,10 @@
   "enum.statLegendNote.無管線供氣（不是 0，也不是無資料）": "No pipeline gas supply (not 0, and not missing)",
   "enum.statLegendNote.0＝台電未購入，是有資料的 0，不是無資料。": "0 = nothing purchased by Taipower; a real 0, not missing data.",
   "enum.statLegendNote.0（台電未購入）": "0 (not purchased by Taipower)",
-  "enum.statLegendNote.無資料或 0": "No data or 0"
+  "enum.statLegendNote.無資料或 0": "No data or 0",
+  "enum.statLegendNote.手機訊號推估，不等於常住或戶籍人口。": "Estimated from phone signals; not resident or registered population.",
+  "enum.statLegendNote.三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。": "National totals differ in basis across periods (about 23.87M / 23.39M); do not read small changes as trends.",
+  "enum.statLegendNote.大園區 2020→2023 由 11.1 萬增為 26.7 萬，原因未查。": "Dayuan District rose from 111k (2020) to 267k (2023); reason not checked.",
+  "enum.statLegendNote.無資料（手機訊號人數為 0，例如烏坵；不是 0 人）": "No data (the mobile-signal count is 0, e.g. Wuqiu; not 0 people)",
+  "enum.statLegendNote.分母為同年 12 月底戶籍人口。": "Denominator: registered population at the end of December of the same year."
 }

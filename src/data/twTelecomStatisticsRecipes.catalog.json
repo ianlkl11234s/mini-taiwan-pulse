@@ -1,0 +1,1091 @@
+{
+  "version": 1,
+  "scope": "production_r2",
+  "family": "twTelecom",
+  "generated_from": {
+    "recipes": "telecom-population-recipes.json",
+    "bundles": "taipei-gis-analytics data/processed/demographics/<dataset_id>/releases/<release_id>.json"
+  },
+  "release_selector": {
+    "type": "exact_whitelist",
+    "identity_fields": [
+      "dataset_id",
+      "indicator_id",
+      "release_id",
+      "period_start",
+      "period_end",
+      "boundary_version",
+      "dimensions"
+    ],
+    "unknown_release": "reject"
+  },
+  "observation_policy": {
+    "observed_zero": "not used",
+    "missing": "value null; the telecom count is 0 in the source (Wuqiu); no zero fill",
+    "not_applicable": "registered population below 100 (none in current periods)",
+    "suppressed": "not used"
+  },
+  "recipes": [
+    {
+      "layer_key": "statsTelecomTownshipWeekdayNight",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 平日夜間停留人數（鄉鎮）",
+      "group": "telecomTownship",
+      "group_label": "電信人口（鄉鎮・手機訊號推估）",
+      "option_label": "平日夜間停留人數",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_township",
+      "indicator_id": "weekday_night",
+      "level": "township",
+      "boundary_version": "TOWN_MOI_1140318",
+      "unit": "人",
+      "aggregation": "sum",
+      "default_release_id": "telecom-weekday-night-township-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekday-night-township-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-night-township-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-night-township-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          10000,
+          25000,
+          70000,
+          150000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。",
+          "大園區 2020→2023 由 11.1 萬增為 26.7 萬，原因未查。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（手機訊號人數為 0，例如烏坵；不是 0 人）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomTownshipWeekdayDay",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 平日日間活動人數（鄉鎮）",
+      "group": "telecomTownship",
+      "group_label": "電信人口（鄉鎮・手機訊號推估）",
+      "option_label": "平日日間活動人數",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_township",
+      "indicator_id": "weekday_day",
+      "level": "township",
+      "boundary_version": "TOWN_MOI_1140318",
+      "unit": "人",
+      "aggregation": "sum",
+      "default_release_id": "telecom-weekday-day-township-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekday-day-township-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-day-township-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-day-township-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          10000,
+          25000,
+          70000,
+          150000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。",
+          "大園區 2020→2023 由 11.1 萬增為 26.7 萬，原因未查。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（手機訊號人數為 0，例如烏坵；不是 0 人）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomTownshipWeekendNight",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 假日夜間停留人數（鄉鎮）",
+      "group": "telecomTownship",
+      "group_label": "電信人口（鄉鎮・手機訊號推估）",
+      "option_label": "假日夜間停留人數",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_township",
+      "indicator_id": "weekend_night",
+      "level": "township",
+      "boundary_version": "TOWN_MOI_1140318",
+      "unit": "人",
+      "aggregation": "sum",
+      "default_release_id": "telecom-weekend-night-township-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekend-night-township-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-night-township-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-night-township-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          10000,
+          25000,
+          70000,
+          150000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。",
+          "大園區 2020→2023 由 11.1 萬增為 26.7 萬，原因未查。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（手機訊號人數為 0，例如烏坵；不是 0 人）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomTownshipWeekendDay",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 假日日間活動人數（鄉鎮）",
+      "group": "telecomTownship",
+      "group_label": "電信人口（鄉鎮・手機訊號推估）",
+      "option_label": "假日日間活動人數",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_township",
+      "indicator_id": "weekend_day",
+      "level": "township",
+      "boundary_version": "TOWN_MOI_1140318",
+      "unit": "人",
+      "aggregation": "sum",
+      "default_release_id": "telecom-weekend-day-township-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekend-day-township-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-day-township-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-day-township-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          10000,
+          25000,
+          70000,
+          150000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。",
+          "大園區 2020→2023 由 11.1 萬增為 26.7 萬，原因未查。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（手機訊號人數為 0，例如烏坵；不是 0 人）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomTownshipWeekdayDayNightRatio",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 平日日間÷平日夜間（鄉鎮）",
+      "group": "telecomTownship",
+      "group_label": "電信人口（鄉鎮・手機訊號推估）",
+      "option_label": "平日日間÷平日夜間",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_township",
+      "indicator_id": "weekday_day_night_ratio",
+      "level": "township",
+      "boundary_version": "TOWN_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "telecom-weekday-day-night-ratio-township-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekday-day-night-ratio-township-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-day-night-ratio-township-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-day-night-ratio-township-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          90,
+          97,
+          103,
+          115
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。",
+          "大園區 2020→2023 由 11.1 萬增為 26.7 萬，原因未查。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（手機訊號人數為 0，例如烏坵；不是 0 人）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。平日日間活動人數÷平日夜間停留人數×100。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomTownshipWeekendDayRatio",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 假日日間÷平日日間（鄉鎮）",
+      "group": "telecomTownship",
+      "group_label": "電信人口（鄉鎮・手機訊號推估）",
+      "option_label": "假日日間÷平日日間",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_township",
+      "indicator_id": "weekend_weekday_day_ratio",
+      "level": "township",
+      "boundary_version": "TOWN_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "telecom-weekend-weekday-day-ratio-township-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekend-weekday-day-ratio-township-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-weekday-day-ratio-township-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-weekday-day-ratio-township-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          95,
+          105,
+          115,
+          130
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。",
+          "大園區 2020→2023 由 11.1 萬增為 26.7 萬，原因未查。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（手機訊號人數為 0，例如烏坵；不是 0 人）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。假日日間活動人數÷平日日間活動人數×100。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomTownshipNightRegisteredRatio",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 平日夜間÷戶籍人口（鄉鎮）",
+      "group": "telecomTownship",
+      "group_label": "電信人口（鄉鎮・手機訊號推估）",
+      "option_label": "平日夜間÷戶籍人口",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_township",
+      "indicator_id": "night_registered_ratio",
+      "level": "township",
+      "boundary_version": "TOWN_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "telecom-night-registered-ratio-township-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-night-registered-ratio-township-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-night-registered-ratio-township-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-night-registered-ratio-township-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          70,
+          85,
+          100,
+          120
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。",
+          "分母為同年 12 月底戶籍人口。",
+          "大園區 2020→2023 由 11.1 萬增為 26.7 萬，原因未查。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {
+        "missing": "無資料（手機訊號人數為 0，例如烏坵；不是 0 人）"
+      },
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。平日夜間停留人數÷同年 12 月底戶籍人口×100（分子是當年 9 或 11 月）；戶籍不足 100 人不計算。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=42971F779658AF177EFD755A573962BC",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomCountyWeekdayNight",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 平日夜間停留人數（縣市）",
+      "group": "telecomCounty",
+      "group_label": "電信人口（縣市・手機訊號推估）",
+      "option_label": "平日夜間停留人數",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_county",
+      "indicator_id": "weekday_night",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "人",
+      "aggregation": "sum",
+      "default_release_id": "telecom-weekday-night-county-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekday-night-county-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-night-county-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-night-county-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          150000,
+          400000,
+          1000000,
+          2500000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomCountyWeekdayDay",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 平日日間活動人數（縣市）",
+      "group": "telecomCounty",
+      "group_label": "電信人口（縣市・手機訊號推估）",
+      "option_label": "平日日間活動人數",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_county",
+      "indicator_id": "weekday_day",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "人",
+      "aggregation": "sum",
+      "default_release_id": "telecom-weekday-day-county-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekday-day-county-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-day-county-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-day-county-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          150000,
+          400000,
+          1000000,
+          2500000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomCountyWeekendNight",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 假日夜間停留人數（縣市）",
+      "group": "telecomCounty",
+      "group_label": "電信人口（縣市・手機訊號推估）",
+      "option_label": "假日夜間停留人數",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_county",
+      "indicator_id": "weekend_night",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "人",
+      "aggregation": "sum",
+      "default_release_id": "telecom-weekend-night-county-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekend-night-county-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-night-county-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-night-county-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          150000,
+          400000,
+          1000000,
+          2500000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomCountyWeekendDay",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 假日日間活動人數（縣市）",
+      "group": "telecomCounty",
+      "group_label": "電信人口（縣市・手機訊號推估）",
+      "option_label": "假日日間活動人數",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_county",
+      "indicator_id": "weekend_day",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "人",
+      "aggregation": "sum",
+      "default_release_id": "telecom-weekend-day-county-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekend-day-county-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-day-county-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-day-county-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          150000,
+          400000,
+          1000000,
+          2500000
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 0
+      },
+      "derived": false,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomCountyWeekdayDayNightRatio",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 平日日間÷平日夜間（縣市）",
+      "group": "telecomCounty",
+      "group_label": "電信人口（縣市・手機訊號推估）",
+      "option_label": "平日日間÷平日夜間",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_county",
+      "indicator_id": "weekday_day_night_ratio",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "telecom-weekday-day-night-ratio-county-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekday-day-night-ratio-county-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-day-night-ratio-county-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekday-day-night-ratio-county-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          96,
+          99,
+          101,
+          110
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。平日日間活動人數÷平日夜間停留人數×100。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomCountyWeekendDayRatio",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 假日日間÷平日日間（縣市）",
+      "group": "telecomCounty",
+      "group_label": "電信人口（縣市・手機訊號推估）",
+      "option_label": "假日日間÷平日日間",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_county",
+      "indicator_id": "weekend_weekday_day_ratio",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "telecom-weekend-weekday-day-ratio-county-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-weekend-weekday-day-ratio-county-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-weekday-day-ratio-county-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-weekend-weekday-day-ratio-county-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          98,
+          101,
+          104,
+          110
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。假日日間活動人數÷平日日間活動人數×100。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    },
+    {
+      "layer_key": "statsTelecomCountyNightRegisteredRatio",
+      "enabled": true,
+      "family": "twTelecom",
+      "label": "電信人口 平日夜間÷戶籍人口（縣市）",
+      "group": "telecomCounty",
+      "group_label": "電信人口（縣市・手機訊號推估）",
+      "option_label": "平日夜間÷戶籍人口",
+      "subgroup": "電信人口",
+      "data_theme": "人口統計 Population Statistics",
+      "tab_theme": "人口與教育 Population & Education",
+      "tab_group": "電信人口",
+      "visual_theme": "population",
+      "dataset_id": "telecom_population_county",
+      "indicator_id": "night_registered_ratio",
+      "level": "county",
+      "boundary_version": "COUNTY_MOI_1140318",
+      "unit": "%",
+      "aggregation": "ratio",
+      "default_release_id": "telecom-night-registered-ratio-county-202509",
+      "dimensions": [],
+      "release_options": [
+        {
+          "release_id": "telecom-night-registered-ratio-county-202011",
+          "period_start": "2020-11-01",
+          "period_end": "2020-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-night-registered-ratio-county-202311",
+          "period_start": "2023-11-01",
+          "period_end": "2023-11-30",
+          "dimensions": {}
+        },
+        {
+          "release_id": "telecom-night-registered-ratio-county-202509",
+          "period_start": "2025-09-01",
+          "period_end": "2025-09-30",
+          "dimensions": {}
+        }
+      ],
+      "legend": {
+        "method": "fixed_breaks",
+        "breaks": [
+          80,
+          90,
+          100,
+          110
+        ],
+        "direction": "ascending",
+        "scale_note": null,
+        "zero_note": null,
+        "display_note": null,
+        "notes": [
+          "手機訊號推估，不等於常住或戶籍人口。",
+          "三期全國合計基準不同（約 2,387 萬／2,339 萬），小幅變化勿當增減。",
+          "分母為同年 12 月底戶籍人口。"
+        ],
+        "by_dimension": null,
+        "dimension_notes": null
+      },
+      "status_labels": {},
+      "format": {
+        "locale": "zh-TW",
+        "maximumFractionDigits": 1
+      },
+      "derived": true,
+      "location_semantics": "手機訊號推估的停留地，不是戶籍地或居住地。",
+      "disclosure": "手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。平日夜間停留人數÷同年 12 月底戶籍人口×100（分子是當年 9 或 11 月）；戶籍不足 100 人不計算。",
+      "publisher": "內政部",
+      "license": "政府資料開放授權條款-第1版",
+      "source_landing_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_download_url": "https://segis.moi.gov.tw/STATCloud/QueryInterfaceView?COL=5CB703157BFC5125F70FE5BE90382BE8",
+      "source_title": "內政部電信信令人口統計（SEGIS 行政區統計）"
+    }
+  ],
+  "catalog_generated_from": "twTelecomStatisticsRecipes.json",
+  "catalog_generator": "src/data/statisticsRecipeCatalog.ts via scripts/statistics/build_statistics_recipe_catalogs.ts"
+}

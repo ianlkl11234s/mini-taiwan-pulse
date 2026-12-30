@@ -1611,5 +1611,19 @@
   "layer.eastScreenlineTraffic": "Eastern Highway Traffic Counts",
   "layer.disusedRailways": "Disused & Abandoned Railways",
   "layer.tunnelSystem": "Tunnels & Underground Sections",
-  "layer.tunnelVents": "Tunnel & Underground Vents"
+  "layer.tunnelVents": "Tunnel & Underground Vents",
+  "layer.statsTelecomTownshipWeekdayNight": "Mobile-signal population: Weekday night-time presence (township)",
+  "layer.statsTelecomTownshipWeekdayDay": "Mobile-signal population: Weekday daytime presence (township)",
+  "layer.statsTelecomTownshipWeekendNight": "Mobile-signal population: Weekend night-time presence (township)",
+  "layer.statsTelecomTownshipWeekendDay": "Mobile-signal population: Weekend daytime presence (township)",
+  "layer.statsTelecomTownshipWeekdayDayNightRatio": "Mobile-signal population: Weekday day ÷ weekday night (township)",
+  "layer.statsTelecomTownshipWeekendDayRatio": "Mobile-signal population: Weekend day ÷ weekday day (township)",
+  "layer.statsTelecomTownshipNightRegisteredRatio": "Mobile-signal population: Weekday night ÷ registered population (township)",
+  "layer.statsTelecomCountyWeekdayNight": "Mobile-signal population: Weekday night-time presence (county)",
+  "layer.statsTelecomCountyWeekdayDay": "Mobile-signal population: Weekday daytime presence (county)",
+  "layer.statsTelecomCountyWeekendNight": "Mobile-signal population: Weekend night-time presence (county)",
+  "layer.statsTelecomCountyWeekendDay": "Mobile-signal population: Weekend daytime presence (county)",
+  "layer.statsTelecomCountyWeekdayDayNightRatio": "Mobile-signal population: Weekday day ÷ weekday night (county)",
+  "layer.statsTelecomCountyWeekendDayRatio": "Mobile-signal population: Weekend day ÷ weekday day (county)",
+  "layer.statsTelecomCountyNightRegisteredRatio": "Mobile-signal population: Weekday night ÷ registered population (county)"
 }

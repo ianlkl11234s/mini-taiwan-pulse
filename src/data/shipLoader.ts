@@ -1,6 +1,7 @@
 import type { ShipData } from "../types";
-import { supabase, todayTaiwan } from "../lib/supabase";
+import { todayTaiwan } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
+import { cachedRpc } from "../lib/cachedRpc";
 // trail 解析 / GPS 異常過濾 / ship_type 映射已抽成純函數共用件（EM-16 Phase 2）：
 // `/embed` 回放讀靜態快照鏡像，走的是同一條解析路徑。見 src/data/shipTrails.ts。
 import { shipRowsToShips, type ShipTrailRow } from "./shipTrails";
@@ -19,7 +20,7 @@ export async function fetchShipDates(): Promise<ShipDateInfo[]> {
   const { data, error } = await withLoading(
     "ship:dates",
     "船舶日期",
-    supabase.rpc("get_ship_dates"),
+    cachedRpc("get_ship_dates"),
   );
   if (error) throw new Error(`Supabase get_ship_dates: ${error.message}`);
   return (data as { date: string; records: number; ships: number }[]).map((d) => ({
@@ -35,7 +36,7 @@ export async function fetchShipDayArrow(date: string): Promise<ShipData> {
   const { data, error } = await withLoading(
     `ship:${date}`,
     `船舶軌跡 ${date}`,
-    supabase.rpc("get_ship_trails", { target_date: date }),
+    cachedRpc("get_ship_trails", { target_date: date }),
   );
   if (error) throw new Error(`Supabase get_ship_trails: ${error.message}`);
 

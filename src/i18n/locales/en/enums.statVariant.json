@@ -383,5 +383,12 @@
   "enum.statVariant.包制・每千人（度/千人）": "Flat-rate · per 1,000 people (kWh)",
   "enum.statVariant.表制・每千人（度/千人）": "Metered · per 1,000 people (kWh)",
   "enum.statVariant.LED・每千人（度/千人）": "LED · per 1,000 people (kWh)",
-  "enum.statVariant.占比（%）": "Share (%)"
+  "enum.statVariant.占比（%）": "Share (%)",
+  "enum.statVariant.平日夜間停留人數": "Weekday night-time presence",
+  "enum.statVariant.平日日間活動人數": "Weekday daytime presence",
+  "enum.statVariant.假日夜間停留人數": "Weekend night-time presence",
+  "enum.statVariant.假日日間活動人數": "Weekend daytime presence",
+  "enum.statVariant.平日日間÷平日夜間": "Weekday day ÷ weekday night",
+  "enum.statVariant.假日日間÷平日日間": "Weekend day ÷ weekday day",
+  "enum.statVariant.平日夜間÷戶籍人口": "Weekday night ÷ registered population"
 }
