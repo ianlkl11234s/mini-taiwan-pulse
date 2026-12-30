@@ -1,4 +1,5 @@
 {
+  "legend.atlas.ventInferred": "空心圓：推定，尚無文件證實",
   "legend.atlas.flag": "座標與通報縣市不一致（疑誤）",
   "legend.atlas.otherMultiEthnic": "其他／多族並列",
   "legend.atlas.indigenousRegion": "原住民族地區（鄉鎮市區）",

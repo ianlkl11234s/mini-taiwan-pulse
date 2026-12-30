@@ -755,6 +755,7 @@ export type GeneratedStaticKey =
   | "legend.atlas.tyPoint"
   | "legend.atlas.tySubtitle"
   | "legend.atlas.unidentified"
+  | "legend.atlas.ventInferred"
   | "legend.atlas.vioSubtitle"
   | "legend.atlas.vioUnstated"
   | "legend.atlas.vioZone"
