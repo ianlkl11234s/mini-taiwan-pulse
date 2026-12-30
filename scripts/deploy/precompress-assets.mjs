@@ -1,5 +1,5 @@
 // 部署前把 dist/assets 的 js／css 用 brotli 最高等級壓好，存成同名 .br 一起上傳；Worker 直接送這份。
-// 邊緣即時壓縮只用快速等級，開站程式碼約 3.3 MB；預先壓好約 1.7 MB（2026-12-31 實測）。
+// 邊緣即時壓縮只用快速等級，開站程式碼約 3.2 MB；預先壓好約 2.5 MB（2026-12-31 正式站實測）。
 // 用法：node scripts/deploy/precompress-assets.mjs [dist/assets]
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";

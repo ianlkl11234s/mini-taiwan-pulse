@@ -199,10 +199,21 @@ export function useRoadCongestionLayer(
       roadCongestionShownStore.set(null);
       return;
     }
-    if (!ensureLayers(map)) return;
-    for (const id of [LAYER_LINE, LAYER_HIT]) {
-      if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "visible");
-    }
+    const mount = () => {
+      if (!ensureLayers(map)) return;
+      for (const id of [LAYER_LINE, LAYER_HIT]) {
+        if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "visible");
+      }
+    };
+    mount();
+    // 換底圖會清掉 source、圖層與 feature-state：重建，並把已套用的紀錄歸零好重新染色
+    const onStyleLoad = () => {
+      lastAppliedRef.current.clear();
+      lastSlotRef.current = -1;
+      firstFlushDoneRef.current = false;
+      mount();
+    };
+    map.on("style.load", onStyleLoad);
 
     // source 首次 loaded 才能可靠 setFeatureState（避免 race）
     const onSourceData = (e: MapSourceDataEvent) => {
@@ -221,6 +232,7 @@ export function useRoadCongestionLayer(
     // 1s 節流足夠（資料本身 5min 粒度）
     const unsub = timeStore.subscribeThrottled(1000, tick);
     return () => {
+      map.off("style.load", onStyleLoad);
       map.off("sourcedata", onSourceData);
       unsub();
     };

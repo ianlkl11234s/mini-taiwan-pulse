@@ -8,7 +8,7 @@ export type CachedRpcName =
   | "get_road_events_day" | "get_road_congestion_day" | "get_freeway_congestion_day"
   | "get_parking_lots_day" | "get_parking_segments_day" | "get_youbike_h3_snapshots"
   | "get_uswg_day" | "get_uswg_latest" | "get_road_excavation_day" | "get_waste_trails"
-  | "get_rain_gauge_latest" | "get_river_water_level_latest" | "get_groundwater_latest"
+  | "get_rain_gauge_day" | "get_rain_gauge_latest" | "get_river_water_level_latest" | "get_groundwater_latest"
   | "get_alert_series_24h" | "get_internet_health_timeseries";
 /** 不是 RPC、由 Worker 轉成固定資料表查詢的項目 */
 type CachedTableName = "rail_schedule" | "rail_dates";
