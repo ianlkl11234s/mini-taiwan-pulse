@@ -50,6 +50,7 @@ export function ensureFireIsochroneLayer(map: MapboxMap): void {
   if (!map.getSource(SOURCE_ID)) {
     map.addSource(SOURCE_ID, {
       type: PMTILES_SOURCE_TYPE,
+      deferHeader: true,
       url: `${BASE}/fire_isochrone_coverage.pmtiles`,
       minzoom: 5,
       maxzoom: 14,
