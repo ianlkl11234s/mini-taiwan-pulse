@@ -1858,5 +1858,19 @@
   "layer.guSoilTypes": "土壌区分（グアム）",
   "layer.guAnimalServices": "獣医・動物保護施設（グアム）",
   "layer.guMarineProtected": "海洋保護区（グアム）",
-  "layer.prCountyBusiness": "事業所統計（プエルトリコ）"
+  "layer.prCountyBusiness": "事業所統計（プエルトリコ）",
+  "layer.statsTelecomTownshipWeekdayNight": "携帯信号人口：平日夜間の滞在人口（郷鎮）",
+  "layer.statsTelecomTownshipWeekdayDay": "携帯信号人口：平日日中の活動人口（郷鎮）",
+  "layer.statsTelecomTownshipWeekendNight": "携帯信号人口：休日夜間の滞在人口（郷鎮）",
+  "layer.statsTelecomTownshipWeekendDay": "携帯信号人口：休日日中の活動人口（郷鎮）",
+  "layer.statsTelecomTownshipWeekdayDayNightRatio": "携帯信号人口：平日日中÷平日夜間（郷鎮）",
+  "layer.statsTelecomTownshipWeekendDayRatio": "携帯信号人口：休日日中÷平日日中（郷鎮）",
+  "layer.statsTelecomTownshipNightRegisteredRatio": "携帯信号人口：平日夜間÷戸籍人口（郷鎮）",
+  "layer.statsTelecomCountyWeekdayNight": "携帯信号人口：平日夜間の滞在人口（県市）",
+  "layer.statsTelecomCountyWeekdayDay": "携帯信号人口：平日日中の活動人口（県市）",
+  "layer.statsTelecomCountyWeekendNight": "携帯信号人口：休日夜間の滞在人口（県市）",
+  "layer.statsTelecomCountyWeekendDay": "携帯信号人口：休日日中の活動人口（県市）",
+  "layer.statsTelecomCountyWeekdayDayNightRatio": "携帯信号人口：平日日中÷平日夜間（県市）",
+  "layer.statsTelecomCountyWeekendDayRatio": "携帯信号人口：休日日中÷平日日中（県市）",
+  "layer.statsTelecomCountyNightRegisteredRatio": "携帯信号人口：平日夜間÷戸籍人口（県市）"
 }

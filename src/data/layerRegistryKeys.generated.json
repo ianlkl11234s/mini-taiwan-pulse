@@ -23368,6 +23368,55 @@
   ]
  },
  {
+  "key": "statsTelecomCountyNightRegisteredRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekdayDay",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekdayDayNightRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekdayNight",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekendDay",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekendDayRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekendNight",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
   "key": "statsTelecomFraudCasesCounty",
   "country": "TW",
   "datasets": [
@@ -23393,6 +23442,55 @@
   "country": "TW",
   "datasets": [
    "telecom_fraud_township_annual"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipNightRegisteredRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekdayDay",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekdayDayNightRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekdayNight",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekendDay",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekendDayRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekendNight",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
   ]
  },
  {

@@ -385,5 +385,12 @@
   "enum.statVariant.LED・每千人（度/千人）": "LED・人口1,000人あたり（kWh）",
   "enum.statVariant.占比（%）": "割合（%）",
   "enum.statVariant.太陽光・容量（kW）": "太陽光・設備容量（kW）",
-  "enum.statVariant.陸上風力・容量（kW）": "陸上風力・設備容量（kW）"
+  "enum.statVariant.陸上風力・容量（kW）": "陸上風力・設備容量（kW）",
+  "enum.statVariant.平日夜間停留人數": "平日夜間の滞在人口",
+  "enum.statVariant.平日日間活動人數": "平日日中の活動人口",
+  "enum.statVariant.假日夜間停留人數": "休日夜間の滞在人口",
+  "enum.statVariant.假日日間活動人數": "休日日中の活動人口",
+  "enum.statVariant.平日日間÷平日夜間": "平日日中÷平日夜間",
+  "enum.statVariant.假日日間÷平日日間": "休日日中÷平日日中",
+  "enum.statVariant.平日夜間÷戶籍人口": "平日夜間÷戸籍人口"
 }
