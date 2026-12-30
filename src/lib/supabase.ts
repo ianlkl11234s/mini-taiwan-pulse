@@ -56,6 +56,17 @@ const RETRY_BACKOFF_MS = [500, 1500] as const;
 /** 寫入類 RPC denylist（2026-07 盤點：log_session_events；2026-10 起含 delete_my_account） */
 const WRITE_RPC_DENYLIST = ["log_session_events", "delete_my_account"] as const;
 
+// 5. 連續失敗代表資料庫已經撐不住：之後每個請求只送一次、不重試，直到有一次成功為止。
+//    否則每位訪客會送出三倍請求，讓它更難恢復（2026-12-30 資料庫連不上時就是這樣）。
+const OVERLOAD_FAILURES = 4;
+let failuresInRow = 0;
+
+function noteResult(ok: boolean): void {
+  failuresInRow = ok ? 0 : failuresInRow + 1;
+}
+
+const mayRetry = (attempt: number) => attempt < MAX_RETRIES && failuresInRow < OVERLOAD_FAILURES;
+
 let activeRequests = 0;
 const waitQueue: Array<() => void> = [];
 
@@ -131,7 +142,9 @@ async function resilientFetch(input: RequestInfo | URL, init?: RequestInit): Pro
     let retryDelay: number | null = null;
     try {
       const res = await fetch(input, { ...init, signal });
-      if (retryable && attempt < MAX_RETRIES && (res.status >= 500 || res.status === 429)) {
+      const overloaded = res.status >= 500 || res.status === 429;
+      noteResult(!overloaded);
+      if (retryable && overloaded && mayRetry(attempt)) {
         void res.body?.cancel().catch(() => {});
         retryDelay = backoffDelay(attempt);
       } else {
@@ -140,7 +153,8 @@ async function resilientFetch(input: RequestInfo | URL, init?: RequestInit): Pro
     } catch (err) {
       // abort（caller 主動或 timeout）拋的是 DOMException，不是 TypeError → 不 retry
       const isNetworkError = err instanceof TypeError;
-      if (retryable && isNetworkError && !callerSignal?.aborted && attempt < MAX_RETRIES) {
+      if (!callerSignal?.aborted) noteResult(false);
+      if (retryable && isNetworkError && !callerSignal?.aborted && mayRetry(attempt)) {
         retryDelay = backoffDelay(attempt);
       } else {
         throw err;
@@ -154,7 +168,7 @@ async function resilientFetch(input: RequestInfo | URL, init?: RequestInit): Pro
 }
 
 /** 測試用：避免把 retry 分類規則散落在測試的 mock 實作。 */
-export const __test__ = { resilientFetch, isRetryableRequest };
+export const __test__ = { resilientFetch, isRetryableRequest, resetOverload: () => noteResult(true) };
 
 export const supabase: SupabaseClient = supabaseConfigured
   ? createClient(SUPABASE_URL!, SUPABASE_ANON_KEY!, {

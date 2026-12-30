@@ -1,4 +1,4 @@
-# Cloudflare Workers 每日用量告警（CFW-1）：當日（UTC）請求數超過免費額度 10 萬的 6 成時發 Telegram，每個 UTC 日只發一次。
+# Cloudflare Workers 每日用量告警（CFW-1）：當日（UTC）請求數超過付費版含量的每日平均 33 萬時發 Telegram，每個 UTC 日只發一次。
 # 使用者 2026-11-10 決定：不升級付費、不改圖磚直連；除非這裡告警，不再提議升級或直連。
 # 需要 secrets：CF_ANALYTICS_API_TOKEN（只給 Account > Account Analytics > Read）、CLOUDFLARE_ACCOUNT_ID（沿用部署用的）。
 # 未設定時 step 顯示 ::warning:: 並在 summary 寫「未設定、已跳過」。查詢失敗 job 會紅，由 schedule-watch（連續 2 次）通知。
