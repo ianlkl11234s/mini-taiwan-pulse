@@ -110,8 +110,8 @@ describe("索引還原", () => {
   });
 });
 
-const DIR = join(__dirname, "../../../public/geo/h3_territory"), RAW = join(DIR, "town_profiles_20261224.json"), INDEX = join(DIR, "town_profiles_20261224_index.json");
-const SLICES = existsSync(DIR) ? readdirSync(DIR).filter((f) => /^town_profiles_\d{5}_20261222\.json$/.test(f)) : [];
+const DIR = join(__dirname, "../../../public/geo/h3_territory"), RAW = join(DIR, "town_profiles_20261230.json"), INDEX = join(DIR, "town_profiles_20261230_index.json");
+const SLICES = existsSync(DIR) ? readdirSync(DIR).filter((f) => /^town_profiles_\d{5}_20261230\.json$/.test(f)) : [];
 const HAS = existsSync(RAW) && existsSync(INDEX) && SLICES.length > 0;
 describe.skipIf(!HAS)("切檔成品（368 鄉鎮）", () => {
   it("切片合起來就是原檔；索引的值與有沒有名次和原檔一致", () => {

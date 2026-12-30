@@ -9955,6 +9955,8 @@ export type GeneratedStaticKey =
   | "territory.profile.asp.src.area"
   | "territory.profile.asp.src.line"
   | "territory.profile.asp.src.point"
+  | "territory.profile.asp.telecomHist"
+  | "territory.profile.asp.telecomNight"
   | "territory.profile.asp.turnoutCaveat"
   | "territory.profile.block.female"
   | "territory.profile.block.hp"
