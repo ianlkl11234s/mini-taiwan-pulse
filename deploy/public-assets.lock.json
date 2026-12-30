@@ -4875,11 +4875,11 @@
    "s3_key": "deploy-assets/geo/tunnel_lines_20261230.pmtiles"
   },
   {
-   "path": "public/geo/tunnel_vents_20261230.pmtiles",
-   "bytes": 41788,
-   "sha256": "2ecccde27054b9912f8f851b504fe7143f6405929bdeaa6360792b4c84ab0602",
+   "path": "public/geo/tunnel_vents_20261230b.pmtiles",
+   "bytes": 52352,
+   "sha256": "609e3173d22f1d902b8a53ffebf60f7a3f3134af5e0f6df95c9d614785f2b30f",
    "delivery": "r2",
-   "s3_key": "deploy-assets/geo/tunnel_vents_20261230.pmtiles"
+   "s3_key": "deploy-assets/geo/tunnel_vents_20261230b.pmtiles"
   },
   {
    "path": "public/geo/vehicle_inspection_jurisdictions_1150421.pmtiles",

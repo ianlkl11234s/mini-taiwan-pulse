@@ -12909,7 +12909,7 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
       paint: (_dark, p) => ({ "line-color": matchColorExpr("category", TUNNEL_KIND_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.tunnelSystemScale ?? 1), "line-opacity": p?.tunnelSystemOpacity ?? 0.9 }),
     }],
   },
-  publicLifePointOverlay("tunnelVents", "./geo/tunnel_vents_20261230.pmtiles", "tunnel-vents", matchColorExpr("facility", TUNNEL_VENT_OPTIONS), { sourceLayer: "tunnel_vents", minzoom: 5, maxzoom: 14 }, "© OpenStreetMap contributors（ODbL）；公路隧道豎井另對照高速公路局論文與國土測繪中心正射影像", [4, 9]),
+  publicLifePointOverlay("tunnelVents", "./geo/tunnel_vents_20261230b.pmtiles", "tunnel-vents", matchColorExpr("facility", TUNNEL_VENT_OPTIONS), { sourceLayer: "tunnel_vents", minzoom: 5, maxzoom: 14 }, "© OpenStreetMap contributors（ODbL）；公路隧道豎井另對照高速公路局論文與國土測繪中心正射影像", [4, 9]),
   // 台灣圖層延伸 B7（2026-11-21）
   publicLifePointOverlay("hakkaLivingSchools", "./indigenous_rural/hakka_living_schools_v1.pmtiles", "hakka-living-schools", matchColorExpr("school_kind", HAKKA_SCHOOL_KIND_OPTIONS), { sourceLayer: "hakka_living_schools", minzoom: 4, maxzoom: 14 }, `客家委員會 客語生活學校（data.gov.tw 162475，地址定位）· ${OGDL_ATTR}`, [4, 8]),
   publicLifePointOverlay("sandGravelPlants", "./industrial_zone/sand_gravel_plants_v1.pmtiles", "sand-gravel-plants", matchColorExpr("registration", SAND_GRAVEL_REG_OPTIONS), { sourceLayer: "sand_gravel_plants", minzoom: 4, maxzoom: 14 }, `經濟部地質調查及礦業管理中心 砂石碎解洗選場（data.gov.tw 32708，地址定位）· ${OGDL_ATTR}`, [4, 8]),
