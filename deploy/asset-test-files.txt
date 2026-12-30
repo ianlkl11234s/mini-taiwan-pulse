@@ -120,6 +120,8 @@ public/geo/freeway_interchanges.geojson
 public/geo/freeway_roadkill_records_20261124.pmtiles
 public/geo/freeway_roadside_devices_20261124.pmtiles
 public/geo/freeway_special_sections_20261124.pmtiles
+public/geo/tunnel_lines_20261230.pmtiles
+public/geo/tunnel_vents_20261230.pmtiles
 public/geo/freeway_traffic_signs_v2.pmtiles
 public/geo/historical_water_1944_taipei.geojson
 public/geo/internet_exchange_points.geojson
