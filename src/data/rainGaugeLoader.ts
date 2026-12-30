@@ -65,7 +65,7 @@ async function fetchRainGaugeDayUncached(dateKey: string): Promise<RainGaugeDayR
   const { data, error } = await withLoading(
     `rain-gauge-day-${dateKey}`,
     `即時雨量 ${dateKey}`,
-    supabase.rpc("get_rain_gauge_day", { target_date: dateKey }),
+    cachedRpc("get_rain_gauge_day", { target_date: dateKey }),
   );
   if (error) throw new Error(`get_rain_gauge_day(${dateKey}): ${error.message}`);
   return (data ?? []) as RainGaugeDayRow[];
