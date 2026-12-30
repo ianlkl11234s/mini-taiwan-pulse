@@ -1,3 +1,4 @@
+import { cachedRpc } from "../lib/cachedRpc";
 import { supabase } from "../lib/supabase";
 import { staticRpc } from "./staticRpc";
 import { withLoading } from "../lib/loadingRegistry";
@@ -323,7 +324,7 @@ export async function fetchWasteTrails(
   const { data, error } = await withLoading(
     `waste-trails-${cities.join(",")}-${sinceMinutes}`,
     `垃圾車軌跡 ${cities.join("/")} (${sinceMinutes}min)`,
-    supabase.rpc("get_waste_trails", { p_cities: cities, p_since_minutes: sinceMinutes }),
+    cachedRpc("get_waste_trails", { p_cities: cities, p_since_minutes: sinceMinutes }),
   );
   if (error) throw new Error(`get_waste_trails: ${error.message}`);
   const rows = (data ?? []) as RawTrailRow[];
