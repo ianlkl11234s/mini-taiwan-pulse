@@ -99,6 +99,8 @@ function defaultPmtilesSource(config: OverlayConfig, params?: Record<string, num
     url: resolved.url,
     minzoom: config.pmtiles?.minzoom,
     maxzoom: config.pmtiles?.maxzoom,
+    // 圖層第一次顯示才讀檔頭（見 CappedPmTilesSource）
+    deferHeader: true,
   };
 }
 
