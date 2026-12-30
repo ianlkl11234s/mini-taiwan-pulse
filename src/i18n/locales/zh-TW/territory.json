@@ -463,6 +463,8 @@
   "territory.profile.unit.chickenPp": "隻／人",
   "territory.profile.unit.m2pp": "㎡／人",
   "territory.profile.asp.assetMean": "鄉鎮加總版 {v}%（村里中位數是上面的主值）",
+  "territory.profile.asp.telecomHist": "2020 年 11 月 {a}%，2023 年 11 月 {b}%",
+  "territory.profile.asp.telecomNight": "這是手機訊號推估的停留人數，不是住在這裡的人數",
   "territory.profile.asp.fireN": "2022–2024 三年共 {n} 件",
   "territory.profile.asp.fireRespN": "依 {n} 件有到場時間的紀錄",
   "territory.profile.asp.casN": "2025 年死傷 {n} 人",

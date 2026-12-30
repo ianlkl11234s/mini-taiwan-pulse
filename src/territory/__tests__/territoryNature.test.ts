@@ -14,7 +14,7 @@ import { paintCell } from "../territoryFixedPaint";
 
 const INDUSTRY_CODES = "ABCDEFGHIJKLMNOPQRS".split("");
 
-// [key, kind, group]（attributes_20261215.json 全部 174 個屬性，依檔案順序；由檔案產生，資料換版時重產）
+// [key, kind, group]（attributes_20261230.json 全部 174 個屬性，依檔案順序；由檔案產生，資料換版時重產）
 const KEYS_20261215: [string, AttrKind, string][] = [
   ["station_count", "count", "交通"], ["rail_len_m", "length", "交通"], ["forest_ratio", "ratio", "資源"], ["farm_ratio", "ratio", "資源"],
   ["lake_ratio", "ratio", "資源"], ["company_count", "count", "產業"], ["biz_div_A", "count", "產業"], ["biz_div_B", "count", "產業"],

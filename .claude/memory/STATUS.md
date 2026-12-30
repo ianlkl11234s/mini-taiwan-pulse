@@ -1,9 +1,14 @@
 # Status
 
-**最後更新**：2026-12-28 v2.81.0（前一版 v2.80.0 於 12-27）。
+**最後更新**：2026-12-30 v2.81.1（前一版 v2.81.0 於 12-28）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-12-22/STATUS-history.md`](../../docs/archive/2026-12-22/STATUS-history.md)（v2.80.0 以前）、[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2026-12-30：v2.81.1（hotfix）
+
+- 地方輪廓電信三題（夜間÷戶籍、週末÷平日、白天÷夜間）改用內政部 2025-09 電信人口，資料版 20261230；格子圖磚與明細檔沿用舊版。
+- 只從 master 出 hotfix：develop 上的隧道圖層、寒流文章與開站加速不在這一版。
 
 ## 2026-12-28：v2.81.0
 

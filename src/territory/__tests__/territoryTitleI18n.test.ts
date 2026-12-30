@@ -10,7 +10,7 @@ import { attrHint, coverageText, levelFormula, levelNote, type TerritoryAttribut
 import { ATTR_TEXT_I18N } from "../attrNoteTranslations";
 
 const root = join(__dirname, "..", "..", "..");
-const FILE = join(root, "public/geo/h3_territory/attributes_20261215.json");
+const FILE = join(root, "public/geo/h3_territory/attributes_20261230.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;

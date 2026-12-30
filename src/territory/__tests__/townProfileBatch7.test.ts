@@ -10,7 +10,7 @@ import { SECTION_DEFS } from "../townProfileSections";
 import { buildSections, rowsOf, rowValueText, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261230.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
 const CJK = /[　-〿㐀-鿿豈-﫿＀-￯]/;
@@ -50,16 +50,19 @@ describe.skipIf(!HAS)("鄉鎮檔案第 7 批：實際資料（本機有檔才跑
   const secs = (code: string, lang: "zh-TW" | "en" | "ja" = "zh-TW") => buildSections(profiles.towns[code]!, mk(lang));
   const rowOf = (code: string, id: string, lang: "zh-TW" | "en" | "ja" = "zh-TW") => secs(code, lang).flatMap((s) => rowsOf(s)).find((r) => r.id === id);
 
-  it("白天÷夜間：n 的 {alt} 換成 x.alt（三語、368 鄉鎮都不留佔位字）", () => {
-    for (const lang of ["zh-TW", "en", "ja"] as const) for (const [code, t] of Object.entries(profiles.towns)) {
-      const r = rowOf(code, "day_night", lang);
+  it("電信三題（2025-09）：說明附 2020-11 與 2023-11 的值，三語、有值的鄉鎮都有", () => {
+    for (const lang of ["zh-TW", "en", "ja"] as const) for (const [code, t] of Object.entries(profiles.towns)) for (const k of ["night_vs_reg", "weekend_ratio", "day_night"]) {
+      const r = rowOf(code, k, lang);
       if (!r || r.value === null) continue;
-      const alt = (t.asp!.day_night!.x as { alt: number }).alt;
+      const x = t.asp![k]!.x as { y20: number | null; y23: number | null };
+      if (x.y20 === null || x.y23 === null) continue;
       const txt = r.notes.join(" ");
-      expect(txt, `${lang} ${code}`).not.toContain("{alt}");
-      expect(txt, `${lang} ${code}`).toContain(`${new Intl.NumberFormat(INTL[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(alt)}%`);
+      for (const v of [x.y20, x.y23]) expect(txt, `${lang} ${code} ${k}`).toContain(`${new Intl.NumberFormat(INTL[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v)}%`);
     }
-    expect(rowOf(DAAN, "day_night")!.notes.join("")).toContain("142.4%");
+    const BAOSHAN = "10004100";
+    expect(["night_vs_reg", "weekend_ratio", "day_night"].map((k) => rowValueText(rowOf(BAOSHAN, k)!))).toEqual(["220.9%", "52.7%", "192.9%"]);
+    expect(rowOf(BAOSHAN, "night_vs_reg")!.year).toBe("2025 年 9 月");
+    expect(rowOf(BAOSHAN, "night_vs_reg")!.notes.join("")).toContain("不是住在這裡的人數");
     expect(rowOf(DAAN, "day_night")!.rank).toMatch(/高$/);
   }, 30000);
 
