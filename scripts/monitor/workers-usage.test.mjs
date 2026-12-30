@@ -27,12 +27,12 @@ test("parseUsage：錯誤與結構不對要丟錯，不可當 0", () => {
 });
 
 test("門檻 6 成與每日只通知一次", () => {
-  assert.equal(isOver(60000), false);
-  assert.equal(isOver(60001), true);
-  assert.equal(decide(59000, false), "ok");
-  assert.equal(decide(59000, true), "ok");
-  assert.equal(decide(61000, false), "over-new");
-  assert.equal(decide(70000, true), "over-already");
+  assert.equal(isOver(330000), false);
+  assert.equal(isOver(330001), true);
+  assert.equal(decide(329000, false), "ok");
+  assert.equal(decide(329000, true), "ok");
+  assert.equal(decide(331000, false), "over-new");
+  assert.equal(decide(400000, true), "over-already");
 });
 
 test("run：缺 secret 跳過；是否重送只看今天有沒有實際通知過（review F089）", async () => {
@@ -40,7 +40,7 @@ test("run：缺 secret 跳過；是否重送只看今天有沒有實際通知過
   const calls = [];
   const fetchImpl = async (_url, init) => {
     calls.push(JSON.parse(init.body).variables.end);
-    return new Response(JSON.stringify(resp(["w", 65000])));
+    return new Response(JSON.stringify(resp(["w", 350000])));
   };
   const now = new Date("2026-11-10T06:00:00Z");
   // 早先的 run 即使當時已超標（例如缺 secret 而 skipped），沒實際通知就要送
