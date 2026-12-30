@@ -597,5 +597,20 @@
   "popup.atlas.ttMeaning": "這代表什麼",
   "popup.atlas.ttMeaningAnnounced": "原民會已正式公告的範圍，邊界內也包含私有地。",
   "popup.atlas.ttMeaningRevoked": "地方政府與企業提起訴願後，行政院撤銷這項公告，目前沒有效力。",
-  "popup.atlas.ttMeaningSurvey": "民國 91–98 年的調查成果，沒有公告，不具法定效力。"
+  "popup.atlas.ttMeaningSurvey": "民國 91–98 年的調查成果，沒有公告，不具法定效力。",
+  "popup.atlas.tunCounty": "縣市",
+  "popup.atlas.tunLine": "路線",
+  "popup.atlas.tunStructure": "構造",
+  "popup.atlas.tunLength": "圖上單孔長度",
+  "popup.atlas.tunPublished": "高公局公布長度",
+  "popup.atlas.tunTubes": "孔數",
+  "popup.atlas.tunStatus": "狀態",
+  "popup.atlas.tunNameSource": "名稱來源",
+  "popup.atlas.tunNear": "隧道或附近地下軌道",
+  "popup.atlas.tunRole": "用途",
+  "popup.atlas.tunDepth": "井深",
+  "popup.atlas.tunDiameter": "內徑",
+  "popup.atlas.tunMileage": "國道里程",
+  "popup.atlas.tunConfidence": "位置把握度",
+  "popup.atlas.tunLicenseMixed": "政府資料開放授權條款第 1 版；OpenStreetMap 部分為 ODbL"
 }

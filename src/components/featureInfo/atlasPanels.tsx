@@ -26,7 +26,7 @@ import {
   NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
   PUBLIC_ARTWORKS_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, COOLING_SPOTS_OPTIONS, AIR_CONTROL_CLASS_OPTIONS,
-  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
+  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, TUNNEL_CODE_LABELS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
@@ -2161,7 +2161,22 @@ function WraDisasterCctvPanel({ props }: Props) {
   return <WraDisasterCctvBody key={`${str(props.cctv_id)}|${str(props.image_url)}`} props={props} />;
 }
 
-type G53Key = (typeof G53_SELF_FOOTER_KEYS)[number];
+/** 隧道系統（2026-12-30）：同一層混官方與 OSM，來源與授權逐筆指向 */
+const tunCounties: FillRow = { label: "popup.atlas.tunCounty", value: (p, i18n) => str(p.county).split("、").filter(Boolean).map((c) => placeName(c, i18n)).join(i18n.t("popup.common.listSeparator")) };
+const tunEnum = (label: StaticMessageKey, domain: string, field: string): FillRow => ({ label, value: (p, i18n) => enumOf(domain, p[field], TUNNEL_CODE_LABELS[domain]?.[str(p[field])] ?? "", i18n) });
+const TunnelBase = fillPanel("tunnelSystem", (p) => str(p.name), [raw("popup.atlas.tunLine", "line_name"), tunEnum("popup.atlas.tunStructure", "atlasTunnelStructure", "structure"), amount("popup.atlas.tunLength", "length_m", "m"), amount("popup.atlas.tunPublished", "published_length_m", "m"), amount("popup.atlas.tunTubes", "tubes"), tunCounties, tunEnum("popup.atlas.tunStatus", "atlasTunnelStatus", "status"), tunEnum("popup.atlas.tunNameSource", "atlasTunnelNameSource", "name_source")], { field: "category", domain: "atlasTunnelKind", options: TUNNEL_KIND_OPTIONS });
+const VentBase = fillPanel("tunnelVents", (p) => str(p.name), [raw("popup.atlas.tunNear", "tunnel"), tunEnum("popup.atlas.tunRole", "atlasVentRole", "role"), amount("popup.atlas.tunDepth", "depth_m", "m", 1), amount("popup.atlas.tunDiameter", "inner_diameter_m", "m", 1), raw("popup.atlas.tunMileage", "mileage"), tunCounties, tunEnum("popup.atlas.tunConfidence", "atlasVentConfidence", "confidence")], { field: "facility", domain: "atlasVentFacility", options: TUNNEL_VENT_OPTIONS });
+const TUNNEL_DATASET: Record<string, string> = { nlsc_road: "73232", nlsc_rail: "73220", nlsc_hsr: "73221", nlsc_metro: "73222", nlsc_light_rail: "73229", freeway_mileage: "95069" };
+function TunnelFooter({ props }: Props) {
+  const i18n = useLocale();
+  const dataset = TUNNEL_DATASET[str(props.source_id)];
+  const org = !dataset ? "osm" : dataset === "95069" ? "freeway" : "nlsc";
+  return <SourceFooter props={{ source_org: enumLabel("atlasOrg", org, ATLAS_ORGS[org], i18n), source_url: dataset ? `https://data.gov.tw/dataset/${dataset}` : "https://www.openstreetmap.org/copyright", license: i18n.t(dataset ? "popup.environmentLayer.licenseGov" : "popup.environmentLayer.licenseOsm") }} />;
+}
+function TunnelSystemPanel({ props }: Props) { return <><TunnelBase props={props} /><TunnelFooter props={props} /></>; }
+function TunnelVentPanel({ props }: Props) { return <><VentBase props={props} /><TunnelFooter props={props} /></>; }
+
+type G53Key = Exclude<(typeof G53_SELF_FOOTER_KEYS)[number], "tunnelSystem" | "tunnelVents">; // 隧道系統逐筆來源不同，用自己的 TunnelFooter
 /** G53 批 1 出處（與圖例同一份機關＋data.gov.tw 資料集；土石流依圖徵種類指向溪流／集水區／影響範圍資料集）。 */
 type G53Org = keyof typeof ATLAS_ORGS;
 const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknown>) => G53Org); dataset: (props: Record<string, unknown>) => string; /** 不在 data.gov.tw 的來源頁與授權 */ url?: string; license?: StaticMessageKey }> = {
@@ -2287,6 +2302,8 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   droughtWells: withG53Footer("droughtWells", FILL2_PANELS.droughtWells),
   legislativeDistricts11: withG53Footer("legislativeDistricts11", FILL2_PANELS.legislativeDistricts11),
   eastScreenlineTraffic: withG53Footer("eastScreenlineTraffic", FILL2_PANELS.eastScreenlineTraffic),
+  tunnelSystem: TunnelSystemPanel,
+  tunnelVents: TunnelVentPanel,
   disusedRailways: withG53Footer("disusedRailways", FILL2_PANELS.disusedRailways),
   pollutionPetitionHotspots: withG53Footer("pollutionPetitionHotspots", FILL_PANELS.pollutionPetitionHotspots),
   airQualityZones: withG53Footer("airQualityZones", FILL_PANELS.airQualityZones),
@@ -2440,6 +2457,8 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   legislativeDistricts11: manifestZh("legislativeDistricts11"),
   eastScreenlineTraffic: manifestZh("eastScreenlineTraffic"),
   disusedRailways: manifestZh("disusedRailways"),
+  tunnelSystem: manifestZh("tunnelSystem"),
+  tunnelVents: manifestZh("tunnelVents"),
   pollutionPetitionHotspots: manifestZh("pollutionPetitionHotspots"),
   airQualityZones: manifestZh("airQualityZones"),
   airPollutionControlZones: manifestZh("airPollutionControlZones"),

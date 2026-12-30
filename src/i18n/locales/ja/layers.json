@@ -1609,5 +1609,7 @@
   "layer.droughtWells": "公有の渇水対策井戸",
   "layer.legislativeDistricts11": "立法委員選挙区（第 11 期）",
   "layer.eastScreenlineTraffic": "東部道路の交通量調査地点",
-  "layer.disusedRailways": "廃線・休止線"
+  "layer.disusedRailways": "廃線・休止線",
+  "layer.tunnelSystem": "トンネルと地下区間",
+  "layer.tunnelVents": "トンネル・地下施設の換気口"
 }

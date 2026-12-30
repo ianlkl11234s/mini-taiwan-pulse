@@ -205,6 +205,7 @@ export type ExpandableLayerKey =
   | "smokeFreePlaces" | "designatedSmokingAreas" | "cupRecyclePoints" | "laborInsuranceOffices" | "employmentServiceSites" | "taxOffices" // 菸害空間、空杯回收、便民據點（2026-12-01）
   | "pollutionPetitionHotspots" | "airQualityZones" | "airPollutionControlZones" | "nationalParkHazardSpots" | "publicArtworks" | "indigenousReservedLand" | "coolingSpots" | "hakkaSites" | "lifeJacketStations" | "groundwaterRechargeZones" | "geologicalHeritageZones" // 台灣圖層補洞第一批（2026-12-23）
   | "volcanoHazardPotential" | "nationalParkZoning" | "feederHostingCapacity" | "trafficSignalsMultiCity" | "coastOilSensitivity" | "irrigationWaterQuality" | "droughtWells" | "legislativeDistricts11" | "eastScreenlineTraffic" | "disusedRailways" // 台灣圖層補洞第二批（2026-12-23）
+  | "tunnelSystem" | "tunnelVents" // 隧道系統（2026-12-30）
   | "indigenousTraditionalTerritory" // 原住民族傳統領域（2026-12-23）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
   | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
@@ -1035,6 +1036,8 @@ export interface FeatureInfo {
     | "legislativeDistricts11"
     | "eastScreenlineTraffic"
     | "disusedRailways"
+    | "tunnelSystem"
+    | "tunnelVents"
     | "pollutionPetitionHotspots"
     | "airQualityZones"
     | "airPollutionControlZones"
@@ -1710,6 +1713,10 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   eastScreenlineTraffic: boolean;
   /** 台灣圖層補洞第二批（2026-12-23）：廢棄與停用鐵道 */
   disusedRailways: boolean;
+  /** 隧道與地下路段（公路、鐵路、高鐵、捷運、明隧道） */
+  tunnelSystem: boolean;
+  /** 隧道與地下設施通風口 */
+  tunnelVents: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：公害陳情熱區 */
   pollutionPetitionHotspots: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：空氣品質區 */

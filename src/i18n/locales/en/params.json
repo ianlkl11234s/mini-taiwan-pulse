@@ -3464,5 +3464,16 @@
   "param.eastScreenlineTraffic.10,000–19,999 輛": "10,000–19,999",
   "param.eastScreenlineTraffic.20,000 輛以上": "20,000 or more",
   "param.disusedRailways.已拆除或廢棄": "Removed or abandoned",
-  "param.disusedRailways.停用（軌道仍在）": "Disused (track still there)"
+  "param.disusedRailways.停用（軌道仍在）": "Disused (track still there)",
+  "param.tunnelSystem.公路隧道": "Road tunnel",
+  "param.tunnelSystem.臺鐵與林鐵隧道": "Railway tunnel",
+  "param.tunnelSystem.高鐵隧道": "High-speed rail tunnel",
+  "param.tunnelSystem.捷運與輕軌地下段": "Metro and light rail underground section",
+  "param.tunnelSystem.明隧道（防落石棚）": "Rockfall gallery",
+  "param.tunnelSystem.步道與自行車隧道": "Footpath and cycling tunnel",
+  "param.tunnelSystem.停用鐵道隧道": "Disused railway tunnel",
+  "param.tunnelVents.公路隧道豎井": "Road tunnel shaft",
+  "param.tunnelVents.地下軌道附近的通風口": "Vent near underground rail",
+  "param.tunnelVents.電力電纜隧道通風口": "Power cable tunnel vent",
+  "param.tunnelVents.用途不明的通風口": "Vent, purpose unknown"
 }

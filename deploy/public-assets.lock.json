@@ -4868,6 +4868,20 @@
    "s3_key": "deploy-assets/geo/triangulation_points_moi.geojson"
   },
   {
+   "path": "public/geo/tunnel_lines_20261230.pmtiles",
+   "bytes": 738152,
+   "sha256": "7515372a7828fae5c1b370aa5c022c0408f4d6bc45ae6305b40aecac53690411",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/tunnel_lines_20261230.pmtiles"
+  },
+  {
+   "path": "public/geo/tunnel_vents_20261230.pmtiles",
+   "bytes": 41788,
+   "sha256": "2ecccde27054b9912f8f851b504fe7143f6405929bdeaa6360792b4c84ab0602",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/tunnel_vents_20261230.pmtiles"
+  },
+  {
    "path": "public/geo/vehicle_inspection_jurisdictions_1150421.pmtiles",
    "bytes": 1255443,
    "sha256": "3d76b255fa14b5f9568e3c0e33b5d765d0b84f4cde2d3267b82f2850140b2bb3",

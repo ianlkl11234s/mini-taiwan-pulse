@@ -597,5 +597,20 @@
   "popup.atlas.ttMeaning": "What this means",
   "popup.atlas.ttMeaningAnnounced": "Formally announced by the Council of Indigenous Peoples. Private land also lies inside the boundary.",
   "popup.atlas.ttMeaningRevoked": "The Executive Yuan revoked this notice after appeals by local governments and companies. It has no effect today.",
-  "popup.atlas.ttMeaningSurvey": "Survey result from 2002–2009. Never announced and has no legal effect."
+  "popup.atlas.ttMeaningSurvey": "Survey result from 2002–2009. Never announced and has no legal effect.",
+  "popup.atlas.tunCounty": "County / city",
+  "popup.atlas.tunLine": "Route",
+  "popup.atlas.tunStructure": "Structure",
+  "popup.atlas.tunLength": "Mapped length (one tube)",
+  "popup.atlas.tunPublished": "Length published by Freeway Bureau",
+  "popup.atlas.tunTubes": "Tubes",
+  "popup.atlas.tunStatus": "Status",
+  "popup.atlas.tunNameSource": "Name source",
+  "popup.atlas.tunNear": "Tunnel or nearby underground line",
+  "popup.atlas.tunRole": "Function",
+  "popup.atlas.tunDepth": "Shaft depth",
+  "popup.atlas.tunDiameter": "Inner diameter",
+  "popup.atlas.tunMileage": "Freeway mileage",
+  "popup.atlas.tunConfidence": "Location confidence",
+  "popup.atlas.tunLicenseMixed": "Open Government Data License v1.0 (Taiwan); OpenStreetMap parts under ODbL"
 }

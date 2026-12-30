@@ -627,6 +627,8 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["screenline-traffic-circle", "screenline-traffic-glow"], type: "eastScreenlineTraffic" },
   { layers: ["coast-esi-line"], type: "coastOilSensitivity" },
   { layers: ["disused-railways-line"], type: "disusedRailways" },
+  { layers: ["tunnel-vents-circle", "tunnel-vents-glow"], type: "tunnelVents" },
+  { layers: ["tunnel-system-line"], type: "tunnelSystem" },
   { layers: ["hakka-living-schools-circle", "hakka-living-schools-glow"], type: "hakkaLivingSchools" },
   { layers: ["sand-gravel-plants-circle", "sand-gravel-plants-glow"], type: "sandGravelPlants" },
   { layers: ["county-welfare-points-circle", "county-welfare-points-glow"], type: "countyWelfarePoints" },

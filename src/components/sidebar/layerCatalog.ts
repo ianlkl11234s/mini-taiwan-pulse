@@ -1430,6 +1430,8 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("freewayHundredMeterStakes"),
           fromManifest("freewayInterchanges"),
           fromManifest("eastScreenlineTraffic"), // 台灣圖層補洞第二批（2026-12-23）
+          fromManifest("tunnelSystem"), // 隧道系統（2026-12-30）
+          fromManifest("tunnelVents"),
           fromManifest("freewaySpecialSections"), // 國道靜態批（2026-11-24）
           fromManifest("freewayRoadsideDevices"),
           fromManifest("provincialRoadMonitored"),

@@ -597,5 +597,20 @@
   "popup.atlas.ttMeaning": "意味",
   "popup.atlas.ttMeaningAnnounced": "原住民族委員会が正式に公告した範囲です。境界内には私有地も含まれます。",
   "popup.atlas.ttMeaningRevoked": "地方政府と企業の不服申立てを受け、行政院が公告を取り消しました。現在は効力がありません。",
-  "popup.atlas.ttMeaningSurvey": "2002～2009 年の調査成果です。公告されておらず、法的効力はありません。"
+  "popup.atlas.ttMeaningSurvey": "2002～2009 年の調査成果です。公告されておらず、法的効力はありません。",
+  "popup.atlas.tunCounty": "県市",
+  "popup.atlas.tunLine": "路線",
+  "popup.atlas.tunStructure": "構造",
+  "popup.atlas.tunLength": "図上の長さ（1本分）",
+  "popup.atlas.tunPublished": "高速公路局の公表値",
+  "popup.atlas.tunTubes": "本数",
+  "popup.atlas.tunStatus": "状態",
+  "popup.atlas.tunNameSource": "名称の出典",
+  "popup.atlas.tunNear": "トンネル／付近の地下線路",
+  "popup.atlas.tunRole": "用途",
+  "popup.atlas.tunDepth": "立坑の深さ",
+  "popup.atlas.tunDiameter": "内径",
+  "popup.atlas.tunMileage": "国道キロ程",
+  "popup.atlas.tunConfidence": "位置の確度",
+  "popup.atlas.tunLicenseMixed": "台湾政府オープンデータライセンス第1版（OpenStreetMap 部分は ODbL）"
 }

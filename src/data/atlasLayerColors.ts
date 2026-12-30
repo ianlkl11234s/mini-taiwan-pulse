@@ -131,6 +131,8 @@ export const ATLAS_LAYER_COLORS = {
   legislativeDistricts11: "#a78bfa",
   eastScreenlineTraffic: "#f472b6",
   disusedRailways: "#fbbf24",
+  tunnelSystem: "#f59e0b",
+  tunnelVents: "#22d3ee",
   // 台灣圖層補洞第一批（2026-12-23）
   pollutionPetitionHotspots: "#ea580c",
   airQualityZones: "#0ea5e9",
