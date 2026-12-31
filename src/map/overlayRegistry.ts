@@ -13124,7 +13124,7 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
   {
     id: "solarDetected", sourceUrl: "./energy/solar_detected_20261231.pmtiles", sourceId: "solar-detected",
     pmtiles: { sourceLayer: "solar_detected", minzoom: 6, maxzoom: 13 },
-    attribution: "模型判讀 · TESSERA (CC0) · © OpenStreetMap contributors", rebuildOnParamChange: ["fill", "outline"],
+    attribution: "TESSERA (CC0) · © OpenStreetMap contributors", rebuildOnParamChange: ["fill", "outline"],
     // 多數案場不到 2 公頃，低縮放只剩外框看得到：外框用類型色、加粗
     layers: polygonLayers("solarDetected", matchColorExpr("type", SOLAR_DETECTED_TYPE_OPTIONS), 0.7).map((l) => (l.suffix === "outline" ? {
       ...l, paint: (dark: boolean, p?: Record<string, number>) => ({ ...l.paint(dark, p), "line-color": matchColorExpr("type", SOLAR_DETECTED_TYPE_OPTIONS), "line-width": ["interpolate", ["linear"], ["zoom"], 7, 2, 11, 2, 14, 1.4] }),

@@ -1365,7 +1365,7 @@ export const FREEWAY_FAUNA_PROTECTED_LEVELS = ["I", "II", "III"] as const;
 export const FREEWAY_STATIC_POINTS_FROM_ZOOM = 11;
 /** 路邊設備預設只開 CMS（序列化多選值；spec 與測試共用）。 */
 export const FREEWAY_ROADSIDE_DEFAULT_KINDS = ["cms"] as const;
-export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局", cga: "海洋委員會海巡署", taipower: "台灣電力公司", signalCities: "臺南市、臺北市、澎湖縣政府", moa: "農業部", cec: "中央選舉委員會", iotMotc: "交通部運輸研究所", osm: "OpenStreetMap 貢獻者" } as const;
+export const G53_ORGS = { tessera: "衛星影像模型判讀（TESSERA 特徵）", cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局", cga: "海洋委員會海巡署", taipower: "台灣電力公司", signalCities: "臺南市、臺北市、澎湖縣政府", moa: "農業部", cec: "中央選舉委員會", iotMotc: "交通部運輸研究所", osm: "OpenStreetMap 貢獻者" } as const;
 
 export const ATLAS_NOTES = {
   // 國道靜態批（2026-11-24）

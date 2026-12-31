@@ -47,7 +47,6 @@ function swatchOf(kind: Swatch, color: string): ReactNode {
 
 /** 來源機關（中文正本；英日文在 enums.atlas.json 的 enum.atlasOrg.*） */
 export const ATLAS_ORGS = {
-  tessera: "衛星影像模型判讀（TESSERA 特徵）",
   cip: "原住民族委員會", swcb: "農業部農村發展及水土保持署", thb: "交通部公路局", freeway: "交通部高速公路局",
   ncdr: "國家災害防救科技中心", taipeiHydraulic: "臺北市政府工務局水利工程處", marn: "海洋委員會海洋保育署 MARN",
   oca: "海洋委員會海洋保育署", moenv: "環境部", oac: "海洋委員會", namr: "國家海洋研究院",
