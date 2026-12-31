@@ -1,8 +1,8 @@
-// Keep agent integrations thin. No client SDK, network, or implicit release.
+// Delegate the GIS ticket check to the shared CLI. No implicit release.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resume, workspace } from "./resume.mjs";
 import { changedNow, checkLineage, knownLayers, showLineage } from "./lineage.mjs";
@@ -20,18 +20,39 @@ npm run pulse -- pause "<同一 ID 或主題>" "<進度及證據位置>" "<阻�
 npm run pulse -- due | portfolio | finish [交付清單.json]
 方法見 npm run guide，一般開發用 dev。只在 pause 寫入本地交接。`;
 
-export function snapshot(head, base, behind) {
+export function snapshot(head, base, behind, dirty) {
   if (!base) return { label: "工作目錄（無 origin/develop，遠端狀態未驗）" };
   if (behind) return { ref: base, label: "origin/develop@" + base.slice(0,9) + "（另核對本地差異）" };
-  return { label: "工作目錄@" + head.slice(0,9) + " 含本地修改" };
+  return { label: "工作目錄@" + head.slice(0,9) + (dirty ? " 含本地修改" : "") };
 }
 
-function current() {
+function current(dirty) {
   const head = git("rev-parse", "HEAD");
   let base;
   try { base = git("rev-parse", "--verify", "origin/develop^{commit}"); }
   catch { return snapshot(head); }
-  return snapshot(head, base, Number(git("rev-list", "--count", head + ".." + base)));
+  return snapshot(head, base, Number(git("rev-list", "--count", head + ".." + base)), dirty);
+}
+
+// The common Git directory points to the primary clone even from a worktree.
+export function ticketGate(repo, action, topic) {
+  if (process.env.CI === "true") return;
+  let common;
+  try {
+    common = execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"],
+      { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  } catch {
+    if (existsSync(join(repo, ".git")) || existsSync(join(repo, "..", ".gis-agent-system"))) {
+      throw Error("無法確認 Git 工作樹，暫停開發。請檢查 Git 與工作樹登記。");
+    }
+    return;
+  }
+  const gis = dirname(dirname(common));
+  if (!existsSync(join(gis, ".gis-agent-system"))) return;
+  const ticket = join(gis, "pulse-board", "bin", "ticket");
+  const args = [ticket, "gate", action];
+  if (topic) args.push("--topic", topic);
+  execFileSync("python3", args, { cwd: repo, stdio: "inherit" });
 }
 
 // Local handoff only. Never use user input as a path or load a whole conversation.
@@ -79,26 +100,33 @@ function finish(file) {
 export function main([action, ...args]) {
   if (!action || action === "--help") return console.log(usage);
   if (args.some(s => !s.trim() || /[\x00-\x1f]/.test(s) || s.length > 500)) throw Error(usage);
-  if (action === "finish" && args.length <= 1 && !args[0]?.startsWith("-")) return finish(args[0]);
+  if (action === "finish" && args.length <= 1 && !args[0]?.startsWith("-")) {
+    ticketGate(root, "finish");
+    return finish(args[0]);
+  }
   if (action === "portfolio" && !args.length) return node("portfolio");
   const due = action === "due" && !args.length;
   const pause = action === "pause" && args.length === 3;
   if (!due && !pause && !(action === "start" && args.length === 2)) throw Error(usage);
   const topic = due ? "--due" : args[pause ? 0 : 1].trim();
-  if (!due && topic.startsWith("--")) throw Error(usage);
+  if (!due && (topic.startsWith("--") || (!pause && args[0].startsWith("--")))) throw Error(usage);
+  if (pause || (action === "start" && !["search", "lineage"].includes(args[0]))) {
+    ticketGate(root, action, topic);
+  }
   const dir = join(root, ".claude/.cache/pulse-handoffs");
   if (pause) {
     checkpoint(dir, topic, { time: new Date().toISOString(), head: git("rev-parse","HEAD"), evidence: args[1], next: args[2] });
     return console.log("已記錄此工作樹的最近交接，未修改任務正本。");
   }
-  const {ref, label} = current();
+  const status = due ? [] : git("status", "--short", "--branch").split("\n");
+  const {ref, label} = current(status.length > 1);
   const source = path => ref ? git("show", ref + ":" + path) : read(path);
   if (!due) {
     const method = args[0];
     const guide = source("docs/WORKFLOWS.md").split(/^## /m).slice(1).find(s => s.startsWith(method + " "));
     if (!guide && method !== "dev") throw Error(usage);
     console.log(workspace(root).join("\n"));
-    console.log(git("status", "--short", "--branch").split("\n").slice(0,10).join("\n"));
+    console.log(status.slice(0,10).join("\n"));
     console.log(guide ?? "一般開發依 CLAUDE.md，先找現有實作及對應測試。");
     showLineage(topic, knownLayers());
     const last = checkpoint(dir, topic);
