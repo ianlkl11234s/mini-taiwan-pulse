@@ -5785,7 +5785,7 @@
         "outline"
       ],
       "sourceId": "solar-detected",
-      "sourceUrl": "./energy/solar_detected_20261231.pmtiles"
+      "sourceUrl": "./energy/solar_detected_3c_20261231.pmtiles"
     },
     "solarDetected#2": {
       "dynamicData": null,
@@ -5816,12 +5816,12 @@
                 "land",
                 "#f59e0b",
                 "pond",
-                "#1189cc",
+                "#1d8fd3",
                 "roof",
-                "#a957ff",
+                "#ac61ff",
                 "#94a3b8"
               ],
-              "circle-opacity": 0.85,
+              "circle-opacity": 0.8,
               "circle-radius": 4.5,
               "circle-stroke-color": "#e5e7eb",
               "circle-stroke-opacity": 0.45,
@@ -5842,7 +5842,7 @@
                 "#9333ea",
                 "#94a3b8"
               ],
-              "circle-opacity": 0.85,
+              "circle-opacity": 0.8,
               "circle-radius": 4.5,
               "circle-stroke-color": "#ffffff",
               "circle-stroke-opacity": 0.9,
@@ -5877,12 +5877,12 @@
                 "land",
                 "#f59e0b",
                 "pond",
-                "#1189cc",
+                "#1d8fd3",
                 "roof",
-                "#a957ff",
+                "#ac61ff",
                 "#94a3b8"
               ],
-              "circle-opacity": 0.85,
+              "circle-opacity": 0.8,
               "circle-radius": 4.5,
               "circle-stroke-color": "#e5e7eb",
               "circle-stroke-opacity": 0.45,
@@ -5903,7 +5903,7 @@
                 "#9333ea",
                 "#94a3b8"
               ],
-              "circle-opacity": 0.85,
+              "circle-opacity": 0.8,
               "circle-radius": 4.5,
               "circle-stroke-color": "#ffffff",
               "circle-stroke-opacity": 0.9,
@@ -5924,7 +5924,7 @@
         "circle-polygon"
       ],
       "sourceId": "solar-detected-points",
-      "sourceUrl": "./energy/solar_detected_20261231_points.pmtiles"
+      "sourceUrl": "./energy/solar_detected_3c_20261231_points.pmtiles"
     },
     "windPlan": {
       "dynamicData": null,
@@ -7533,7 +7533,7 @@
             "value": "land"
           },
           {
-            "label": "魚塭、埤塘水面",
+            "label": "水面（魚塭、埤塘、沿海）",
             "value": "pond"
           },
           {

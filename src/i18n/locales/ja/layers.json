@@ -1638,7 +1638,7 @@
   "layer.wharfPoints": "埠頭・マリーナ・渡船場",
   "layer.navAids": "灯標・立標・浮標",
   "layer.ferryRoutes": "フェリー航路",
-  "layer.solarDetected": "大規模太陽光発電（衛星判読・台南）",
+  "layer.solarDetected": "大規模太陽光発電（衛星判読：彰化・雲林・台南）",
   "layer.airfieldSurfaces": "空港の滑走路・誘導路・ターミナル",
   "layer.helipads": "ヘリポート",
   "layer.airportPoints": "搭乗口・進入灯",

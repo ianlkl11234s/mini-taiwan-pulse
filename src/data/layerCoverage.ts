@@ -22,6 +22,8 @@ export interface CoverageArea {
 }
 
 export const COVERAGE_AREAS = {
+  // solar_detected_3c_20261231.pmtiles：彰化、雲林、臺南三縣市（嘉義還沒做，框內嘉義沒有資料）
+  changhuaYunlinTainan: { label: { zh: "彰化、雲林、臺南", en: "Changhua, Yunlin and Tainan", ja: "彰化・雲林・台南" }, bbox: [120.02, 22.88, 120.75, 24.21] },
   // gb_london_rail 西到 Reading（伊莉莎白線），其餘四檔都在大倫敦內
   london: { label: { zh: "倫敦", en: "London", ja: "ロンドン" }, bbox: [-0.98, 51.28, 0.34, 51.71], center: [-0.12, 51.51] },
   seoul: { label: { zh: "首爾", en: "Seoul", ja: "ソウル" }, bbox: [126.76, 37.41, 127.19, 37.72] },
@@ -139,7 +141,7 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   twTaoyuanReportGrid: "taoyuan", // 桃園市民眾檢舉格網（僅桃園）
   trafficAccidentsTaichungA3: "taichung", // 臺中市 A3 財損事故（僅臺中）
   tainanBridgeInspections: "tainan",
-  solarDetected: "tainan", // 大面積光電（衛星判讀）目前只做臺南
+  solarDetected: "changhuaYunlinTainan", // 大面積光電（衛星判讀）目前做了三個縣市
   mapchallengeDay04ScaleTcCh: "taichungChanghua",
   mapchallengeDay06Coast: "swCoast",
   mapchallengeDay06Taipei1932: "taipei",
