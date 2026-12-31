@@ -72,7 +72,7 @@
   "popup.policeJustice.ceiling": "上限高度",
   "popup.policeJustice.airspaceClass": "空域クラス",
   "popup.policeJustice.layerWithName": "{layer}（{name}）",
-  "popup.policeJustice.droneDefault": "空域参照面",
+  "popup.policeJustice.droneDefault": "空域の参考範囲",
   "popup.policeJustice.droneColor": "空域の色",
   "popup.policeJustice.droneCategory": "空域区分",
   "popup.policeJustice.penalty": "罰則",

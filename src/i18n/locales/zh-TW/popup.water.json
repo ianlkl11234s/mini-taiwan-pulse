@@ -29,8 +29,8 @@
   "popup.water.levelUnit": "m 水位",
   "popup.water.delta24h": "24 小時變化",
   "popup.water.trend24h": "24h 趨勢",
-  "popup.water.trendLoadFailed": "24h 趨勢載入失敗",
-  "popup.water.alertHint": "ⓘ 警戒水位資料（三級警戒）待上游 seed 補齊後加入",
+  "popup.water.trendLoadFailed": "近 24 小時的趨勢沒有載入，請關閉後再點一次",
+  "popup.water.alertHint": "ⓘ 警戒水位（三級警戒）還在整理，完成後加入",
   "popup.water.groundwaterUnit": "m 地下水位（海拔）",
   "popup.water.floodUnit": "{unit} 淹水深度",
   "popup.water.floodNone": "無淹水",
@@ -214,5 +214,5 @@
   "popup.water.taoyuanYellow": "黃色警戒值",
   "popup.water.taoyuanRed": "紅色警戒值",
   "popup.water.taoyuanTrend": "當天水位",
-  "popup.water.taoyuanTrendFailed": "當天水位載入失敗"
+  "popup.water.taoyuanTrendFailed": "當天的水位沒有載入，請關閉後再點一次"
 }

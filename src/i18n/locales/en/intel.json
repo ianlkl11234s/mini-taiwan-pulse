@@ -55,7 +55,7 @@
   "intel.panel.noEvents": "No events match the filters",
   "intel.panel.noEventsHint": "Adjust category / time range / county, or return to live",
   "intel.feed.loading": "Loading the global situation…",
-  "intel.feed.loadFailed": "Failed to load the global situation",
+  "intel.feed.loadFailed": "World news didn't load. Refresh the page to try again.",
   "intel.feed.empty": "No international events match the filters",
   "intel.feed.retryLater": "Try again later",
   "intel.feed.noResearched": "No researched or core events in the past 24 hours",

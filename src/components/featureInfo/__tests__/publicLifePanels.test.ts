@@ -22,7 +22,7 @@ describe("public life popup panels", () => {
     } }));
 
     expect(html).toContain("建華里資源回收場");
-    expect(html).toContain("OSM 公共生活設施快照");
+    expect(html).toContain("OpenStreetMap 上的公共生活設施");
     expect(html).toContain("osm_mapped_point");
     expect(html).toContain("MultiPolygon");
     expect(html).toContain("由原始線／面取內部代表點");

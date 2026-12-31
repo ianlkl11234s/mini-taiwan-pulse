@@ -1,7 +1,7 @@
 {
   "legend.freewayGantry.title": "Freeway Speed Replay",
   "legend.freewayGantry.loading": "Loading {date}… (about 1.5 MB per day)",
-  "legend.freewayGantry.loadError": "Failed to load data: {message}",
+  "legend.freewayGantry.loadError": "The speed data didn't load. Refresh the page to try again.",
   "legend.freewayGantry.provisional": "Provisional",
   "legend.freewayGantry.provisionalNote": "The most recent days are provisional real-time figures; the agency revises them about 3 days later, so numbers may change.",
   "legend.freewayGantry.speedTitle": "Speed between gantries (km/h)",

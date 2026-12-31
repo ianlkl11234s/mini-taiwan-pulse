@@ -333,9 +333,6 @@ export function ChatPanel({ open, onClose, bridge, runChatTurn, onTestKey, compa
         <span style={{ fontFamily: FONT_CJK, fontSize: FONT_SIZE.lg, fontWeight: 700, color: c.textStrong }}>
           {t("chat.title")}
         </span>
-        <span style={{ fontFamily: FONT_DATA, fontSize: FONT_SIZE.xs, letterSpacing: "2px", color: c.textDim }}>
-          BYOK CHAT
-        </span>
         <div style={{ flex: 1 }} />
         {!settingsOpen && messages.length > 0 && (
           <button onClick={() => chatStore.reset()} style={actionButtonStyle(c)} title={t("chat.clearTitle")}>

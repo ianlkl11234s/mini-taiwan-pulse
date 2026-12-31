@@ -8,7 +8,7 @@ import {
   Radio, Globe,
   FlaskConical, // 模擬 Simulation rail 按鈕（站主限定）
   Satellite,   // 衛星情報 Console 的 rail 按鈕
-  PanelRight,  // 監測模式 Monitor split（右半邊）rail 按鈕
+  PanelRight,  // 監看模式 Monitor split（右半邊）rail 按鈕
   Database,    // 資料來源 rail 按鈕
   BookOpen,    // Pulse 筆記（/blog）rail 連結
   Hexagon,     // 領土格原型（proto/h3-territory）rail 按鈕
@@ -78,7 +78,7 @@ interface IconRailSidebarProps {
   externalCloseEpoch?: number;
   /** 掛載時已有外部左側面板開著（例如手機開了地震回放後 resize 到桌機）→ rail 不預設展開 Layers，維持互斥 */
   startClosed?: boolean;
-  /** 監測模式 Monitor split（右半邊）toggle */
+  /** 監看模式 Monitor split（右半邊）toggle */
   onMonitorSplitToggle?: () => void;
   monitorSplitActive?: boolean;
   /** split 開啟時把 Layers 浮動面板縮短，避免擋住台灣本島 */
@@ -203,7 +203,7 @@ export function IconRailSidebar({
     onWidthChange?.(RAIL_WIDTH);
   }, [onWidthChange]);
 
-  // Layers 入口紅點：每次進站顯示，第一次點開 Layers 後本 session 消失（引導訪客發現圖層）
+  // Layers 入口小圓點（中性色，不是警告）：每次進站顯示，第一次點開 Layers 後本 session 消失（引導訪客發現圖層）
   const [layersBadgeSeen, setLayersBadgeSeen] = useState(false);
 
   const togglePanel = (panel: PanelId) => {
@@ -322,7 +322,7 @@ export function IconRailSidebar({
           active={activePanel === "layers"}
           onClick={() => togglePanel("layers")}
           tooltip={t("panel.layers.title")}
-          badge={!layersBadgeSeen}
+          badge={!layersBadgeSeen && activePanel !== "layers"}
         />
 
         {/* 統計 Statistics：獨立功能入口，共用既有圖層開關狀態 */}
@@ -414,7 +414,7 @@ export function IconRailSidebar({
           />
         )}
 
-        {/* 監測模式 Monitor split（右半邊） */}
+        {/* 監看模式 Monitor split（右半邊） */}
         {onMonitorSplitToggle && (
           <RailIcon
             icon={PanelRight}
@@ -645,20 +645,13 @@ function RailIcon({
             position: "absolute",
             top: 2,
             right: 2,
-            width: 14,
-            height: 14,
-            borderRadius: "50%",
-            background: "#dc2626",
-            color: "#fff",
-            fontSize: 10,
-            fontWeight: 700,
-            lineHeight: "14px",
-            textAlign: "center",
+            width: 7,
+            height: 7,
+            borderRadius: RADIUS.full,
+            background: "currentColor",
             pointerEvents: "none",
           }}
-        >
-          !
-        </span>
+        />
       )}
     </button>
   );

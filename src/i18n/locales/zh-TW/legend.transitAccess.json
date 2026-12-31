@@ -25,7 +25,7 @@
   "legend.transitAccess.loading": "載入中…",
   "legend.transitAccess.cmpFallback": "比較模式只支援最近據點時間、等車不確定、三級分區；目前顯示最近據點時間差",
   "legend.transitAccess.unreached120": "120 分內到不了",
-  "legend.transitAccess.schedV1": "表定版目前仍是修正前的 v1 時刻表（返程末班偏早等），重算後會更新",
+  "legend.transitAccess.schedV1": "表定版目前仍用修正前的時刻表（例如回程末班偏早），重算後會更新",
   "legend.transitAccess.gridCaliber": "情境推演，非實測：TDX 時刻表＋公車 GPS 反推班次，大眾運輸＋步行（每段 ≤15 分）；與路線規劃抽樣對照單格誤差約 10 分，只適合看量級；雙北以外未涵蓋",
   "legend.transitAccess.playbackTitle": "出發後大眾運輸可到範圍",
   "legend.transitAccess.steps": "色階 0–{h} 小時：前 2 小時每 15 分一階、之後每 30 分",
