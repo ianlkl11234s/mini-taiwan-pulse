@@ -54,7 +54,7 @@
   "popup.globalClimate.geomSemantics": "位置の意味",
   "popup.globalClimate.geomLocalAgg": "GFW HIGH ローカル集計の0.1°グリッド",
   "popup.globalClimate.geomCenter": "GFW HIGH グリッド中心（元のAISの正確な座標ではない）",
-  "popup.globalClimate.geomExtent": "ジオメトリ範囲",
+  "popup.globalClimate.geomExtent": "図形の範囲",
   "popup.globalClimate.extentInferred": "推定0.01°グリッドのフットプリント",
   "popup.globalClimate.extentAligned": "全球に整列した0.1°グリッドのフットプリント（元のAISの正確な位置ではない）",
   "popup.globalClimate.integrity": "完全性",

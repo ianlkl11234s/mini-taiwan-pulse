@@ -1,7 +1,7 @@
 {
   "legend.maritime.shipsTitle": "船舶・AIS船種",
   "legend.maritime.boundaryTitle": "領海境界線",
-  "legend.maritime.boundaryNote": "{source}｜基点は z≥5 で表示",
+  "legend.maritime.boundaryNote": "{source}｜地図を拡大すると基点を表示",
   "legend.maritime.isobathTitle": "海底等深線（深 → 浅）",
   "legend.maritime.aquaTitle": "養殖漁業",
   "legend.maritime.aquaPonds": "養殖池（個別）",

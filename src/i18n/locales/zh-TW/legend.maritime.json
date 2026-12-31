@@ -1,7 +1,7 @@
 {
   "legend.maritime.shipsTitle": "船舶・AIS 船種",
   "legend.maritime.boundaryTitle": "領海界線",
-  "legend.maritime.boundaryNote": "{source}｜基點 z≥5 顯示",
+  "legend.maritime.boundaryNote": "{source}｜放大地圖後才會顯示基點",
   "legend.maritime.isobathTitle": "海底等深線（深 → 淺）",
   "legend.maritime.aquaTitle": "養殖漁業",
   "legend.maritime.aquaPonds": "逐口魚塭 Ponds",

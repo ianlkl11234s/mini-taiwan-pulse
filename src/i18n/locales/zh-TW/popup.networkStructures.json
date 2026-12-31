@@ -5,7 +5,7 @@
   "popup.networkStructures.dateMeaningOfficial": "官方詮釋資料更新時間，非實測日期",
   "popup.networkStructures.dateMeaning": "日期意義",
   "popup.networkStructures.retrievedAt": "擷取時間",
-  "popup.networkStructures.geometry": "幾何",
+  "popup.networkStructures.geometry": "圖形",
   "popup.networkStructures.carrierTitle": "OSM 橋梁承載線",
   "popup.networkStructures.carrierKind": "承載類型",
   "popup.networkStructures.road": "道路",

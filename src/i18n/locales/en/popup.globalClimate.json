@@ -54,7 +54,7 @@
   "popup.globalClimate.geomSemantics": "Position meaning",
   "popup.globalClimate.geomLocalAgg": "GFW HIGH locally aggregated 0.1° grid",
   "popup.globalClimate.geomCenter": "GFW HIGH grid center (not exact raw AIS coordinates)",
-  "popup.globalClimate.geomExtent": "Geometry extent",
+  "popup.globalClimate.geomExtent": "Shape extent",
   "popup.globalClimate.extentInferred": "Inferred 0.01° grid footprint",
   "popup.globalClimate.extentAligned": "Globally aligned 0.1° grid footprint (not exact raw AIS position)",
   "popup.globalClimate.integrity": "Completeness",

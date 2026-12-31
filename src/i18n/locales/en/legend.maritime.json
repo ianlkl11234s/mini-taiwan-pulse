@@ -1,7 +1,7 @@
 {
   "legend.maritime.shipsTitle": "Ships · AIS vessel type",
   "legend.maritime.boundaryTitle": "Territorial sea limits",
-  "legend.maritime.boundaryNote": "{source} | Basepoints shown at z≥5",
+  "legend.maritime.boundaryNote": "{source} | Zoom in to see basepoints",
   "legend.maritime.isobathTitle": "Bathymetric contours (deep → shallow)",
   "legend.maritime.aquaTitle": "Aquaculture",
   "legend.maritime.aquaPonds": "Individual fish ponds",

@@ -10,7 +10,7 @@ import allow from "./plainLanguage.allow.json";
 const files = import.meta.glob<Record<string, string>>("../locales/zh-TW/*.json", { eager: true, import: "default" });
 const messages = Object.assign({}, ...Object.values(files)) as Record<string, string>;
 
-const JARGON = /(?<![A-Za-z{])(canonical|geometry|coverage|null|schema|taxonomy|polygon|segment|fallback|bbox|payload|metadata|raster|membership|pending|popup|zoom|cluster|HOLD)(?![A-Za-z}])|上游|快照/i;
+const JARGON = /(?<![A-Za-z{])(canonical|geometry|coverage|null|schema|taxonomy|polygon|segment|fallback|bbox|payload|metadata|raster|membership|pending|popup|zoom|cluster|HOLD)(?![A-Za-z}])|上游|快照|粒度|幾何|(?<![A-Za-z])z\s*[<>≥≤]/i;
 const RAW_ERROR = /(失敗|無法|沒有載入).*\{(error|message|msg|reason)\}/;
 
 export function plainLanguageHits(all: Record<string, string>): string[] {

@@ -12,7 +12,7 @@
   "popup.jpMedical.sourceAreas": "国土数値情報 医療圏データ（2020）",
   "popup.jpMedical.purpose": "用途",
   "popup.jpMedical.purposeText": "行政計画上の境界であり、施設のサービス範囲やリアルタイムの受診圏ではありません",
-  "popup.jpMedical.geometryGrain": "ジオメトリの粒度",
+  "popup.jpMedical.geometryGrain": "区域の分け方",
   "popup.jpMedical.geometryGrainText": "1つの区域が複数に分かれている場合があります。人口、面積、区域数を足し合わせないでください",
   "popup.jpMedical.secondaryArea": "所属する二次医療圏",
   "popup.jpMedical.areaMunicipalities": "圏内の市区町村",

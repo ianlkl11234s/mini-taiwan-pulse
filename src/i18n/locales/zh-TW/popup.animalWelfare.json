@@ -22,7 +22,7 @@
   "popup.animalWelfare.utilization": "容量使用率",
   "popup.animalWelfare.inShelter": "在養量",
   "popup.animalWelfare.approvedCapacity": "核定容量",
-  "popup.animalWelfare.asOfNote": "資料截至 {period}；月粒度，非即時狀態。官方總量僅採同一來源月報，不跨來源混加。",
+  "popup.animalWelfare.asOfNote": "資料截至 {period}；每月一筆，不是即時狀態。官方總量只用同一來源的月報，不把不同來源加在一起。",
   "popup.animalWelfare.officialMonthFallback": "官方回傳月份",
   "popup.animalWelfare.serviceSite": "動物服務點",
   "popup.animalWelfare.service": "服務",

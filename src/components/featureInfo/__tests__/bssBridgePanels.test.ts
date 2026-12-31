@@ -19,7 +19,7 @@ describe("全臺橋梁研究（進行中）popup 語意", () => {
     expect(html).toContain("曾通過來源點對應、局部方向與分類查核");
     expect(html).toContain("風險分層查核（不加入正式抽驗比例）");
     expect(html).toContain("2026-09-27");
-    expect(html).toContain("3% 尚未證明");
+    expect(html).toContain("還不能證明錯誤率低於 3%");
     expect(html).toContain("具名實橋、分類或實體去重");
     expect(html).toContain("站主限定");
     const missingRelease = renderToStaticMarkup(createElement(BssNationalBridgePreviewPanel, { props: {

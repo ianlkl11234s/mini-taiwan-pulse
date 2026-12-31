@@ -26,7 +26,7 @@
   "popup.education.coveredCounties": "涵蓋縣市",
   "popup.education.countiesWithCount": "{counties}（{count} 縣市）",
   "popup.education.crossDistrictRules": "跨區就讀規則",
-  "popup.education.seniorNote": "本層為 <b>縣市級</b>就學區（全國 15 區），與國中小學區的<b>里級</b>粒度不同。",
+  "popup.education.seniorNote": "本層是<b>縣市級</b>就學區（全國 15 區），國中小學區則是以<b>里</b>劃分。",
   "popup.education.kindergartenDefault": "幼兒園",
   "popup.education.ownership": "公私立",
   "popup.education.academicYear": "學年度",

@@ -5,7 +5,7 @@
   "popup.networkStructures.dateMeaningOfficial": "公式メタデータの更新日時（実測日ではない）",
   "popup.networkStructures.dateMeaning": "日付の意味",
   "popup.networkStructures.retrievedAt": "取得日時",
-  "popup.networkStructures.geometry": "ジオメトリ",
+  "popup.networkStructures.geometry": "図形",
   "popup.networkStructures.carrierTitle": "OSM橋梁上の路線",
   "popup.networkStructures.carrierKind": "路線の種別",
   "popup.networkStructures.road": "道路",

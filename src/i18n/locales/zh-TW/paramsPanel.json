@@ -23,7 +23,7 @@
   "paramsPanel.pv.levelCounty": "縣市",
   "paramsPanel.pv.levelTownship": "鄉鎮市區",
   "paramsPanel.pv.coverage": "{label}覆蓋：{done} / {expected}。缺值以灰色顯示，不當作 0。",
-  "paramsPanel.pv.townshipNote": "鄉鎮市區界自 z6 開始顯示；縣市層可在全國尺度閱讀。",
+  "paramsPanel.pv.townshipNote": "放大地圖後才會顯示鄉鎮市區界；看全國時用縣市層。",
   "paramsPanel.pv.excluded": "目前來源未提供金門、連江、澎湖；嘉義市與其兩區已納入。",
   "paramsPanel.pv.version": "估值版本：{version}。產製：{date}。",
   "paramsPanel.pv.disclaimer": "這是市場交易建物的模型估值總量，不是公告地價、稅基或逐筆鑑價。",

@@ -23,7 +23,7 @@
   "paramsPanel.pv.levelCounty": "県市",
   "paramsPanel.pv.levelTownship": "郷鎮市区",
   "paramsPanel.pv.coverage": "{label}のカバー数：{done} / {expected}。欠測はグレーで表示し、0 として扱いません。",
-  "paramsPanel.pv.townshipNote": "郷鎮市区の境界はズーム 6 から表示されます。県市レベルは全国スケールで確認できます。",
+  "paramsPanel.pv.townshipNote": "地図を拡大すると郷鎮市区の境界を表示します。全国を見るときは県市レベルをお使いください。",
   "paramsPanel.pv.excluded": "現在のデータ元には金門・連江・澎湖が含まれていません。嘉義市とその 2 区は含まれています。",
   "paramsPanel.pv.version": "評価額のバージョン：{version}。作成日：{date}。",
   "paramsPanel.pv.disclaimer": "市場で取引された建物のモデル推計による総額であり、公示地価・課税標準・個別の鑑定評価ではありません。",

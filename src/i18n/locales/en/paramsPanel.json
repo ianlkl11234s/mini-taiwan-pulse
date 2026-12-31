@@ -23,7 +23,7 @@
   "paramsPanel.pv.levelCounty": "County/city",
   "paramsPanel.pv.levelTownship": "Township/district",
   "paramsPanel.pv.coverage": "{label} coverage: {done} / {expected}. Missing values are shown in gray, not counted as 0.",
-  "paramsPanel.pv.townshipNote": "Township/district boundaries appear from zoom 6; the county/city level can be read at the national scale.",
+  "paramsPanel.pv.townshipNote": "Zoom in to see township and district boundaries; use the county/city level for a national view.",
   "paramsPanel.pv.excluded": "The current source does not cover Kinmen, Lienchiang or Penghu; Chiayi City and its two districts are included.",
   "paramsPanel.pv.version": "Valuation version: {version}. Generated: {date}.",
   "paramsPanel.pv.disclaimer": "This is a model-estimated total for market-traded buildings, not the announced land value, a tax base or an individual appraisal.",

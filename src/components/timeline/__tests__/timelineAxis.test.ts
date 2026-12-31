@@ -162,7 +162,7 @@ describe("元件靜態渲染", () => {
     expect(html).toContain('data-testid="historical-timeline"');
     expect(html).toContain("tl3--light");
     expect(html).toContain("115/09");
-    expect(html).toContain('aria-label="時間與粒度：民國 115 年 9 月"');
+    expect(html).toContain('aria-label="日期與單位：民國 115 年 9 月"');
     expect(html).toContain("1×");
     expect(html).not.toContain('type="range"');
   });

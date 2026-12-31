@@ -5,7 +5,7 @@
   "popup.networkStructures.dateMeaningOfficial": "Official metadata update time, not a survey date",
   "popup.networkStructures.dateMeaning": "Date meaning",
   "popup.networkStructures.retrievedAt": "Retrieved at",
-  "popup.networkStructures.geometry": "Geometry",
+  "popup.networkStructures.geometry": "Shape",
   "popup.networkStructures.carrierTitle": "OSM bridge carrier line",
   "popup.networkStructures.carrierKind": "Carrier type",
   "popup.networkStructures.road": "Road",
