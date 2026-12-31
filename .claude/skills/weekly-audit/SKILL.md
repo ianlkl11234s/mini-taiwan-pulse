@@ -76,7 +76,7 @@ npm run portfolio
 | `probe_layers.ts` | A2 RPC 死鏈／A3 A4 線上資產活性／A5 孤兒資產 |
 | `probe_runtime.ts` | **A6 圖層執行期建置**（真的開瀏覽器跑正式站，比對 registry 期望的 sourceId 與實際建起來的）|
 | `probe_production.sh` | C4 正式站回應／B6 CDN 快取有效性 |
-| `check_docs.ts` | D1 README 數字對帳（14 項：layer 數／dataClass／features 夾／主題數／主題表逐列／上游 dataset／Loader 數／collector 數／nginx location／Three.js Scene）／D2 README 齊全（handoff／backlog／changelog 依契約視需要，只記 metrics）／D3 落後／D4 散檔／D7 params 漂移／D8 頻率覆蓋 |
+| `check_docs.ts` | D1 維護文件（`docs/MAINTAINING.md`）數字對帳（14 項：layer 數／dataClass／features 夾／主題數／主題表逐列／上游 dataset／Loader 數／collector 數／nginx location／Three.js Scene）／D2 README 齊全（handoff／backlog／changelog 依契約視需要，只記 metrics）／D3 落後／D4 散檔／D7 params 漂移／D8 頻率覆蓋 |
 | `check_hygiene.sh` | E1 未 push／E2 dirty／E3 大檔誤入 git／E4 public 用量 |
 | `collect_lineage.sh` | Q1 圖層健檢與血緣：逐層總表各檢查項不通過數，和上一輪比增減（方法見 `layer-quality`） |
 
@@ -144,7 +144,7 @@ branch、15 個無 upstream、長期有平行 session，整潔 commit 混進別�
 | 動作 | commit 前綴 |
 |---|---|
 | 補 `.gitignore`（大檔誤入版控） | `chore(audit): ` |
-| 更新 README 中與 manifest 對不上的數字 | `docs(audit): ` |
+| 更新 `docs/MAINTAINING.md` 中與 manifest 對不上的數字 | `docs(audit): ` |
 | 補 `docs/features/*/` 缺的檔案骨架（照 `_TEMPLATE`） | `docs(audit): ` |
 | 更新過期的狀態檔數字（如 `PMTILES_STATUS.md`） | `memory: ` |
 
