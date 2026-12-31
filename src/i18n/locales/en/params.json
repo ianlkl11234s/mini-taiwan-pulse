@@ -3522,5 +3522,17 @@
   "param.solarDetected.屋頂、棚架": "Roof or canopy",
   "param.solarDetected.2021 年初已有": "Already there in early 2021",
   "param.solarDetected.2021 年初已有，之後擴建": "There in early 2021, expanded since",
-  "param.solarDetected.2021–2024 年新增": "Added 2021–2024"
+  "param.solarDetected.2021–2024 年新增": "Added 2021–2024",
+  "param.airfieldSurfaces.跑道": "Runway",
+  "param.airfieldSurfaces.滑行道": "Taxiway",
+  "param.airfieldSurfaces.停機坪": "Apron",
+  "param.airfieldSurfaces.航廈": "Terminal",
+  "param.airfieldSurfaces.空橋": "Jet bridge",
+  "param.helipads.臺北市緊急起降點": "Taipei emergency landing site",
+  "param.helipads.玉山停機坪與吊掛點": "Yushan landing and hoist site",
+  "param.helipads.OpenStreetMap 標示": "Mapped in OpenStreetMap",
+  "param.airportPoints.登機門": "Gate",
+  "param.airportPoints.進場燈": "Approach light",
+  "param.airportPoints.下滑角指示燈": "PAPI light",
+  "param.airportPoints.風向袋": "Windsock"
 }

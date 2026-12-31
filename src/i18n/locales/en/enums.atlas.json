@@ -999,5 +999,21 @@
   "enum.atlasSolarPeriod.expanded": "There in early 2021, expanded since",
   "enum.atlasSolarPeriod.added": "Added 2021–2024",
   "enum.atlasNote.solarDetected": "Tainan City only for now. A model trained on satellite embeddings finds solar sites of 0.3 ha or more that existed in early 2025: 588 sites, about 1,400 ha. This is not an official statistic; some sites are missed or misread. Outlines are approximate, traced from 10 m cells. Types were labelled site by site from aerial photos; roof or canopy includes factories, livestock sheds, greenhouses and parking canopies.",
-  "enum.atlasOrg.tessera": "Model reading of satellite data (TESSERA embeddings)"
+  "enum.atlasOrg.tessera": "Model reading of satellite data (TESSERA embeddings)",
+  "enum.atlasNote.airfieldSurfaces": "1,043 features at 17 civil or joint-use airports, all from OpenStreetMap. Military-only airfields are left out. A runway may be split into several segments, so the length shown may not be the full runway. Not for navigation.",
+  "enum.atlasAirfield.runway": "Runway",
+  "enum.atlasAirfield.taxiway": "Taxiway",
+  "enum.atlasAirfield.apron": "Apron",
+  "enum.atlasAirfield.terminal": "Terminal",
+  "enum.atlasAirfield.jet_bridge": "Jet bridge",
+  "enum.atlasNote.helipads": "186 sites. 12 in Taipei come from the Fire Department's 2023 survey and 20 around Yushan from the national park. The other 154 come from OpenStreetMap; most are unnamed, some may be disused and the list is incomplete. Not for navigation.",
+  "enum.atlasHelipad.emergency": "Taipei emergency landing site",
+  "enum.atlasHelipad.mountain": "Yushan landing and hoist site",
+  "enum.atlasHelipad.mapped": "Mapped in OpenStreetMap",
+  "enum.atlasNote.airportPoints": "187 points from OpenStreetMap. Only 8 airports have any, mostly Taoyuan, so coverage is incomplete. Gate numbers may have changed; follow airport information when you fly.",
+  "enum.atlasAirportPoint.gate": "Gate",
+  "enum.atlasAirportPoint.approach_light": "Approach light",
+  "enum.atlasAirportPoint.papi": "PAPI light",
+  "enum.atlasAirportPoint.windsock": "Windsock",
+  "enum.atlasOrg.helipadSources": "Taipei City Fire Department; Yushan National Park; OpenStreetMap contributors"
 }

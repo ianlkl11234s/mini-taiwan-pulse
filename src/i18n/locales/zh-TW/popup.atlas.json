@@ -637,5 +637,10 @@
   "popup.atlas.sdTypeNote": "判讀",
   "popup.atlas.sdTypeUnsure": "從航照看不準是哪一類",
   "popup.atlas.sdSource": "衛星影像模型判讀（TESSERA 特徵）",
-  "popup.atlas.sdLicense": "TESSERA：CC0；施工許可：政府資料開放授權條款第1版；© OpenStreetMap contributors（ODbL）"
+  "popup.atlas.sdLicense": "TESSERA：CC0；施工許可：政府資料開放授權條款第1版；© OpenStreetMap contributors（ODbL）",
+  "popup.atlas.afAirport": "機場",
+  "popup.atlas.afRef": "編號",
+  "popup.atlas.afSize": "場地尺寸",
+  "popup.atlas.afTypes": "適合機種",
+  "popup.atlas.afGround": "地面"
 }

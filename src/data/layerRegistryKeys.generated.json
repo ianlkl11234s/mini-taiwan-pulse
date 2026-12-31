@@ -119,10 +119,24 @@
   ]
  },
  {
+  "key": "airfieldSurfaces",
+  "country": "TW",
+  "datasets": [
+   "airport_facilities"
+  ]
+ },
+ {
   "key": "airportHeightSurfaces",
   "country": "TW",
   "datasets": [
    "airport_height_surfaces"
+  ]
+ },
+ {
+  "key": "airportPoints",
+  "country": "TW",
+  "datasets": [
+   "airport_facilities"
   ]
  },
  {
@@ -6145,6 +6159,13 @@
   "country": "TW",
   "datasets": [
    "drug_treatment_facilities"
+  ]
+ },
+ {
+  "key": "helipads",
+  "country": "TW",
+  "datasets": [
+   "airport_facilities"
   ]
  },
  {
