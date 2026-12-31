@@ -1842,6 +1842,7 @@
 "slopeVector": "allowed",
 "slopelandSwcAct": "allowed",
 "smokeFreePlaces": "allowed",
+"solarDetected": "allowed",
 "soundCameraLocations": "allowed",
 "sportsCenter": "allowed",
 "sportsPark": "allowed",

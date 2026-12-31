@@ -2814,6 +2814,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("renewablePermitsTaipeiOpacity", 0.85),
   ],
   renewablePermitsNational: [opacitySlider("renewablePermitsNationalOpacity", densePointOpacity(8_038)), scaleSlider("renewablePermitsNationalScale", 1)],
+  solarDetected: [opacitySlider("solarDetectedOpacity", 0.7)],
   evChargingStations: [opacitySlider("evChargingOpacity", densePointOpacity(3_060)), scaleSlider("evChargingScale", 1)],
   batterySwapStations: [opacitySlider("batterySwapStationsOpacity", densePointOpacity(412)), scaleSlider("batterySwapStationsScale", 1)],
   nuclearRadiation: [scaleSlider("nuclearScale", 1.0), opacitySlider("nuclearOpacity", 0.9)],

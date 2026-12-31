@@ -1750,6 +1750,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("geothermalWells"),
           fromManifest("renewablePermitsTaipei"),
           fromManifest("renewablePermitsNational"),
+          fromManifest("solarDetected"),
         ],
       },
       {

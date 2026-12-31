@@ -137,6 +137,7 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   twTaoyuanReportGrid: "taoyuan", // 桃園市民眾檢舉格網（僅桃園）
   trafficAccidentsTaichungA3: "taichung", // 臺中市 A3 財損事故（僅臺中）
   tainanBridgeInspections: "tainan",
+  solarDetected: "tainan", // 大面積光電（衛星判讀）目前只做臺南
   mapchallengeDay04ScaleTcCh: "taichungChanghua",
   mapchallengeDay06Coast: "swCoast",
   mapchallengeDay06Taipei1932: "taipei",

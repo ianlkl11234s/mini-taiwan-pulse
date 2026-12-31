@@ -1637,5 +1637,6 @@
   "layer.fishingPortAreas": "Fishing Port Areas & Angling Zones",
   "layer.wharfPoints": "Wharves, Marinas & Ferry Terminals",
   "layer.navAids": "Lights, Beacons & Buoys",
-  "layer.ferryRoutes": "Ferry Routes"
+  "layer.ferryRoutes": "Ferry Routes",
+  "layer.solarDetected": "Large Solar Sites (Satellite-Detected, Tainan)"
 }

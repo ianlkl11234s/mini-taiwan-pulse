@@ -3622,5 +3622,11 @@
   "param.navAids.浮標": "浮標",
   "param.navAids.虛擬航標": "仮想航路標識",
   "param.ferryRoutes.離島與跨海航線（5 公里以上）": "離島・海上航路（5 km 以上）",
-  "param.ferryRoutes.短程渡輪（未滿 5 公里）": "短距離渡船（5 km 未満）"
+  "param.ferryRoutes.短程渡輪（未滿 5 公里）": "短距離渡船（5 km 未満）",
+  "param.solarDetected.陸地": "陸地",
+  "param.solarDetected.魚塭、埤塘水面": "養殖池・ため池の水面",
+  "param.solarDetected.屋頂、棚架": "屋根・上屋",
+  "param.solarDetected.2021 年初已有": "2021 年初めに既存",
+  "param.solarDetected.2021 年初已有，之後擴建": "2021 年初めに既存、その後拡張",
+  "param.solarDetected.2021–2024 年新增": "2021～2024 年に新設"
 }
