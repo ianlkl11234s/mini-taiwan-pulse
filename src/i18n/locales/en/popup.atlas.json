@@ -632,7 +632,6 @@
   "popup.atlas.pfOperator": "Operator",
   "popup.atlas.afAirport": "Airport",
   "popup.atlas.afRef": "Number",
-  "popup.atlas.afSurface": "Surface",
   "popup.atlas.afSize": "Pad size",
   "popup.atlas.afTypes": "Suitable aircraft",
   "popup.atlas.afGround": "Ground"

@@ -4387,7 +4387,6 @@ export type GeneratedStaticKey =
   | "popup.atlas.afGround"
   | "popup.atlas.afRef"
   | "popup.atlas.afSize"
-  | "popup.atlas.afSurface"
   | "popup.atlas.afTypes"
   | "popup.atlas.ahDetail"
   | "popup.atlas.ahFacility"
