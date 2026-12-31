@@ -380,7 +380,7 @@ import {
   MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS, PLACE_NAMES_MIN_ZOOM, POLLUTION_LEVEL_OPTIONS, ROAD_SIGN_SERIES_OPTIONS,
   ROAD_SIGNS_POINT_MIN_ZOOM, ROAD_SIGNS_TILE_MIN_ZOOM, RURAL_COMMUNITY_OPTIONS, RURAL_MIN_ZOOM, STRANDING_YEARS,
   STRUCTURE_CATEGORY_OPTIONS, SWCB_PHOTO_CATEGORY_OPTIONS, TURTLE_SPECIES_OPTIONS, DREDGING_STATUS_OPTIONS, COASTAL_AREA_TYPE_OPTIONS, MARINE_WILDLIFE_AREA_OPTIONS,
-  EXCLUSIVE_FISHERY_STATUS_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS, WATER_1944_POLYGON_MIN_ZOOM,
+  EXCLUSIVE_FISHERY_STATUS_OPTIONS, SOLAR_DETECTED_TYPE_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS, WATER_1944_POLYGON_MIN_ZOOM,
   WATER_RECREATION_KIND_OPTIONS, BATTERY_SWAP_OPERATOR_OPTIONS,
   CULTURE_COIN_CATEGORY_OPTIONS, CULTURAL_HEALTH_KIND_OPTIONS,
   DIALECT_GROUP_OPTIONS, HAKKA_ACCENT_OPTIONS, TOUR_SERVICE_SITE_OPTIONS, visitorColorExpr,
@@ -13121,6 +13121,15 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
   publicLifePointOverlay("toxicChemicalFacilities", "./hazards/toxic_chemical_facilities.pmtiles", "toxic-chemical-facilities", ATLAS_LAYER_COLORS.toxicChemicalFacilities, { sourceLayer: "toxic_chemical_facilities", minzoom: 5, maxzoom: 12 }, `環境部 毒性及關注化學物質運作場所（data.gov.tw 161616）· ${OGDL_ATTR}`, [2, 5]),
   publicLifePointOverlay("majorOccupationalAccidents", "./hazards/major_occupational_accidents.geojson", "major-occupational-accidents", matchColorExpr("accident_type", OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS), undefined, `勞動部職業安全衛生署 重大職業災害公開網（data.gov.tw 126835）· ${OGDL_ATTR}`, [3, 6]),
   publicLifePointOverlay("renewablePermitsNational", "./energy/renewable_permits_national.pmtiles", "renewable-permits-national", matchColorExpr("symbiotic_class", RENEWABLE_PERMIT_CLASS_OPTIONS), { sourceLayer: "renewable_permits_national", minzoom: 5, maxzoom: 12 }, `經濟部能源署 太陽光電案場土地地號（data.gov.tw 176025）· ${OGDL_ATTR}`, [2, 5]),
+  {
+    id: "solarDetected", sourceUrl: "./energy/solar_detected_20261231.pmtiles", sourceId: "solar-detected",
+    pmtiles: { sourceLayer: "solar_detected", minzoom: 6, maxzoom: 13 },
+    attribution: "TESSERA (CC0) · © OpenStreetMap contributors", rebuildOnParamChange: ["fill", "outline"],
+    // 多數案場不到 2 公頃，低縮放只剩外框看得到：外框用類型色、加粗
+    layers: polygonLayers("solarDetected", matchColorExpr("type", SOLAR_DETECTED_TYPE_OPTIONS), 0.7).map((l) => (l.suffix === "outline" ? {
+      ...l, paint: (dark: boolean, p?: Record<string, number>) => ({ ...l.paint(dark, p), "line-color": matchColorExpr("type", SOLAR_DETECTED_TYPE_OPTIONS), "line-width": ["interpolate", ["linear"], ["zoom"], 7, 2, 11, 2, 14, 1.4] }),
+    } : l)),
+  },
   publicLifePointOverlay("batterySwapStations", "./energy/battery_swap_stations.geojson", "battery-swap-stations", matchColorExpr("operator", BATTERY_SWAP_OPERATOR_OPTIONS), undefined, `台灣中油 換電服務加油站（data.gov.tw 106247）、台灣電力公司 換電站租賃據點（165894）· ${OGDL_ATTR}`, [3, 6], { labelMinzoom: 13 }),
   publicLifePointOverlay("marineEcologicalMonitoringSites", "./marine/marine_ecological_monitoring_sites.geojson", "marine-ecological-monitoring-sites", ATLAS_LAYER_COLORS.marineEcologicalMonitoringSites, undefined, `國家海洋研究院 全海域生態系調查點位（data.gov.tw 171350）· ${OGDL_ATTR}`, undefined, { labelMinzoom: 11 }),
   // ── 地名 ──

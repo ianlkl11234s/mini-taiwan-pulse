@@ -838,6 +838,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   { layers: ["motorcycle-inspection-stations-circle", "motorcycle-inspection-stations-glow"], type: "motorcycleInspectionStations" },
   { layers: ["major-occupational-accidents-circle", "major-occupational-accidents-glow"], type: "majorOccupationalAccidents" },
   { layers: ["renewable-permits-national-circle", "renewable-permits-national-glow"], type: "renewablePermitsNational" },
+  { layers: ["solar-detected-fill", "solar-detected-outline"], type: "solarDetected" },
   { layers: ["battery-swap-stations-circle", "battery-swap-stations-glow"], type: "batterySwapStations" },
   { layers: ["nature-reserves-fill", "nature-reserves-outline"], type: "natureReserves" },
   { layers: ["agri-rural-community-villages-fill", "agri-rural-community-villages-outline"], type: "agriRuralCommunityVillages" },

@@ -277,5 +277,12 @@
   "country.IN": "印度",
   "country.LA": "寮國",
   "country.MO": "澳門",
-  "country.HK": "香港"
+  "country.HK": "香港",
+  "startCard.title": "看見台灣現在的樣子",
+  "startCard.lead": "選一個問題開始，或從左側挑圖層。",
+  "startCard.leadMobile": "選一個問題開始，或從下方挑圖層。",
+  "startCard.rain": "現在哪裡在下雨？",
+  "startCard.flights": "天上有哪些飛機？",
+  "startCard.earthquakes": "最近哪裡有地震？",
+  "startCard.close": "關閉"
 }
