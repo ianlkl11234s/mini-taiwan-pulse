@@ -3692,6 +3692,13 @@
   ]
  },
  {
+  "key": "ferryRoutes",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
+  ]
+ },
+ {
   "key": "fiAccommodationOsm",
   "country": "FI",
   "datasets": [
@@ -4223,6 +4230,13 @@
   "key": "firingNoticeAreas",
   "country": "TW",
   "datasets": []
+ },
+ {
+  "key": "fishingPortAreas",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
+  ]
  },
  {
   "key": "flights",
@@ -13335,6 +13349,13 @@
   ]
  },
  {
+  "key": "navAids",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
+  ]
+ },
+ {
   "key": "navNotices",
   "country": "TW",
   "datasets": [
@@ -14775,6 +14796,13 @@
   "country": "TW",
   "datasets": [
    "population"
+  ]
+ },
+ {
+  "key": "portStructures",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
   ]
  },
  {
@@ -26641,6 +26669,13 @@
   "country": "TW",
   "datasets": [
    "waste_facilities"
+  ]
+ },
+ {
+  "key": "wharfPoints",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
   ]
  },
  {
