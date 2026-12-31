@@ -5785,7 +5785,7 @@
         "outline"
       ],
       "sourceId": "solar-detected",
-      "sourceUrl": "./energy/solar_detected_3c_20261231b.pmtiles"
+      "sourceUrl": "./energy/solar_detected_7c_20261231.pmtiles"
     },
     "solarDetected#2": {
       "dynamicData": null,
@@ -5924,7 +5924,7 @@
         "circle-polygon"
       ],
       "sourceId": "solar-detected-points",
-      "sourceUrl": "./energy/solar_detected_3c_20261231b_points.pmtiles"
+      "sourceUrl": "./energy/solar_detected_7c_20261231_points.pmtiles"
     },
     "windPlan": {
       "dynamicData": null,

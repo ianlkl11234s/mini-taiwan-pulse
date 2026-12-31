@@ -91,7 +91,7 @@ export const REP_POINT_LAYERS: readonly RepPointLayer[] = [
   // G53 批 1（2026-11-09）：特定水土保持區 66 區，小而零散 → 預設點
   R({ key: "swcSpecialZones", sourceId: "swc-special-zones", file: "urban/swc_special_zones_115_points.pmtiles", sourceLayer: "swc_special_zones_points", count: 66, def: "point" }),
   // 台灣圖層補洞第一批（2026-12-23）：500 公尺網格與地質遺跡範圍都很小 → 預設點；陳情熱區檔內 14 期共 11,586 格，一次只顯示一期（最多 1,455 格），不畫熱區
-  R({ key: "solarDetected", sourceId: "solar-detected", file: "energy/solar_detected_3c_20261231b_points.pmtiles", sourceLayer: "solar_detected_points", count: 1239, def: "polygon", maxzoom: 12 }),
+  R({ key: "solarDetected", sourceId: "solar-detected", file: "energy/solar_detected_7c_20261231_points.pmtiles", sourceLayer: "solar_detected_points", count: 2239, def: "polygon", maxzoom: 12 }),
   R({ key: "pollutionPetitionHotspots", sourceId: "pollution-petition-hotspots", file: "environment/pollution_petition_hotspots_20261223_points.pmtiles", sourceLayer: "pollution_petition_hotspots_points", count: 1455, def: "point", maxzoom: 12 }),
   R({ key: "geologicalHeritageZones", sourceId: "geological-heritage-zones", file: "geo/geological_heritage_zones_20261223_points.pmtiles", sourceLayer: "geological_heritage_zones_points", count: 21, def: "point", maxzoom: 12 }),
   // G53 批 2／3（2026-11-10）：污染管制區多為單筆地號小面 → 預設點；代表點檔 z4–12

@@ -13204,7 +13204,7 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
   publicLifePointOverlay("majorOccupationalAccidents", "./hazards/major_occupational_accidents.geojson", "major-occupational-accidents", matchColorExpr("accident_type", OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS), undefined, `勞動部職業安全衛生署 重大職業災害公開網（data.gov.tw 126835）· ${OGDL_ATTR}`, [3, 6]),
   publicLifePointOverlay("renewablePermitsNational", "./energy/renewable_permits_national.pmtiles", "renewable-permits-national", matchColorExpr("symbiotic_class", RENEWABLE_PERMIT_CLASS_OPTIONS), { sourceLayer: "renewable_permits_national", minzoom: 5, maxzoom: 12 }, `經濟部能源署 太陽光電案場土地地號（data.gov.tw 176025）· ${OGDL_ATTR}`, [2, 5]),
   {
-    id: "solarDetected", sourceUrl: "./energy/solar_detected_3c_20261231b.pmtiles", sourceId: "solar-detected",
+    id: "solarDetected", sourceUrl: "./energy/solar_detected_7c_20261231.pmtiles", sourceId: "solar-detected",
     pmtiles: { sourceLayer: "solar_detected", minzoom: 6, maxzoom: 13 },
     attribution: "TESSERA (CC0) · © OpenStreetMap contributors", rebuildOnParamChange: ["fill", "outline"],
     // 多數案場不到 2 公頃，低縮放只剩外框看得到：外框用類型色、加粗

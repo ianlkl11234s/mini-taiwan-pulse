@@ -3107,18 +3107,18 @@
    "s3_key": "deploy-assets/energy/renewable_permits_national.pmtiles"
   },
   {
-   "path": "public/energy/solar_detected_3c_20261231b.pmtiles",
-   "bytes": 439614,
-   "sha256": "5908f9a0f13c2bc9036cd95ee808a7761ef3680909c459984954b5324fbaace3",
+   "path": "public/energy/solar_detected_7c_20261231.pmtiles",
+   "bytes": 774279,
+   "sha256": "540d7d95eded14a5a9fc91b50b464547694f14f424ddd2c01aa147771c4c3ff5",
    "delivery": "r2",
-   "s3_key": "deploy-assets/energy/solar_detected_3c_20261231b.pmtiles"
+   "s3_key": "deploy-assets/energy/solar_detected_7c_20261231.pmtiles"
   },
   {
-   "path": "public/energy/solar_detected_3c_20261231b_points.pmtiles",
-   "bytes": 203838,
-   "sha256": "f4ef0c13dd912a54d5dec851d7e069c992bf6e9c9c8e4c7c34ac5998d870de7c",
+   "path": "public/energy/solar_detected_7c_20261231_points.pmtiles",
+   "bytes": 364028,
+   "sha256": "3c1b9e58ecc1915f7dacda605d27a485e69154fd2ac4204d6b3913675b87cd69",
    "delivery": "r2",
-   "s3_key": "deploy-assets/energy/solar_detected_3c_20261231b_points.pmtiles"
+   "s3_key": "deploy-assets/energy/solar_detected_7c_20261231_points.pmtiles"
   },
   {
    "path": "public/environment/air_pollution_control_zones_20261223.pmtiles",
