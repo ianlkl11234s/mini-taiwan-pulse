@@ -203,7 +203,7 @@ export function IconRailSidebar({
     onWidthChange?.(RAIL_WIDTH);
   }, [onWidthChange]);
 
-  // Layers 入口紅點：每次進站顯示，第一次點開 Layers 後本 session 消失（引導訪客發現圖層）
+  // Layers 入口小圓點（中性色，不是警告）：每次進站顯示，第一次點開 Layers 後本 session 消失（引導訪客發現圖層）
   const [layersBadgeSeen, setLayersBadgeSeen] = useState(false);
 
   const togglePanel = (panel: PanelId) => {
@@ -322,7 +322,7 @@ export function IconRailSidebar({
           active={activePanel === "layers"}
           onClick={() => togglePanel("layers")}
           tooltip={t("panel.layers.title")}
-          badge={!layersBadgeSeen}
+          badge={!layersBadgeSeen && activePanel !== "layers"}
         />
 
         {/* 統計 Statistics：獨立功能入口，共用既有圖層開關狀態 */}
@@ -645,20 +645,13 @@ function RailIcon({
             position: "absolute",
             top: 2,
             right: 2,
-            width: 14,
-            height: 14,
-            borderRadius: "50%",
-            background: "#dc2626",
-            color: "#fff",
-            fontSize: 10,
-            fontWeight: 700,
-            lineHeight: "14px",
-            textAlign: "center",
+            width: 7,
+            height: 7,
+            borderRadius: RADIUS.full,
+            background: "currentColor",
             pointerEvents: "none",
           }}
-        >
-          !
-        </span>
+        />
       )}
     </button>
   );

@@ -277,5 +277,12 @@
   "country.IN": "インド",
   "country.LA": "ラオス",
   "country.MO": "マカオ",
-  "country.HK": "香港"
+  "country.HK": "香港",
+  "startCard.title": "いまの台湾を見る",
+  "startCard.lead": "質問を選んで始めるか、左側からレイヤーを選んでください。",
+  "startCard.leadMobile": "質問を選んで始めるか、下からレイヤーを選んでください。",
+  "startCard.rain": "いま雨が降っているのはどこ？",
+  "startCard.flights": "いま飛んでいる飛行機は？",
+  "startCard.earthquakes": "最近の地震はどこ？",
+  "startCard.close": "閉じる"
 }

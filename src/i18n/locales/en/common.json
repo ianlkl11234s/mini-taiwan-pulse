@@ -277,5 +277,12 @@
   "country.IN": "India",
   "country.LA": "Laos",
   "country.MO": "Macau",
-  "country.HK": "Hong Kong"
+  "country.HK": "Hong Kong",
+  "startCard.title": "See Taiwan as it is now",
+  "startCard.lead": "Pick a question to start, or choose layers on the left.",
+  "startCard.leadMobile": "Pick a question to start, or choose layers below.",
+  "startCard.rain": "Where is it raining now?",
+  "startCard.flights": "What planes are in the air?",
+  "startCard.earthquakes": "Where were the latest earthquakes?",
+  "startCard.close": "Close"
 }

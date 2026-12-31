@@ -45,6 +45,7 @@
 | 開著的圖層在目前畫面看不到（放大／前往資料範圍） | §5.42.1 |
 | popup 裡「一週哪幾天」的規則（清運日、開放日） | §5.46 |
 | 拉遠看整個地球時的國家上色與國碼標籤 | §5.47 |
+| 第一次進站、還沒開圖層時的起點 | §5.48 |
 
 ## 1. 原則
 
@@ -1226,6 +1227,19 @@
   - 文案 `globe.toggleRow`、`toggleAria`、`toggleHint`、`collapse`、`collapseAria`（三語）；狀態 `src/map/globeOverviewToggle.ts`。
 - **文案**（三語，`globe.*`）：`cardSummary`、`highlights`、`open`、`switchTo`、`viewLayers`、`pin`／`unpin`、`closeCard`、`edgeRow`、`edgeAria`、`allCountries`、`seeAll`、`toggleRow`、`toggleAria`、`toggleHint`、`collapse`、`collapseAria`。
 - **實作**：`src/components/GlobeOverview.tsx`＋`globeOverview.css`、`src/hooks/useGlobeOverview.ts`、`src/map/{globeOverviewModel.ts,globeOverviewLayers.ts,globeCountryCardModel.ts,globeOverviewToggle.ts}`、`src/constants/countryHighlights.ts`、`src/components/sidebar/countryLayerCounts.ts`、`useMapInteraction` 的 `unclaimedClickRef`；掛在 `App.tsx` 視野提示卡旁。
+
+### 5.48 首頁起點卡（2026-12-31）
+
+- **用途**：第一次來的人看到的是空地圖；給三個可以直接點的問題，一次點擊就看到資料。
+- **出現條件**：開場畫面結束、國家是台灣、沒有開任何圖層、網址沒指定圖層。拍攝模式、私人畫面、AI 對話框、Agent 活動卡、說明頁、手機圖層面板展開時不顯示。
+- **關閉**：按 ×、選了問題、或自己開過任何圖層，都記在這個瀏覽器（`pulse.startCard.dismissed.v1`），之後不再出現。
+- **點問題**：飛到台灣全景、打開對應圖層；桌機同時打開圖層面板。
+- **題目**（`src/lib/startCard.ts`）：下雨＝`rainGauge`、飛機＝`flights`、地震＝`earthquakes`。只放持續更新的公開圖層；換題前先確認有當天資料。
+- **位置**：桌機上方置中（`88px ＋ --top-bar-shift`）、手機 `top 32%`；寬 300px；層級 `--z-floating-panel`；外觀沿用 §5.42 提示卡，問題按鈕高至少 36px。
+- **連帶規則**：
+  - 圖層入口的提示是 7px 中性小圓點，不用紅色「!」（紅色留給警告與錯誤）。
+  - Cookie 詢問在畫面下方置中，層級 `--z-toolbar`，低於視窗層，不擋說明頁；「拒絕」與「允許」樣式相同。
+- **實作**：`src/components/StartCard.tsx`＋`startCard.css`。
 
 ## 6. 文案規則
 

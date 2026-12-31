@@ -1,0 +1,72 @@
+/* 首頁起點卡（design-system §5.48） */
+.start-card {
+  --sc-surface: var(--surface-strong);
+  --sc-border: var(--border-panel);
+  --sc-strong: var(--text-strong);
+  --sc-muted: var(--text-muted);
+  --sc-elevation: var(--elevation-lg);
+  --sc-control-bg: var(--control-bg);
+  --sc-control-bg-hover: var(--control-bg-hover);
+  --sc-control-border: var(--control-border);
+  --sc-accent: var(--accent);
+  position: fixed;
+  z-index: var(--z-floating-panel);
+  top: calc(88px + var(--top-bar-shift, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(300px, calc(100vw - 32px));
+  padding: var(--space-lg);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--radius-xl);
+  background: var(--sc-surface);
+  box-shadow: var(--sc-elevation);
+  backdrop-filter: blur(12px);
+  color: var(--sc-strong);
+  font-family: var(--font-cjk);
+}
+.start-card--light {
+  --sc-surface: var(--light-surface-strong);
+  --sc-border: var(--light-border);
+  --sc-strong: var(--light-text-strong);
+  --sc-muted: var(--light-text-muted);
+  --sc-elevation: var(--light-elevation-lg);
+  --sc-control-bg: var(--light-control-bg);
+  --sc-control-bg-hover: var(--light-control-bg-hover);
+  --sc-control-border: var(--light-control-border);
+  --sc-accent: var(--light-accent);
+}
+/* 手機：上方有時間軸，排在畫面中間偏上 */
+.start-card--mobile { top: 32%; }
+.start-card__title { margin: 0; padding-right: 32px; font-size: var(--font-lg); font-weight: var(--font-weight-semibold); }
+.start-card__lead { margin: 4px 0 0; color: var(--sc-muted); font-size: var(--font-base); line-height: 1.5; }
+.start-card__questions { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+.start-card__question {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--sc-control-border);
+  border-radius: var(--radius-md);
+  background: var(--sc-control-bg);
+  color: var(--sc-strong);
+  font: 500 var(--font-md)/1.3 var(--font-cjk);
+  text-align: left;
+  cursor: pointer;
+}
+.start-card__question:hover { background: var(--sc-control-bg-hover); }
+.start-card__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--sc-muted);
+  cursor: pointer;
+}
+.start-card__close:hover { background: var(--sc-control-bg-hover); }
+.start-card button:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
