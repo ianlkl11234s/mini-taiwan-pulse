@@ -26,7 +26,7 @@ import {
   NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
   PUBLIC_ARTWORKS_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, COOLING_SPOTS_OPTIONS, AIR_CONTROL_CLASS_OPTIONS,
-  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, SIDEWALK_OPTIONS, CROSSING_OPTIONS, CROSSWALK_TPE_OPTIONS, FOOTBRIDGE_OPTIONS, CURB_RAMP_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, TUNNEL_CODE_LABELS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
+  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, SIDEWALK_OPTIONS, CROSSING_OPTIONS, CROSSWALK_TPE_OPTIONS, FOOTBRIDGE_OPTIONS, CURB_RAMP_OPTIONS, HIGHWAY_BRIDGE_OPTIONS, CITY_DEVICE_OPTIONS, BUS_TERMINAL_OPTIONS, BUS_LANE_OPTIONS, ROPEWAY_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, TUNNEL_CODE_LABELS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
@@ -2243,7 +2243,17 @@ const PEDF_PANELS = {
 } as const;
 const PEDF_SOURCES: Record<string, RowSource> = { dg58791: { org: "nlma", dataset: "58791" }, dg151593: { org: "countyGov", dataset: "151593" }, dg145867: { org: "countyGov", dataset: "145867" }, dg134909: { org: "countyGov", dataset: "134909" }, dg84493: { org: "countyGov", dataset: "84493" } };
 
-type G53Key = Exclude<(typeof G53_SELF_FOOTER_KEYS)[number], "tunnelSystem" | "tunnelVents" | RailKey | keyof typeof PORT_PANELS | keyof typeof AIRF_PANELS | keyof typeof PEDF_PANELS>; // 隧道系統逐筆來源不同，用自己的 TunnelFooter
+/** 道路與其他交通設施（2026-12-31） */
+const ROADF_PANELS = {
+  highwayBridges: fillPanel("highwayBridges", optTitle("atlasHighwayBridge", "kind", HIGHWAY_BRIDGE_OPTIONS), [raw("popup.atlas.tunLine", "line_name"), place, amount("popup.atlas.pfLength", "length_m", "m"), raw("popup.atlas.rdUpdated", "source_ym")], { field: "kind", domain: "atlasHighwayBridge", options: HIGHWAY_BRIDGE_OPTIONS }),
+  cityTrafficDevices: fillPanel("cityTrafficDevices", optTitle("atlasCityDevice", "kind", CITY_DEVICE_OPTIONS), [place, raw("popup.atlas.rdDevice", "device_id")], { field: "kind", domain: "atlasCityDevice", options: CITY_DEVICE_OPTIONS }),
+  busTerminals: fillPanel("busTerminals", optTitle("atlasBusTerminal", "kind", BUS_TERMINAL_OPTIONS), [place, raw("popup.atlas.rdAddress", "address")], { field: "kind", domain: "atlasBusTerminal", options: BUS_TERMINAL_OPTIONS }),
+  busLanes: fillPanel("busLanes", optTitle("atlasBusLane", "kind", BUS_LANE_OPTIONS), [amount("popup.atlas.pfLength", "length_m", "m"), raw("popup.atlas.rdLayout", "layout"), raw("popup.atlas.rdDirection", "direction"), raw("popup.atlas.rdOpened", "opened")], { field: "kind", domain: "atlasBusLane", options: BUS_LANE_OPTIONS }),
+  ropeways: fillPanel("ropeways", optTitle("atlasRopeway", "kind", ROPEWAY_OPTIONS), [amount("popup.atlas.pfLength", "length_m", "m")], { field: "kind", domain: "atlasRopeway", options: ROPEWAY_OPTIONS }),
+} as const;
+const ROADF_SOURCES: Record<string, RowSource> = { dg73232: { org: "nlsc", dataset: "73232" }, dg135704: { org: "countyGov", dataset: "135704" }, dg135705: { org: "countyGov", dataset: "135705" }, dg135522: { org: "countyGov", dataset: "135522" }, dg121180: { org: "countyGov", dataset: "121180" }, dg139407: { org: "countyGov", dataset: "139407" }, dg139410: { org: "countyGov", dataset: "139410" }, dg84657: { org: "countyGov", dataset: "84657" }, dg84656: { org: "countyGov", dataset: "84656" }, dg166138: { org: "countyGov", dataset: "166138" }, dg166141: { org: "countyGov", dataset: "166141" }, dg53570: { org: "countyGov", dataset: "53570" }, dg59456: { org: "countyGov", dataset: "59456" }, dg173691: { org: "countyGov", dataset: "173691" } };
+
+type G53Key = Exclude<(typeof G53_SELF_FOOTER_KEYS)[number], "tunnelSystem" | "tunnelVents" | RailKey | keyof typeof PORT_PANELS | keyof typeof AIRF_PANELS | keyof typeof PEDF_PANELS | keyof typeof ROADF_PANELS>; // 隧道系統逐筆來源不同，用自己的 TunnelFooter
 /** G53 批 1 出處（與圖例同一份機關＋data.gov.tw 資料集；土石流依圖徵種類指向溪流／集水區／影響範圍資料集）。 */
 type G53Org = keyof typeof ATLAS_ORGS;
 const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknown>) => G53Org); dataset: (props: Record<string, unknown>) => string; /** 不在 data.gov.tw 的來源頁與授權 */ url?: string; license?: StaticMessageKey }> = {
@@ -2384,6 +2394,11 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   paintedSidewalksTpe: sourcedPanel(PEDF_PANELS.paintedSidewalksTpe, PEDF_SOURCES),
   footbridges: sourcedPanel(PEDF_PANELS.footbridges, PEDF_SOURCES),
   curbRamps: sourcedPanel(PEDF_PANELS.curbRamps, PEDF_SOURCES),
+  highwayBridges: sourcedPanel(ROADF_PANELS.highwayBridges, ROADF_SOURCES),
+  cityTrafficDevices: sourcedPanel(ROADF_PANELS.cityTrafficDevices, ROADF_SOURCES),
+  busTerminals: sourcedPanel(ROADF_PANELS.busTerminals, ROADF_SOURCES),
+  busLanes: sourcedPanel(ROADF_PANELS.busLanes, ROADF_SOURCES),
+  ropeways: sourcedPanel(ROADF_PANELS.ropeways, ROADF_SOURCES),
   railStructures: railPanel("railStructures"),
   stationExits: railPanel("stationExits"),
   railYards: railPanel("railYards"),
@@ -2559,6 +2574,11 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   paintedSidewalksTpe: manifestZh("paintedSidewalksTpe"),
   footbridges: manifestZh("footbridges"),
   curbRamps: manifestZh("curbRamps"),
+  highwayBridges: manifestZh("highwayBridges"),
+  cityTrafficDevices: manifestZh("cityTrafficDevices"),
+  busTerminals: manifestZh("busTerminals"),
+  busLanes: manifestZh("busLanes"),
+  ropeways: manifestZh("ropeways"),
   railStructures: manifestZh("railStructures"),
   stationExits: manifestZh("stationExits"),
   railYards: manifestZh("railYards"),

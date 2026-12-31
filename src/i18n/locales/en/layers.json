@@ -1647,5 +1647,10 @@
   "layer.crosswalksTpe": "Taipei Crosswalk Markings",
   "layer.paintedSidewalksTpe": "Taipei Painted Sidewalks",
   "layer.footbridges": "Footbridges & Underpasses",
-  "layer.curbRamps": "Curb Ramps (Taipei & Taichung)"
+  "layer.curbRamps": "Curb Ramps (Taipei & Taichung)",
+  "layer.highwayBridges": "Freeway & Provincial Highway Bridges",
+  "layer.cityTrafficDevices": "City Traffic Detectors & Message Signs",
+  "layer.busTerminals": "Bus Terminals & Shelters",
+  "layer.busLanes": "Bus Lanes",
+  "layer.ropeways": "Ropeways & Cable Cars"
 }

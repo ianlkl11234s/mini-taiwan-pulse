@@ -3661,5 +3661,19 @@
   "param.curbRamps.臺北無障礙斜坡道": "台北 バリアフリースロープ",
   "param.curbRamps.臺中，通行無礙": "台中 通行可",
   "param.curbRamps.臺中，坡度過大": "台中 勾配が急",
-  "param.curbRamps.臺中，未註明": "台中 記載なし"
+  "param.curbRamps.臺中，未註明": "台中 記載なし",
+  "param.highwayBridges.國道": "国道（高速道路）",
+  "param.highwayBridges.快速公路": "快速公路",
+  "param.highwayBridges.省道": "省道",
+  "param.cityTrafficDevices.車輛偵測器": "車両感知器",
+  "param.cityTrafficDevices.資訊可變看板": "可変情報板",
+  "param.busTerminals.轉運站（市府資料）": "ターミナル（市のデータ）",
+  "param.busTerminals.客運站（OpenStreetMap）": "バス駅（OpenStreetMap）",
+  "param.busTerminals.彰化縣候車亭": "彰化県の待合所",
+  "param.busLanes.臺北市公布": "台北市公表",
+  "param.busLanes.OpenStreetMap 標示": "OpenStreetMap 掲載",
+  "param.ropeways.載客纜車": "旅客ロープウェイ",
+  "param.ropeways.貨運索道與流籠": "貨物索道",
+  "param.ropeways.車站": "駅",
+  "param.ropeways.塔柱": "支柱"
 }

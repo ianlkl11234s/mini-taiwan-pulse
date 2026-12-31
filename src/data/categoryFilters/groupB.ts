@@ -460,6 +460,50 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       { value: "txg", zh: "臺中，未註明" },
     ],
   },
+  highwayBridges: {
+    property: "kind",
+    label: "道路等級",
+    options: [
+      { value: "freeway", zh: "國道" },
+      { value: "expressway", zh: "快速公路" },
+      { value: "provincial", zh: "省道" },
+    ],
+  },
+  cityTrafficDevices: {
+    property: "kind",
+    label: "設備",
+    options: [
+      { value: "vd", zh: "車輛偵測器" },
+      { value: "cms", zh: "資訊可變看板" },
+    ],
+  },
+  busTerminals: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "terminal", zh: "轉運站（市府資料）" },
+      { value: "osm_terminal", zh: "客運站（OpenStreetMap）" },
+      { value: "shelter", zh: "彰化縣候車亭" },
+    ],
+  },
+  busLanes: {
+    property: "kind",
+    label: "來源",
+    options: [
+      { value: "tpe", zh: "臺北市公布" },
+      { value: "osm", zh: "OpenStreetMap 標示" },
+    ],
+  },
+  ropeways: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "passenger", zh: "載客纜車" },
+      { value: "goods", zh: "貨運索道與流籠" },
+      { value: "station", zh: "車站" },
+      { value: "pylon", zh: "塔柱" },
+    ],
+  },
   tunnelVents: {
     property: "facility",
     label: "設施種類",

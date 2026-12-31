@@ -1,5 +1,5 @@
 {
-  "count": 92,
+  "count": 97,
   "gisLayers": {
     "airfieldSurfaces": {
       "layers": [
@@ -107,6 +107,12 @@
       ],
       "type": "bssNationalBridgePreview"
     },
+    "busLanes": {
+      "layers": [
+        "bus-lanes-line"
+      ],
+      "type": "busLanes"
+    },
     "busStation": {
       "layers": [
         "bus-stations-city-circle",
@@ -121,6 +127,13 @@
       ],
       "type": "busStation"
     },
+    "busTerminals": {
+      "layers": [
+        "bus-terminals-circle",
+        "bus-terminals-glow"
+      ],
+      "type": "busTerminals"
+    },
     "cctv": {
       "layers": [
         "cctv-circle",
@@ -133,6 +146,13 @@
         "changhua-traffic-signals-circle"
       ],
       "type": "changhuaTrafficSignals"
+    },
+    "cityTrafficDevices": {
+      "layers": [
+        "city-traffic-devices-circle",
+        "city-traffic-devices-glow"
+      ],
+      "type": "cityTrafficDevices"
     },
     "crosswalksTpe": {
       "layers": [
@@ -273,6 +293,12 @@
         "national-highways-line"
       ],
       "type": "highway"
+    },
+    "highwayBridges": {
+      "layers": [
+        "highway-bridges-line"
+      ],
+      "type": "highwayBridges"
     },
     "hsrLimitZone": {
       "layers": [
@@ -523,6 +549,13 @@
         "road-excavation-fill"
       ],
       "type": "roadExcavation"
+    },
+    "ropeways": {
+      "layers": [
+        "ropeways-site",
+        "ropeways-line"
+      ],
+      "type": "ropeways"
     },
     "serviceArea": {
       "layers": [
@@ -2197,6 +2230,97 @@
       "sourceId": "bridge-comparison-new-taipei",
       "sourceUrl": "./network_structures/bridge_comparison_new_taipei_20260906.pmtiles"
     },
+    "busLanes": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "busLanes",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "LineString"
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "tpe",
+                "#f472b6",
+                "osm",
+                "#38bdf8",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "tpe",
+                "#f472b6",
+                "osm",
+                "#38bdf8",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
+            }
+          },
+          "suffix": "line",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 7,
+        "sourceLayer": "bus_lanes"
+      },
+      "rebuildOnParamChange": [
+        "line"
+      ],
+      "sourceId": "bus-lanes",
+      "sourceUrl": "./geo/bus_lanes_20261231.pmtiles"
+    },
     "busStationsCity": {
       "dynamicData": null,
       "filter": null,
@@ -2637,6 +2761,210 @@
       "sourceId": "bus-stations-intercity",
       "sourceUrl": "./geo/bus_stations_intercity.geojson"
     },
+    "busTerminals": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "busTerminals",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "terminal",
+                "#fb923c",
+                "osm_terminal",
+                "#38bdf8",
+                "shelter",
+                "#4ade80",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.5,
+                5,
+                5.4,
+                12,
+                11.700000000000001
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "terminal",
+                "#fb923c",
+                "osm_terminal",
+                "#38bdf8",
+                "shelter",
+                "#4ade80",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.5,
+                5,
+                5.4,
+                12,
+                11.700000000000001
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "terminal",
+                "#fb923c",
+                "osm_terminal",
+                "#38bdf8",
+                "shelter",
+                "#4ade80",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.0499999999999998,
+                5,
+                3,
+                12,
+                6.5
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "terminal",
+                "#fb923c",
+                "osm_terminal",
+                "#38bdf8",
+                "shelter",
+                "#4ade80",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.0499999999999998,
+                5,
+                3,
+                12,
+                6.5
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 5,
+        "sourceLayer": "bus_terminals"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "bus-terminals",
+      "sourceUrl": "./geo/bus_terminals_20261231.pmtiles"
+    },
     "cctv": {
       "dynamicData": null,
       "filter": null,
@@ -2844,6 +3172,202 @@
       "rebuildOnParamChange": null,
       "sourceId": "changhua-traffic-signals",
       "sourceUrl": "./network_structures/changhua_traffic_signals_20260924.pmtiles"
+    },
+    "cityTrafficDevices": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "cityTrafficDevices",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "vd",
+                "#38bdf8",
+                "cms",
+                "#fbbf24",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.25,
+                5,
+                4.5,
+                12,
+                10.8
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "vd",
+                "#38bdf8",
+                "cms",
+                "#fbbf24",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.25,
+                5,
+                4.5,
+                12,
+                10.8
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "vd",
+                "#38bdf8",
+                "cms",
+                "#fbbf24",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.875,
+                5,
+                2.5,
+                12,
+                6
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "vd",
+                "#38bdf8",
+                "cms",
+                "#fbbf24",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.875,
+                5,
+                2.5,
+                12,
+                6
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 6,
+        "sourceLayer": "city_traffic_devices"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "city-traffic-devices",
+      "sourceUrl": "./geo/city_traffic_devices_20261231.pmtiles"
     },
     "crosswalksTpe": {
       "dynamicData": null,
@@ -5561,6 +6085,101 @@
       ],
       "sourceId": "helipads",
       "sourceUrl": "./geo/helipads_20261231.pmtiles"
+    },
+    "highwayBridges": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "highwayBridges",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "LineString"
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "freeway",
+                "#38bdf8",
+                "expressway",
+                "#c084fc",
+                "provincial",
+                "#fbbf24",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "freeway",
+                "#38bdf8",
+                "expressway",
+                "#c084fc",
+                "provincial",
+                "#fbbf24",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
+            }
+          },
+          "suffix": "line",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 6,
+        "sourceLayer": "highway_bridges"
+      },
+      "rebuildOnParamChange": [
+        "line"
+      ],
+      "sourceId": "highway-bridges",
+      "sourceUrl": "./geo/highway_bridges_20261231.pmtiles"
     },
     "highways": {
       "dynamicData": null,
@@ -10083,6 +10702,191 @@
       "sourceId": "rail-yards",
       "sourceUrl": "./geo/rail_yards_20261231.pmtiles"
     },
+    "ropeways": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "ropeways",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "LineString"
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "passenger",
+                "#4ade80",
+                "goods",
+                "#fbbf24",
+                "station",
+                "#f472b6",
+                "pylon",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "passenger",
+                "#4ade80",
+                "goods",
+                "#fbbf24",
+                "station",
+                "#f472b6",
+                "pylon",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
+            }
+          },
+          "suffix": "line",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "Point"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "passenger",
+                "#4ade80",
+                "goods",
+                "#fbbf24",
+                "station",
+                "#f472b6",
+                "pylon",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                3.5,
+                12,
+                7
+              ],
+              "circle-stroke-color": "#0a0a14",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "passenger",
+                "#4ade80",
+                "goods",
+                "#fbbf24",
+                "station",
+                "#f472b6",
+                "pylon",
+                "#94a3b8",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                3.5,
+                12,
+                7
+              ],
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "site",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 6,
+        "sourceLayer": "ropeways"
+      },
+      "rebuildOnParamChange": [
+        "line",
+        "site"
+      ],
+      "sourceId": "ropeways",
+      "sourceUrl": "./geo/ropeways_20261231.pmtiles"
+    },
     "serviceArea": {
       "dynamicData": null,
       "filter": null,
@@ -14433,6 +15237,44 @@
         "valueText": "+0 m"
       }
     ],
+    "busLanes": [
+      {
+        "label": "來源",
+        "options": [
+          {
+            "label": "臺北市公布",
+            "value": "tpe"
+          },
+          {
+            "label": "OpenStreetMap 標示",
+            "value": "osm"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "tpe",
+          "osm"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "busLive": [
       {
         "label": "服務區域",
@@ -14716,6 +15558,49 @@
         "valueText": "0.4"
       }
     ],
+    "busTerminals": [
+      {
+        "label": "種類",
+        "options": [
+          {
+            "label": "轉運站（市府資料）",
+            "value": "terminal"
+          },
+          {
+            "label": "客運站（OpenStreetMap）",
+            "value": "osm_terminal"
+          },
+          {
+            "label": "彰化縣候車亭",
+            "value": "shelter"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "terminal",
+          "osm_terminal",
+          "shelter"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "cctv": [
       {
         "label": "類別",
@@ -14777,6 +15662,44 @@
         "step": 0.05,
         "value": 0.8,
         "valueText": "0.80"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "cityTrafficDevices": [
+      {
+        "label": "設備",
+        "options": [
+          {
+            "label": "車輛偵測器",
+            "value": "vd"
+          },
+          {
+            "label": "資訊可變看板",
+            "value": "cms"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "vd",
+          "cms"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",
@@ -15682,6 +16605,49 @@
           "emergency",
           "mountain",
           "mapped"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "highwayBridges": [
+      {
+        "label": "道路等級",
+        "options": [
+          {
+            "label": "國道",
+            "value": "freeway"
+          },
+          {
+            "label": "快速公路",
+            "value": "expressway"
+          },
+          {
+            "label": "省道",
+            "value": "provincial"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "freeway",
+          "expressway",
+          "provincial"
         ]
       },
       {
@@ -17160,6 +18126,54 @@
         "step": 0.05,
         "value": 0.85,
         "valueText": "0.85"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "ropeways": [
+      {
+        "label": "種類",
+        "options": [
+          {
+            "label": "載客纜車",
+            "value": "passenger"
+          },
+          {
+            "label": "貨運索道與流籠",
+            "value": "goods"
+          },
+          {
+            "label": "車站",
+            "value": "station"
+          },
+          {
+            "label": "塔柱",
+            "value": "pylon"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "passenger",
+          "goods",
+          "station",
+          "pylon"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
       },
       {
         "label": "大小 1.0",

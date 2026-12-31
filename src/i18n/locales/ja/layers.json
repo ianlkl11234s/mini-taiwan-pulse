@@ -1647,5 +1647,10 @@
   "layer.crosswalksTpe": "台北市の横断歩道標示",
   "layer.paintedSidewalksTpe": "台北市の標示型歩道",
   "layer.footbridges": "歩道橋・人道橋・地下道",
-  "layer.curbRamps": "縁石スロープ（台北・台中）"
+  "layer.curbRamps": "縁石スロープ（台北・台中）",
+  "layer.highwayBridges": "国道・省道の橋梁区間",
+  "layer.cityTrafficDevices": "市街地の車両感知器・情報板",
+  "layer.busTerminals": "バスターミナル・待合所",
+  "layer.busLanes": "バス専用レーン",
+  "layer.ropeways": "ロープウェイ・索道"
 }
