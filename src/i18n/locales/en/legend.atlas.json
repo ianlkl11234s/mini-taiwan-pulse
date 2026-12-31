@@ -99,5 +99,6 @@
   "legend.atlas.volcanoScenario": "Hazard: {scenario}",
   "legend.atlas.legislativeDistricts11": "Legislative district",
   "legend.atlas.exitApprox": "Hollow circle: approximate, up to 100 m off",
-  "legend.atlas.hsrLimit": "High-speed rail building limit zone"
+  "legend.atlas.hsrLimit": "High-speed rail building limit zone",
+  "legend.atlas.pdPainted": "Painted sidewalk"
 }

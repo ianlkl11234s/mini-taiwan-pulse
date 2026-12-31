@@ -99,5 +99,6 @@
   "legend.atlas.volcanoScenario": "災害の種類：{scenario}",
   "legend.atlas.legislativeDistricts11": "立法委員選挙区",
   "legend.atlas.exitApprox": "白抜きの円：概略位置（誤差は最大 100 m 程度）",
-  "legend.atlas.hsrLimit": "高速鉄道沿線の建築制限範囲"
+  "legend.atlas.hsrLimit": "高速鉄道沿線の建築制限範囲",
+  "legend.atlas.pdPainted": "標示型歩道"
 }

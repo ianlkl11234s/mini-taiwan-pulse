@@ -2545,6 +2545,13 @@
   ]
  },
  {
+  "key": "crosswalksTpe",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "culturalFacilities",
   "country": "TW",
   "datasets": [
@@ -2577,6 +2584,13 @@
   "country": "TW",
   "datasets": [
    "cup_recycle_points"
+  ]
+ },
+ {
+  "key": "curbRamps",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {
@@ -4285,6 +4299,13 @@
   "country": "TW",
   "datasets": [
    "water.uswg_measurements"
+  ]
+ },
+ {
+  "key": "footbridges",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {
@@ -14214,6 +14235,13 @@
   ]
  },
  {
+  "key": "paintedSidewalksTpe",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "parkingOffstreet",
   "country": "TW",
   "datasets": []
@@ -14234,6 +14262,13 @@
   "key": "pbsRoadEventsLive",
   "country": "TW",
   "datasets": []
+ },
+ {
+  "key": "pedestrianCrossings",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
  },
  {
   "key": "pelyrVessels",
@@ -16676,6 +16711,13 @@
   "country": "TW",
   "datasets": [
    "ship"
+  ]
+ },
+ {
+  "key": "sidewalks",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {
