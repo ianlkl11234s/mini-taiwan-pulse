@@ -310,6 +310,17 @@ export const RENEWABLE_PERMIT_CLASS_OPTIONS: readonly AtlasOption[] = [
   { value: "suspect_symbiotic", label: "疑似共生（容量密度推估）", color: "#14b8a6" },
   { value: "unknown", label: "無法分類", color: "#94a3b8" },
 ];
+/** 大面積光電（衛星判讀）：類型是逐處看航照標的，時期是同一個模型比 2021、2025 兩年特徵。 */
+export const SOLAR_DETECTED_TYPE_OPTIONS: readonly AtlasOption[] = [
+  { value: "land", label: "陸地", color: "#f59e0b" },
+  { value: "pond", label: "魚塭、埤塘水面", color: "#0284c7" },
+  { value: "roof", label: "屋頂、棚架", color: "#9333ea" },
+];
+export const SOLAR_DETECTED_PERIOD_OPTIONS = [
+  { value: "existing", label: "2021 年初已有" },
+  { value: "expanded", label: "2021 年初已有，之後擴建" },
+  { value: "added", label: "2021–2024 年新增" },
+] as const;
 /** G37 重大職災：依災害類型分色（上游 severity 是粗推估、會低估死亡，不用來分色）。 */
 export const OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS: readonly AtlasOption[] = [
   { value: "墜落、滾落", label: "墜落、滾落", color: "#dc2626" },
@@ -626,6 +637,7 @@ export const G53_SELF_FOOTER_KEYS = [
   "tunnelSystem", "tunnelVents",
   "airfieldSurfaces", "helipads", "airportPoints",
   "portStructures", "fishingPortAreas", "wharfPoints", "navAids", "ferryRoutes",
+  "solarDetected", // 大面積光電（衛星判讀，2026-12-31）
   "railStructures", "stationExits", "railYards", "railTrackPoints", "hsrLimitZone",
   "indigenousTraditionalTerritory",
   // 台灣圖層補洞第一批（2026-12-23）
@@ -1375,7 +1387,7 @@ export const FREEWAY_FAUNA_PROTECTED_LEVELS = ["I", "II", "III"] as const;
 export const FREEWAY_STATIC_POINTS_FROM_ZOOM = 11;
 /** 路邊設備預設只開 CMS（序列化多選值；spec 與測試共用）。 */
 export const FREEWAY_ROADSIDE_DEFAULT_KINDS = ["cms"] as const;
-export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局", cga: "海洋委員會海巡署", taipower: "台灣電力公司", signalCities: "臺南市、臺北市、澎湖縣政府", moa: "農業部", cec: "中央選舉委員會", iotMotc: "交通部運輸研究所", osm: "OpenStreetMap 貢獻者" } as const;
+export const G53_ORGS = { tessera: "衛星影像模型判讀（TESSERA 特徵）", cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局", cga: "海洋委員會海巡署", taipower: "台灣電力公司", signalCities: "臺南市、臺北市、澎湖縣政府", moa: "農業部", cec: "中央選舉委員會", iotMotc: "交通部運輸研究所", osm: "OpenStreetMap 貢獻者" } as const;
 
 export const ATLAS_NOTES = {
   // 國道靜態批（2026-11-24）
@@ -1504,6 +1516,7 @@ export const ATLAS_NOTES = {
   toxicChemicalFacilities: "環境部毒性及關注化學物質運作場所 7,045 個地址點（6,744 個管制編號；同一編號有多個地址時各畫一點；資料整理 2026-07-12）。97% 由地址定位，點開看精度；179 個地址無法定位未上圖。點開可查運作的化學物質與許可（依管制編號查環境部毒化物運作資料）。列管只代表有運作許可，不代表外洩、污染或風險等級。",
   majorOccupationalAccidents: "勞動部職安署重大職業災害公開網 2018-01～2026-04：事件 2,480 起，只有 1,238 起（49.9%）能由地址定位上圖，地圖上的點約只有一半，不可當成全部事件或拿來比各地多寡。自然人雇主的姓名與地址不顯示。",
   renewablePermitsNational: "經濟部能源署太陽光電電業施工許可（申請年度民國 108–113）：一點是案場的一筆土地地號（8,038／8,195 筆有地號代表點，共 419 座案場）。點位是地號查詢的代表點，不是案場範圍；容量是整座案場的值，同案場每個點重複，不可逐點加總。類型是依電廠名稱關鍵字與容量密度推估，非官方分類。臺北市的屋頂型設置見「北市再生能源許可」。",
+  solarDetected: "目前只有臺南市。用衛星特徵訓練的模型找出 0.3 公頃以上、2025 年初已存在的光電，共 588 處約 1,400 公頃，不是官方統計，會有漏抓與誤認。邊界是 10 公尺格子描出來的約略範圍。類型是看航照逐處標的，屋頂、棚架含廠房、畜舍、溫室與停車棚。",
   water1944Taipei: "由 1944 美軍兩萬五千分之一地形圖依顏色抽取的水域面，只涵蓋臺北盆地；細水路未收錄，位置可能偏移 5–15 m。每個面依今日河川面（外擴 50 m）切開：落在範圍內的部分算「今日仍是河道」，範圍外的部分算「今日已非河道」（含舊河道、埤塘、水田積水等，未逐一判讀）；切後小於 500 m² 的碎片不畫。",
   importantWetlandZones: "內政部國家公園署重要濕地保育利用計畫功能分區 578 面（功能分區圖）。只有已公告保育利用計畫的 48 處重要濕地有功能分區，其餘重要濕地範圍沒有分區圖；計畫公告日 2017–2026，各濕地不同。分區細項名稱（例：其他分區(水資源涵養區)）在彈窗。面積由圖形計算。開發限制以公告計畫為準，僅供參考，不構成法規適用判斷。",
   importantWetlands: "內政部國家公園署公告的重要濕地範圍 89 處（範圍圖，含國際級 2、國家級 68、地方級 17、暫定地方級 2）。範圍不等於保育利用計畫的功能分區；開發限制以公告計畫為準。僅供參考，不構成法規適用判斷。",

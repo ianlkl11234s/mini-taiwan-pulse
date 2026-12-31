@@ -451,6 +451,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   religionTemples: { org: "內政部（宗教及禮制司）全國宗教資訊系統", license: "OGDL-Taiwan-1.0", url: "https://religion.moi.gov.tw/Report/temple.xml", attribution: [{ key: "legend.culture.religionOdbl" }], from: "catalog" },
   religionTop100: { org: "內政部宗教及禮制司", license: "政府資料開放授權條款第 1 版（OGDL-Taiwan-1.0）— 已於 data.gov.tw dataset 32191 頁面核實", url: "https://data.gov.tw/dataset/32191", from: "catalog" },
   renewablePermitsNational: { org: "經濟部能源署、經濟部能源署（原始許可資料）+ 內政部國土測繪中心 NLSC（地號 geocode 服務）", license: "OGDL-Taiwan-1.0；OGDL-Taiwan-1.0（原始資料）", url: "https://www.moeaea.gov.tw/ECW/populace/opendata/wHandOpenData_File.ashx?set_id=145", from: "catalog" },
+  solarDetected: { org: { key: "popup.atlas.sdSource" }, license: { key: "popup.atlas.sdLicense" }, url: "https://github.com/ucam-eo/tessera", asOf: "2025", from: "popup" },
   renewablePermitsTaipei: { org: "經濟部能源署", license: "OGDL-Taiwan-1.0", url: "https://www.moeaea.gov.tw/ECW/populace/opendata/wHandOpenData_File.ashx?set_id=145", from: "catalog" },
   retailMarkets: { org: "經濟部中部辦公室", license: "政府資料開放平台（OGDL-Taiwan-1.0 慣例，來源頁未逐筆標示，比照同機關其他 datagov 資料集處理）", url: "https://www.cto.moea.gov.tw/OD/", from: "catalog" },
   ripeAtlasProbes: { org: "RIPE NCC RIPE Atlas probes API", url: "https://atlas.ripe.net/api/v2/probes/?status=1&is_public=true&page_size=500&format=json", from: "catalog" },

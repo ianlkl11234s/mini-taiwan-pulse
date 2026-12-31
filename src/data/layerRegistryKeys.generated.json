@@ -16734,6 +16734,13 @@
   ]
  },
  {
+  "key": "solarDetected",
+  "country": "TW",
+  "datasets": [
+   "tw_solar_detected"
+  ]
+ },
+ {
   "key": "soundCameraLocations",
   "country": "TW",
   "datasets": [

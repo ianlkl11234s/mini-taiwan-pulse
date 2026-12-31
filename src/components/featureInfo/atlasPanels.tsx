@@ -16,7 +16,7 @@ import {
   TWC_OFFICE_TYPE_OPTIONS, TWC_FACILITY_TYPE_OPTIONS, STATE_TENDER_KIND_OPTIONS,
   ATM_INSTITUTION_OPTIONS, BRANCH_CATEGORY_OPTIONS, SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, FINANCE_SOURCE_DATE_LABELS,
   DIALECT_GROUP_OPTIONS, HAKKA_ACCENT_OPTIONS, TOUR_SERVICE_SITE_OPTIONS, visitorColor,
-  EXCLUSIVE_FISHERY_STATUS_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS,
+  EXCLUSIVE_FISHERY_STATUS_OPTIONS, SOLAR_DETECTED_TYPE_OPTIONS, SOLAR_DETECTED_PERIOD_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS,
   WATER_RECREATION_KIND_OPTIONS, BATTERY_SWAP_OPERATOR_OPTIONS,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, TEDS_VIEW_OPTIONS, POLLUTION_ZONE_GROUP_OPTIONS, POLLUTION_ZONE_RELEASED_COLOR, POLLUTION_MEDIUM_OPTIONS, LANDSLIDE_EVENT_TYPE_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, ATLAS_OTHER_COLOR, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS,
   DEBRIS_RISK_OPTIONS, G53_SELF_FOOTER_KEYS,
@@ -1759,6 +1759,11 @@ const territoryStatusNote: FillRow = { label: "popup.atlas.ttMeaning", value: (p
 const hectares = (label: StaticMessageKey, field: string): FillRow => ({ label, value: (p, i18n) => fmt(p[field], 1, i18n.t("popup.atlas.unitHectares"), i18n) });
 
 const FILL_PANELS = {
+  solarDetected: fillPanel("solarDetected", (p, i18n) => i18n.t("popup.atlas.sdTitle", { ha: fmt(p.area_ha, 1, "", i18n) }), [
+    { label: "popup.atlas.sdPeriod", value: (p, i18n) => enumOf("atlasSolarPeriod", p.period, SOLAR_DETECTED_PERIOD_OPTIONS.find((o) => o.value === p.period)?.label, i18n) },
+    { label: "popup.atlas.sdPermit", value: (p, i18n) => str(p.permit_name) || i18n.t("popup.atlas.sdNoPermit") },
+    { label: "popup.atlas.sdTypeNote", value: (p, i18n) => (num(p.type_unsure) ? i18n.t("popup.atlas.sdTypeUnsure") : "") },
+  ], { field: "type", domain: "atlasSolarType", options: SOLAR_DETECTED_TYPE_OPTIONS }),
   pollutionPetitionHotspots: fillPanel("pollutionPetitionHotspots", (p, i18n) => (p.town ? countyTownship({ ...p, township: p.town }, i18n) : placeName(str(p.county), i18n)), [{ label: "popup.atlas.twfCases", value: (p, i18n) => fmt(p.case_count, 0, "", i18n) }, raw("popup.atlas.twfPeriod", "period")]),
   airQualityZones: fillPanel("airQualityZones", (p, i18n) => enumOf("atlasAirZone", p.zone, p.zone, i18n), [area("area_km2", "popup.atlas.twfKm2")]),
   airPollutionControlZones: fillPanel("airPollutionControlZones", (p, i18n) => placeName(str(p.county), i18n), [airClass("popup.atlas.twfPm25", "pm25"), airClass("popup.atlas.twfPm10", "pm10"), airClass("popup.atlas.twfO3", "o3"), airClass("popup.atlas.twfSo2", "so2"), airClass("popup.atlas.twfNo2", "no2"), airClass("popup.atlas.twfCo", "co")]),
@@ -2265,6 +2270,7 @@ const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknow
   legislativeDistricts11: { org: "cec", dataset: () => "170247" },
   eastScreenlineTraffic: { org: "iotMotc", dataset: () => "167694" },
   disusedRailways: { org: "osm", dataset: () => "", url: "https://www.openstreetmap.org/copyright", license: "popup.environmentLayer.licenseOsm" },
+  solarDetected: { org: "tessera", dataset: () => "", url: "https://github.com/ucam-eo/tessera", license: "popup.atlas.sdLicense" },
   pollutionPetitionHotspots: { org: "moenv", dataset: () => "6392" },
   airQualityZones: { org: "moenv", dataset: () => "6380" },
   airPollutionControlZones: { org: "moenv", dataset: () => "6379" },
@@ -2369,6 +2375,7 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   tunnelSystem: TunnelSystemPanel,
   tunnelVents: TunnelVentPanel,
   disusedRailways: withG53Footer("disusedRailways", FILL2_PANELS.disusedRailways),
+  solarDetected: withG53Footer("solarDetected", FILL_PANELS.solarDetected),
   pollutionPetitionHotspots: withG53Footer("pollutionPetitionHotspots", FILL_PANELS.pollutionPetitionHotspots),
   airQualityZones: withG53Footer("airQualityZones", FILL_PANELS.airQualityZones),
   airPollutionControlZones: withG53Footer("airPollutionControlZones", FILL_PANELS.airPollutionControlZones),
@@ -2536,6 +2543,7 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   hsrLimitZone: manifestZh("hsrLimitZone"),
   tunnelSystem: manifestZh("tunnelSystem"),
   tunnelVents: manifestZh("tunnelVents"),
+  solarDetected: manifestZh("solarDetected"),
   pollutionPetitionHotspots: manifestZh("pollutionPetitionHotspots"),
   airQualityZones: manifestZh("airQualityZones"),
   airPollutionControlZones: manifestZh("airPollutionControlZones"),
