@@ -1,9 +1,16 @@
 # Status
 
-**最後更新**：2026-12-31 v2.84.0（前一版 v2.83.2 於同日）。
+**最後更新**：2026-12-31 v2.85.0（前一版 v2.84.0 於同日）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-12-22/STATUS-history.md`](../../docs/archive/2026-12-22/STATUS-history.md)（v2.80.0 以前）、[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2026-12-31：v2.85.0
+
+- 臺灣交通基礎設施 28 層：隧道、軌道、港口、航空、行人、道路與其他，加上斜坡密度與臺南行穿線路口。官方資料為主、OpenStreetMap 補缺；計畫書 `.gis-agent-system/projects/2026-12-30-tw-transport-infrastructure/PLAN.md`。
+- 一起上線：大面積光電（彰化、雲林、臺南）、首頁起點卡、說明頁與約 220 句文字白話化、冷空氣文章、348 層商用標記。
+- 站主決定：交通各層先不進分析倉庫；空拍辨識行穿線停在試作。
+- 未測：手機、拖曳流暢度、Safari／Firefox。
 
 ## 2026-12-31：v2.84.0
 
