@@ -1,7 +1,7 @@
 {
   "legend.freewayGantry.title": "国道速度リプレイ",
   "legend.freewayGantry.loading": "{date} のデータを読み込み中…（1 日約 1.5 MB）",
-  "legend.freewayGantry.loadError": "データの読み込みに失敗しました：{message}",
+  "legend.freewayGantry.loadError": "速度データを読み込めませんでした。ページを再読み込みしてください",
   "legend.freewayGantry.provisional": "速報値",
   "legend.freewayGantry.provisionalNote": "直近数日はリアルタイム版の速報値で、約 3 日後に公式の確定値に置き換わるため数値が変わることがあります。",
   "legend.freewayGantry.speedTitle": "ガントリー間速度（km/h）",

@@ -4,6 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Mini Taiwan Pulse｜台灣即時脈動地圖</title>
+    <script>
+      // 發版切換的一兩分鐘內，首頁和程式檔可能來自不同版本，啟動檔會 404、整頁停在黑畫面（v2.83.0 發版時實測到）。
+      // 啟動檔載入失敗就顯示說明並重新整理，最多 5 次；要放在 module script 之前才接得到錯誤。
+      addEventListener("error", function (e) {
+        var el = e.target;
+        if (!el || el.tagName !== "SCRIPT" || el.type !== "module") return;
+        // 只管自己網站的啟動檔：Cloudflare 會在頁尾注入同樣是 module 的流量統計，被擋廣告工具擋下時不可重整
+        if (el.src.indexOf(location.origin + "/") !== 0) return;
+        var KEY = "pulse.bootRetry", now = Date.now(), n = 0;
+        try {
+          var saved = JSON.parse(sessionStorage.getItem(KEY) || "{}");
+          if (now - saved.t < 300000) n = saved.n;
+          sessionStorage.setItem(KEY, JSON.stringify({ n: n + 1, t: now }));
+        } catch (_) { n = 5; } // 記不住次數就不自動重整，避免無限重整
+        var retry = n < 5, box = document.createElement("p");
+        box.setAttribute("role", "status");
+        box.style.cssText = "position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:14px/1.8 system-ui,-apple-system,'Noto Sans TC',sans-serif;color:#e8eefc";
+        box.textContent = retry
+          ? "網站正在更新，幾秒後會自動重新整理。 Updating, reloading in a few seconds."
+          : "網站載入失敗，請稍後重新整理。 Failed to load. Please refresh later.";
+        document.body.appendChild(box);
+        if (retry) setTimeout(function () { location.reload(); }, 4000 + n * 5000);
+      }, true);
+    </script>
     <link rel="canonical" href="https://mini-taiwan-pulse.itsmigu.com/" />
     <link rel="alternate" hreflang="zh-Hant-TW" href="https://mini-taiwan-pulse.itsmigu.com/" />
     <link rel="alternate" hreflang="en" href="https://mini-taiwan-pulse.itsmigu.com/?lang=en" />

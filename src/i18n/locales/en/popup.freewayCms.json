@@ -30,6 +30,6 @@
   "popup.freewayCms.corridorPanel.order": "In driving order; click one to fly there",
   "popup.freewayCms.corridorPanel.dirUnknownOrder": "Direction not given; sorted by milepost",
   "popup.freewayCms.corridorPanel.loading": "Loading…",
-  "popup.freewayCms.corridorPanel.loadFailed": "Failed to load data",
+  "popup.freewayCms.corridorPanel.loadFailed": "The sign data didn't load. Refresh the page to try again.",
   "popup.freewayCms.corridorPanel.noData": "No data for this day"
 }

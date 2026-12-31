@@ -2,7 +2,7 @@
   "legend.marineHeat.loading": "{period} を読み込み中…",
   "legend.marineHeat.shownPeriod": "表示中の月",
   "legend.marineHeat.uncoveredPeriod": "{period} のデータはない（対象外）",
-  "legend.marineHeat.error": "読み込みに失敗：{message}",
+  "legend.marineHeat.error": "海水温データを読み込めませんでした。ページを再読み込みしてください",
   "legend.marineHeat.uncovered": "対象外（海洋格子の欠測）",
   "legend.marineHeat.mhwNote": "0.25° 格子、月平均海面水温偏差、Hobday et al. 2018 による区分である。範囲は 115–126°E、18–28°N（太平島は対象外）。陸地は描画しない。年・月は設定パネルで切り替える。",
   "legend.marineHeat.baaTitle": "白化警報レベル（月最大）",

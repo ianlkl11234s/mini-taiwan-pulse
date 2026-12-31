@@ -10,8 +10,8 @@ import { VN_DATA_KEYS } from "../countries/vn/keys";
 import { TH_DATA_KEYS } from "../countries/th/keys";
 import { ID_DATA_KEYS } from "../countries/id/keys";
 import { CN_DATA_KEYS } from "../countries/cn/keys";
-import { UST_AREA_KEYS, UST_DATA_KEYS, UST_METRIC_KEYS } from "../data/ustDataKeys";
-import { US_DATA_KEYS } from "../data/usDataKeys";
+import { UST_AREA_KEYS, UST_DATA_KEYS, UST_METRIC_KEYS } from "../countries/ust/keys";
+import { US_DATA_KEYS } from "../countries/us/keys";
 import { NO_DATA_KEYS } from "../countries/no/keys";
 import { EE_DATA_KEYS } from "../countries/ee/keys";
 import { NL_DATA_KEYS } from "../countries/nl/keys";
@@ -27,6 +27,9 @@ import { TL_DATA_KEYS } from "../countries/tl/keys";
 import { BN_DATA_KEYS } from "../countries/bn/keys";
 import { MY_DATA_KEYS } from "../countries/my/keys";
 import { IN_DATA_KEYS } from "../countries/in/keys";
+import { LA_DATA_KEYS } from "../countries/la/keys";
+import { MO_DATA_KEYS } from "../countries/mo/keys";
+import { HK_DATA_KEYS } from "../countries/hk/keys";
 import { FR_DATA_KEYS } from "../countries/fr/keys";
 import { CA_WAVE_KEYS } from "../countries/ca/keys";
 import { G53_SELF_FOOTER_KEYS } from "../data/atlasLayerTypes";
@@ -78,6 +81,9 @@ const FOOTER_SELF_MANAGED_LAYER_TYPES = new Set<string>([
   ...BN_DATA_KEYS,
   ...MY_DATA_KEYS,
   ...IN_DATA_KEYS,
+  ...LA_DATA_KEYS,
+  ...MO_DATA_KEYS,
+  ...HK_DATA_KEYS,
   ...FR_DATA_KEYS,
   "usAdminBoundaries",
   "usPopulation",

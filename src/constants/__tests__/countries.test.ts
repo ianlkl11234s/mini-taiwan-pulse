@@ -297,8 +297,6 @@ describe("countries", () => {
     // 越南外框內的鄰國城市（FRONTEND_SPEC §1；國界面判定為非越南）與南海島礁
     ["東興 Dongxing（距國界約 0.7 km）", 107.972, 21.547],
     ["河口 Hekou（距國界約 0.4 km）", 103.9393, 22.5296],
-    ["Vientiane（寮國）", 102.6331, 17.9757],
-    ["Luang Prabang（寮國）", 102.1347, 19.8856],
     ["西沙 Hoàng Sa（永興島一帶）", 112.33, 16.83],
     ["南沙 Trường Sa 西南礁群", 111.92, 8.64],
     ["Pag-asa（卡拉延群島）", 114.28, 11.05],
@@ -684,6 +682,19 @@ describe("countries", () => {
     expect(codes.indexOf("BN")).toBeLessThan(codes.indexOf("MY"));
   });
 
+  // 寮國第 0 波（2026-12-26）：判國框由 COD-AB 2019 國界面產生；沿湄公河的城市判成 LA，對岸與鄰國城市不判成 LA。LA 排在 KH／VN／TH／CN 之前
+  it.each([
+    ["預設鏡頭中心", 103.4, 18.6], ["永珍", 102.6, 17.975], ["龍坡邦", 102.135, 19.886], ["沙灣拿吉", 104.752, 16.556], ["他曲", 104.83, 17.395], ["巴色", 105.799, 15.12],
+    ["會曬（機場側）", 100.43, 20.265], ["豐沙里", 102.11, 21.68], ["桑怒", 104.048, 20.415], ["阿速坡", 106.83, 14.807], ["磨丁", 101.68, 21.19],
+  ] as const)("%s 屬於寮國", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("LA");
+  });
+  it.each([
+    ["廊開", 102.741, 17.878], ["烏隆", 102.816, 17.414], ["那空拍儂", 104.778, 17.408], ["穆達漢", 104.724, 16.545], ["清孔", 100.405, 20.262], ["難府", 100.773, 18.783], ["烏汶", 104.857, 15.244],
+    ["奠邊府", 103.016, 21.386], ["榮市", 105.69, 18.68], ["峴港", 108.22, 16.05], ["上丁", 105.97, 13.53], ["景洪", 100.8, 22.0], ["勐臘", 101.56, 21.48], ["大其力", 99.88, 20.45],
+  ] as const)("%s 不屬於寮國", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("LA");
+  });
   // 印度第 0 波（2026-12-26）：判國框依實際管轄的國界面產生；首都、大城、列城、布萊爾港判成 IN，鄰國城市與穆扎法拉巴德不判成 IN。IN 排在 CN 之前
   it.each([
     ["新德里", 77.209, 28.6139], ["孟買", 72.8777, 19.076], ["加爾各答", 88.3639, 22.5726], ["清奈", 80.2707, 13.0827],
@@ -700,5 +711,64 @@ describe("countries", () => {
 
   it("印尼有三個時區", () => {
     expect(COUNTRIES.find((c) => c.code === "ID")!.timeZones).toEqual(["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"]);
+  });
+});
+
+// 澳門第 0–11 波（2026-12-27，站主限定）：矩形框不得把橫琴、珠海、香港判成澳門。MO 排在 CN 之前。
+describe("澳門判國框", () => {
+  it.each([
+    ["澳門半島（議事亭前地）", 113.5397, 22.1936],
+    ["氹仔舊城", 113.5575, 22.1535],
+    ["路環市區", 113.5510, 22.1165],
+  ] as const)("%s → MO", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("MO");
+  });
+  it.each([
+    ["橫琴", 113.5300, 22.1250],
+    ["珠海拱北", 113.5495, 22.2230],
+    ["珠海灣仔", 113.5265, 22.1900],
+    ["香港", 114.17, 22.30],
+  ] as const)("%s 不判成 MO", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("MO");
+  });
+  it("澳門站主限定：非站主的國家選單不列、網址帶 MO 退回台灣", () => {
+    expect(visibleCountries(false).map((c) => c.code)).not.toContain("MO");
+    expect(visibleCountries(true).map((c) => c.code)).toContain("MO");
+    expect(countryForViewer("MO", false)).toBe("TW");
+    expect(countryForViewer("MO", true)).toBe("MO");
+  });
+});
+
+// 香港（2026-12-28，站主限定）：分段矩形框不得把深圳、珠海、澳門判成香港。HK 排在 CN 之前。
+describe("香港判國框", () => {
+  it.each([
+    ["中環", 114.158, 22.282],
+    ["尖沙咀", 114.172, 22.297],
+    ["元朗", 114.035, 22.445],
+    ["上水", 114.128, 22.502],
+    ["赤鱲角機場", 113.915, 22.308],
+    ["大澳", 113.862, 22.253],
+    ["長洲", 114.029, 22.209],
+    ["西貢市", 114.272, 22.382],
+  ] as const)("%s → HK", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).toBe("HK");
+  });
+  it.each([
+    ["深圳福田", 114.055, 22.541],
+    ["深圳羅湖", 114.12, 22.548],
+    ["深圳蛇口", 113.92, 22.485],
+    ["深圳鹽田", 114.27, 22.59],
+    ["深圳南澳", 114.48, 22.54],
+    ["內伶仃島", 113.80, 22.41],
+    ["珠海市區", 113.57, 22.27],
+    ["澳門", 113.54, 22.19],
+  ] as const)("%s 不判成 HK", (_name, lng, lat) => {
+    expect(countryForPoint(lng, lat)).not.toBe("HK");
+  });
+  it("香港站主限定：非站主的國家選單不列、網址帶 HK 退回台灣", () => {
+    expect(visibleCountries(false).map((c) => c.code)).not.toContain("HK");
+    expect(visibleCountries(true).map((c) => c.code)).toContain("HK");
+    expect(countryForViewer("HK", false)).toBe("TW");
+    expect(countryForViewer("HK", true)).toBe("HK");
   });
 });

@@ -38,11 +38,6 @@ const NOTE_RULES: readonly NoteRule[] = [
     ja: (m) => `人数が少ない（${m[1]}年間の死亡${m[2]}人、${m[3]}人未満）ため、比の変動が大きい`,
   },
   {
-    re: /^兩份官方日間檔相差 ([+-]?[\d.]+) 個百分點（主值 day_a ([\d.]+)、day_b ([\d.]+)）$/,
-    en: (m) => `The two official daytime files differ by ${m[1]} points (primary ${m[2]}, other file ${m[3]})`,
-    ja: (m) => `公的な日中人口の2つのデータは ${m[1]} ポイントの差（主値 ${m[2]}、もう一方 ${m[3]}）`,
-  },
-  {
     re: /^原鄉（山地原住民占戶籍人口 (\d+)%）：山區訊號涵蓋可能影響夜間停留人數，比值僅供參考$/,
     en: (m) => `Indigenous mountain township (${m[1]}% of registered residents): patchy mountain signal coverage may affect the night-time count; treat the ratio as a rough guide`,
     ja: (m) => `山地原住民の郷（戸籍人口の${m[1]}%）：山間部の電波状況が夜間滞在人口に影響する可能性があり、比は参考値です`,

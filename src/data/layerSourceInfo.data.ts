@@ -3,17 +3,11 @@
 // 「來源機關／授權」（from: "catalog"，與 metadata.data_catalog 同一解析規則）一次產生，之後手動維護。
 // 字串值是原文；{ key } 是既有 i18n key；{ "zh-TW", en, ja } 是三語各自的原文。
 // 型別與解析在 ./layerSourceInfo.ts。
-import { UST_SOURCE_INFO } from "./ustDataLayers";
-import { UST_METRIC_SOURCE_INFO } from "./ustMetricLayers";
-import { US_SOURCE_INFO } from "./usDataLayers";
 import type { LayerSourceInfo, SourceText } from "./layerSourceInfo";
 import { extensibleRecord } from "../countries/slots";
 import { WORLD_SKI_SOURCE_INFO } from "./worldSkiSpecs";
 
 export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibleRecord("layerSourceInfo", {
-  ...US_SOURCE_INFO,
-  ...UST_SOURCE_INFO,
-  ...UST_METRIC_SOURCE_INFO,
   a1AccidentRealtime: { org: "內政部警政署（NPA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/12197", from: "catalog" },
   accessibleParkFacilities: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", attribution: ["© OpenStreetMap contributors"], from: "legend" },
   activeFaults: { org: "中央氣象署（CWA）、經濟部地質調查及礦業管理中心（GSMMA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/E-A0073-001", from: "catalog" },
@@ -227,6 +221,34 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   droughtWells: { org: { "zh-TW": "經濟部水利署", en: { key: "enum.atlasOrg.wra" }, ja: { key: "enum.atlasOrg.wra" } }, license: { key: "popup.environmentLayer.licenseUnstated" }, url: "https://gic.wra.gov.tw/", from: "popup" },
   legislativeDistricts11: { org: { "zh-TW": "中央選舉委員會", en: { key: "enum.atlasOrg.cec" }, ja: { key: "enum.atlasOrg.cec" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/170247", asOf: "2024", from: "popup" },
   eastScreenlineTraffic: { org: { "zh-TW": "交通部運輸研究所", en: { key: "enum.atlasOrg.iotMotc" }, ja: { key: "enum.atlasOrg.iotMotc" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/167694", asOf: "2022", from: "popup" },
+  railStructures: { org: { "zh-TW": "內政部國土測繪中心、交通部鐵道局", en: { key: "enum.atlasOrg.railStructureSources" }, ja: { key: "enum.atlasOrg.railStructureSources" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/73220", asOf: "2026-11", from: "popup" },
+  stationExits: { org: { "zh-TW": "臺北大眾捷運公司、桃園捷運公司、OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.stationExitSources" }, ja: { key: "enum.atlasOrg.stationExitSources" } }, license: { key: "popup.atlas.tunLicenseMixed" }, url: "https://data.gov.tw/dataset/128428", asOf: "2026-10", from: "popup" },
+  railYards: { org: { "zh-TW": "OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.osm" }, ja: { key: "enum.atlasOrg.osm" } }, license: { key: "popup.environmentLayer.licenseOsm" }, url: "https://www.openstreetmap.org/copyright", asOf: "2026-06-22", from: "popup" },
+  railTrackPoints: { org: { "zh-TW": "交通部鐵道局、OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.railPointSources" }, ja: { key: "enum.atlasOrg.railPointSources" } }, license: { key: "popup.atlas.tunLicenseMixed" }, url: "https://data.gov.tw/dataset/96939", asOf: "2026-06-22", from: "popup" },
+  hsrLimitZone: { org: { "zh-TW": "交通部鐵道局", en: { key: "enum.atlasOrg.railwayBureau" }, ja: { key: "enum.atlasOrg.railwayBureau" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/113916", asOf: "2016-08-10", from: "popup" },
+  portStructures: { org: { "zh-TW": "OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.osm" }, ja: { key: "enum.atlasOrg.osm" } }, license: { key: "popup.environmentLayer.licenseOsm" }, url: "https://www.openstreetmap.org/copyright", asOf: "2026-06-22", from: "popup" },
+  fishingPortAreas: { org: { "zh-TW": "農業部漁業署", en: { key: "enum.atlasOrg.fa" }, ja: { key: "enum.atlasOrg.fa" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/174140", asOf: "2025-04-11", from: "popup" },
+  wharfPoints: { org: { "zh-TW": "內政部國土測繪中心、交通部航港局、交通部觀光署、新北市政府、臺北市政府、OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.wharfSources" }, ja: { key: "enum.atlasOrg.wharfSources" } }, license: { key: "popup.atlas.tunLicenseMixed" }, url: "https://data.gov.tw/dataset/73228", asOf: "2026-11-10", from: "popup" },
+  navAids: { org: { "zh-TW": "交通部航港局、OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.navAidSources" }, ja: { key: "enum.atlasOrg.navAidSources" } }, license: { key: "popup.atlas.tunLicenseMixed" }, url: "https://data.gov.tw/dataset/28142", asOf: "2026-06-22", from: "popup" },
+  ferryRoutes: { org: { "zh-TW": "OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.osm" }, ja: { key: "enum.atlasOrg.osm" } }, license: { key: "popup.environmentLayer.licenseOsm" }, url: "https://www.openstreetmap.org/copyright", asOf: "2026-06-22", from: "popup" },
+  airfieldSurfaces: { org: { "zh-TW": "OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.osm" }, ja: { key: "enum.atlasOrg.osm" } }, license: { key: "popup.environmentLayer.licenseOsm" }, url: "https://www.openstreetmap.org/copyright", asOf: "2026-06-22", from: "popup" },
+  helipads: { org: { "zh-TW": "內政部空中勤務總隊、交通部民用航空局、臺北市政府消防局、玉山國家公園管理處、OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.helipadSources" }, ja: { key: "enum.atlasOrg.helipadSources" } }, license: { key: "popup.atlas.tunLicenseMixed" }, url: "https://data.gov.tw/dataset/135118", asOf: "2026-06-22", from: "popup" },
+  airportPoints: { org: { "zh-TW": "OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.osm" }, ja: { key: "enum.atlasOrg.osm" } }, license: { key: "popup.environmentLayer.licenseOsm" }, url: "https://www.openstreetmap.org/copyright", asOf: "2026-06-22", from: "popup" },
+  sidewalks: { org: { "zh-TW": "內政部國土管理署", en: { key: "enum.atlasOrg.nlma" }, ja: { key: "enum.atlasOrg.nlma" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/58791", asOf: "2026-06", from: "popup" },
+  pedestrianCrossings: { org: { "zh-TW": "OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.osm" }, ja: { key: "enum.atlasOrg.osm" } }, license: { key: "popup.environmentLayer.licenseOsm" }, url: "https://www.openstreetmap.org/copyright", asOf: "2026-06-22", from: "popup" },
+  crosswalksTpe: { org: { "zh-TW": "臺北市政府", en: { key: "enum.atlasOrg.taipeiMarkings" }, ja: { key: "enum.atlasOrg.taipeiMarkings" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/151593", asOf: "2026-10", from: "popup" },
+  paintedSidewalksTpe: { org: { "zh-TW": "臺北市政府", en: { key: "enum.atlasOrg.taipeiMarkings" }, ja: { key: "enum.atlasOrg.taipeiMarkings" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/145867", asOf: "2026-10", from: "popup" },
+  footbridges: { org: { "zh-TW": "臺北市、臺南市、新竹市政府、OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.footbridgeSources" }, ja: { key: "enum.atlasOrg.footbridgeSources" } }, license: { key: "popup.atlas.tunLicenseMixed" }, url: "https://data.gov.tw/dataset/128907", asOf: "2026-06-22", from: "popup" },
+  curbRamps: { org: { "zh-TW": "臺北市政府、臺中市政府", en: { key: "enum.atlasOrg.rampCities" }, ja: { key: "enum.atlasOrg.rampCities" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/134909", asOf: "2026-10", from: "popup" },
+  highwayBridges: { org: { "zh-TW": "內政部國土測繪中心", en: { key: "enum.atlasOrg.nlsc" }, ja: { key: "enum.atlasOrg.nlsc" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/73232", asOf: "2026-03", from: "popup" },
+  cityTrafficDevices: { org: { "zh-TW": "臺北市、桃園市、臺中市、臺南市、基隆市政府", en: { key: "enum.atlasOrg.deviceCities" }, ja: { key: "enum.atlasOrg.deviceCities" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/135705", asOf: "2026-11", from: "popup" },
+  busTerminals: { org: { "zh-TW": "臺北市政府、臺南市政府、彰化縣政府、OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.terminalSources" }, ja: { key: "enum.atlasOrg.terminalSources" } }, license: { key: "popup.atlas.tunLicenseMixed" }, url: "https://data.gov.tw/dataset/135522", asOf: "2026-06-22", from: "popup" },
+  busLanes: { org: { "zh-TW": "臺北市政府、OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.busLaneSources" }, ja: { key: "enum.atlasOrg.busLaneSources" } }, license: { key: "popup.atlas.tunLicenseMixed" }, url: "https://data.gov.tw/dataset/121180", asOf: "2026-06-22", from: "popup" },
+  ropeways: { org: { "zh-TW": "OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.osm" }, ja: { key: "enum.atlasOrg.osm" } }, license: { key: "popup.environmentLayer.licenseOsm" }, url: "https://www.openstreetmap.org/copyright", asOf: "2026-06-22", from: "popup" },
+  curbRampDensity: { org: { "zh-TW": "內政部國土管理署", en: { key: "enum.atlasOrg.nlma" }, ja: { key: "enum.atlasOrg.nlma" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/58791", asOf: "2026-06", from: "popup" },
+  crosswalkJunctionsTnn: { org: { "zh-TW": "臺南市政府", en: { key: "enum.atlasOrg.countyGov" }, ja: { key: "enum.atlasOrg.countyGov" } }, license: { key: "popup.atlas.tunLicenseMixed" }, url: "https://data.gov.tw/dataset/176787", asOf: "2026-12", from: "popup" },
+  tunnelSystem: { org: { "zh-TW": "內政部國土測繪中心、交通部高速公路局、OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.tunnelSources" }, ja: { key: "enum.atlasOrg.tunnelSources" } }, license: { key: "popup.atlas.tunLicenseMixed" }, url: "https://data.gov.tw/dataset/73232", asOf: "2026-11", from: "popup" },
+  tunnelVents: { org: { "zh-TW": "OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.osm" }, ja: { key: "enum.atlasOrg.osm" } }, license: { key: "popup.environmentLayer.licenseOsm" }, url: "https://www.openstreetmap.org/copyright", asOf: "2026-06-22", from: "popup" },
   disusedRailways: { org: { "zh-TW": "OpenStreetMap 貢獻者", en: { key: "enum.atlasOrg.osm" }, ja: { key: "enum.atlasOrg.osm" } }, license: { key: "popup.environmentLayer.licenseOsm" }, url: "https://www.openstreetmap.org/copyright", asOf: "2026-06-22", from: "popup" },
   hakkaLivingSchools: { org: { "zh-TW": "客家委員會", en: { key: "enum.atlasOrg.hakka" }, ja: { key: "enum.atlasOrg.hakka" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/162475", from: "popup" },
   harmReductionAftercare: { org: "法務部", license: "OGDL-1.0-TW", url: "https://data.gov.tw/dataset/10060", from: "catalog" },
@@ -442,6 +464,7 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   religionTemples: { org: "內政部（宗教及禮制司）全國宗教資訊系統", license: "OGDL-Taiwan-1.0", url: "https://religion.moi.gov.tw/Report/temple.xml", attribution: [{ key: "legend.culture.religionOdbl" }], from: "catalog" },
   religionTop100: { org: "內政部宗教及禮制司", license: "政府資料開放授權條款第 1 版（OGDL-Taiwan-1.0）— 已於 data.gov.tw dataset 32191 頁面核實", url: "https://data.gov.tw/dataset/32191", from: "catalog" },
   renewablePermitsNational: { org: "經濟部能源署、經濟部能源署（原始許可資料）+ 內政部國土測繪中心 NLSC（地號 geocode 服務）", license: "OGDL-Taiwan-1.0；OGDL-Taiwan-1.0（原始資料）", url: "https://www.moeaea.gov.tw/ECW/populace/opendata/wHandOpenData_File.ashx?set_id=145", from: "catalog" },
+  solarDetected: { org: { key: "popup.atlas.sdSource" }, license: { key: "popup.atlas.sdLicense" }, url: "https://github.com/ucam-eo/tessera", asOf: "2025", from: "popup" },
   renewablePermitsTaipei: { org: "經濟部能源署", license: "OGDL-Taiwan-1.0", url: "https://www.moeaea.gov.tw/ECW/populace/opendata/wHandOpenData_File.ashx?set_id=145", from: "catalog" },
   retailMarkets: { org: "經濟部中部辦公室", license: "政府資料開放平台（OGDL-Taiwan-1.0 慣例，來源頁未逐筆標示，比照同機關其他 datagov 資料集處理）", url: "https://www.cto.moea.gov.tw/OD/", from: "catalog" },
   ripeAtlasProbes: { org: "RIPE NCC RIPE Atlas probes API", url: "https://atlas.ripe.net/api/v2/probes/?status=1&is_public=true&page_size=500&format=json", from: "catalog" },
@@ -494,6 +517,8 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   serviceAreaPolygon: { org: "OpenStreetMap（範圍幾何）+ 交通部高速公路局", license: "ODbL（OSM 幾何）", url: "https://data.gov.tw/dataset/8161", from: "catalog" },
   setNetFishingAreas: { org: { "zh-TW": "農業部漁業署", en: { key: "enum.atlasOrg.fa" }, ja: { key: "enum.atlasOrg.fa" } }, license: { key: "legend.atlas.licenseFaCopyright" }, from: "legend" },
   sewageTreatmentPlants: { org: { key: "popup.environmentLayer.srcSewage" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/26496", from: "popup" },
+  aisNetMarkers: { org: "交通部航港局（MPB） / TDX", license: "政府資料開放（部分端點需設 Referer）", url: "https://mpbais.motcmpb.gov.tw/aismpb/tools/geojsonais.ashx", from: "catalog" },
+  aisUnknownSignals: { org: "交通部航港局（MPB） / TDX", license: "政府資料開放（部分端點需設 Referer）", url: "https://mpbais.motcmpb.gov.tw/aismpb/tools/geojsonais.ashx", from: "catalog" },
   ships: { org: "交通部航港局（MPB） / TDX", license: "政府資料開放（部分端點需設 Referer）", url: "https://mpbais.motcmpb.gov.tw/aismpb/tools/geojsonais.ashx", from: "catalog" },
   landslideSensitiveZones: { org: { "zh-TW": "經濟部地質調查及礦業管理中心", en: { key: "enum.atlasOrg.gsmb" }, ja: { key: "enum.atlasOrg.gsmb" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/27744", asOf: "2022-12-26", from: "popup" },
   slopelandSwcAct: { org: { "zh-TW": "農業部農村發展及水土保持署", en: { key: "enum.atlasOrg.swcb" }, ja: { key: "enum.atlasOrg.swcb" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/178645", from: "popup" },

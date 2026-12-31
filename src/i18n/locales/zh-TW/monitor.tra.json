@@ -18,7 +18,7 @@
   "monitor.tra.worstTrainsCount": "最誤點車次 {count} 班",
   "monitor.tra.worstTrains": "最誤點車次",
   "monitor.tra.extraTrain": "班表外加班車",
-  "monitor.tra.spikeTitle": "多數時間僅 {min} 分，此峰值疑為上游資料尖刺",
+  "monitor.tra.spikeTitle": "多數時間只有 {min} 分，這個高點可能是來源資料出錯",
   "monitor.tra.coverage": " · 覆蓋 {pct}%（{observed}/{scheduled} 班）",
   "monitor.tra.footnote": "到站誤點口徑：取最後觀測（終點前 3 站內）的誤點，分母為可判定班次。 非官方數字 —— TDX 在列車抵達終點前 1~3 站即停止回報，拿不到真正到站時刻。",
   "monitor.tra.tipMissing": "當日缺班表，無法判斷是否抵達終點（觀測 {count} 班）",

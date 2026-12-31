@@ -16,7 +16,7 @@ import {
   TWC_OFFICE_TYPE_OPTIONS, TWC_FACILITY_TYPE_OPTIONS, STATE_TENDER_KIND_OPTIONS,
   ATM_INSTITUTION_OPTIONS, BRANCH_CATEGORY_OPTIONS, SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, FINANCE_SOURCE_DATE_LABELS,
   DIALECT_GROUP_OPTIONS, HAKKA_ACCENT_OPTIONS, TOUR_SERVICE_SITE_OPTIONS, visitorColor,
-  EXCLUSIVE_FISHERY_STATUS_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS,
+  EXCLUSIVE_FISHERY_STATUS_OPTIONS, SOLAR_DETECTED_TYPE_OPTIONS, SOLAR_DETECTED_PERIOD_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS,
   WATER_RECREATION_KIND_OPTIONS, BATTERY_SWAP_OPERATOR_OPTIONS,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, TEDS_VIEW_OPTIONS, POLLUTION_ZONE_GROUP_OPTIONS, POLLUTION_ZONE_RELEASED_COLOR, POLLUTION_MEDIUM_OPTIONS, LANDSLIDE_EVENT_TYPE_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, ATLAS_OTHER_COLOR, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS,
   DEBRIS_RISK_OPTIONS, G53_SELF_FOOTER_KEYS,
@@ -26,7 +26,7 @@ import {
   NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
   PUBLIC_ARTWORKS_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, COOLING_SPOTS_OPTIONS, AIR_CONTROL_CLASS_OPTIONS,
-  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
+  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, SIDEWALK_OPTIONS, CROSSING_OPTIONS, CROSSWALK_TPE_OPTIONS, FOOTBRIDGE_OPTIONS, CURB_RAMP_OPTIONS, HIGHWAY_BRIDGE_OPTIONS, CITY_DEVICE_OPTIONS, BUS_TERMINAL_OPTIONS, BUS_LANE_OPTIONS, ROPEWAY_OPTIONS, RAMP_DENSITY_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, TUNNEL_CODE_LABELS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
@@ -1759,6 +1759,11 @@ const territoryStatusNote: FillRow = { label: "popup.atlas.ttMeaning", value: (p
 const hectares = (label: StaticMessageKey, field: string): FillRow => ({ label, value: (p, i18n) => fmt(p[field], 1, i18n.t("popup.atlas.unitHectares"), i18n) });
 
 const FILL_PANELS = {
+  solarDetected: fillPanel("solarDetected", (p, i18n) => i18n.t("popup.atlas.sdTitle", { ha: fmt(p.area_ha, 1, "", i18n) }), [
+    { label: "popup.atlas.sdPeriod", value: (p, i18n) => enumOf("atlasSolarPeriod", p.period, SOLAR_DETECTED_PERIOD_OPTIONS.find((o) => o.value === p.period)?.label, i18n) },
+    { label: "popup.atlas.sdPermit", value: (p, i18n) => str(p.permit_name) || i18n.t("popup.atlas.sdNoPermit") },
+    { label: "popup.atlas.sdTypeNote", value: (p, i18n) => (num(p.type_unsure) ? i18n.t("popup.atlas.sdTypeUnsure") : "") },
+  ], { field: "type", domain: "atlasSolarType", options: SOLAR_DETECTED_TYPE_OPTIONS }),
   pollutionPetitionHotspots: fillPanel("pollutionPetitionHotspots", (p, i18n) => (p.town ? countyTownship({ ...p, township: p.town }, i18n) : placeName(str(p.county), i18n)), [{ label: "popup.atlas.twfCases", value: (p, i18n) => fmt(p.case_count, 0, "", i18n) }, raw("popup.atlas.twfPeriod", "period")]),
   airQualityZones: fillPanel("airQualityZones", (p, i18n) => enumOf("atlasAirZone", p.zone, p.zone, i18n), [area("area_km2", "popup.atlas.twfKm2")]),
   airPollutionControlZones: fillPanel("airPollutionControlZones", (p, i18n) => placeName(str(p.county), i18n), [airClass("popup.atlas.twfPm25", "pm25"), airClass("popup.atlas.twfPm10", "pm10"), airClass("popup.atlas.twfO3", "o3"), airClass("popup.atlas.twfSo2", "so2"), airClass("popup.atlas.twfNo2", "no2"), airClass("popup.atlas.twfCo", "co")]),
@@ -2161,7 +2166,101 @@ function WraDisasterCctvPanel({ props }: Props) {
   return <WraDisasterCctvBody key={`${str(props.cctv_id)}|${str(props.image_url)}`} props={props} />;
 }
 
-type G53Key = (typeof G53_SELF_FOOTER_KEYS)[number];
+/** 隧道系統（2026-12-30）：同一層混官方與 OSM，來源與授權逐筆指向 */
+const tunCounties: FillRow = { label: "popup.atlas.tunCounty", value: (p, i18n) => str(p.county).split("、").filter(Boolean).map((c) => placeName(c, i18n)).join(i18n.t("popup.common.listSeparator")) };
+const tunEnum = (label: StaticMessageKey, domain: string, field: string): FillRow => ({ label, value: (p, i18n) => enumOf(domain, p[field], TUNNEL_CODE_LABELS[domain]?.[str(p[field])] ?? "", i18n) });
+const TunnelBase = fillPanel("tunnelSystem", (p) => str(p.name), [raw("popup.atlas.tunLine", "line_name"), tunEnum("popup.atlas.tunStructure", "atlasTunnelStructure", "structure"), amount("popup.atlas.tunLength", "length_m", "m"), amount("popup.atlas.tunPublished", "published_length_m", "m"), amount("popup.atlas.tunTubes", "tubes"), tunCounties, tunEnum("popup.atlas.tunStatus", "atlasTunnelStatus", "status"), tunEnum("popup.atlas.tunNameSource", "atlasTunnelNameSource", "name_source")], { field: "category", domain: "atlasTunnelKind", options: TUNNEL_KIND_OPTIONS });
+const VentBase = fillPanel("tunnelVents", (p) => str(p.name), [raw("popup.atlas.tunNear", "tunnel"), tunEnum("popup.atlas.tunRole", "atlasVentRole", "role"), amount("popup.atlas.tunDepth", "depth_m", "m", 1), amount("popup.atlas.tunDiameter", "inner_diameter_m", "m", 1), raw("popup.atlas.tunMileage", "mileage"), tunCounties, tunEnum("popup.atlas.tunConfidence", "atlasVentConfidence", "confidence")], { field: "facility", domain: "atlasVentFacility", options: TUNNEL_VENT_OPTIONS });
+const TUNNEL_DATASET: Record<string, string> = { nlsc_road: "73232", nlsc_rail: "73220", nlsc_hsr: "73221", nlsc_metro: "73222", nlsc_light_rail: "73229", freeway_mileage: "95069" };
+function TunnelFooter({ props }: Props) {
+  const i18n = useLocale();
+  const dataset = TUNNEL_DATASET[str(props.source_id)];
+  const org = !dataset ? "osm" : dataset === "95069" ? "freeway" : "nlsc";
+  return <SourceFooter props={{ source_org: enumLabel("atlasOrg", org, ATLAS_ORGS[org], i18n), source_url: dataset ? `https://data.gov.tw/dataset/${dataset}` : "https://www.openstreetmap.org/copyright", license: i18n.t(dataset ? "popup.environmentLayer.licenseGov" : "popup.environmentLayer.licenseOsm") }} />;
+}
+function TunnelSystemPanel({ props }: Props) { return <><TunnelBase props={props} /><TunnelFooter props={props} /></>; }
+function TunnelVentPanel({ props }: Props) { return <><VentBase props={props} /><TunnelFooter props={props} /></>; }
+
+/** 軌道設施（2026-12-31）：逐筆來源不同；沒有名稱的物件以分類名稱當標題 */
+const optTitle = (domain: string, field: string, options: Parameters<typeof optionLabel>[0]) => (p: Record<string, unknown>, i18n: LocaleSnapshot) => str(p.name) || enumOf(domain, p[field], optionLabel(options, p[field]), i18n);
+const elevRow: FillRow = { label: "popup.atlas.rfElev", value: (p, i18n) => (p.elev_min_m == null ? "" : `${fmt(p.elev_min_m, 1, "", i18n)}～${fmt(p.elev_max_m, 1, "m", i18n)}`) };
+const RAIL_PANELS = {
+  railStructures: fillPanel("railStructures", (p) => str(p.name) || str(p.line_name), [raw("popup.atlas.tunLine", "line_name"), tunEnum("popup.atlas.rfSystem", "atlasRailSystem", "system"), amount("popup.atlas.rfLength", "length_m", "m"), elevRow, tunEnum("popup.atlas.tunStatus", "atlasTunnelStatus", "status")], { field: "structure", domain: "atlasRailStructure", options: RAIL_STRUCTURE_OPTIONS }),
+  stationExits: fillPanel("stationExits", (p) => str(p.name), [tunEnum("popup.atlas.rfSystem", "atlasExitSystem", "system"), tunEnum("popup.atlas.rfPosition", "atlasExitPosition", "position")], { field: "category", domain: "atlasStationExit", options: STATION_EXIT_OPTIONS }),
+  railYards: fillPanel("railYards", optTitle("atlasRailYard", "kind", RAIL_YARD_OPTIONS), [raw("popup.atlas.rfSite", "site"), area("area_ha", "popup.atlas.unitHectares"), amount("popup.atlas.rfTrack", "track_m", "m"), amount("popup.atlas.rfLength", "length_m", "m")], { field: "kind", domain: "atlasRailYard", options: RAIL_YARD_OPTIONS }),
+  railTrackPoints: fillPanel("railTrackPoints", (p, i18n) => str(p.ref) || enumOf("atlasRailPoint", p.kind, optionLabel(RAIL_POINT_OPTIONS, p.kind), i18n), [], { field: "kind", domain: "atlasRailPoint", options: RAIL_POINT_OPTIONS }),
+  hsrLimitZone: fillPanel("hsrLimitZone", (_p, i18n) => i18n.t("legend.atlas.hsrLimit"), [amount("popup.atlas.rfArea", "area_km2", "km²", 1), raw("popup.atlas.rfFileDate", "file_date")]),
+} as const;
+type RailKey = keyof typeof RAIL_PANELS;
+const RAIL_SOURCES: Record<string, { org: keyof typeof ATLAS_ORGS; dataset: string }> = { nlsc: { org: "nlsc", dataset: "73220" }, trtc: { org: "trtc", dataset: "128428" }, tymc: { org: "tymc", dataset: "128437" }, rb: { org: "railwayBureau", dataset: "96939" } };
+function railPanel(key: RailKey): FC<Props> {
+  const Base = RAIL_PANELS[key];
+  return function RailFacilityPanel({ props }: Props) {
+    const i18n = useLocale();
+    const source = RAIL_SOURCES[str(props.source_id)];
+    const org = source?.org ?? "osm";
+    const dataset = key === "hsrLimitZone" ? "113916" : source?.dataset;
+    return <><Base props={props} /><SourceFooter props={{ source_org: enumLabel("atlasOrg", org, ATLAS_ORGS[org], i18n), source_url: dataset ? `https://data.gov.tw/dataset/${dataset}` : "https://www.openstreetmap.org/copyright", license: i18n.t(dataset ? "popup.environmentLayer.licenseGov" : "popup.environmentLayer.licenseOsm") }} /></>;
+  };
+}
+
+/** 逐筆來源不同的圖層：依 source_id 指到各自的資料集；表內沒有的一律是 OpenStreetMap */
+type RowSource = { org: keyof typeof ATLAS_ORGS } & ({ dataset: string; url?: never } | { url: string; dataset?: never });
+function sourcedPanel(Base: FC<Props>, sources: Record<string, RowSource>): FC<Props> {
+  return function SourcedFeaturePanel({ props }: Props) {
+    const i18n = useLocale();
+    const source = sources[str(props.source_id)];
+    const org = source?.org ?? "osm";
+    return <><Base props={props} /><SourceFooter props={{ source_org: enumLabel("atlasOrg", org, ATLAS_ORGS[org], i18n), source_url: source ? source.url ?? `https://data.gov.tw/dataset/${source.dataset}` : "https://www.openstreetmap.org/copyright", license: i18n.t(!source ? "popup.environmentLayer.licenseOsm" : source.url ? "popup.environmentLayer.licenseUnstated" : "popup.environmentLayer.licenseGov") }} /></>;
+  };
+}
+/** 港口設施（2026-12-31） */
+const PORT_PANELS = {
+  portStructures: fillPanel("portStructures", optTitle("atlasPortStructure", "kind", PORT_STRUCTURE_OPTIONS), [amount("popup.atlas.pfLength", "length_m", "m"), amount("popup.atlas.twfArea", "area_m2", "m²")], { field: "kind", domain: "atlasPortStructure", options: PORT_STRUCTURE_OPTIONS }),
+  fishingPortAreas: fillPanel("fishingPortAreas", (p) => str(p.name), [place, area("area_ha", "popup.atlas.unitHectares"), raw("popup.atlas.pfPhone", "phone")], { field: "kind", domain: "atlasFishingPortArea", options: FISHING_PORT_AREA_OPTIONS }),
+  wharfPoints: fillPanel("wharfPoints", optTitle("atlasWharf", "kind", WHARF_OPTIONS), [raw("popup.atlas.pfNote", "note"), amount("popup.atlas.pfBerthWater", "berths_water"), amount("popup.atlas.pfBerthLand", "berths_land")], { field: "kind", domain: "atlasWharf", options: WHARF_OPTIONS }),
+  navAids: fillPanel("navAids", optTitle("atlasNavAid", "kind", NAV_AID_OPTIONS), [raw("popup.atlas.pfLight", "light"), amount("popup.atlas.pfHeight", "height_m", "m", 1), amount("popup.atlas.pfRange", "range_nm", "nmi", 1)], { field: "kind", domain: "atlasNavAid", options: NAV_AID_OPTIONS }),
+  ferryRoutes: fillPanel("ferryRoutes", optTitle("atlasFerryRoute", "kind", FERRY_ROUTE_OPTIONS), [raw("popup.atlas.pfOperator", "operator"), amount("popup.atlas.pfLength", "length_km", "km", 1)], { field: "kind", domain: "atlasFerryRoute", options: FERRY_ROUTE_OPTIONS }),
+} as const;
+const PORT_SOURCES: Record<string, RowSource> = { fa: { org: "fa", dataset: "174140" }, nlsc: { org: "nlsc", dataset: "73228" }, mpb: { org: "mpb", dataset: "28142" }, tad: { org: "tourism", dataset: "102465" }, ntpc: { org: "countyGov", dataset: "125214" }, tpe: { org: "countyGov", dataset: "143888" } };
+
+/** 航空設施（2026-12-31） */
+const AIRF_PANELS = {
+  airfieldSurfaces: fillPanel("airfieldSurfaces", optTitle("atlasAirfield", "kind", AIRFIELD_OPTIONS), [raw("popup.atlas.afAirport", "airport"), raw("popup.atlas.afRef", "ref"), amount("popup.atlas.pfLength", "length_m", "m"), area("area_ha", "popup.atlas.unitHectares")], { field: "kind", domain: "atlasAirfield", options: AIRFIELD_OPTIONS }),
+  helipads: fillPanel("helipads", optTitle("atlasHelipad", "kind", HELIPAD_OPTIONS), [raw("popup.atlas.afSize", "size"), raw("popup.atlas.afGround", "ground"), raw("popup.atlas.afTypes", "types"), tunEnum("popup.atlas.afLoc", "atlasPadLoc", "loc")], { field: "kind", domain: "atlasHelipad", options: HELIPAD_OPTIONS }),
+  airportPoints: fillPanel("airportPoints", optTitle("atlasAirportPoint", "kind", AIRPORT_POINT_OPTIONS), [raw("popup.atlas.afAirport", "airport"), raw("popup.atlas.afRef", "ref")], { field: "kind", domain: "atlasAirportPoint", options: AIRPORT_POINT_OPTIONS }),
+} as const;
+const AIRF_SOURCES: Record<string, RowSource> = { tfd: { org: "countyGov", dataset: "135118" }, ysnp: { org: "nps", dataset: "163703" }, nasc: { org: "nasc", url: "https://www.nasc.gov.tw/" }, caa: { org: "caa", url: "https://www.caa.gov.tw/" } };
+
+/** 行人設施（2026-12-31） */
+const PEDF_PANELS = {
+  sidewalks: fillPanel("sidewalks", (p) => str(p.name), [place, amount("popup.atlas.pdClear", "clear_width_m", "m", 2), amount("popup.atlas.pdWidth", "width_m", "m", 2), amount("popup.atlas.pdLength", "length_m", "m"), amount("popup.atlas.pdRamps", "ramps"), raw("popup.atlas.pdSide", "side"), raw("popup.atlas.pdFrom", "from_road"), raw("popup.atlas.pdTo", "to_road")], { field: "kind", domain: "atlasSidewalk", options: SIDEWALK_OPTIONS }),
+  pedestrianCrossings: fillPanel("pedestrianCrossings", optTitle("atlasCrossing", "kind", CROSSING_OPTIONS), [], { field: "kind", domain: "atlasCrossing", options: CROSSING_OPTIONS }),
+  crosswalksTpe: fillPanel("crosswalksTpe", optTitle("atlasCrosswalkTpe", "kind", CROSSWALK_TPE_OPTIONS), [raw("popup.atlas.pdDate", "set_date"), amount("popup.atlas.twfArea", "area_m2", "m²")], { field: "kind", domain: "atlasCrosswalkTpe", options: CROSSWALK_TPE_OPTIONS }),
+  paintedSidewalksTpe: fillPanel("paintedSidewalksTpe", (_p, i18n) => i18n.t("legend.atlas.pdPainted"), [raw("popup.atlas.pdDate", "set_date"), amount("popup.atlas.twfArea", "area_m2", "m²")]),
+  footbridges: fillPanel("footbridges", optTitle("atlasFootbridge", "kind", FOOTBRIDGE_OPTIONS), [place, amount("popup.atlas.pfLength", "length_m", "m"), amount("popup.atlas.pdClear", "width_m", "m", 2), amount("popup.atlas.pdHeight", "height_m", "m", 2)], { field: "kind", domain: "atlasFootbridge", options: FOOTBRIDGE_OPTIONS }),
+  curbRamps: fillPanel("curbRamps", optTitle("atlasCurbRamp", "kind", CURB_RAMP_OPTIONS), [place], { field: "kind", domain: "atlasCurbRamp", options: CURB_RAMP_OPTIONS }),
+} as const;
+const PEDF_SOURCES: Record<string, RowSource> = { dg58791: { org: "nlma", dataset: "58791" }, dg151593: { org: "countyGov", dataset: "151593" }, dg145867: { org: "countyGov", dataset: "145867" }, dg134909: { org: "countyGov", dataset: "134909" }, dg84493: { org: "countyGov", dataset: "84493" }, dg128907: { org: "countyGov", dataset: "128907" }, dg128939: { org: "countyGov", dataset: "128939" }, dg130226: { org: "countyGov", dataset: "130226" }, dg139103: { org: "countyGov", dataset: "139103" }, dg86541: { org: "countyGov", dataset: "86541" } };
+
+/** 道路與其他交通設施（2026-12-31） */
+const ROADF_PANELS = {
+  highwayBridges: fillPanel("highwayBridges", optTitle("atlasHighwayBridge", "kind", HIGHWAY_BRIDGE_OPTIONS), [raw("popup.atlas.tunLine", "line_name"), place, amount("popup.atlas.pfLength", "length_m", "m"), raw("popup.atlas.rdUpdated", "source_ym")], { field: "kind", domain: "atlasHighwayBridge", options: HIGHWAY_BRIDGE_OPTIONS }),
+  cityTrafficDevices: fillPanel("cityTrafficDevices", optTitle("atlasCityDevice", "kind", CITY_DEVICE_OPTIONS), [place, raw("popup.atlas.rdDevice", "device_id")], { field: "kind", domain: "atlasCityDevice", options: CITY_DEVICE_OPTIONS }),
+  busTerminals: fillPanel("busTerminals", optTitle("atlasBusTerminal", "kind", BUS_TERMINAL_OPTIONS), [place, raw("popup.atlas.rdAddress", "address")], { field: "kind", domain: "atlasBusTerminal", options: BUS_TERMINAL_OPTIONS }),
+  busLanes: fillPanel("busLanes", optTitle("atlasBusLane", "kind", BUS_LANE_OPTIONS), [amount("popup.atlas.pfLength", "length_m", "m"), raw("popup.atlas.rdLayout", "layout"), raw("popup.atlas.rdDirection", "direction"), raw("popup.atlas.rdOpened", "opened")], { field: "kind", domain: "atlasBusLane", options: BUS_LANE_OPTIONS }),
+  ropeways: fillPanel("ropeways", optTitle("atlasRopeway", "kind", ROPEWAY_OPTIONS), [amount("popup.atlas.pfLength", "length_m", "m")], { field: "kind", domain: "atlasRopeway", options: ROPEWAY_OPTIONS }),
+} as const;
+const ROADF_SOURCES: Record<string, RowSource> = { dg73232: { org: "nlsc", dataset: "73232" }, dg135704: { org: "countyGov", dataset: "135704" }, dg135705: { org: "countyGov", dataset: "135705" }, dg135522: { org: "countyGov", dataset: "135522" }, dg121180: { org: "countyGov", dataset: "121180" }, dg139407: { org: "countyGov", dataset: "139407" }, dg139410: { org: "countyGov", dataset: "139410" }, dg84657: { org: "countyGov", dataset: "84657" }, dg84656: { org: "countyGov", dataset: "84656" }, dg166138: { org: "countyGov", dataset: "166138" }, dg166141: { org: "countyGov", dataset: "166141" }, dg53570: { org: "countyGov", dataset: "53570" }, dg59456: { org: "countyGov", dataset: "59456" }, dg173691: { org: "countyGov", dataset: "173691" } };
+
+/** 行人設施補充（2026-12-31） */
+const PEDX_PANELS = {
+  curbRampDensity: fillPanel("curbRampDensity", (p, i18n) => placeName(str(p.county), i18n) + str(p.name), [amount("popup.atlas.pdPerKm", "per_km", "", 1), amount("popup.atlas.pdRamps", "ramps"), amount("popup.atlas.pdKm", "km", "km", 1)], { field: "kind", domain: "atlasRampDensity", options: RAMP_DENSITY_OPTIONS }),
+  crosswalkJunctionsTnn: fillPanel("crosswalkJunctionsTnn", (p) => str(p.name), [raw("popup.field.countyDistrict", "town")]),
+} as const;
+const PEDX_SOURCES: Record<string, RowSource> = { dg58791: { org: "nlma", dataset: "58791" }, dg176787: { org: "countyGov", dataset: "176787" } };
+
+type G53Key = Exclude<(typeof G53_SELF_FOOTER_KEYS)[number], "tunnelSystem" | "tunnelVents" | RailKey | keyof typeof PORT_PANELS | keyof typeof AIRF_PANELS | keyof typeof PEDF_PANELS | keyof typeof ROADF_PANELS | keyof typeof PEDX_PANELS>; // 隧道系統逐筆來源不同，用自己的 TunnelFooter
 /** G53 批 1 出處（與圖例同一份機關＋data.gov.tw 資料集；土石流依圖徵種類指向溪流／集水區／影響範圍資料集）。 */
 type G53Org = keyof typeof ATLAS_ORGS;
 const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknown>) => G53Org); dataset: (props: Record<string, unknown>) => string; /** 不在 data.gov.tw 的來源頁與授權 */ url?: string; license?: StaticMessageKey }> = {
@@ -2199,6 +2298,7 @@ const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknow
   legislativeDistricts11: { org: "cec", dataset: () => "170247" },
   eastScreenlineTraffic: { org: "iotMotc", dataset: () => "167694" },
   disusedRailways: { org: "osm", dataset: () => "", url: "https://www.openstreetmap.org/copyright", license: "popup.environmentLayer.licenseOsm" },
+  solarDetected: { org: "tessera", dataset: () => "", url: "https://github.com/ucam-eo/tessera", license: "popup.atlas.sdLicense" },
   pollutionPetitionHotspots: { org: "moenv", dataset: () => "6392" },
   airQualityZones: { org: "moenv", dataset: () => "6380" },
   airPollutionControlZones: { org: "moenv", dataset: () => "6379" },
@@ -2287,7 +2387,36 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   droughtWells: withG53Footer("droughtWells", FILL2_PANELS.droughtWells),
   legislativeDistricts11: withG53Footer("legislativeDistricts11", FILL2_PANELS.legislativeDistricts11),
   eastScreenlineTraffic: withG53Footer("eastScreenlineTraffic", FILL2_PANELS.eastScreenlineTraffic),
+  portStructures: sourcedPanel(PORT_PANELS.portStructures, PORT_SOURCES),
+  fishingPortAreas: sourcedPanel(PORT_PANELS.fishingPortAreas, PORT_SOURCES),
+  wharfPoints: sourcedPanel(PORT_PANELS.wharfPoints, { ...PORT_SOURCES, mpb: { org: "mpb", dataset: "126692" } }),
+  navAids: sourcedPanel(PORT_PANELS.navAids, PORT_SOURCES),
+  ferryRoutes: sourcedPanel(PORT_PANELS.ferryRoutes, PORT_SOURCES),
+  airfieldSurfaces: sourcedPanel(AIRF_PANELS.airfieldSurfaces, AIRF_SOURCES),
+  helipads: sourcedPanel(AIRF_PANELS.helipads, AIRF_SOURCES),
+  airportPoints: sourcedPanel(AIRF_PANELS.airportPoints, AIRF_SOURCES),
+  sidewalks: sourcedPanel(PEDF_PANELS.sidewalks, PEDF_SOURCES),
+  pedestrianCrossings: sourcedPanel(PEDF_PANELS.pedestrianCrossings, PEDF_SOURCES),
+  crosswalksTpe: sourcedPanel(PEDF_PANELS.crosswalksTpe, PEDF_SOURCES),
+  paintedSidewalksTpe: sourcedPanel(PEDF_PANELS.paintedSidewalksTpe, PEDF_SOURCES),
+  footbridges: sourcedPanel(PEDF_PANELS.footbridges, PEDF_SOURCES),
+  curbRamps: sourcedPanel(PEDF_PANELS.curbRamps, PEDF_SOURCES),
+  highwayBridges: sourcedPanel(ROADF_PANELS.highwayBridges, ROADF_SOURCES),
+  cityTrafficDevices: sourcedPanel(ROADF_PANELS.cityTrafficDevices, ROADF_SOURCES),
+  busTerminals: sourcedPanel(ROADF_PANELS.busTerminals, ROADF_SOURCES),
+  busLanes: sourcedPanel(ROADF_PANELS.busLanes, ROADF_SOURCES),
+  ropeways: sourcedPanel(ROADF_PANELS.ropeways, ROADF_SOURCES),
+  curbRampDensity: sourcedPanel(PEDX_PANELS.curbRampDensity, PEDX_SOURCES),
+  crosswalkJunctionsTnn: sourcedPanel(PEDX_PANELS.crosswalkJunctionsTnn, PEDX_SOURCES),
+  railStructures: railPanel("railStructures"),
+  stationExits: railPanel("stationExits"),
+  railYards: railPanel("railYards"),
+  railTrackPoints: railPanel("railTrackPoints"),
+  hsrLimitZone: railPanel("hsrLimitZone"),
+  tunnelSystem: TunnelSystemPanel,
+  tunnelVents: TunnelVentPanel,
   disusedRailways: withG53Footer("disusedRailways", FILL2_PANELS.disusedRailways),
+  solarDetected: withG53Footer("solarDetected", FILL_PANELS.solarDetected),
   pollutionPetitionHotspots: withG53Footer("pollutionPetitionHotspots", FILL_PANELS.pollutionPetitionHotspots),
   airQualityZones: withG53Footer("airQualityZones", FILL_PANELS.airQualityZones),
   airPollutionControlZones: withG53Footer("airPollutionControlZones", FILL_PANELS.airPollutionControlZones),
@@ -2440,6 +2569,35 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   legislativeDistricts11: manifestZh("legislativeDistricts11"),
   eastScreenlineTraffic: manifestZh("eastScreenlineTraffic"),
   disusedRailways: manifestZh("disusedRailways"),
+  portStructures: manifestZh("portStructures"),
+  fishingPortAreas: manifestZh("fishingPortAreas"),
+  wharfPoints: manifestZh("wharfPoints"),
+  navAids: manifestZh("navAids"),
+  ferryRoutes: manifestZh("ferryRoutes"),
+  airfieldSurfaces: manifestZh("airfieldSurfaces"),
+  helipads: manifestZh("helipads"),
+  airportPoints: manifestZh("airportPoints"),
+  sidewalks: manifestZh("sidewalks"),
+  pedestrianCrossings: manifestZh("pedestrianCrossings"),
+  crosswalksTpe: manifestZh("crosswalksTpe"),
+  paintedSidewalksTpe: manifestZh("paintedSidewalksTpe"),
+  footbridges: manifestZh("footbridges"),
+  curbRamps: manifestZh("curbRamps"),
+  highwayBridges: manifestZh("highwayBridges"),
+  cityTrafficDevices: manifestZh("cityTrafficDevices"),
+  busTerminals: manifestZh("busTerminals"),
+  busLanes: manifestZh("busLanes"),
+  ropeways: manifestZh("ropeways"),
+  curbRampDensity: manifestZh("curbRampDensity"),
+  crosswalkJunctionsTnn: manifestZh("crosswalkJunctionsTnn"),
+  railStructures: manifestZh("railStructures"),
+  stationExits: manifestZh("stationExits"),
+  railYards: manifestZh("railYards"),
+  railTrackPoints: manifestZh("railTrackPoints"),
+  hsrLimitZone: manifestZh("hsrLimitZone"),
+  tunnelSystem: manifestZh("tunnelSystem"),
+  tunnelVents: manifestZh("tunnelVents"),
+  solarDetected: manifestZh("solarDetected"),
   pollutionPetitionHotspots: manifestZh("pollutionPetitionHotspots"),
   airQualityZones: manifestZh("airQualityZones"),
   airPollutionControlZones: manifestZh("airPollutionControlZones"),

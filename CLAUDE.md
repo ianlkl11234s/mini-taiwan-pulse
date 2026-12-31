@@ -14,6 +14,8 @@
 2. 中斷或換工具前用 `npm run pulse -- pause "<同一 ID 或主題>" "<進度與證據位置>" "<阻礙與下一步>"`，不放秘密。跨機交接仍更新任務正本。
 3. 跑任務專項驗收，交付前跑 `npm run pulse -- finish`，有資料交付清單時在最後加檔名。回報證據和未驗項目。重複出錯先補失敗測試，再改工具。明確收尾、提交與發布仍依下文。
 
+GIS 工作區的 `start`（`search`、`lineage` 查詢除外）、`pause`、`finish` 會先呼叫 pulse-board gate；先依看板流程設定 `PULSE_TICKET` 和 `PULSE_SESSION`。gate 失敗即停止，不會自動寫入遠端。CI 與 GIS 外的 clone 維持原行為。
+
 沒有 hook 或特定模型時照常用終端與檔案。詳見 [共用流程](.claude/HARNESS.md#跨工具開發)。查方法用 `npm run guide` 或讀 [開發方法索引](docs/WORKFLOWS.md)。找資料用 search、新來源用 data、國家盤點用 country、接線與調整用 layer、訓練與回測用 ml、VM 巡檢用 ops、模型分工用 team。每次只取相關節。
 
 ## Session 記憶迴圈

@@ -34,7 +34,7 @@ function topLevelDeclarations(text: string): { line: number; text: string }[] {
 
 describe("國家包模組不在載入時讀登記簿", () => {
   const dirs = readdirSync(ROOT, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && /^[a-z]{2}$/.test(d.name))
+    .filter((d) => d.isDirectory() && /^([a-z]{2}|ust)$/.test(d.name))
     .map((d) => d.name);
   it("有國家包目錄", () => expect(dirs.length).toBeGreaterThan(0));
   it.each(dirs)("%s", (dir) => {

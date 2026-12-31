@@ -29,11 +29,14 @@ function fakeSidecar(asset: OwnerDataAssetName, value: unknown, status = 206) {
 }
 
 describe("owner-data 私人資產契約", () => {
-  it("前端與 sidecar 白名單逐一相同（檔名、大小、sha256）", () => {
+  it("前端與 sidecar 白名單逐一相同（檔名、大小）；sha256 只留在 sidecar", () => {
     const server = fs.readFileSync(path.join(root, "server/coral-private/owner-data-assets.mjs"), "utf8");
     const rows = [...server.matchAll(/"([^"]+)": Object\.freeze\(\{ filename: "([^"]+)", size: (\d+), sha256: "([0-9a-f]{64})" \}\)/g)]
-      .map((m) => [m[1], { filename: m[2], size: Number(m[3]), sha256: m[4] }]);
+      .map((m) => [m[1], { filename: m[2], size: Number(m[3]) }]);
+    expect(rows).toHaveLength(server.match(/Object\.freeze\(\{ filename:/g)!.length);
     expect(Object.fromEntries(rows)).toEqual(OWNER_DATA_ASSETS);
+    // 前端清單會進開站下載，不放用不到的雜湊
+    expect(fs.readFileSync(path.join(root, "src/data/ownerDataAssets.ts"), "utf8")).not.toMatch(/[0-9a-f]{64}/);
   });
 
   it("key 只用小寫英數與連字號（Caddy／nginx 正規式與 sidecar 白名單一致的前提）", () => {

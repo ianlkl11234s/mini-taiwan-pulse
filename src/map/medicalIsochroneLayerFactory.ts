@@ -58,6 +58,7 @@ export function ensureMedicalIsochroneLayers(map: MapboxMap): void {
   if (!map.getSource(SOURCE_ID)) {
     map.addSource(SOURCE_ID, {
       type: PMTILES_SOURCE_TYPE,
+      deferHeader: true,
       url: `${BASE}/medical_isochrone.pmtiles`,
       minzoom: 5,
       maxzoom: 14,

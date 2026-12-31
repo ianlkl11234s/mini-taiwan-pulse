@@ -334,7 +334,7 @@ describe("鄉鎮檔案：開關與還原", () => {
     territoryStore.setProfilePins("10005090", ["forest_ratio"]);
     expect(territoryStore.getSnapshot()).toMatchObject({ profilePins: [], profileLayer: "pop" });
   });
-  const attributesPath = join(root, "public/geo/h3_territory/attributes_20261215.json");
+  const attributesPath = join(root, "public/geo/h3_territory/attributes_20261230.json");
   it.skipIf(!existsSync(attributesPath))("逐格欄位均有 res8 統計和多語名稱", () => {
     const list = JSON.parse(readFileSync(attributesPath, "utf8")).attributes;
     for (const field of GRID_FIELDS) {
@@ -390,7 +390,7 @@ describe("鄉鎮檔案：開關與還原", () => {
   });
 });
 
-const REAL = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
+const REAL = join(root, "public/geo/h3_territory/town_profiles_20261230.json");
 describe.skipIf(!existsSync(REAL))("鄉鎮檔案：資料契約（本機有檔才跑）", () => {
   const data: TownProfilesFile = existsSync(REAL) ? JSON.parse(readFileSync(REAL, "utf8")) : ({} as never);
   it("368 個鄉鎮，每個都有 bbox、sim 代碼存在、ind 是 7 欄", () => {

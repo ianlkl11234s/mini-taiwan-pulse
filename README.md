@@ -1,306 +1,186 @@
 # Mini Taiwan Pulse
 
-**用開放資料，把台灣畫成一張會呼吸的地圖。**
+**Taiwan's open data on one living 3D map.**
 
-🌏 **線上版：[mini-taiwan-pulse.itsmigu.com](https://mini-taiwan-pulse.itsmigu.com)**　·　目前版本見 [CHANGELOG](CHANGELOG.md) 或網站「資訊 → 關於」
+Watch planes, ships and trains move. Look up any township's people, housing and hazard risks. Then see how other countries map the same things.
+It runs in your browser. It is free, and you don't need to sign up.
 
-天空的航班、海面的船舶、軌道上的列車、街上的公車——這些會動的東西是這個專案的起點。
-後來它長成了別的東西：能源、農業、水資源、廢棄物、社福長照、林業、衛星、區域統計……
-全部疊在同一張 3D 地圖與同一條時間軸上，並可以讓本機的 AI Agent 直接操作地圖做空間分析。
+### [▶ Open the map](https://mini-taiwan-pulse.itsmigu.com/?lang=en)
 
-> 數字統計時點：有自帶日期的列（例如 L2 可分析）以該日期為準；其餘以 2026-10-04 為基準，可能落後，需要精確數字時重新計算。圖層登記以 [`src/data/layerManifest.ts`](src/data/layerManifest.ts) 為準，側欄主題以 [`src/components/sidebar/layerCatalog.ts`](src/components/sidebar/layerCatalog.ts) 的 `THEMES` 為準。
+**English** · [繁體中文](README.zh-TW.md) · [日本語サイト](https://mini-taiwan-pulse.itsmigu.com/?lang=ja) · [What's new](https://github.com/ianlkl11234s/mini-taiwan-pulse/releases) · [Report a problem](https://github.com/ianlkl11234s/mini-taiwan-pulse/issues)
 
----
+[![Latest version](https://img.shields.io/github/v/release/ianlkl11234s/mini-taiwan-pulse?label=version)](https://github.com/ianlkl11234s/mini-taiwan-pulse/releases) [![Release date](https://img.shields.io/github/release-date/ianlkl11234s/mini-taiwan-pulse?label=released)](https://github.com/ianlkl11234s/mini-taiwan-pulse/releases) [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/ianlkl11234s/mini-taiwan-pulse?style=social)](https://github.com/ianlkl11234s/mini-taiwan-pulse)
 
-## 截圖
+[![Planes, ships and trains moving around Taiwan, sped up](docs/images/live-traffic.gif)](https://mini-taiwan-pulse.itsmigu.com/?lang=en&v=1&layers=flights,ships,rail&lng=121&lat=23.75&z=7.5&pitch=45&bearing=-10&style=dark)
 
-![全台總覽 — 航班・船舶・軌道・燈塔・風場](docs/images/all-taiwan-overview.png)
+## It started with one metro line
 
-![北台灣近景 — 3D 軌道・列車光球・車站光柱](docs/images/northern-taiwan-3d-rail.png)
+On 29 December 2025, inspired by [Mini Tokyo 3D](https://minitokyo3d.com), Migu put a single Taipei metro line on a map and watched its trains move. More lines followed, then planes and ships. One year later, the map covers:
 
-![南台灣 — H3 人口密度 3D 柱狀圖](docs/images/southern-taiwan-h3-population-3d.png)
-
-> ⚠️ 截圖攝於 2026-09 介面改版（v2.0.0）之前，尚未反映新的面板、圖例、色盤與監看模式。新介面可看[活的設計系統頁](tools/design-system.html)（需 dev server）或其靜態快照 [`docs/design-system/reference.html`](docs/design-system/reference.html)。
-
----
-
-## 功能總覽
-
-### 圖層規模
-
-| 項目 | 數量 | 來源 |
-|---|---:|---|
-| manifest 登記的 layer key | 3691（資料路徑 A 239／B 215／C 76／D 3161；含 26 個延後載入的國家包 1639 key） | `LAYER_MANIFEST` |
-| 側欄主題 | 621 個，分 6 大分類 | `THEMES` + `LAYER_MACRO_GROUPS` |
-| 側欄圖層開關（不重複 key） | 3485 | `THEMES` 內的圖層 |
-| 站主限定圖層 | 98 | `GATED_LAYERS` |
-| Agent 倉庫可分析（L2） | 1923／3691（分批核對至倉庫 20261202T142051Z） | [`layer-status-summary.md`](docs/features/general-analysis/layer-status-summary.md)（腳本產生） |
-
-六大分類（主題數／圖層開關數）：基準 31／139、移動與城市 109／1043、公共生活 180／632、安全與治理 99／448、環境與資源 197／1125、情報 5／98。
-側欄目錄的登記不等於正式站全部可見：統計比較由 build flag `VITE_STATISTICS_COMPARISONS_ENABLED` 控制，站主限定圖層對一般訪客顯示鎖頭、不下載資料。
-
-### 主站各區
-
-| 區塊 | 內容 |
+| What | How much |
 |---|---|
-| **地圖**（台灣／日本／統計／世界分頁） | R8 起所有面板共用同一套列與主題列、中英雙語圖層名、大分類＋主題預設收合；手機版同一套 |
-| **動態圖層＋時間軸** | 航班光軌、船舶、6 個軌道系統依真實時刻表跑、全台公車；共用時間軸可回放歷史、加速、切 1d/3d/7d |
-| **監看模式 Monitor** | dock／wall／split 三種呈現的戰情卡（新聞、警訊、地震、颱風、加權指數、機場、急診…），暗／淡雙主題 |
-| **統計** | 區域統計 choropleth（一律走 R2 snapshot）、統計比較、連動選單 |
-| **站主限定** | `profiles.tier = 'owner'` 才解鎖的敏感圖層（後端 RPC 同步檢查）與 Agent 面板 → [`owner-gated-layers`](docs/features/owner-gated-layers/README.md) |
-| **會員專區** | Google 登入、收藏、場景、地點 → [`member-area`](docs/features/member-area/handoff.md) |
-| **BYOK 對話** | 自帶 API key（Anthropic／Google／OpenAI）的站內地圖助手，瀏覽器直連 → [`byok-chat`](docs/features/byok-chat/README.md)。與下方 Agent 分析是兩條不同路線 |
+| Map layers you can open | More than 3,000 |
+| Countries and territories | 30, including Taiwan |
+| Topics for Taiwan | More than 30, from transport and health care to farming and elections |
+| Township profiles | 368, covering all of Taiwan |
+| Interface languages | English, Chinese, Japanese |
 
-### 其他入口（vite 多入口）
+## Start with a question
 
-| 路徑 | 用途 |
+Each link opens the map at the right place.
+
+| You want to know | Open the map |
 |---|---|
-| `/embed` | 可嵌入的輕量地圖（MapLibre + Protomaps + PMTiles，不吃 Mapbox 額度）→ [`embeddable-map`](docs/features/embeddable-map/README.md) |
-| `/card/<slug>` | 分析卡：Agent 產草稿、使用者在畫面按發布，30 天、可撤銷（`src/card/`、`card.html`） |
-| `/lab/` | 隔離的研究畫布（`lab/index.html`） |
-| `/tools/…` | 開發／POC 頁面（設計系統元件頁、bbox 框選、JEV 篩選等）→ [`tools/README.md`](tools/README.md) |
+| What is flying over Taiwan? | [See flights](https://mini-taiwan-pulse.itsmigu.com/?lang=en&v=1&layers=flights&lng=121&lat=23.75&z=7&style=dark) |
+| Where are Taipei's trains right now? | [See trains](https://mini-taiwan-pulse.itsmigu.com/?lang=en&v=1&layers=rail,railRoutes&lng=121.52&lat=25.05&z=11.6&pitch=55&bearing=20&style=dark) |
+| Where is it raining? | [See rain radar](https://mini-taiwan-pulse.itsmigu.com/?lang=en&v=1&layers=cwaRadarImagery&lng=120.9&lat=23.8&z=6.8&style=dark) |
+| Where were the latest earthquakes? | [See earthquakes](https://mini-taiwan-pulse.itsmigu.com/?lang=en&v=1&layers=earthquakes&lng=121&lat=23.7&z=6.8&style=dark) |
+| Which townships have the most people? | [See population](https://mini-taiwan-pulse.itsmigu.com/?lang=en&v=1&layers=statsDemographicsTownshipPopulationTotal&lng=120.95&lat=23.7&z=7.2&style=dark) |
+| How many people can you reach in two hours? | [See transit reach](https://mini-taiwan-pulse.itsmigu.com/?lang=en&v=1&layers=transitReachGrid&lng=121&lat=23.8&z=7.1&style=dark) (simulation) |
+| Which countries have data? | [See the globe](https://mini-taiwan-pulse.itsmigu.com/?lang=en&v=1&lng=95&lat=28&z=1.9&style=dark) |
 
-### 覆蓋範圍與已知限制
+For other topics, open **Layers** and search for a word such as "hospital".
 
-預設是**全台**，但有幾個誠實的例外要先講：
+## What you can do
 
-- **廢棄物**只有 5 個縣市（高雄／新北／宜蘭／台北／基隆），且路線幾何僅高雄與新北完整
-- **殯葬都計分區**只有台北與新北
-- **都市熱島 LST** 不含澎湖
-- 少數縣市級資料（竊盜／交通事故）目前只有單一縣市
-- 部分資料的官方來源只保留最新快照，本專案的資料庫是**唯一的歷史紀錄**（例如地震回放）
+| | |
+|---|---|
+| ![Taipei's metro and rail lines, with dots for trains](docs/images/taipei-rail.jpg)<br>**Watch things move**: drag the timeline to see other times | ![Profile of Taiping District in Taichung, with rankings and a map of factories](docs/images/en-town-profile.jpg)<br>**Get to know a township**: highlights, national ranks and local patterns |
+| ![Number of people reachable within two hours, higher in the west and lower in the east](docs/images/en-transit-reach.jpg)<br>**Explore scenarios**: such as how far public transport can take you | ![Globe showing the number of layers in each country](docs/images/en-globe.jpg)<br>**Go beyond Taiwan**: 30 countries and territories with data |
 
-全球級的有：衛星、全球氣候場、USGS 地震、颱風路徑、全球海事。各主題的來龍去脈在 [`docs/features/`](docs/features/README.md)。
+### See the data
 
----
+- **Layers**: switch on map data by topic, or change country.
+- **Statistics**: compare counties or townships by color, such as population, income, health care and crime.
+- **Place profiles**: pick a township to see its people, transport, industry, hazards and national rank.
+- **World**: see global climate, shipping, communications and major events.
+- **Satellite intel**: see satellite positions, passes over Taiwan and orbit changes.
+- **Live intel and Monitor mode**: see news and hazard alerts, and check whether water, transport or weather is unusual.
 
-## Agent 分析（MCP）
+### Compare and analyze
 
-讓本機的 Claude Code 或 Codex 用自然語言問地理問題，Agent 會**移動鏡頭、開圖層、把計算結果畫在你開著的地圖分頁上**。計算在本機做，瀏覽器只負責呈現。
+- **Side-by-side compare**: split the view between layers, two countries or two townships.
+- **History**: see changes across years, or place several years side by side.
+- **Simulation**: see estimates for "what if" scenarios.
+- **AI assistant**: ask in plain words, and it opens layers or looks up numbers. You bring your own API key, and the AI service bills you directly.
+- **Measure**: measure distance or area on the map.
 
-```
-本機 Claude Code／Codex
-   │  stdio
-   ▼
-pulse-research MCP（本機；內含 DuckDB 分析倉庫、等時圈、地理編碼）
-   │  HTTPS 長輪詢
-   ▼
-research-gateway（跑在 pulse-host；正式站 Worker 把 /api/research/v1/ 轉回 pulse-host）
-   │
-   ▼
-已登入的瀏覽器分頁（站主的 Agent 面板）→ 地圖
+### Save and share
+
+- **Share**: copy a link that opens the same place and layers.
+- **Member area**: save the layers you use often. Sign in to save places and views.
+- **Embed**: change `itsmigu.com/?` to `itsmigu.com/embed?` in a share link to put the map in your page. Some layers can't be embedded.
+
+```html
+<iframe
+  src="https://mini-taiwan-pulse.itsmigu.com/embed?lang=en&v=1&layers=railRoutes&lng=121.52&lat=25.05&z=11"
+  width="100%" height="480" style="border:0" title="Rail lines in Taipei"></iframe>
 ```
 
-| 元件 | 在哪 |
-|---|---|
-| MCP server、倉庫引擎、回歸測試、skills | 另一個 repo `mini-pulse-gis-mcp`（工作區 `../mini-pulse-gis-mcp`）|
-| research-gateway（配對、轉送指令與結果、分析卡資料表） | `gis-platform` repo 的 `services/research-gateway/`（跑在 pulse-host docker compose，不隨本 repo 的 master 自動部署） |
-| 前端：Agent 面板、token 產生、地圖執行端、分析卡頁 | 本 repo `src/research/`、`src/card/` |
+## Stories found on the map
 
-**倉庫**：DuckDB + 版本化 GeoParquet，正本在 R2，由 `taipei-gis-analytics` 的 manifest 自動建置；新圖層只要有 manifest 並能入倉庫，就是 L2 可分析。
+We also use the data to answer odd questions. These articles are in Chinese.
 
-**工具**（預設 `PULSE_TOOLSET=core` 共 24 個，分五類）：
+- [Which roads and railways in Taiwan have a sea view?](https://mini-taiwan-pulse.itsmigu.com/blog/mapchallenge-2026-day05-sea-view/)
+- [How much do people in Taiwan love the number 8? 1.5 million home sales give a clue](https://mini-taiwan-pulse.itsmigu.com/blog/taiwan-lucky-number-eight/)
+- [What do freeway signs say? 205 days of messages, region by region](https://mini-taiwan-pulse.itsmigu.com/blog/taiwan-freeway-signs/)
+- [All articles](https://mini-taiwan-pulse.itsmigu.com/blog/)
 
-| 類別 | 做什麼 |
-|---|---|
-| 地圖控制 | 配對分頁、讀地圖狀態、移鏡頭、開關圖層、切時間、改單一圖層設定 |
-| 找圖層與資料 | 搜尋圖層、圖層說明、跨資料集找資料、描述倉庫資料集、分頁讀回結果 |
-| 分析與計算 | 唯讀 SQL、周邊生活機能、縣市／鄉鎮排名、等時圈（Valhalla）、找地點、地址轉座標 |
-| 呈現 | 周邊一步上圖、結果上圖（區域深淺、熱力、泡泡、流向、格點、立體柱、等時圈、時間序列等樣式） |
-| 發布 | 產分析卡草稿（發布必須由使用者在畫面上按） |
+## What data is here, and where it comes from
 
-**Skills**（Agent v2，五個）：`pulse-conductor`（主指揮、回答格式唯一出處）→ 分派給 `pulse-layers`（圖層與鏡頭）、`pulse-overlay`（附近、計數、比較、排名、等時圈）、`pulse-insight`（為什麼、相關、熱點、變化）、`pulse-verify`（上網查證）。唯一來源在 mcp repo 的 `plugins/pulse-analyst/skills/`。
+Most of the data about Taiwan comes from government open data. We also use data from international bodies and open communities. This table lists the main sources only. For every layer's source, open **Data sources** on the site.
 
-**配對流程**（2026-10-03 起）：
-
-1. 瀏覽器開正式站並以站主登入 → Agent 面板產生 agent token（30 天、可撤銷）
-2. 在 mcp 目錄 `pbpaste | npm run token:save` 存到本機
-3. 分頁保持開著；Agent 第一次動地圖時自動接上，多分頁時會請你選
-4. mcp 更新後在 Claude Code 用 `/mcp` 重連
-
-本機測試用 `npm run research:local:start|stop|status`（本機 gateway + vite）與 `npm run dev:exploration`。
-
-**文件**：入口與現況 [`general-analysis/README.md`](docs/features/general-analysis/README.md)、[`STATUS.md`](docs/features/general-analysis/STATUS.md)；本機正式環境 [`PROD-HOME.md`](docs/features/general-analysis/PROD-HOME.md)；正式站連線 [`PLAN-prod-connect-20261003.md`](docs/features/general-analysis/PLAN-prod-connect-20261003.md)；系統圖 [`pulse-research-system-map.html`](docs/features/agent-research-workbench/pulse-research-system-map.html)；視覺化 [`viz-library`](docs/features/viz-library/README.md)。
-架構決策在 GIS 工作區 `.gis-agent-system/decisions/`：0014 分析倉庫、0015 分析專案家、0016 Agent v2 skill plugin、0017 正式站連線。
-
----
-
-## 介面改版紀錄（2026-09～10）
-
-v2.0.0 起整站外觀以設計系統重做。**各工作線的 PR 與現況總表在 [`docs/design-system/README.md`](docs/design-system/README.md)「目前進度」**，這裡只列對照：
-
-| 工作線 | 內容 | 版本 | 文件 |
-|---|---|---|---|
-| UI 統一 Phase A–R | 字型、popup、工具列、時間軸、控制項、z-index；載入提示與 Agent 光暈 | v2.0.0 | [`ui-consistency-audit-20260927`](docs/features/ui-consistency-audit-20260927/handoff.md)、[`spec.md`](docs/design-system/spec.md) |
-| 地圖 R1–R2 | 共用數值、統計圖細縫、圖例 kit、點圖層三階 | v2.1.0 | [`map-layer-restyle/PLAN.md`](docs/features/map-layer-restyle/PLAN.md)、[`map-layers.md`](docs/design-system/map-layers.md) |
-| 地圖 R3–R4 | 線面分階（registry／hook）、圖例對齊 | v2.2.0 | [`R3b-report.md`](docs/features/map-layer-restyle/R3b-report.md)、[`R4-report.md`](docs/features/map-layer-restyle/R4-report.md) |
-| 地圖 R5、R7 | 密集點改熱區、熱區／網格可換色盤 | v2.3.0 | [`layer-color-picker`](docs/features/layer-color-picker/PROPOSAL.md) |
-| R8 圖層面板統一 | 共用列、雙語結構化名稱、大分類、統計連動選單 | v2.3.0 | [`layer-panel-unify/PLAN.md`](docs/features/layer-panel-unify/PLAN.md) |
-| 監看模式 P1–P5 | 卡片殼、字級、數值列與走勢、多指標卡、資料新鮮度、淡色版 | v2.3.0 | [`monitor-restyle`](docs/features/monitor-restyle/README.md) |
-| 地圖 R6 | Three.js 圖層的「基本點線面」模式 | ⏳ 未開始 | [`handoff-r6.md`](docs/features/map-layer-restyle/handoff-r6.md) |
-
-UI 改動必須遵守 [`spec.md`](docs/design-system/spec.md)（PR 前照 §8 checklist），守門規則 `npm run lint`（`pulse/design-*`）紅燈要修程式碼，不可用改基準繞過。
-
----
-
-## 技術棧
-
-| 層級 | 選型 | 為什麼 |
+| Topic | What you can see | Main sources |
 |---|---|---|
-| 框架 | React 19 + TypeScript + Vite | — |
-| 地圖 | Mapbox GL JS v3 | 3D terrain、相機控制、原生向量圖層 |
-| 3D | Three.js（Mapbox CustomLayer） | 光軌／光球／光柱這類 Mapbox 畫不出來的東西；共用同一個 WebGL context，圖層打開才建 |
-| 向量切片 | PMTiles（CDN） | 大面積靜態圖層單檔 + HTTP Range，不養 tile server |
-| 動態資料 | Supabase（PostGIS）RPC、Auth | 時序資料落 DB，前端只讀薄 RPC；會員與站主身分 |
-| 統計 | Cloudflare R2 snapshot | 區域統計一律走預先發布的 snapshot |
-| 空間索引 | H3（h3-js） | 六角格統計 |
-| 嵌入版／分析卡 | MapLibre GL + Protomaps | 不吃 Mapbox 額度 |
-| Agent 分析 | MCP（stdio）+ DuckDB + GeoParquet + Valhalla | 計算在本機，瀏覽器只呈現 |
-| 私有研究服務 | Node（`server/coral-private`） | 站主限定的私人圖層 API |
-| 部署 | Cloudflare Worker（靜態資產＋R2） | `deploy/cloudflare/` |
+| Transport | Planes, ships, rail, buses, bike share, freeways | OpenSky Network, TDX (Ministry of Transportation and Communications), Maritime and Port Bureau, Freeway Bureau |
+| Weather and hazards | Radar, typhoons, earthquakes, floods, landslides, faults | Central Weather Administration, NCDR, Water Resources Agency, Geological Survey and Mining Management Agency |
+| People and society | Population, income, education, long-term care, elections | Ministries of the Interior, Finance, Education, and Health and Welfare; Central Election Commission |
+| Housing and industry | Home prices, company and factory registers, farming and fishing | Ministries of the Interior, Economic Affairs, and Agriculture |
+| Health and safety | Hospitals, fire services, crime, road accidents | Ministry of Health and Welfare, National Fire Agency, National Police Agency |
+| Environment and energy | Air, water, ocean, waste, power | Ministry of Environment, Ocean Conservation Administration, Taipower, Energy Administration |
+| Culture and nature | Arts, religion, tourism, forests, protected areas | Ministry of Culture, Tourism Administration, Forestry and Nature Conservation Agency, National Park Service |
+| Space and global | Satellites, world earthquakes, fishing vessels, internet speed | Space-Track, USGS, Global Fishing Watch, Ookla |
+| Other countries and territories | Japan, South Korea, Southeast Asia, Europe, North America and more | Each government's open data, OpenStreetMap, Overture Maps |
 
----
+Base maps come from Mapbox and OpenStreetMap. Thank you to everyone who maintains open data. This map would not exist without you.
 
-## 快速開始
+## Before you use the data
 
-### 環境需求
+Layers differ in how often they update and what they cover. Before you quote a number, expand the layer and open its source notes.
 
-- Node.js 22+（`npm`，不使用 pnpm）
-- Python 3（部分預處理腳本）
-- Mapbox Access Token；Supabase 專案（動態圖層需要，只看靜態圖層可略）
+- **Not all data is live.** Some layers update every few minutes, others once a year.
+- **Blank does not mean zero.** It usually means there is no data.
+- **Train positions are estimates.** We work them out from timetables, so they don't show delays.
+- **Simulations are estimates.** They show "what if" scenarios, not real events.
+- **Countries differ.** Definitions and years vary, so don't compare numbers directly.
+- **Some content is only in Chinese.** This includes news and many place details.
+- **Some layers are locked.** Only the site owner can open them, for example because the content is sensitive or its license does not allow sharing.
 
-### 環境變數
+Don't use this map for evacuation, navigation or any other safety decision. In an emergency, follow official government advice.
 
-複製 `.env.example` 為 `.env` 後填入。**以下只列變數名與用途。**
+## Project status
 
-| 變數 | 必要性 | 用途 |
-|---|---|---|
-| `VITE_MAPBOX_TOKEN` | 必填 | Mapbox 底圖，build time 注入 |
-| `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` | 動態圖層必填 | Supabase 專案與 anon key（只讀 RPC） |
-| `VITE_WASTE_MATCHED_TRAILS` | 選填 | 設 `0` 強制垃圾車路線走 GPS fallback |
-| `VITE_IMAGERY_CDN_BASE` | 選填 | 氣象衛星／雷達影像改走 CDN |
-| `VITE_EMBED_BASEMAP_URL` | 選填 | `/embed` 的 PMTiles 底圖位置 |
-| `VITE_STATISTICS_COMPARISONS_ENABLED` | 選填 | 開啟統計比較（build 變數；正式部署在 `deploy-workers.yml` 設為 `false`） |
-| `PULSE_RESEARCH_GATEWAY_ORIGIN` | 本機 Agent 測試 | dev server 把 `/api/research/v1` 代理到哪個 gateway |
-| `VITE_RESEARCH_TEST_IDENTITY` | 本機 Agent 測試 | 只在 DEV 有效的測試身分 |
-| `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` / `S3_REGION` | 部署／腳本 | 大型資產上傳（S3 正本，再同步到 R2） |
-| `FR24_API_TOKEN` | 選填 | 航班軌跡抓取腳本 |
+The project is updated often. See [Releases](https://github.com/ianlkl11234s/mini-taiwan-pulse/releases) or the [changelog](CHANGELOG.md) (in Chinese) for what changed.
 
-> `SUPABASE_SERVICE_ROLE_KEY` 只給後端腳本用，**絕不可進 bundle**。Agent 分析的金鑰在 mcp 端，不在本 repo。
-
-### 常用指令
-
-```bash
-npm install
-cp .env.example .env
-npm run dev               # http://localhost:3721
-npm run build             # tsc -b && vite build
-npm test                  # vitest run（含 layerConsistency、design-system guard）
-npx tsc -b                # 型別檢查（commit 前必跑，禁用 --noEmit）
-```
-
-| 指令 | 用途 |
+| Status | Features |
 |---|---|
-| `npm run design:snapshot` / `design:audit-layers` | 設計系統快照、圖層樣式盤點 |
-| `npm run research:local:start` / `dev:exploration` / `research:layer-status` | 本機 Agent 測試環境、可分析圖層總表 |
-| `npm run dev:private-research` | 本機起私有研究服務 |
-| `npm run fetch:flights` / `fetch:tracks` / `s3:upload*` / `rail:bundle` | 資料抓取、資產上傳、軌道打包 |
+| Ready to use | Layers, Statistics, World, Place profiles, compare, timeline, share, embed |
+| In beta | Monitor mode, satellite vegetation change |
+| Growing | Layers for other countries, topics in township profiles |
+| Not public | Locked layers, map analysis with Claude Code or Codex |
 
-大型靜態資產（PMTiles、路網 GeoJSON、軌道時刻表）不進 git。本機未同步時對應圖層會無資料；正式環境則必須通過部署契約，不得把缺資產當成正常。
+## Run it on your computer
 
----
+This repository holds the website code. In development mode, map files and statistics load from our public storage, so you don't need to download any data. **Live layers, such as planes and ships, will be empty**, because they need a database that we don't share. If you just want the map, use the [live site](https://mini-taiwan-pulse.itsmigu.com/?lang=en).
 
-## 專案結構
+You need [Node.js](https://nodejs.org) 22 or later and a [Mapbox access token](https://account.mapbox.com/access-tokens/).
 
-```
-mini-taiwan-pulse/
-├── src/
-│   ├── data/          *Loader.ts（103 個）＋ layerManifest / layerParamsSpec
-│   ├── hooks/         use*Layer.ts 圖層 hook
-│   ├── layers/        layerHookRegistry —— 圖層掛載總表
-│   ├── map/           Mapbox 容器、overlayRegistry、gisClickRegistry、*CustomLayer.ts（22 個）、樣式分階
-│   ├── three/         Three.js 場景（21 個 *Scene.ts）
-│   ├── components/    側欄、時間軸、圖例、popup、監看模式（intel/monitor）
-│   ├── research/      Agent 面板與地圖執行端
-│   ├── card/ embed/   分析卡、嵌入版
-│   ├── chat/          BYOK 對話
-│   ├── design-system/ 活的設計系統元件頁
-│   └── state/ lib/ styles/   timeStore、loadingRegistry、design tokens
-├── server/coral-private/   私有研究服務
-├── lab/ tools/        研究畫布、開發／POC 頁面
-├── public/            按資料域分類的靜態資產
-├── scripts/           fetch / preprocess / export / deploy / research / design
-└── docs/
-```
+1. Download the code and install packages.
 
-目錄規則以 [`CLAUDE.md`](CLAUDE.md) 為準。`docs/` 地圖：
+   ```bash
+   git clone --depth 1 https://github.com/ianlkl11234s/mini-taiwan-pulse.git
+   cd mini-taiwan-pulse
+   npm ci
+   cp .env.example .env
+   ```
 
-| 位置 | 內容 |
+2. Open `.env` and put your Mapbox token in `VITE_MAPBOX_TOKEN`.
+3. Start the site, then open <http://localhost:3721>.
+
+   ```bash
+   npm run dev
+   ```
+
+The main map won't start without a Mapbox token. To take a quick look without one, open the [embed version](http://localhost:3721/embed?v=1&layers=railRoutes&lng=121.52&lat=25.05&z=11).
+
+### Built with
+
+| Used for | Tools |
 |---|---|
-| [`docs/development-rules.md`](docs/development-rules.md) | 完整開發規則（資料契約、圖層接線、UX 四鐵則、時間訂閱） |
-| [`docs/design-system/`](docs/design-system/README.md) | UI 與地圖圖層視覺規格 |
-| [`docs/features/<slug>/`](docs/features/README.md) | 各功能領域的脈絡、交接與 changelog |
-| [`deploy/cloudflare/README.md`](deploy/cloudflare/README.md)、[`docs/RELEASING.md`](docs/RELEASING.md) | 部署與發版 |
-| [`docs/archive/`](docs/archive/README.md) | 已完成或被取代的文件 |
+| Interface | React, TypeScript, Vite |
+| Map and 3D | Mapbox GL JS, Three.js; MapLibre for embeds |
+| Live data | Supabase (PostGIS) |
+| Large map files and statistics | PMTiles, Cloudflare R2 |
+| Hosting | Cloudflare Workers |
+
+For the code structure, development rules and deployment, see the [maintainer guide](docs/MAINTAINING.md) (in Chinese).
+
+## Help improve it
+
+You can write in English or Chinese.
+
+- **Found a mistake?** [Open an issue](https://github.com/ianlkl11234s/mini-taiwan-pulse/issues/new/choose) with a share link and what you saw.
+- **Want a new layer?** Open an issue with a link to the data source.
+- **Want to change the code?** Read the [contributing guide](CONTRIBUTING.md) first.
+
+Want to build your own map? [tw-gis-map-kit](https://github.com/ianlkl11234s/tw-gis-map-kit) packs what we learned here into a Claude Code plugin.
+
+## License
+
+The code uses the [MIT License](LICENSE). You are free to use and change it.
+
+**The MIT License does not cover the data.** Each source sets its own terms, and some do not allow commercial use. Check with the source before you use it.
 
 ---
 
-## 資料架構
-
-本專案是 GIS 生態系的**消費端**，自己不做資料收集：`data-collectors`（收集器）→ `taipei-gis-analytics`（目錄、pipeline、PMTiles）→ `gis-platform`（Supabase／PostGIS SSOT）→ 本 repo（只讀、負責渲染）。跨 repo 有資料契約變動時**上游先動、下游後動**，見 [`CLAUDE.md`](CLAUDE.md)。
-
-| 資料型態 | 走哪條路 |
-|---|---|
-| 動態、時序 | Supabase `public.*` RPC；禁止前端直打 `live.*`；>1s 或 >10k rows 套 pre-aggregate → [`supabase-optimization.md`](docs/supabase-optimization.md) |
-| 區域統計 | 一律 R2 snapshot → [`statistics-layer-guidelines.md`](docs/statistics-layer-guidelines.md) |
-| 大面積靜態 | PMTiles／GeoJSON 走 R2（由 Cloudflare Worker 供應）；URL 是契約，不可任意搬路徑 |
-
-每個圖層在 manifest 標 `dataClass`（A GeoJSON 全量／B PMTiles／C RPC 或即時 API／D 自行接線）。新增圖層只寫一筆 `layerManifest.ts` entry ＋ 一筆 `layerParamsSpec.ts` 規格，登記表自動派生；建議走 `/new-layer` 產骨架、`layer-onboarding` 驗收，並遵守 UX 四鐵則（透明度、圖例、popup、select）與點線面分階登記 → [`development-rules.md`](docs/development-rules.md) §4、§4a。
-
-**時間軸**：`currentTime` 放在 React 之外的 [`timeStore`](src/state/timeStore.ts)，動態圖層禁止放進 hook deps，一律訂閱 → [`TIMELINE_ARCHITECTURE.md`](docs/TIMELINE_ARCHITECTURE.md)。
-
----
-
-## 開發流程與版本
-
-- **分支**：`develop`／`master` 雙主幹。功能分支從 `develop` 開，PR `--base develop`；`master` 只收發布合併與 `hotfix/*` → [`docs/git-workflow.md`](docs/git-workflow.md)
-- **合併**：一律一般 merge commit（`gh pr merge --merge`），禁止 squash／rebase
-- **CHANGELOG**：每個 user-facing PR 在 [`CHANGELOG.md`](CHANGELOG.md) 的 `## [Unreleased]` 加一行
-- **版號**：SemVer，`package.json` 為唯一來源，網站「資訊 → 關於」顯示；發布與 hotfix 步驟 → [`docs/RELEASING.md`](docs/RELEASING.md)
-- **commit**：Conventional Commits；`memory:` 用於 `.claude/memory` 更新
-
----
-
-## 部署
-
-`master` 有新 commit 時，[`.github/workflows/deploy-workers.yml`](.github/workflows/deploy-workers.yml) 會 build 並部署 Cloudflare Worker：**merge 進 `master` ＝ 直接上線**。網頁走 Workers 靜態資產，圖層大檔走 R2，`/api/*` 轉回 pulse-host（research-gateway、私有研究 sidecar）。路由、標頭與資產同步見 [`deploy/cloudflare/README.md`](deploy/cloudflare/README.md)。
-
-Zeabur 時代的 `nginx.conf`、`.dockerignore`、Dockerfile、`entrypoint.sh`、`docker-compose.yml` 已全數移除（ZB-1，2026-12-17）；路由、標頭與快取政策以 `deploy/cloudflare/src/worker.js` 為準，契約測試在 `deploy/cloudflare/worker.test.mjs` 與 `src/map/__tests__/deployContract.test.ts`。
-
----
-
-## 相關 repo
-
-| repo | 角色 |
-|---|---|
-| `gis-platform` | Supabase migrations、research-gateway |
-| `data-collectors` | 持續收集即時資料 |
-| `taipei-gis-analytics` | 開放資料目錄、pipeline、跨 repo handoff／ADR |
-| `mini-pulse-gis-mcp` | pulse-research MCP server 與 Agent skills |
-| `pulse-api` | FastAPI 備援（已停用） |
-| `mini-taipei-v3` | 鐵道資料來源 |
-
----
-
-## 資料來源與授權
-
-本專案的資料**幾乎全部來自政府開放資料與公開資料源**，
-包含（但不限於）內政部、交通部（含 TDX 運輸資料流通服務）、經濟部、
-中央氣象署、農業部、環境部、衛生福利部、教育部、各縣市政府開放資料平台，
-以及 OpenStreetMap、AIS 船舶訊號、FlightRadar24、Space-Track TLE 與 UCS 衛星資料庫。
-
-每個圖層的上游血緣登記在 manifest 的 `upstream` 欄位，可在站上的「資料來源」面板逐層查看。
-
-感謝所有開放資料的維護者——沒有這些，這張地圖不會存在。
-
-程式碼採 MIT License，見 [LICENSE](LICENSE)。**資料本身的授權依各來源規定**，與本專案的程式碼授權無關。
+A personal project by Migu. Say hello on [Threads](https://www.threads.com/@ianlkl1314).

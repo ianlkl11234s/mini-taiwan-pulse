@@ -1,5 +1,5 @@
 /**
- * 鄉鎮檔案（town_profiles_20261224）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
+ * 鄉鎮檔案（town_profiles_20261230）：資料契約、延遲載入，以及把數字組成句子與列的純函式。
  * 分兩種檔抓：全台索引（題目定義、各鄉鎮名稱與數值）＋目前鄉鎮所屬縣市的切片（完整紀錄）；切檔在 scripts/preprocess/split-town-profiles.mjs。
  * 檔案只有數字、代碼、旗標（null＝未涵蓋、0＝真的 0）；顯示文字全由三語 i18n 模板加數字組成，不寫死在元件。
  * 只寫事實，不加評價。契約正本：taipei-gis-analytics …/tw_h3_grid_20261215/FRONTEND_HANDOFF.md §7.4。
@@ -13,7 +13,7 @@ import { trComplaint, trCrop, trIndustry, trMissing, trNote, type Aspects2Text }
 
 /** 鄉鎮檔案與六角格各有自己的版本標籤（第 2 批只換了鄉鎮檔案；格子在 territoryAttributes 仍是 20261215） */
 /** 換版只改這一行；要寫成字面網址，audit_asset_lock.py 才列舉得到、漏登記時會紅。切片的版本由它取出 */
-export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261224_index.json";
+export const TOWN_PROFILES_URL = "./geo/h3_territory/town_profiles_20261230_index.json";
 const TOWN_PROFILES_TAG = /_(\d{8})_index\.json$/.exec(TOWN_PROFILES_URL)![1]!;
 const countyOf = (code: string) => code.slice(0, 5);
 /** 日期要放在檔名結尾：worker.js 的 CC_RULES 只認檔名裡的日期，才會給一年快取 */
@@ -522,7 +522,8 @@ function buildAspectRow(id: string, town: TownProfile, ctx: ProfileCtx, short: b
   else if (base === "deity_top" && typeof x.top === "string") { const dn = ctx.schema.aspects7_names?.deity?.[x.top]; value = `${dn ? (lang === "en" ? dn.en : lang === "ja" ? dn.ja : dn.zh) : x.top} ${f1b(v)}%`; unit = ""; }
   // 補充事實（只寫數字與名稱，不評價）
   const nz = (key: StaticMessageKey, q: Record<string, string | number>) => { notes.push(t(key, q)); };
-  if (base === "day_night") { const alt = xn("alt"); for (let i = 0; i < notes.length; i++) if (alt !== null) notes[i] = notes[i]!.replace("{alt}", `${f1b(alt)}%`); }
+  if ((base === "night_vs_reg" || base === "weekend_ratio" || base === "day_night") && xn("y20") !== null && xn("y23") !== null) nz("territory.profile.asp.telecomHist", { a: f1b(xn("y20")!), b: f1b(xn("y23")!) });
+  if (base === "night_vs_reg") notes.push(t("territory.profile.asp.telecomNight"));
   if (base === "asset_income" && xn("mean") !== null) nz("territory.profile.asp.assetMean", { v: f1b(xn("mean")!) });
   if (base === "fire" && xn("n") !== null) nz("territory.profile.asp.fireN", { n: f0b(xn("n")!) });
   if (base === "fire_resp" && xn("n") !== null) nz("territory.profile.asp.fireRespN", { n: f0b(xn("n")!) });

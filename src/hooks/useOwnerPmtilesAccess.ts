@@ -5,7 +5,7 @@ import { supabase } from "../lib/supabase";
 import { cachedAccessProbe, isDefinitiveAccessStatus } from "../lib/accessProbeCache";
 import { withLoading } from "../lib/loadingRegistry";
 import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
-import { OWNER_DATA_ENDPOINT, type OwnerDataAssetName } from "../data/ownerDataAssets";
+import { OWNER_DATA_ASSETS, OWNER_DATA_ENDPOINT, type OwnerDataAssetName } from "../data/ownerDataAssets";
 import type { PrivatePmtilesSource } from "./intlPmtilesLayers";
 
 /**
@@ -80,6 +80,7 @@ export function useOwnerPmtilesSource(asset: OwnerDataAssetName, active: boolean
         try { return await accessToken(userId); } catch (error) { deny(); throw error; }
       },
       onAccessDenied: deny,
+      fileSize: OWNER_DATA_ASSETS[asset].size,
     });
   }, [asset, userId]);
   return source;

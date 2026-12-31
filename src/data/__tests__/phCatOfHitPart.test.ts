@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { MapboxGeoJSONFeature } from "mapbox-gl";
 import { phCatOf, type PhLayerSpec } from "../intlLayerShared";
-import { US_DATA_SPECS } from "../usDataLayers";
+import { US_DATA_SPECS } from "../../countries/us/usDataLayers";
 import { gisHitProperties } from "../../map/gisClickQuery";
 import { registerPhPartIds } from "../intlHitParts";
 

@@ -79,7 +79,6 @@ export const LOADER_RPC_EXEMPT = {
   "lightningLoader.ts:fetchLightningDayRaw": "raw 版供背景 prefetch；wrapped 版才包 withLoading",
   "nuclearLoader.ts:fetchNuclearDayRaw": "raw 版供背景 prefetch；wrapped 版才包 withLoading",
   // 內部 helper：由呼叫端包
-  "busLoader.ts:fetchBusTrailsForCity": "per-city 內部 fetch，外層 fetchBusTrails 已包",
 };
 
 // 獨立 entry（分析卡片 card.html、隱私頁 privacy.html）不可把主站的重模組拉進 bundle。

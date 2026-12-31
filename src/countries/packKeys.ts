@@ -30,6 +30,11 @@ import type { TlLayerKey } from "./tl/keys";
 import type { BnLayerKey } from "./bn/keys";
 import type { MyDataKey } from "./my/keys";
 import type { FrLayerKey } from "./fr/keys";
+import type { LaLayerKey } from "./la/keys";
+import type { MoLayerKey } from "./mo/keys";
+import type { HkLayerKey } from "./hk/keys";
+import type { UsLayerKey } from "./us/keys";
+import type { UstAreaKey, UstDataKey, UstMetricKey } from "./ust/keys";
 export type PackLayerKey =
   | never
   | CnLayerKey
@@ -57,7 +62,14 @@ export type PackLayerKey =
   | TlLayerKey
   | BnLayerKey
   | MyDataKey
-  | InLayerKey;
+  | InLayerKey
+  | LaLayerKey
+  | MoLayerKey
+  | HkLayerKey
+  | UsLayerKey
+  | UstAreaKey
+  | UstDataKey
+  | UstMetricKey;
 
 import type { CnPopupType } from "./cn/popupTypes";
 import type { GbPopupType } from "./gb/popupTypes";
@@ -85,7 +97,11 @@ import type { BnPopupType } from "./bn/popupTypes";
 import type { MyPopupType } from "./my/popupTypes";
 import type { InLayerKey } from "./in/keys";
 import type { InPopupType } from "./in/popupTypes";
+import type { LaPopupType } from "./la/popupTypes";
+import type { MoPopupType } from "./mo/popupTypes";
+import type { HkPopupType } from "./hk/popupTypes";
 import type { FrPopupType } from "./fr/popupTypes";
+import type { UsPopupType } from "./us/popupTypes";
 export type PackPopupType =
   | never
   | CnPopupType
@@ -113,4 +129,11 @@ export type PackPopupType =
   | TlPopupType
   | BnPopupType
   | MyPopupType
-  | InPopupType;
+  | InPopupType
+  | LaPopupType
+  | MoPopupType
+  | HkPopupType
+  | UsPopupType
+  | UstAreaKey
+  | UstDataKey
+  | UstMetricKey;

@@ -22,6 +22,8 @@ export interface CoverageArea {
 }
 
 export const COVERAGE_AREAS = {
+  // solar_detected_3c_20261231.pmtiles：彰化、雲林、臺南三縣市（嘉義還沒做，框內嘉義沒有資料）
+  changhuaYunlinTainan: { label: { zh: "彰化、雲林、臺南", en: "Changhua, Yunlin and Tainan", ja: "彰化・雲林・台南" }, bbox: [120.02, 22.88, 120.75, 24.21] },
   // gb_london_rail 西到 Reading（伊莉莎白線），其餘四檔都在大倫敦內
   london: { label: { zh: "倫敦", en: "London", ja: "ロンドン" }, bbox: [-0.98, 51.28, 0.34, 51.71], center: [-0.12, 51.51] },
   seoul: { label: { zh: "首爾", en: "Seoul", ja: "ソウル" }, bbox: [126.76, 37.41, 127.19, 37.72] },
@@ -39,6 +41,8 @@ export const COVERAGE_AREAS = {
   signalCities: { label: { zh: "臺南、臺北與澎湖", en: "Tainan, Taipei & Penghu", ja: "台南・台北・澎湖" }, bbox: [119.31, 22.88, 121.67, 25.22] },
   // 東部公路車流調查點外框（2026-12-23）
   easternTaiwan: { label: { zh: "東部", en: "Eastern Taiwan", ja: "台湾東部" }, bbox: [120.60, 22.10, 122.00, 25.15] },
+  // 路緣斜坡只有臺北市與臺中市有開放資料（2026-12-31）
+  rampCities: { label: { zh: "臺北與臺中", en: "Taipei & Taichung", ja: "台北・台中" }, bbox: [120.46, 23.99, 121.69, 25.23], center: [121.54, 25.04] },
   taoyuan: { label: { zh: "桃園市", en: "Taoyuan City", ja: "桃園市" }, bbox: [120.98, 24.59, 121.48, 25.13] },
   hsinchuCity: { label: { zh: "新竹市", en: "Hsinchu City", ja: "新竹市" }, bbox: [120.88, 24.70, 121.03, 24.86] },
   changhua: { label: { zh: "彰化縣", en: "Changhua County", ja: "彰化県" }, bbox: [120.22, 23.78, 120.71, 24.21] },
@@ -137,6 +141,7 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   twTaoyuanReportGrid: "taoyuan", // 桃園市民眾檢舉格網（僅桃園）
   trafficAccidentsTaichungA3: "taichung", // 臺中市 A3 財損事故（僅臺中）
   tainanBridgeInspections: "tainan",
+  solarDetected: "changhuaYunlinTainan", // 大面積光電（衛星判讀）目前做了三個縣市
   mapchallengeDay04ScaleTcCh: "taichungChanghua",
   mapchallengeDay06Coast: "swCoast",
   mapchallengeDay06Taipei1932: "taipei",
@@ -148,6 +153,10 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   mapchallengeDay23TasteGb: "day23Uk",
   mapchallengeDay23TasteJp: "day23Japan",
   tainanRoadTunnels: "tainan",
+  crosswalksTpe: "taipei",
+  paintedSidewalksTpe: "taipei",
+  curbRamps: "rampCities",
+  crosswalkJunctionsTnn: "tainan",
   vnAngiangDemo: "anGiang",
   vnAngiangAquaculture: "anGiang",
   vnAngiangCrops: "anGiang",

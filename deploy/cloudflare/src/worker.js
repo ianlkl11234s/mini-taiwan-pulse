@@ -4,6 +4,8 @@
 // 氣候、GFW 由 sync-rotating.mjs 同步到 R2。新主機不供檔，所以檔案路徑絕不轉 ORIGIN（2026-11-06）。
 // 註解中的「nginx Lxxx」是 v2.22.1 的 nginx.conf 行號，僅供對照歷史。
 
+import { liveRpc } from './live-rpc.js';
+
 const R2_BASE = 'https://data.itsmigu.com/site';
 
 const HSTS = 'max-age=31536000';
@@ -62,6 +64,19 @@ const notFound = (extra = SEC) => new Response('<html><head><title>404 Not Found
 // R2 沒有的檔：404，並標 X-Pulse-Src: r2-miss 方便清點（取代切換前的 origin-miss）
 const r2Miss = () => notFound({ 'X-Pulse-Src': 'r2-miss' });
 const redirect = (loc, status, extra = SEC) => new Response(null, { status, headers: { Location: loc, ...extra } });
+
+// 部署時預先壓好的 js／css（scripts/deploy/precompress-assets.mjs）；沒有 .br 檔或瀏覽器不收 br 就走原檔
+async function precompressed(env, req, path) {
+  if (!/\.(js|css)$/.test(path) || req.headers.get('range')) return null;
+  // Cloudflare 會改寫 Accept-Encoding，瀏覽器原本送的在 cf.clientAcceptEncoding
+  if (!/\bbr\b/.test(req.cf?.clientAcceptEncoding ?? req.headers.get('accept-encoding') ?? '')) return null;
+  const u = new URL(req.url); u.pathname = `${path}.br`; u.search = '';
+  const r = await env.ASSETS.fetch(new Request(u, { method: req.method, headers: req.headers }));
+  if (r.status !== 200 && r.status !== 304) { await r.body?.cancel(); return null; }
+  const h = new Headers({ 'Content-Type': path.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8', 'Content-Encoding': 'br', Vary: 'Accept-Encoding', 'Cache-Control': CC_1Y, ...SEC });
+  const etag = r.headers.get('etag'); if (etag) h.set('ETag', etag);
+  return new Response(r.body, { status: r.status, headers: h, encodeBody: 'manual' });
+}
 
 async function asset(env, req, path) {
   const u = new URL(req.url); u.pathname = path; u.search = '';
@@ -166,7 +181,7 @@ export async function monitorFeed(req, name) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     let path;
     try { path = decodeURIComponent(url.pathname); } catch { return notFound(); }
@@ -178,6 +193,8 @@ export default {
     if (path === '/tools' || INTERNAL_PAGES.some((p) => path.startsWith(p))) return notFound();
 
     if (path.startsWith('/api/monitor/')) return monitorFeed(req, path.slice('/api/monitor/'.length));
+
+    if (path.startsWith('/api/live-rpc/')) return liveRpc(req, path.slice('/api/live-rpc/'.length), ctx);
 
     // /api/*：research-gateway 與私有 sidecar 只能轉回正式站
     if (path.startsWith('/api/')) return fromOrigin(req, env, url);
@@ -216,6 +233,8 @@ export default {
       return r ? withHeaders(r, { 'Cache-Control': 'no-cache', ...SEC, 'Content-Type': 'application/json' }) : notFound({ 'Cache-Control': 'no-cache' });
     }
     if (path.startsWith('/assets/')) {
+      const packed = await precompressed(env, req, path);
+      if (packed) return packed;
       const r = await asset(env, req, path);
       return r ? withHeaders(r, { 'Cache-Control': CC_1Y, ...SEC }) : notFound();
     }

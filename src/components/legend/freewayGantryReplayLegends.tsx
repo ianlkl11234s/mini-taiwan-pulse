@@ -42,7 +42,7 @@ export function FreewayGantryReplayLegend() {
 
   return <div>
     <LegendTitle zh={t("legend.freewayGantry.title")} en="Freeway Speed Replay" />
-    {status.state === "error" && <LegendNote>{t("legend.freewayGantry.loadError", { message: status.message })}</LegendNote>}
+    {status.state === "error" && <LegendNote title={status.message}>{t("legend.freewayGantry.loadError")}</LegendNote>}
     {status.state === "loading" && <LegendNote>{t("legend.freewayGantry.loading", { date: status.date })}</LegendNote>}
 
     {index && date && <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 2 }}>

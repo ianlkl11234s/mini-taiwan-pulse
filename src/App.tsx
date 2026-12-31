@@ -9,6 +9,8 @@ import { createTimelineControl, type ShipDateAvailability, type TimelineActions,
 import { useAllenCoralPrivateAccess } from "./hooks/useAllenCoralPrivateAccess";
 import { OWNER_PMTILES_ACCESS_DENIED_EVENT } from "./hooks/useOwnerPmtilesAccess";
 import { CN_ACCESS_DENIED_EVENT, CN_ALL_LAYER_KEYS } from "./countries/cn/keys";
+import { MO_ALL_LAYER_KEYS } from "./countries/mo/keys";
+import { HK_ALL_LAYER_KEYS } from "./countries/hk/keys";
 import { bootPacksReady, packCountriesForKeys } from "./countries/bootPacks";
 import { ensureCountryPacks, isCountryPackReady, subscribeCountryPacks, useCountryPackVersion } from "./countries/packs";
 import { layerCountryOf } from "./data/layerLookup";
@@ -66,6 +68,8 @@ import { shouldClearFeatureInfoForLayerClick, type LayerClickIntent } from "./li
 import { resolveStatisticsModeForUrl, statisticsDisplayModeStore } from "./state/statisticsDisplayModeStore";
 import { applyPresentationUrlEntries, presentationUrlEntries } from "./state/statisticsPresentationStore";
 import { AnalyticsPrompt } from "./components/AnalyticsChoice";
+import { StartCard } from "./components/StartCard";
+import { readStartCardDismissed, saveStartCardDismissed, type StartLayer } from "./lib/startCard";
 import { trackMapEvent } from "./lib/googleAnalytics";
 import { sessionTracker } from "./lib/sessionTracker";
 import { useDataRegistry } from "./hooks/useDataRegistry";
@@ -1379,7 +1383,7 @@ export default function App() {
     if (featureInfo && isBusCrowdingSimPrivateLayer(featureInfo.layerType)) setFeatureInfo(null);
   }, [featureInfo, busCrowdingSimPrivateAccess.allowed, setFeatureInfo, setLayerVisibility]);
 
-  // 中國 24 層與站主限定 PMTiles（krSeoulZoning／vnWdpca）：Range／探測被拒 → 關層並清選取（G3；review 2026-11-18 F015）。
+  // 中國 24 層與站主限定 PMTiles（krSeoulZoning／vnWdpca／澳門）：Range／探測被拒 → 關層並清選取（G3；review 2026-11-18 F015）。
   useEffect(() => {
     const closeKeys = (keys: readonly (keyof LayerVisibility)[]) => {
       const keySet = new Set<string>(keys);
@@ -1398,7 +1402,7 @@ export default function App() {
       showTransientNotice("中國圖層為站主限定私人資料，存取失敗，已關閉圖層與選取結果。");
     };
     const onOwnerDenied = () => {
-      closeKeys(["krSeoulZoning", "vnWdpca"]);
+      closeKeys(["krSeoulZoning", "vnWdpca", ...MO_ALL_LAYER_KEYS, ...HK_ALL_LAYER_KEYS] as readonly (keyof LayerVisibility)[]);
       showTransientNotice("站主限定私人圖層存取失敗，已關閉圖層與選取結果。");
     };
     window.addEventListener(CN_ACCESS_DENIED_EVENT, onCnDenied);
@@ -2189,6 +2193,18 @@ export default function App() {
     });
   }, [globeOpenGate, handleGlobeSwitchCountry, handleBulkSetVisibility]);
 
+  // 首頁起點卡（§5.48）：第一次來、還沒開任何圖層時顯示；關掉、選了問題或自己開過圖層後不再出現
+  const [startCardDismissed, setStartCardDismissed] = useState(readStartCardDismissed);
+  const dismissStartCard = useCallback(() => { setStartCardDismissed(true); saveStartCardDismissed(); }, []);
+  const anyLayerVisible = Object.values(layerVisibility).some(Boolean);
+  useEffect(() => { if (anyLayerVisible && !startCardDismissed) dismissStartCard(); }, [anyLayerVisible, startCardDismissed, dismissStartCard]);
+  const handleStartPick = useCallback((layer: StartLayer) => {
+    dismissStartCard();
+    handleCountryFly("TW");
+    handleBulkSetVisibility([layer], true);
+    if (!isMobile) requestLayerExploration([layer]);
+  }, [dismissStartCard, handleCountryFly, handleBulkSetVisibility, isMobile]);
+
   // 撤權（登出／失去站主權限／後台改鎖，review F088）：lockedKeys 是唯一訊號（lib/ownerGateRevoke）。
   // 已上鎖仍開著的圖層一律關掉（popup、展開面板一併清；URL／場景由 visibility 派生）；
   // 這次新上鎖的 key 交給各模組註冊的清除（module cache、hook 暫存、Mapbox source 資料）。
@@ -2719,6 +2735,10 @@ export default function App() {
     <div style={{ position: "relative", width: "100vw", height: "100vh" }}>
       {!showLoadingScreen && <AnalyticsPrompt locale={i18n.locale} />}
       {showLoadingScreen && <LoadingScreen phase={bootPhase as Exclude<BootPhase, "gone">} isDarkTheme={isDarkTheme} />}
+      {!showLoadingScreen && !startCardDismissed && !anyLayerVisible && country === "TW" && !urlStateRef.current.layers?.length
+        && !captureMode && !chatOpen && !agentActivityVisible && !showInfo && !isPrivateViewForOverlays() && !(isMobile && mobileSheetExpanded) && (
+        <StartCard onPick={handleStartPick} onClose={dismissStartCard} isDarkTheme={isDarkTheme} isMobile={isMobile} />
+      )}
       <TransientNotice />
       <NewVersionNotice busy={showLoadingScreen || captureMode || chatOpen || agentActivityVisible || timeline.playing || eqReplayPlaying || historicalPlaying} measure={measure} isDarkTheme={isDarkTheme} isMobile={isMobile} />
       {/* owner-only 私人圖層：已登入非 owner 點鎖層時的提示（未登入則直接導 Google 登入，不走這裡） */}

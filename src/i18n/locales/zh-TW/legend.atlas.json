@@ -1,4 +1,5 @@
 {
+  "legend.atlas.ventInferred": "空心圓：推定，尚無文件證實",
   "legend.atlas.flag": "座標與通報縣市不一致（疑誤）",
   "legend.atlas.otherMultiEthnic": "其他／多族並列",
   "legend.atlas.indigenousRegion": "原住民族地區（鄉鎮市區）",
@@ -96,5 +97,9 @@
   "legend.atlas.groundwaterRechargeZones": "地下水補注地質敏感區",
   "legend.atlas.geologicalHeritageZones": "地質遺跡地質敏感區",
   "legend.atlas.volcanoScenario": "災害種類：{scenario}",
-  "legend.atlas.legislativeDistricts11": "立委選舉區"
+  "legend.atlas.legislativeDistricts11": "立委選舉區",
+  "legend.atlas.exitApprox": "空心圓：位置約略，誤差可達 100 公尺",
+  "legend.atlas.hsrLimit": "高鐵沿線限建範圍",
+  "legend.atlas.pdPainted": "標線型人行道",
+  "legend.atlas.pdJunction": "畫有行穿線的路口"
 }

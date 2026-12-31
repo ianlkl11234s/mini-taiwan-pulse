@@ -1,8 +1,4 @@
 import { countrySlot, slottedList } from "../countries/slots";
-import { US_DATA_KEYS } from "../data/usDataKeys";
-import { UsAdminBoundariesLegend, UsCountyHousingLegend, UsCountyRiskLegend, UsCountyBusinessLegend, UsCountyLivestockLegend, UsCountySocioeconomicLegend, UsDataLegend, UsNibrsCountyLegend, UsPresident2024Legend, UsLegislativeLegend, UsPopulationLegend } from "./legend/usLegends";
-import { UST_DATA_KEYS, UST_METRIC_KEYS } from "../data/ustDataKeys";
-import { UstAdminBoundariesLegend, UstDataLegend, UstMetricLegend, UstPopulationLegend } from "./legend/ustLegends";
 import { COMPARISON_ENABLED_RECIPES } from "../data/comparisonStatisticsRecipes";
 import { JP_MEDICAL_AREA_LEVELS, JP_MEDICAL_CARE_GROUPS, JP_MEDICAL_CATEGORIES } from "../data/jpMedicalTypes";
 import { StatisticsLegend } from "./sidebar/StatisticsDetails";
@@ -49,7 +45,7 @@ import { TwCoralBleachingHeatStressLegend, TwMarineHeatwavesLegend } from "./leg
 import { HighwayDisasterHistoryLegend, LandslideAnnualLegend, LandslideDodAreasLegend, LandslideDodImpactLegend } from "./legend/landslideLegends";
 import { ATLAS_LEGENDS } from "./legend/atlasLegends";
 import { AqiLegend, AviationNoiseZonesLegend, DustForecastLegend, H3RampLegend, LightningCwaLegend, LightningLegend, MicroSensorLegend, NoiseCaptureGridLegend, NoiseControlZonesLegend, NoiseEnforcementEventsLegend, OceanCurrentsLegend, OfficialNoiseMonitoringLegend, PollutionPenaltyLegend, PollutionSeverityLegend, SoundCameraLocationsLegend, TemperatureGridLegend, TemperatureWaveLegend, UrbanHeatLegend, WasteFacilityLegend, WasteTruckLegend, WindFieldLegend } from "./legend/environmentWeatherLegends";
-import { AisstreamVesselsLegend, AllenCoralAtlasLegend, AquacultureIntegratedLegend, AquacultureLegend, AquacultureWaterSatelliteMoaLegend, AquacultureWaterUnionLegend, CoralReefDistributionLegend, GfwDarkVesselsLegend, GfwFishingEffortLegend, GfwHourlyGridLegend, GfwHourlyTracksLegend, GfwVesselPresenceLegend, IsobathLegend, MarineObservationLegend, MaritimeBoundaryLegend, PelyrVesselsLegend, PlaActivityLegend, ShipsLegend, VesselWatchLegend, WorldTrashDebrisLegend } from "./legend/maritimeLegends";
+import { AisNetMarkersLegend, AisUnknownSignalsLegend, AisstreamVesselsLegend, AllenCoralAtlasLegend, AquacultureIntegratedLegend, AquacultureLegend, AquacultureWaterSatelliteMoaLegend, AquacultureWaterUnionLegend, CoralReefDistributionLegend, GfwDarkVesselsLegend, GfwFishingEffortLegend, GfwHourlyGridLegend, GfwHourlyTracksLegend, GfwVesselPresenceLegend, IsobathLegend, MarineObservationLegend, MaritimeBoundaryLegend, PelyrVesselsLegend, PlaActivityLegend, ShipsLegend, VesselWatchLegend, WorldTrashDebrisLegend } from "./legend/maritimeLegends";
 import { TransitReachGridLegend, TransitReachPlaybackLegend } from "./legend/transitReachLegends";
 import { FreewayTdcsSimLegend } from "./legend/freewayTdcsSimLegends";
 import { MapchallengeFacilityLegend, MapchallengeDay19ComplaintsLegend, MapchallengeDay19PotentialLegend, MapchallengeDay19PenaltiesLegend, MapchallengeDay21OsmRoadsLegend, MapchallengeDay23TasteTermsLegend, MapchallengeDay23TastePlacesLegend, MapchallengeDay23TasteForeignLegend, MapchallengeDay23TasteIntlLegend, MapchallengeDay23TasteVariantsLegend, MapchallengeOverlapLegend, MapchallengePopulationLegend, MapchallengeScaleTcChLegend, MapchallengeSeaViewLegend, MapchallengeSeaViewRunsLegend, MapchallengeDay06CoastLegend, MapchallengeDay06LighthousesLegend, MapchallengeDay06Taipei1932Legend, MapchallengeDay06Temples1921Legend, MapchallengeDay08AccessLegend, MapchallengeDay08ParksLegend, MapchallengeDay08Plan1955Legend, MapchallengeDay08SitesLegend, MapchallengeDay09UrbanRuralLegend, MapchallengeDay17DarkRoadsLegend, MapchallengeDay17DarkSkyLegend, MapchallengeDay17NightFallLegend, MapchallengeDay17LedShareLegend } from "./legend/mapchallengeLegends";
@@ -345,17 +341,7 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("VN", 1), // 越南國家包（src/countries/vn/）
   countrySlot("TH", 1), // 泰國國家包（src/countries/th/）
   countrySlot("ID", 1), // 印尼國家包（src/countries/id/）
-  { id: "usAdminBoundaries", render: () => <UsAdminBoundariesLegend /> },
-  { id: "usPopulation", render: () => <UsPopulationLegend /> },
-  { id: "usCountySocioeconomic", render: () => <UsCountySocioeconomicLegend /> },
-  { id: "usCountyHousing", render: () => <UsCountyHousingLegend /> },
-  { id: "usCountyRisk", render: () => <UsCountyRiskLegend /> },
-  { id: "usCountyBusiness", render: () => <UsCountyBusinessLegend /> },
-  { id: "usCountyLivestock", render: () => <UsCountyLivestockLegend /> },
-  { id: "usNibrsCounty", render: () => <UsNibrsCountyLegend /> },
-  { id: "usPresident2024", render: () => <UsPresident2024Legend /> },
-  { id: "usLegislativeDistricts", render: () => <UsLegislativeLegend /> },
-  ...US_DATA_KEYS.map((key) => ({ id: key, render: () => <UsDataLegend layerKey={key} /> })),
+  countrySlot("US", 1), // 美國國家包（src/countries/us/）
   countrySlot("NO", 1), // 挪威國家包（src/countries/no/）
   countrySlot("EE", 1), // 愛沙尼亞國家包（src/countries/ee/）
   countrySlot("NL", 1), // 荷蘭國家包（src/countries/nl/）
@@ -371,13 +357,20 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   countrySlot("BN", 1), // 汶萊國家包（src/countries/bn/）
   countrySlot("MY", 1), // 馬來西亞國家包（src/countries/my/）
   countrySlot("IN", 1), // 印度國家包（src/countries/in/）
-  // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）
-  { id: "prAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="pr" /> },
-  { id: "prPopulation", render: () => <UstPopulationLegend cc="pr" /> },
-  { id: "guAdminBoundaries", render: () => <UstAdminBoundariesLegend cc="gu" /> },
-  { id: "guPopulation", render: () => <UstPopulationLegend cc="gu" /> },
-  ...UST_DATA_KEYS.map((key) => ({ id: key, render: () => <UstDataLegend layerKey={key} /> })),
-  ...UST_METRIC_KEYS.map((key) => ({ id: key, render: () => <UstMetricLegend layerKey={key} /> })),
+  countrySlot("LA", 1), // 寮國國家包（src/countries/la/）
+  countrySlot("MO", 1), // 澳門國家包（src/countries/mo/）
+  countrySlot("HK", 1), // 香港國家包（src/countries/hk/）
+  // 美國屬地國家包（src/countries/pr、gu）
+  countrySlot("PR", 1),
+  countrySlot("GU", 1),
+  countrySlot("PR", 2),
+  countrySlot("GU", 2),
+  countrySlot("PR", 3),
+  countrySlot("GU", 3),
+  countrySlot("PR", 4),
+  countrySlot("GU", 4),
+  countrySlot("PR", 5),
+  countrySlot("GU", 5),
   countrySlot("VN", 2), // 越南國家包（src/countries/vn/）
   countrySlot("CA", 2), // 加拿大國家包（src/countries/ca/）
   countrySlot("CN", 1), // 中國國家包（src/countries/cn/）
@@ -438,6 +431,8 @@ export const LEGEND_REGISTRY: LegendEntry[] = slottedList<LegendEntry>("legends"
   { id: "pollingStations2024", render: () => <PollingStationsLegend /> },
   { id: "councilDistricts2026", render: () => <CouncilDistrictsLegend /> },
   { id: "plaActivity", render: () => <PlaActivityLegend /> },
+  { id: "aisNetMarkers", render: () => <AisNetMarkersLegend /> },
+  { id: "aisUnknownSignals", render: () => <AisUnknownSignalsLegend /> },
   { id: "vesselWatch", render: () => <VesselWatchLegend /> },
   { id: "aisstreamVessels", render: () => <AisstreamVesselsLegend /> },
   { id: "pelyrVessels", render: () => <PelyrVesselsLegend /> },

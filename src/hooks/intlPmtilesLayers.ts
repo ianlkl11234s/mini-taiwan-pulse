@@ -39,7 +39,7 @@ export interface SourceSpec {
   /** 站主限定：改走同源私人 Range API（`url`），每次請求帶當下 token；不給＝公開 ./world/<file> */
   private?: PrivatePmtilesSource;
 }
-export interface PrivatePmtilesSource { url: string; getToken: () => Promise<string>; onAccessDenied: () => void }
+export interface PrivatePmtilesSource { url: string; getToken: () => Promise<string>; onAccessDenied: () => void; fileSize?: number }
 /** `before`（選填）：addLayer 的 beforeId（地形 raster 插在底圖第一個 symbol 下）；不給＝疊在最上面。 */
 export interface LayerBuild { id: string; layer: () => AnyLayer; update: (map: MapboxMap) => void; before?: (map: MapboxMap) => string | undefined }
 
@@ -112,10 +112,10 @@ export function useGbPmtilesLayers(
           ? pmtilesRasterCustomSource({
             id: source.id, url, attribution: source.attribution,
             minzoom: source.minzoom, maxzoom: source.maxzoom, tileSize: source.raster.tileSize,
-            ...(priv ? { source: new PrivateCoralFetchSource(url, priv.getToken, undefined, priv.onAccessDenied) } : {}),
+            ...(priv ? { source: new PrivateCoralFetchSource(url, priv.getToken, undefined, priv.onAccessDenied, priv.fileSize) } : {}),
           })
           : priv
-            ? { type: PRIVATE_CORAL_PMTILES_SOURCE_TYPE, url, getToken: priv.getToken, onAccessDenied: priv.onAccessDenied, attribution: source.attribution, minzoom: source.minzoom, maxzoom: source.maxzoom }
+            ? { type: PRIVATE_CORAL_PMTILES_SOURCE_TYPE, url, getToken: priv.getToken, onAccessDenied: priv.onAccessDenied, fileSize: priv.fileSize, attribution: source.attribution, minzoom: source.minzoom, maxzoom: source.maxzoom }
             : {
               type: PMTILES_SOURCE_TYPE, url, attribution: source.attribution,
               minzoom: source.minzoom, maxzoom: source.maxzoom,

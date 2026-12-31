@@ -1,7 +1,4 @@
 import { extensibleRecord, onRecordExtended, setRecordOrder } from "../countries/slots";
-import { US_ADMIN_LEVELS, US_DATA_SPECS, US_HOUSING_METRICS, US_LEGIS_LEVELS, US_NIBRS_METRICS, US_POP_LEVELS, US_RISK_METRICS, US_SOCIO_METRICS, US_BUSINESS_METRICS, US_LIVESTOCK_METRICS } from "./usDataLayers";
-import { UST_ADMIN_DEFAULT, UST_ADMIN_LEVELS, UST_DATA_SPECS, UST_POP_LEVELS, ustCatOptions } from "./ustDataLayers";
-import { UST_METRIC_SPECS, ustMetricOptions } from "./ustMetricLayers";
 import { layerIndexRow } from "./layerIndex";
 import type { PackLayerKey } from "../countries/packKeys";
 import { HISTORICAL_MAP_GROUPS, historicalMapEraOptionZh } from './historicalMapSinica';
@@ -1223,129 +1220,6 @@ function worldSkiParams(): Record<WorldSkiKey, LayerParamSpec[]> {
 }
 
 const STATIC_LAYER_PARAMS_SPEC = {
-  // 美國第 0–1 波（2026-11-25）：行政邊界州／郡、人口州／郡／普查區；預設 state（國家全覽 z3 有圖磚）
-  usAdminBoundaries: [
-    opacitySlider("usAdminBoundariesOpacity", 0.85),
-    {
-      kind: "select", category: "data", name: "usAdminBoundariesLevel", label: "行政層級", default: "state",
-      options: US_ADMIN_LEVELS.map((x) => ({ label: x.label, value: x.value })),
-      out: "usAdminBoundariesLevelIdx", encode: US_ADMIN_LEVELS.map((x) => x.value),
-    },
-  ],
-  usPopulation: [
-    {
-      kind: "select", category: "data", name: "usPopulationLevel", label: "行政層級", default: "state",
-      options: US_POP_LEVELS.map((x) => ({ label: x.label, value: x.value })),
-      out: "usPopulationLevelIdx", encode: US_POP_LEVELS.map((x) => x.value),
-    },
-    opacitySlider("usPopulationOpacity", 0.7),
-  ],
-  usCountySocioeconomic: [
-    {
-      kind: "select", category: "data", name: "usCountySocioeconomicMetric", label: "指標", default: "rural",
-      options: US_SOCIO_METRICS.map((m) => l3Option(m.value, m.label)),
-      out: "usCountySocioeconomicMetricIdx", encode: US_SOCIO_METRICS.map((m) => m.value),
-    },
-    opacitySlider("usCountySocioeconomicOpacity", 0.7),
-  ],
-  usCountyRisk: [
-    {
-      kind: "select", category: "data", name: "usCountyRiskMetric", label: "指標", default: "rating",
-      options: US_RISK_METRICS.map((m) => l3Option(m.value, m.label)),
-      out: "usCountyRiskMetricIdx", encode: US_RISK_METRICS.map((m) => m.value),
-    },
-    opacitySlider("usCountyRiskOpacity", 0.7),
-  ],
-  usCountyBusiness: [
-    {
-      kind: "select", category: "data", name: "usCountyBusinessMetric", label: "指標", default: "establishments",
-      options: US_BUSINESS_METRICS.map((m) => l3Option(m.value, m.label)),
-      out: "usCountyBusinessMetricIdx", encode: US_BUSINESS_METRICS.map((m) => m.value),
-    },
-    opacitySlider("usCountyBusinessOpacity", 0.7),
-  ],
-  usCountyLivestock: [
-    {
-      kind: "select", category: "data", name: "usCountyLivestockMetric", label: "指標", default: "cattle",
-      options: US_LIVESTOCK_METRICS.map((m) => l3Option(m.value, m.label)),
-      out: "usCountyLivestockMetricIdx", encode: US_LIVESTOCK_METRICS.map((m) => m.value),
-    },
-    opacitySlider("usCountyLivestockOpacity", 0.7),
-  ],
-  usNibrsCounty: [
-    {
-      kind: "select", category: "data", name: "usNibrsCountyMetric", label: "指標", default: "status",
-      options: US_NIBRS_METRICS.map((m) => l3Option(m.value, m.label)),
-      out: "usNibrsCountyMetricIdx", encode: US_NIBRS_METRICS.map((m) => m.value),
-    },
-    opacitySlider("usNibrsCountyOpacity", 0.7),
-  ],
-  usPresident2024: [opacitySlider("usPresident2024Opacity", 0.75)],
-  usCountyHousing: [
-    {
-      kind: "select", category: "data", name: "usCountyHousingMetric", label: "指標", default: "rent",
-      options: US_HOUSING_METRICS.map((m) => l3Option(m.value, m.label)),
-      out: "usCountyHousingMetricIdx", encode: US_HOUSING_METRICS.map((m) => m.value),
-    },
-    opacitySlider("usCountyHousingOpacity", 0.7),
-  ],
-  usLegislativeDistricts: [
-    {
-      kind: "select", category: "data", name: "usLegislativeDistrictsLevel", label: "議會層級", default: "congress",
-      options: US_LEGIS_LEVELS.map((x) => l3Option(x.value, x.option)),
-      out: "usLegislativeDistrictsLevelIdx", encode: US_LEGIS_LEVELS.map((x) => x.value),
-    },
-    opacitySlider("usLegislativeDistrictsOpacity", 0.85),
-  ],
-  // 美國規格驅動層：類別多選（順序＝規格 cats＋「其他」＝bitmask；defaultCats 者預設部分勾選）；≥1 萬點加熱區顏色
-  ...Object.fromEntries(US_DATA_SPECS.map((spec) => {
-    const hasPoint = spec.parts.some((p) => p.geom === "point");
-    const pointOnly = spec.parts.every((p) => p.geom === "point");
-    return [spec.key, [
-      categoryMultiSelect(spec.key, ustCatOptions(spec), spec.defaultCats ? serializeMultiSelectValues([...spec.defaultCats]) : undefined),
-      ...(spec.heat ? [heatmapPalette(spec.key)] : []),
-      opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
-      ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
-    ]];
-  })),
-  // 美國屬地（2026-11-25 波多黎各、關島第 0–1 波）：選項順序＝ UST_ADMIN_LEVELS／UST_POP_LEVELS；行政邊界預設 PR 市、GU 村，人口預設第一層
-  ...Object.fromEntries((["pr", "gu"] as const).flatMap((cc) => [
-    [`${cc}AdminBoundaries`, [
-      opacitySlider(`${cc}AdminBoundariesOpacity`, 0.85),
-      {
-        kind: "select" as const, category: "data" as const, name: `${cc}AdminBoundariesLevel`, label: "行政層級", default: UST_ADMIN_DEFAULT[cc],
-        options: UST_ADMIN_LEVELS[cc].map((x) => ({ label: x.label, value: x.value })),
-        out: `${cc}AdminBoundariesLevelIdx`, encode: UST_ADMIN_LEVELS[cc].map((x) => x.value),
-      },
-    ]],
-    [`${cc}Population`, [
-      {
-        kind: "select" as const, category: "data" as const, name: `${cc}PopulationLevel`, label: "行政層級", default: UST_POP_LEVELS[cc][0]!.value,
-        options: UST_POP_LEVELS[cc].map((x) => ({ label: x.label, value: x.value })),
-        out: `${cc}PopulationLevelIdx`, encode: UST_POP_LEVELS[cc].map((x) => x.value),
-      },
-      opacitySlider(`${cc}PopulationOpacity`, 0.7),
-    ]],
-  ])),
-  // 美國屬地分級面（第 2–3 波）：指標下拉（順序＝ metrics）＋透明度
-  ...Object.fromEntries(UST_METRIC_SPECS.map((spec) => [spec.key, [
-    ...(spec.metrics.length > 1 ? [{
-      kind: "select" as const, category: "data" as const, name: `${spec.key}Metric`, label: "指標", default: spec.metrics[0]!.value,
-      options: ustMetricOptions(spec), out: `${spec.key}MetricIdx`, encode: spec.metrics.map((m) => m.value),
-    }] : []),
-    opacitySlider(`${spec.key}Opacity`, 0.7),
-  ]])),
-  // 美國屬地規格驅動層：類別多選（順序＝規格 cats＋「其他」＝bitmask）
-  ...Object.fromEntries(UST_DATA_SPECS.map((spec) => {
-    const hasPoint = spec.parts.some((p) => p.geom === "point");
-    const pointOnly = spec.parts.every((p) => p.geom === "point");
-    return [spec.key, [
-      categoryMultiSelect(spec.key, ustCatOptions(spec), spec.defaultCats ? serializeMultiSelectValues([...spec.defaultCats]) : undefined),
-      ...(spec.heat ? [heatmapPalette(spec.key)] : []),
-      opacitySlider(`${spec.key}Opacity`, spec.opacity ?? (pointOnly ? densePointOpacity(spec.count) : 0.85)),
-      ...(hasPoint ? [scaleSlider(`${spec.key}Scale`, 1)] : []),
-    ]];
-  })),
   ...Object.fromEntries(COMPARISON_STATISTICS_KEYS.map(key => [key, [opacitySlider(`${key}Opacity`, 0.55)]])) as Record<ComparisonStatisticsLayerKey, ReturnType<typeof opacitySlider>[]>,
   // 環境統計 37 層同 comparison：dynamic renderer 只吃共通透明度；期別／細項由 recipe exact whitelist 提供。
   ...Object.fromEntries(ENVIRONMENT_ENABLED_STATISTICS_KEYS.map(key => [key, [opacitySlider(`${key}Opacity`, 0.55)]])) as Record<EnvironmentStatisticsLayerKey, ReturnType<typeof opacitySlider>[]>,
@@ -2940,6 +2814,7 @@ const STATIC_LAYER_PARAMS_SPEC = {
     opacitySlider("renewablePermitsTaipeiOpacity", 0.85),
   ],
   renewablePermitsNational: [opacitySlider("renewablePermitsNationalOpacity", densePointOpacity(8_038)), scaleSlider("renewablePermitsNationalScale", 1)],
+  solarDetected: [opacitySlider("solarDetectedOpacity", 0.7)],
   evChargingStations: [opacitySlider("evChargingOpacity", densePointOpacity(3_060)), scaleSlider("evChargingScale", 1)],
   batterySwapStations: [opacitySlider("batterySwapStationsOpacity", densePointOpacity(412)), scaleSlider("batterySwapStationsScale", 1)],
   nuclearRadiation: [scaleSlider("nuclearScale", 1.0), opacitySlider("nuclearOpacity", 0.9)],
@@ -4692,6 +4567,14 @@ const STATIC_LAYER_PARAMS_SPEC = {
     // 漁火模擬（30 天地圖挑戰 Light & dark）：漁船依船位太陽高度畫暖白光暈；Three.js 直接讀 layerParamRefs
     { kind: "toggle", name: "shipFishingLights", label: "漁火模擬", default: false, out: null, category: "look" },
   ],
+  aisNetMarkers: [
+    { ...opacitySlider("aisNetMarkersOpacity", 0.7), out: null },
+    { ...scaleSlider("aisNetMarkersScale", 0.7), out: null },
+  ],
+  aisUnknownSignals: [
+    { ...opacitySlider("aisUnknownSignalsOpacity", 0.8), out: null },
+    { ...scaleSlider("aisUnknownSignalsScale", 0.7), out: null },
+  ],
   rail: [
     { kind: "toggle", name: "railTrainVisible", label: "列車", default: true, out: null },
     // R6 段 3（2026-10-06）：列車的立體效果（Three.js 光球＋3 分鐘拖尾）；關＝Mapbox 平面點、拉近換方向箭頭。
@@ -5310,6 +5193,34 @@ const STATIC_LAYER_PARAMS_SPEC = {
   disusedRailways: [
     opacitySlider("disusedRailwaysOpacity", 0.9),
   ],
+  tunnelSystem: [opacitySlider("tunnelSystemOpacity", 0.9), scaleSlider("tunnelSystemScale", 1)],
+  railStructures: [opacitySlider("railStructuresOpacity", 0.9), scaleSlider("railStructuresScale", 1)],
+  stationExits: [opacitySlider("stationExitsOpacity", 0.9), scaleSlider("stationExitsScale", 1)],
+  railYards: [opacitySlider("railYardsOpacity", 0.9), scaleSlider("railYardsScale", 1)],
+  railTrackPoints: [opacitySlider("railTrackPointsOpacity", 0.9), scaleSlider("railTrackPointsScale", 1)],
+  hsrLimitZone: [opacitySlider("hsrLimitZoneOpacity", 0.65)],
+  portStructures: [opacitySlider("portStructuresOpacity", 0.9), scaleSlider("portStructuresScale", 1)],
+  fishingPortAreas: [opacitySlider("fishingPortAreasOpacity", 0.9), scaleSlider("fishingPortAreasScale", 1)],
+  wharfPoints: [opacitySlider("wharfPointsOpacity", 0.9), scaleSlider("wharfPointsScale", 1)],
+  navAids: [opacitySlider("navAidsOpacity", 0.9), scaleSlider("navAidsScale", 1)],
+  ferryRoutes: [opacitySlider("ferryRoutesOpacity", 0.8), scaleSlider("ferryRoutesScale", 1)],
+  airfieldSurfaces: [opacitySlider("airfieldSurfacesOpacity", 0.9), scaleSlider("airfieldSurfacesScale", 1)],
+  helipads: [opacitySlider("helipadsOpacity", 0.9), scaleSlider("helipadsScale", 1)],
+  airportPoints: [opacitySlider("airportPointsOpacity", 0.9), scaleSlider("airportPointsScale", 1)],
+  sidewalks: [opacitySlider("sidewalksOpacity", 0.9), scaleSlider("sidewalksScale", 1)],
+  pedestrianCrossings: [opacitySlider("pedestrianCrossingsOpacity", 0.9), scaleSlider("pedestrianCrossingsScale", 1)],
+  crosswalksTpe: [opacitySlider("crosswalksTpeOpacity", 0.9), scaleSlider("crosswalksTpeScale", 1)],
+  paintedSidewalksTpe: [opacitySlider("paintedSidewalksTpeOpacity", 0.9), scaleSlider("paintedSidewalksTpeScale", 1)],
+  footbridges: [opacitySlider("footbridgesOpacity", 0.9), scaleSlider("footbridgesScale", 1)],
+  curbRamps: [opacitySlider("curbRampsOpacity", 0.9), scaleSlider("curbRampsScale", 1)],
+  highwayBridges: [opacitySlider("highwayBridgesOpacity", 0.9), scaleSlider("highwayBridgesScale", 1)],
+  cityTrafficDevices: [opacitySlider("cityTrafficDevicesOpacity", 0.9), scaleSlider("cityTrafficDevicesScale", 1)],
+  busTerminals: [opacitySlider("busTerminalsOpacity", 0.9), scaleSlider("busTerminalsScale", 1)],
+  busLanes: [opacitySlider("busLanesOpacity", 0.9), scaleSlider("busLanesScale", 1)],
+  ropeways: [opacitySlider("ropewaysOpacity", 0.9), scaleSlider("ropewaysScale", 1)],
+  curbRampDensity: [opacitySlider("curbRampDensityOpacity", 0.9), scaleSlider("curbRampDensityScale", 1)],
+  crosswalkJunctionsTnn: [opacitySlider("crosswalkJunctionsTnnOpacity", 0.9), scaleSlider("crosswalkJunctionsTnnScale", 1)],
+  tunnelVents: [opacitySlider("tunnelVentsOpacity", 0.95), scaleSlider("tunnelVentsScale", 1)],
   hakkaLivingSchools: [opacitySlider("hakkaLivingSchoolsOpacity", 0.9), scaleSlider("hakkaLivingSchoolsScale", 1)],
   sandGravelPlants: [opacitySlider("sandGravelPlantsOpacity", 0.9), scaleSlider("sandGravelPlantsScale", 1)],
   countyWelfarePoints: [opacitySlider("countyWelfarePointsOpacity", 0.9), scaleSlider("countyWelfarePointsScale", 1)],

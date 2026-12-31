@@ -16,7 +16,7 @@ import { loadTownDetails, pyramidModel, resetTownDetailsCache, sparkModel, stack
 import { rowsOf, buildSections, rowValueText, type ProfileCtx, type TownProfilesFile } from "../townProfileModel";
 
 const root = join(__dirname, "..", "..", "..");
-const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
+const PROFILES = join(root, "public/geo/h3_territory/town_profiles_20261230.json");
 const DETAILS = join(root, "public/geo/h3_territory/town_details_20261224.json");
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 const INTL = { "zh-TW": "zh-TW", en: "en-US", ja: "ja-JP" } as const;
@@ -47,7 +47,7 @@ describe("鄉鎮檔案圖表資料：載入", () => {
       createElement(DetailView, { state, retry: () => {}, code: "x", theme: DARK_FEATURE, isDark: true, children: () => "CHART" }));
     const err = render({ status: "error" });
     expect(err).toContain('role="alert"');
-    expect(err).toContain("圖表資料載入失敗");
+    expect(err).toContain("圖表沒有載入");
     expect(err).toContain("重試");
     expect(err).not.toContain("CHART");
     expect(err).not.toMatch(/>0</);

@@ -52,7 +52,7 @@ describe("GIS_LAYERS 廣域面排在點／線之後（review 2026-11-18 F028）"
 
   it("KR 面層在 KR 點層之後、CA 人口／原住民面在 CA 點層之後", () => {
     const lastKrPoint = Math.max(lastIndexOf("kr-", "-circle"), order("krRailStations"), order("krBusStops"));
-    for (const area of ["krMarineProtectedAreas", "krNationalParks", "krFishingGrounds", "krSeoulZoning"]) {
+    for (const area of ["krMarineProtectedAreas", "krCatchments", "krNationalParks", "krFishingGrounds", "krSeoulZoning"]) {
       expect(order(area), area).toBeGreaterThan(lastKrPoint);
     }
     const lastCaPoint = lastIndexOf("ca-", "-circle");

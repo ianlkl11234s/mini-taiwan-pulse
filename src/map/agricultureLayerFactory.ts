@@ -34,6 +34,7 @@ function addPmtilesSourceIfMissing(
   if (map.getSource(sourceId)) return;
   map.addSource(sourceId, {
     type: PMTILES_SOURCE_TYPE,
+    deferHeader: true,
     url: `${BASE}/${fileName}`,
     minzoom,
     maxzoom,

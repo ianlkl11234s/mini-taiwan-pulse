@@ -11,7 +11,7 @@ import { NO_PICK_IDS } from "../townProfileSections";
 import { trNote } from "../townProfileGlossary";
 
 const root = join(__dirname, "../../..");
-const DATA = join(root, "public/geo/h3_territory/town_profiles_20261224.json");
+const DATA = join(root, "public/geo/h3_territory/town_profiles_20261230.json");
 const HAS = existsSync(DATA);
 const load = (lang: string): Record<string, string> => JSON.parse(readFileSync(join(root, "src/i18n/locales", lang, "territory.json"), "utf8"));
 

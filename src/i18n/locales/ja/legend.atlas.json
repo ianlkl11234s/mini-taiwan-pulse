@@ -1,4 +1,5 @@
 {
+  "legend.atlas.ventInferred": "白抜きの円：推定（文書での裏付けなし）",
   "legend.atlas.flag": "座標が通報の県市と不一致（誤りの疑い）",
   "legend.atlas.otherMultiEthnic": "その他・複数民族",
   "legend.atlas.indigenousRegion": "原住民族地域（郷鎮市区）",
@@ -96,5 +97,9 @@
   "legend.atlas.groundwaterRechargeZones": "地下水涵養の地質敏感区",
   "legend.atlas.geologicalHeritageZones": "地質遺跡の地質敏感区",
   "legend.atlas.volcanoScenario": "災害の種類：{scenario}",
-  "legend.atlas.legislativeDistricts11": "立法委員選挙区"
+  "legend.atlas.legislativeDistricts11": "立法委員選挙区",
+  "legend.atlas.exitApprox": "白抜きの円：概略位置（誤差は最大 100 m 程度）",
+  "legend.atlas.hsrLimit": "高速鉄道沿線の建築制限範囲",
+  "legend.atlas.pdPainted": "標示型歩道",
+  "legend.atlas.pdJunction": "横断歩道のある交差点"
 }

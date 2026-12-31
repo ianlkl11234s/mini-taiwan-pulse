@@ -301,9 +301,7 @@ export function buildParamControls(
         const statusText = !carrier ? undefined
           : snap.status === "loading" ? (i18n ? i18n.t("paramsPanel.loading") : "載入中…")
             : snap.status === "error"
-              ? (snap.error
-                ? (i18n ? i18n.t("paramsPanel.loadFailedWith", { error: snap.error }) : `載入失敗：${snap.error}`)
-                : (i18n ? i18n.t("paramsPanel.loadFailed") : "載入失敗"))
+              ? (i18n ? i18n.t("paramsPanel.loadFailed") : snap.error ? `載入失敗：${snap.error}` : "載入失敗")
               : snap.status === "idle" ? (i18n ? i18n.t("paramsPanel.notLoaded") : "尚未載入") : undefined;
         return {
           type: "linkedSelect" as const,

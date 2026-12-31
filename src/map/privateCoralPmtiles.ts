@@ -9,6 +9,7 @@ import mapboxgl from "mapbox-gl";
 import { PMTiles, Protocol, type RangeResponse, type Source } from "pmtiles";
 // @ts-expect-error mapbox-pmtiles does not ship declarations for its ESM build.
 import { PmTilesSource } from "mapbox-pmtiles/dist/mapbox-pmtiles.js";
+import { CappedPmTilesSource } from "./pmtilesSourceType";
 
 export const PRIVATE_CORAL_PMTILES_SOURCE_TYPE = "private-coral-pmtile-source";
 export const MAX_PRIVATE_CORAL_RANGE_BYTES = 8 * 1024 * 1024;
@@ -19,6 +20,8 @@ export type PrivateCoralPmtilesOptions = {
   onAccessDenied?: () => void;
   /** Called for every HTTP Range request, so expired credentials are never retained. */
   getToken?: () => Promise<string | null | undefined> | string | null | undefined;
+  /** 檔案大小（選填）。sidecar 對超出檔尾的 Range 回 416；小於首讀 16 KB 的圖磚要給，讀取長度才夾得住。 */
+  fileSize?: number;
 };
 
 type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
@@ -71,6 +74,7 @@ export class PrivateCoralFetchSource implements Source {
     private readonly getToken: NonNullable<PrivateCoralPmtilesOptions["getToken"]>,
     private readonly fetchFn: FetchLike = (input, init) => fetch(input, init),
     private readonly onAccessDenied?: () => void,
+    private readonly fileSize?: number,
   ) {}
 
   getKey(): string {
@@ -90,6 +94,7 @@ export class PrivateCoralFetchSource implements Source {
     if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(length) || length <= 0 || length > MAX_PRIVATE_CORAL_RANGE_BYTES) {
       throw httpError(`Private coral PMTiles refused invalid Range ${offset}+${length}`);
     }
+    if (this.fileSize !== undefined && offset < this.fileSize) length = Math.min(length, this.fileSize - offset);
 
     const controller = new AbortController();
     this.controllers.add(controller);
@@ -153,14 +158,14 @@ export class PrivateCoralFetchSource implements Source {
 
 type PmTilesInternals = { _instance: PMTiles; _protocol: Protocol };
 
-class PrivateCoralPmTilesSource extends PmTilesSource {
+class PrivateCoralPmTilesSource extends CappedPmTilesSource {
   private readonly privateFetchSource: PrivateCoralFetchSource;
 
   constructor(id: string, options: PrivateCoralPmtilesOptions, dispatcher: unknown, eventedParent: unknown) {
     super(id, options, dispatcher, eventedParent);
     if (!options.getToken) throw httpError("Private coral PMTiles requires getToken", 401);
 
-    this.privateFetchSource = new PrivateCoralFetchSource(options.url, options.getToken, undefined, options.onAccessDenied);
+    this.privateFetchSource = new PrivateCoralFetchSource(options.url, options.getToken, undefined, options.onAccessDenied, options.fileSize);
     const instance = new PMTiles(this.privateFetchSource);
     const protocol = new Protocol();
     protocol.add(instance);

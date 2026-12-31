@@ -36,6 +36,27 @@ export interface CountryPackConfig {
 }
 
 export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
+  MO: {
+    dir: "mo",
+    nameZh: "澳門",
+    dedicated: [],
+    rename: {},
+    keyType: "MoLayerKey",
+  },
+  HK: {
+    dir: "hk",
+    nameZh: "香港",
+    dedicated: [],
+    rename: {},
+    keyType: "HkLayerKey",
+  },
+  LA: {
+    dir: "la",
+    nameZh: "寮國",
+    dedicated: [],
+    rename: {},
+    keyType: "LaLayerKey",
+  },
   IN: {
     dir: "in",
     nameZh: "印度",
@@ -318,5 +339,19 @@ export const COUNTRY_PACK_CONFIG: Record<string, CountryPackConfig> = {
     // jpHeightLifecycle 依視窗管理的樣板：MapView 開站就要
     keepOverlays: ["jpBuildingHeight", "jpCanopyHeight"],
     ownIdPrefix: /^(jp|jma)[A-Z0-9]/,
+  },
+  US: {
+    dir: "us",
+    nameZh: "美國",
+    // usDataLayers 的側欄條目、參數、圖例、popup 與 hook 全部只有美國用；屬地（PR／GU）另有自己的包
+    dedicated: [
+      /^src\/data\/us[A-Z][A-Za-z0-9]*\.ts$/,
+      /^src\/hooks\/useUs[A-Z][A-Za-z]*\.ts$/,
+      /^src\/components\/legend\/us[A-Z][A-Za-z]*\.tsx$/,
+      /^src\/components\/featureInfo\/us[A-Z][A-Za-z]*\.tsx$/,
+      /^src\/layers\/hosts\/unitedStatesHosts\.tsx$/,
+    ],
+    rename: { "src/data/usDataKeys.ts": "keys.ts" },
+    keyType: "UsLayerKey",
   },
 };

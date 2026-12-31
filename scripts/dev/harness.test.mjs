@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, copyFileSync, mkdtempSync, rmSync, writeFileSync, readFileSync, realpathSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { main, needsManifest, snapshot } from "./pulse.mjs";
+import { main, needsManifest, snapshot, ticketGate } from "./pulse.mjs";
 import { resolve } from "node:path";
 import { changedLayers, lineageTool } from "./lineage.mjs";
 import { checkEntryDocs } from "./check-entry-docs.mjs";
@@ -196,6 +196,8 @@ test("追蹤分支落後時查同一提交，無追蹤版本時明示未驗", ()
   assert.equal(snapshot("local", "base", 3).ref, "base");
   assert.equal(snapshot("local", "base", 0).ref, undefined);
   assert.match(snapshot("local").label, /未驗/);
+  assert.doesNotMatch(snapshot("local", "base", 0, false).label, /含本地修改/);
+  assert.match(snapshot("local", "base", 0, true).label, /含本地修改/);
 });
 
 test("不同程序接手同一主題，舊交接不覆蓋任務正本，無相鄰 repo 仍可用", t => {
@@ -228,6 +230,41 @@ test("不同程序接手同一主題，舊交接不覆蓋任務正本，無相�
   assert.match(out, /無 origin\/develop/);
   assert.doesNotMatch(out, /舊交接|不可混入/);
   assert.equal(readdirSync(resolve(dir, ".claude/.cache/pulse-handoffs")).length, 2);
+});
+
+test("GIS ticket gate 阻擋缺票並傳遞環境與主題", t => {
+  const dir = mkdtempSync(resolve(tmpdir(), "pulse-gate-"));
+  t.after(() => rmSync(dir, {recursive: true, force: true}));
+  const repo = resolve(dir, "mini-taiwan-pulse"), board = resolve(dir, "pulse-board/bin");
+  mkdirSync(repo, {recursive: true}); mkdirSync(board, {recursive: true});
+  mkdirSync(resolve(dir, ".gis-agent-system"));
+  execFileSync("git", ["init", "-q", repo]);
+  writeFileSync(resolve(board, "ticket"), `import os, sys
+if not os.environ.get("PULSE_TICKET") or not os.environ.get("PULSE_SESSION"):
+    sys.exit(9)
+open(os.path.join(os.path.dirname(__file__), "called"), "w").write("|".join(sys.argv[1:]) + "|" + os.environ["PULSE_TICKET"] + "|" + os.environ["PULSE_SESSION"])
+`);
+  const old = [process.env.PULSE_TICKET, process.env.PULSE_SESSION, process.env.CI];
+  delete process.env.PULSE_TICKET; delete process.env.PULSE_SESSION; delete process.env.CI;
+  t.after(() => ["PULSE_TICKET", "PULSE_SESSION", "CI"].forEach((key, i) => {
+    if (old[i] === undefined) delete process.env[key]; else process.env[key] = old[i];
+  }));
+  assert.throws(() => ticketGate(repo, "start", "測試主題"), e => e.status === 9);
+  const broken = resolve(dir, "broken");
+  mkdirSync(broken);
+  writeFileSync(resolve(broken, ".git"), "gitdir: missing\n");
+  assert.throws(() => ticketGate(broken, "start", "測試主題"), /Git/);
+  process.env.PULSE_TICKET = "ticket-stub"; process.env.PULSE_SESSION = "session-stub";
+  execFileSync("git", ["-C", repo, "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid", "-c", "commit.gpgSign=false", "commit", "--allow-empty", "-qm", "fixture"]);
+  const worktree = resolve(dir, "worktree");
+  execFileSync("git", ["-C", repo, "worktree", "add", "-q", "--detach", worktree]);
+  ticketGate(worktree, "start", "測試主題");
+  assert.equal(readFileSync(resolve(board, "called"), "utf8"), "gate|start|--topic|測試主題|ticket-stub|session-stub");
+  ticketGate(repo, "finish");
+  assert.match(readFileSync(resolve(board, "called"), "utf8"), /^gate\|finish\|/);
+  rmSync(resolve(dir, ".gis-agent-system"), {recursive: true});
+  delete process.env.PULSE_TICKET;
+  assert.doesNotThrow(() => ticketGate(repo, "pause", "測試"));
 });
 
 test("圖層共用守門涵蓋國家 manifest，文件變更不觸發", () => {

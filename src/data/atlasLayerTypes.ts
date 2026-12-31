@@ -310,6 +310,17 @@ export const RENEWABLE_PERMIT_CLASS_OPTIONS: readonly AtlasOption[] = [
   { value: "suspect_symbiotic", label: "疑似共生（容量密度推估）", color: "#14b8a6" },
   { value: "unknown", label: "無法分類", color: "#94a3b8" },
 ];
+/** 大面積光電（衛星判讀）：類型是逐處看航照標的，時期是同一個模型比 2021、2025 兩年特徵。 */
+export const SOLAR_DETECTED_TYPE_OPTIONS: readonly AtlasOption[] = [
+  { value: "land", label: "陸地", color: "#f59e0b" },
+  { value: "pond", label: "水面（魚塭、埤塘、沿海）", color: "#0284c7" },
+  { value: "roof", label: "屋頂、棚架", color: "#9333ea" },
+];
+export const SOLAR_DETECTED_PERIOD_OPTIONS = [
+  { value: "existing", label: "2021 年初已有" },
+  { value: "expanded", label: "2021 年初已有，之後擴建" },
+  { value: "added", label: "2021–2024 年新增" },
+] as const;
 /** G37 重大職災：依災害類型分色（上游 severity 是粗推估、會低估死亡，不用來分色）。 */
 export const OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS: readonly AtlasOption[] = [
   { value: "墜落、滾落", label: "墜落、滾落", color: "#dc2626" },
@@ -623,6 +634,14 @@ export const G53_SELF_FOOTER_KEYS = [
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights",
   // 台灣圖層補洞第二批（2026-12-23）
   "volcanoHazardPotential", "nationalParkZoning", "feederHostingCapacity", "trafficSignalsMultiCity", "coastOilSensitivity", "irrigationWaterQuality", "droughtWells", "legislativeDistricts11", "eastScreenlineTraffic", "disusedRailways",
+  "tunnelSystem", "tunnelVents",
+  "curbRampDensity", "crosswalkJunctionsTnn",
+  "highwayBridges", "cityTrafficDevices", "busTerminals", "busLanes", "ropeways",
+  "sidewalks", "pedestrianCrossings", "crosswalksTpe", "paintedSidewalksTpe", "footbridges", "curbRamps",
+  "airfieldSurfaces", "helipads", "airportPoints",
+  "portStructures", "fishingPortAreas", "wharfPoints", "navAids", "ferryRoutes",
+  "solarDetected", // 大面積光電（衛星判讀，2026-12-31）
+  "railStructures", "stationExits", "railYards", "railTrackPoints", "hsrLimitZone",
   "indigenousTraditionalTerritory",
   // 台灣圖層補洞第一批（2026-12-23）
   "pollutionPetitionHotspots", "airQualityZones", "airPollutionControlZones", "nationalParkHazardSpots", "publicArtworks", "indigenousReservedLand", "coolingSpots", "hakkaSites", "lifeJacketStations", "groundwaterRechargeZones", "geologicalHeritageZones",
@@ -1089,6 +1108,199 @@ export const DISUSED_RAILWAYS_OPTIONS: readonly AtlasOption[] = [
   { value: "已拆除或廢棄", label: "已拆除或廢棄", color: "#fbbf24" },
   { value: "停用（軌道仍在）", label: "停用（軌道仍在）", color: "#22d3ee" },
 ];
+/** 隧道與地下路段分類（上游 category；英日文 enum.atlasTunnelKind.*） */
+export const TUNNEL_KIND_OPTIONS: readonly AtlasOption[] = [
+  { value: "road", label: "公路隧道", color: "#f59e0b" },
+  { value: "rail", label: "臺鐵與林鐵隧道", color: "#38bdf8" },
+  { value: "hsr", label: "高鐵隧道", color: "#f472b6" },
+  { value: "metro", label: "捷運與輕軌地下段", color: "#4ade80" },
+  { value: "gallery", label: "明隧道（防落石棚）", color: "#f87171" },
+  { value: "slow", label: "步道與自行車隧道", color: "#c084fc" },
+  { value: "rail_disused", label: "停用鐵道隧道", color: "#94a3b8" },
+];
+/** 通風口所屬設施（上游 facility；英日文 enum.atlasVentFacility.*） */
+export const TUNNEL_VENT_OPTIONS: readonly AtlasOption[] = [
+  { value: "road_tunnel", label: "公路隧道豎井", color: "#f59e0b" },
+  { value: "rail_tunnel", label: "地下軌道附近的通風口", color: "#22d3ee" },
+  { value: "power_tunnel", label: "電力電纜隧道通風口", color: "#facc15" },
+  { value: "unknown", label: "用途不明的通風口", color: "#94a3b8" },
+];
+/** 軌道高架、平面與地下段分類（英日文 enum.atlasRailStructure.*） */
+export const RAIL_STRUCTURE_OPTIONS: readonly AtlasOption[] = [
+  { value: "elevated", label: "高架或橋梁", color: "#38bdf8" },
+  { value: "surface", label: "平面", color: "#a3e635" },
+  { value: "underground", label: "地下化", color: "#f472b6" },
+  { value: "tunnel", label: "隧道", color: "#f59e0b" },
+];
+/** 車站出入口與電梯分類（英日文 enum.atlasStationExit.*） */
+export const STATION_EXIT_OPTIONS: readonly AtlasOption[] = [
+  { value: "exit_yes", label: "無障礙出入口", color: "#4ade80" },
+  { value: "exit_no", label: "一般出入口（非無障礙）", color: "#fbbf24" },
+  { value: "exit_unknown", label: "出入口（無障礙資訊不明）", color: "#94a3b8" },
+  { value: "elevator", label: "出入口電梯", color: "#38bdf8" },
+  { value: "ramp", label: "無障礙坡道", color: "#c084fc" },
+];
+/** 鐵道機廠與站場股道分類（英日文 enum.atlasRailYard.*） */
+export const RAIL_YARD_OPTIONS: readonly AtlasOption[] = [
+  { value: "depot", label: "機廠與車輛基地", color: "#f59e0b" },
+  { value: "freight_yard", label: "調車場與貨場", color: "#f87171" },
+  { value: "rail_land", label: "車站與其他鐵路用地", color: "#94a3b8" },
+  { value: "track_yard", label: "站場股道", color: "#22d3ee" },
+  { value: "track_siding", label: "側線", color: "#a3e635" },
+  { value: "track_spur", label: "支線與專用線", color: "#c084fc" },
+];
+/** 道岔、止衝擋與里程標分類（英日文 enum.atlasRailPoint.*） */
+export const RAIL_POINT_OPTIONS: readonly AtlasOption[] = [
+  { value: "switch", label: "道岔", color: "#4ade80" },
+  { value: "buffer_stop", label: "止衝擋", color: "#f87171" },
+  { value: "hsr_km", label: "高鐵里程（每公里）", color: "#f472b6" },
+  { value: "milestone", label: "臺鐵里程標", color: "#facc15" },
+];
+/** 防波堤、突堤與碼頭分類（英日文 enum.atlasPortStructure.*） */
+export const PORT_STRUCTURE_OPTIONS: readonly AtlasOption[] = [
+  { value: "breakwater", label: "防波堤", color: "#38bdf8" },
+  { value: "pier", label: "突堤與棧橋", color: "#fbbf24" },
+  { value: "quay", label: "碼頭岸壁", color: "#f472b6" },
+  { value: "groyne", label: "海岸突堤", color: "#a3e635" },
+];
+/** 漁港範圍與開放垂釣區分類（英日文 enum.atlasFishingPortArea.*） */
+export const FISHING_PORT_AREA_OPTIONS: readonly AtlasOption[] = [
+  { value: "class1", label: "第一類漁港", color: "#f59e0b" },
+  { value: "class2", label: "第二類漁港", color: "#4ade80" },
+  { value: "angling", label: "開放垂釣區", color: "#f472b6" },
+];
+/** 碼頭、遊艇港與渡輪站分類（英日文 enum.atlasWharf.*） */
+export const WHARF_OPTIONS: readonly AtlasOption[] = [
+  { value: "commercial", label: "商港", color: "#38bdf8" },
+  { value: "industrial", label: "工業專用港", color: "#f87171" },
+  { value: "yacht", label: "遊艇碼頭", color: "#f472b6" },
+  { value: "ferry", label: "渡輪與客運碼頭", color: "#fbbf24" },
+  { value: "river", label: "藍色公路碼頭", color: "#4ade80" },
+  { value: "mooring", label: "繫船浮球", color: "#c084fc" },
+  { value: "other", label: "其他碼頭", color: "#94a3b8" },
+];
+/** 助航燈標與浮標分類（英日文 enum.atlasNavAid.*） */
+export const NAV_AID_OPTIONS: readonly AtlasOption[] = [
+  { value: "lighthouse", label: "燈塔", color: "#facc15" },
+  { value: "harbour_light", label: "港口燈桿", color: "#fb923c" },
+  { value: "minor_light", label: "其他燈號", color: "#38bdf8" },
+  { value: "beacon", label: "立標", color: "#4ade80" },
+  { value: "buoy", label: "浮標", color: "#f472b6" },
+  { value: "virtual", label: "虛擬航標", color: "#c084fc" },
+];
+/** 渡輪航線分類（英日文 enum.atlasFerryRoute.*） */
+export const FERRY_ROUTE_OPTIONS: readonly AtlasOption[] = [
+  { value: "sea", label: "離島與跨海航線（5 公里以上）", color: "#22d3ee" },
+  { value: "river", label: "短程渡輪（未滿 5 公里）", color: "#4ade80" },
+];
+/** 機場跑道、滑行道與航廈分類（英日文 enum.atlasAirfield.*） */
+export const AIRFIELD_OPTIONS: readonly AtlasOption[] = [
+  { value: "runway", label: "跑道", color: "#f472b6" },
+  { value: "taxiway", label: "滑行道", color: "#38bdf8" },
+  { value: "apron", label: "停機坪", color: "#a3e635" },
+  { value: "terminal", label: "航廈", color: "#fbbf24" },
+  { value: "jet_bridge", label: "空橋", color: "#c084fc" },
+];
+/** 直升機起降場分類（英日文 enum.atlasHelipad.*） */
+export const HELIPAD_OPTIONS: readonly AtlasOption[] = [
+  { value: "emergency", label: "臺北市緊急起降點", color: "#f87171" },
+  { value: "mountain", label: "玉山停機坪與吊掛點", color: "#4ade80" },
+  { value: "rescue", label: "空勤臨時起降場地", color: "#fb923c" },
+  { value: "private", label: "民營飛行場", color: "#c084fc" },
+  { value: "mapped", label: "OpenStreetMap 標示", color: "#38bdf8" },
+];
+/** 登機門與進場燈分類（英日文 enum.atlasAirportPoint.*） */
+export const AIRPORT_POINT_OPTIONS: readonly AtlasOption[] = [
+  { value: "gate", label: "登機門", color: "#fbbf24" },
+  { value: "approach_light", label: "進場燈", color: "#38bdf8" },
+  { value: "papi", label: "下滑角指示燈", color: "#f87171" },
+  { value: "windsock", label: "風向袋", color: "#4ade80" },
+];
+/** 人行道淨寬分類（英日文 enum.atlasSidewalk.*） */
+export const SIDEWALK_OPTIONS: readonly AtlasOption[] = [
+  { value: "w1", label: "未滿 0.9 公尺", color: "#f87171" },
+  { value: "w2", label: "0.9 到未滿 1.5 公尺", color: "#fbbf24" },
+  { value: "w3", label: "1.5 到未滿 2.5 公尺", color: "#a3e635" },
+  { value: "w4", label: "2.5 公尺以上", color: "#38bdf8" },
+  { value: "unknown", label: "未填寫", color: "#94a3b8" },
+];
+/** 行人穿越道分類（英日文 enum.atlasCrossing.*） */
+export const CROSSING_OPTIONS: readonly AtlasOption[] = [
+  { value: "signals", label: "有號誌", color: "#4ade80" },
+  { value: "marked", label: "有標線", color: "#38bdf8" },
+  { value: "unmarked", label: "沒有標線", color: "#f87171" },
+  { value: "unknown", label: "未註明", color: "#94a3b8" },
+];
+/** 臺北市行穿線分類（英日文 enum.atlasCrosswalkTpe.*） */
+export const CROSSWALK_TPE_OPTIONS: readonly AtlasOption[] = [
+  { value: "ladder40", label: "枕木紋，間隔 40 公分", color: "#fbbf24" },
+  { value: "ladder80", label: "枕木紋，間隔 80 公分", color: "#4ade80" },
+  { value: "zebra", label: "斑馬紋", color: "#38bdf8" },
+];
+/** 人行天橋、步橋與地下道分類（英日文 enum.atlasFootbridge.*） */
+export const FOOTBRIDGE_OPTIONS: readonly AtlasOption[] = [
+  { value: "overpass", label: "天橋與橋梯", color: "#f472b6" },
+  { value: "footbridge", label: "步橋", color: "#c084fc" },
+  { value: "trail", label: "步道橋", color: "#4ade80" },
+  { value: "cycle", label: "自行車橋與涵洞", color: "#38bdf8" },
+  { value: "underpass", label: "人行地下道", color: "#fbbf24" },
+];
+/** 路緣斜坡（臺北、臺中）分類（英日文 enum.atlasCurbRamp.*） */
+export const CURB_RAMP_OPTIONS: readonly AtlasOption[] = [
+  { value: "tpe", label: "臺北無障礙斜坡道", color: "#38bdf8" },
+  { value: "ok", label: "臺中，通行無礙", color: "#4ade80" },
+  { value: "steep", label: "臺中，坡度過大", color: "#f87171" },
+  { value: "txg", label: "臺中，未註明", color: "#94a3b8" },
+];
+/** 國道與省道橋梁路段分類（英日文 enum.atlasHighwayBridge.*） */
+export const HIGHWAY_BRIDGE_OPTIONS: readonly AtlasOption[] = [
+  { value: "freeway", label: "國道", color: "#38bdf8" },
+  { value: "expressway", label: "快速公路", color: "#c084fc" },
+  { value: "provincial", label: "省道", color: "#fbbf24" },
+];
+/** 市區車輛偵測器與看板分類（英日文 enum.atlasCityDevice.*） */
+export const CITY_DEVICE_OPTIONS: readonly AtlasOption[] = [
+  { value: "vd", label: "車輛偵測器", color: "#38bdf8" },
+  { value: "cms", label: "資訊可變看板", color: "#fbbf24" },
+];
+/** 公車轉運站與候車亭分類（英日文 enum.atlasBusTerminal.*） */
+export const BUS_TERMINAL_OPTIONS: readonly AtlasOption[] = [
+  { value: "terminal", label: "轉運站（市府資料）", color: "#fb923c" },
+  { value: "osm_terminal", label: "客運站（OpenStreetMap）", color: "#38bdf8" },
+  { value: "shelter", label: "彰化縣候車亭", color: "#4ade80" },
+];
+/** 公車專用道分類（英日文 enum.atlasBusLane.*） */
+export const BUS_LANE_OPTIONS: readonly AtlasOption[] = [
+  { value: "tpe", label: "臺北市公布", color: "#f472b6" },
+  { value: "osm", label: "OpenStreetMap 標示", color: "#38bdf8" },
+];
+/** 纜車與索道分類（英日文 enum.atlasRopeway.*） */
+export const ROPEWAY_OPTIONS: readonly AtlasOption[] = [
+  { value: "passenger", label: "載客纜車", color: "#4ade80" },
+  { value: "goods", label: "貨運索道與流籠", color: "#fbbf24" },
+  { value: "station", label: "車站", color: "#f472b6" },
+  { value: "pylon", label: "塔柱", color: "#94a3b8" },
+];
+/** 人行道斜坡密度分類（英日文 enum.atlasRampDensity.*） */
+export const RAMP_DENSITY_OPTIONS: readonly AtlasOption[] = [
+  { value: "r1", label: "未滿 10 個", color: "#f87171" },
+  { value: "r2", label: "10 到未滿 20 個", color: "#fbbf24" },
+  { value: "r3", label: "20 到未滿 30 個", color: "#4ade80" },
+  { value: "r4", label: "30 個以上", color: "#38bdf8" },
+  { value: "unknown", label: "人行道不到 1 公里", color: "#94a3b8" },
+];
+/** 隧道系統資訊卡：代碼 → 中文正本（英日文在 enums.atlas.json 的同名 domain） */
+export const TUNNEL_CODE_LABELS: Record<string, Record<string, string>> = {
+  atlasTunnelStructure: { tunnel: "隧道", underground: "地下化路段", gallery: "明隧道（防落石棚）", underpass: "地下道" },
+  atlasTunnelStatus: { open: "使用中", construction: "興建中", disused: "停用" },
+  atlasTunnelNameSource: { official: "官方圖資", osm: "OpenStreetMap", generated: "來源沒有名稱，以路線代稱" },
+  atlasVentRole: { intake: "進氣", exhaust: "排氣", unknown: "不明" },
+  atlasVentConfidence: { verified: "已用影像核對", inferred: "推定，尚無文件證實", construction: "興建中，位置為工地", osm: "OpenStreetMap 標記，未逐一核對" },
+  atlasPadLoc: { ok: "與同名學校位置吻合", twd67: "由舊座標系換算", maybe: "未核對，可能差約 800 公尺", unchecked: "未核對" },
+  atlasRailSystem: { rail: "臺鐵與林鐵", hsr: "高鐵", metro: "捷運", light_rail: "輕軌" },
+  atlasExitSystem: { trtc: "臺北捷運", krtc: "高雄捷運", klrt: "高雄輕軌", tymc: "桃園機場捷運", tmrt: "臺中捷運", dlrt: "淡海輕軌", aklrt: "安坑輕軌", tra: "臺鐵", thsr: "高鐵", shared: "臺鐵、高鐵與捷運共用" },
+  atlasExitPosition: { official: "官方座標", osm: "OpenStreetMap 標記", approx: "約略，誤差可達 100 公尺" },
+};
 /** 傳統領域圖磚的 status 值 */
 export const TERRITORY_STATUS = { announced: "已公告", revoked: "公告後撤銷", survey: "早年調查（未公告）" } as const;
 /** 原住民族傳統領域的三種狀態（英日文 enum.atlasTerrStatus.*）；法律意義不同，不可合併計算 */
@@ -1254,7 +1466,7 @@ export const FREEWAY_FAUNA_PROTECTED_LEVELS = ["I", "II", "III"] as const;
 export const FREEWAY_STATIC_POINTS_FROM_ZOOM = 11;
 /** 路邊設備預設只開 CMS（序列化多選值；spec 與測試共用）。 */
 export const FREEWAY_ROADSIDE_DEFAULT_KINDS = ["cms"] as const;
-export const G53_ORGS = { cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局", cga: "海洋委員會海巡署", taipower: "台灣電力公司", signalCities: "臺南市、臺北市、澎湖縣政府", moa: "農業部", cec: "中央選舉委員會", iotMotc: "交通部運輸研究所", osm: "OpenStreetMap 貢獻者" } as const;
+export const G53_ORGS = { tessera: "衛星影像模型判讀（TESSERA 特徵）", cdc: "衛生福利部疾病管制署", nlma: "內政部國土管理署", ncc: "國家通訊傳播委員會", tra: "國營臺灣鐵路股份有限公司", nfa: "內政部消防署", moda: "數位發展部", caa: "交通部民用航空局", npa: "內政部警政署", gsmb: "經濟部地質調查及礦業管理中心", countyGov: "各縣市政府", countyEpa: "各縣市環保局", ndc: "國家發展委員會", taipeiHealth: "臺北市政府衛生局", hpa: "衛生福利部國民健康署", taipeiEpa: "臺北市政府環境保護局", bli: "勞動部勞工保險局", wda: "勞動部勞動力發展署", nta: "財政部各區國稅局", cga: "海洋委員會海巡署", taipower: "台灣電力公司", signalCities: "臺南市、臺北市、澎湖縣政府", moa: "農業部", cec: "中央選舉委員會", iotMotc: "交通部運輸研究所", osm: "OpenStreetMap 貢獻者" } as const;
 
 export const ATLAS_NOTES = {
   // 國道靜態批（2026-11-24）
@@ -1286,6 +1498,34 @@ export const ATLAS_NOTES = {
   droughtWells: "枯水期可以抽地下水支援供水的公有水井。位置與井深來自水利署地理資訊倉儲中心；設計與實際出水量的單位來源沒有寫明，卡片照原數字顯示。來源沒有更新日期，也沒有標示授權，不代表現在正在抽水。",
   legislativeDistricts11: "2024 年第 11 屆區域立法委員的 73 個選舉區。中選會只公布文字範圍，這裡用內政部村里界拼成圖形；選舉後改編的里（桃園市 6 里）以接壤最長的選舉區補上，邊界僅供參考。原住民與不分區立委沒有地理範圍，不在圖層裡。",
   eastScreenlineTraffic: "交通部運輸需求模式的屏柵線調查，2021 到 2022 年平日與假日各調查一天，雙向合計，每種車都算一輛。這是單日數字，不是年平均；各點的調查日與方法（人工、國道電子收費感應、公路局）不同，比較時要留意。只有東部與通往東部的公路。",
+  tunnelSystem: "全臺 640 座隧道與地下路段。國道、省道、臺鐵、高鐵、捷運的位置來自內政部國土測繪中心 2026 年 11 月前後的通用電子地圖；縣市道路、步道與停用鐵道多半只有 OpenStreetMap 有，所以可能不齊。長度是圖上單孔長度，雙孔不相加；國道與台2己線另列高速公路局公布的長度，兩者可能不同。",
+  portStructures: "共 1,642 段，全部來自 OpenStreetMap，不完整。防波堤擋浪，突堤與碼頭供船停靠；海岸突堤是保護沙灘用的，不一定在港口。各地繪製程度不同，不適合比較縣市多寡。",
+  fishingPortAreas: "漁港範圍 224 處，加上第一類漁港公告開放垂釣的 6 個區域，來自漁業署。第一類漁港由中央主管，第二類由縣市主管。垂釣區只有四個角點，畫成的外框是概略位置，現場以公告與標示為準。",
+  wharfPoints: "共 180 處。商港與工業港來自國土測繪中心，遊艇泊位來自航港局，藍色公路碼頭來自臺北市與新北市。渡輪站 104 處來自 OpenStreetMap，不完整，也可能含已停駛的站。漁港請看「漁港範圍」。",
+  navAids: "共 393 處，不可用於航行。燈塔 35 座與港口燈桿 44 支來自航港局燈質表，附燈光節奏、燈高與光程；浮標、立標與其他燈號來自 OpenStreetMap，不完整，位置可能已變動。",
+  ferryRoutes: "共 90 段，來自 OpenStreetMap。畫的是概略路徑，不是實際航跡，也不代表目前有開航，搭船前請查船公司公告。",
+  airfieldSurfaces: "17 座有民航班機或軍民合用的機場，共 1,043 筆，全部來自 OpenStreetMap，不收純軍用機場。同一條跑道可能分成幾段，點到的長度不一定是整條跑道。不可用於飛航。",
+  helipads: "共 1,029 處，不可用於飛航。861 處來自空勤總隊 2016 年的臨時起降場地表，多是學校操場、河濱和公園，不是專用停機坪，現況可能已經不同；位置誤差可能到 800 公尺的，點開會註明。民營飛行場 14 處依民航局 2021 年名單，高雄市應變中心找不到位置，沒有列入。其餘來自臺北市消防局、玉山國家公園與 OpenStreetMap。",
+  airportPoints: "共 187 處，來自 OpenStreetMap，只有 8 座機場有人標示，桃園最多，不完整。登機門編號可能已調整，搭機請看機場公告。",
+  sidewalks: "22 縣市共 92,321 段，2026 年 6 月版，放大到街區才會出現。淨寬是扣掉路樹、燈桿等障礙後能走的寬度，由各縣市調查填報，調查範圍不一，沒有畫出來不代表沒有人行道。",
+  pedestrianCrossings: "共 56,628 處，來自 OpenStreetMap，不完整。城市畫得比鄉村細，不適合比較縣市多寡；「沒有號誌」不一定是真的沒有，可能只是沒人標註。",
+  crosswalksTpe: "臺北市交通標線檔的行人穿越道 19,643 塊，放大到路口才會出現。同一條行穿線可能因分隔島分成好幾塊，塊數不等於路口數。",
+  paintedSidewalksTpe: "臺北市 4,513 塊漆在路面上的綠色人行道，沒有高低差。檔案含已停用或施工中的紀錄，現場可能不同。",
+  footbridges: "共 9,238 筆。臺北、臺南、新竹市有官方清冊，共 172 座；其餘來自 OpenStreetMap，不完整。官方清冊沒有起訖座標的只畫圓點。OpenStreetMap 的天橋常分成橋面和幾段樓梯，筆數不等於座數。步橋包含公園和水溝上的小橋。",
+  curbRamps: "人行道路緣做成斜坡、方便輪椅和推車上下的位置，共 38,986 處。只有臺北市 28,350 處與臺中市 10,636 處有開放資料；臺中市多數沒有填坡度狀況。其他縣市沒有資料，不代表沒有斜坡。",
+  highwayBridges: "國土測繪中心道路圖上有名字的橋，共 2,093 座。國道只有 14 座有標名稱，所以這裡看起來很少，不是完整清冊。長度是圖上量的，可能和公告長度不同。",
+  cityTrafficDevices: "5 個縣市共 1,480 處：臺北 904、桃園 348、臺中 174、臺南 42、基隆 12。這裡只畫位置，不是即時車流。臺南的偵測器資料只列 2 處，其他縣市沒有納入，不能拿來比較。",
+  busTerminals: "共 362 處。轉運站 22 處來自臺北市與臺南市，客運站 234 處來自 OpenStreetMap，不完整。候車亭只有彰化縣 106 處有開放資料，其他縣市不是沒有候車亭。",
+  busLanes: "臺北市公布的 15 條，加上 OpenStreetMap 標示的 102 段。其他縣市只靠 OpenStreetMap，不完整；同一條路可能分成很多段。",
+  ropeways: "載客纜車 6 段、貨運索道 17 段，加上沿線車站 15 處與塔柱 70 支，來自 OpenStreetMap。貨運索道多半是水泥廠和礦場用的，有些可能已經停用。",
+  curbRampDensity: "342 個鄉鎮市區，2026 年 6 月版。每公里人行道有幾個供輪椅和推車上下的斜坡，只計有填斜坡數的路段。有些縣市把沒調查的路段也填 0，例如苗栗縣約六成路段是 0，所以數字低不一定代表斜坡少。",
+  crosswalkJunctionsTnn: "臺南市公布 600 處行穿線路口，但只給路口名稱。這裡依兩條路的交點推算位置，只放得上 387 處；校門口、省道里程等 213 處無法定位。沒有標出來不代表沒有行穿線。",
+  tunnelVents: "84 處通風設施。公路隧道 7 處對過空拍影像，其中草埔隧道 1 處是推定。高雄鐵路地下化 20 處是從空拍找出來的：7 處街景看得到百葉，13 處只有空拍、標為推定，可能是逃生口或機房。其餘 57 處來自 OpenStreetMap，集中在臺北。捷運與臺南鐵路地下化還沒找齊，沒有點不代表沒有通風口。附近的地下軌道多為距離推算，不是實際歸屬。",
+  railStructures: "臺鐵、林鐵、高鐵、捷運與輕軌約 2,060 公里，依高架、平面、地下、隧道分色。線形與型式來自內政部國土測繪中心 2024 年 4 月到 2026 年 11 月的圖資，高架包含一般橋梁。桃園機場捷運另有軌道高程，來自交通部鐵道局。",
+  stationExits: "共 817 處。臺北捷運與新北環狀線的出入口、電梯和坡道來自臺北捷運公司，最完整。高雄、臺中、輕軌與臺鐵的出入口來自 OpenStreetMap，不齊全，沒畫出來不代表沒有。桃園機場捷運有 15 處官方座標較粗，畫成空心圓。",
+  railYards: "機廠與車輛基地 34 處、調車場與貨場 5 處，加上站場股道、側線與專用線約 937 公里，全部來自 OpenStreetMap。各地繪製的詳細程度不同，不適合拿來比較縣市多寡；部分廠區可能已停用。",
+  railTrackPoints: "道岔 5,112 處、止衝擋 1,690 處與臺鐵里程標 102 處來自 OpenStreetMap，不齊全。高鐵每公里里程點來自交通部鐵道局。道岔是讓列車換到另一股軌道的裝置，止衝擋是軌道盡頭的擋車設備。",
+  hsrLimitZone: "高鐵臺北到左營沿線限制建築的範圍，約 58 平方公里。檔案是 2016 年 8 月的版本，只供參考，實際管制以主管機關公告為準。",
   disusedRailways: "OpenStreetMap 志工標註的鐵道舊線，包含糖鐵、林鐵與改線後的路段：已拆除或廢棄約 1,191 公里、停用但軌道還在約 184 公里。有些已改成自行車道。不完整，沒畫出來不代表沒有，現場也可能已經沒有遺跡。",
   hakkaLivingSchools: "客家委員會客語生活學校（來源 4,766 列為「學校×年度」，105–114 年度逐年名單），校名正規化並依同縣市、同學制、同座標合併後 822 校，715 校依地址定位上圖，另有 107 筆（校）地址無法定位、未上圖（多為只有校名或鄉間門牌），不補座標。位置依地址推定，不是官方座標。附設幼兒園與本校視為不同單位；同校不同寫法已合併，少數可能殘留重複。「名單年度」是該校出現在名單的年度，不等於目前仍參與。與「客家文化重點發展區」（鄉鎮面）是不同資料，可疊合對照。",
   sandGravelPlants: "經濟部地質調查及礦業管理中心砂石碎解洗選場名冊來源 328 列，243 處依地址定位上圖，另有 85 筆地址無法定位、未上圖（鄉間「村＋號」門牌多半只能到村），不補座標。位置依地址推定，不是官方座標。來源涵蓋 16 縣市，沒有臺北、基隆、嘉義市、澎湖、金門、連江的場址。登記類別依來源欄位；事業單位名稱為公司或行號，不含個人資料。",
@@ -1368,6 +1608,7 @@ export const ATLAS_NOTES = {
   toxicChemicalFacilities: "環境部毒性及關注化學物質運作場所 7,045 個地址點（6,744 個管制編號；同一編號有多個地址時各畫一點；資料整理 2026-07-12）。97% 由地址定位，點開看精度；179 個地址無法定位未上圖。點開可查運作的化學物質與許可（依管制編號查環境部毒化物運作資料）。列管只代表有運作許可，不代表外洩、污染或風險等級。",
   majorOccupationalAccidents: "勞動部職安署重大職業災害公開網 2018-01～2026-04：事件 2,480 起，只有 1,238 起（49.9%）能由地址定位上圖，地圖上的點約只有一半，不可當成全部事件或拿來比各地多寡。自然人雇主的姓名與地址不顯示。",
   renewablePermitsNational: "經濟部能源署太陽光電電業施工許可（申請年度民國 108–113）：一點是案場的一筆土地地號（8,038／8,195 筆有地號代表點，共 419 座案場）。點位是地號查詢的代表點，不是案場範圍；容量是整座案場的值，同案場每個點重複，不可逐點加總。類型是依電廠名稱關鍵字與容量密度推估，非官方分類。臺北市的屋頂型設置見「北市再生能源許可」。",
+  solarDetected: "目前有彰化縣、雲林縣、臺南市。用衛星特徵訓練的模型找出 0.3 公頃以上、2025 年初已存在的光電，共 1,243 處約 2,875 公頃，不是官方統計，會有漏抓與誤認，農業設施的淺色屋頂較容易漏。邊界是 10 公尺格子描出來的約略範圍。類型是看航照逐處標的，屋頂、棚架含廠房、畜舍、溫室與停車棚。",
   water1944Taipei: "由 1944 美軍兩萬五千分之一地形圖依顏色抽取的水域面，只涵蓋臺北盆地；細水路未收錄，位置可能偏移 5–15 m。每個面依今日河川面（外擴 50 m）切開：落在範圍內的部分算「今日仍是河道」，範圍外的部分算「今日已非河道」（含舊河道、埤塘、水田積水等，未逐一判讀）；切後小於 500 m² 的碎片不畫。",
   importantWetlandZones: "內政部國家公園署重要濕地保育利用計畫功能分區 578 面（功能分區圖）。只有已公告保育利用計畫的 48 處重要濕地有功能分區，其餘重要濕地範圍沒有分區圖；計畫公告日 2017–2026，各濕地不同。分區細項名稱（例：其他分區(水資源涵養區)）在彈窗。面積由圖形計算。開發限制以公告計畫為準，僅供參考，不構成法規適用判斷。",
   importantWetlands: "內政部國家公園署公告的重要濕地範圍 89 處（範圍圖，含國際級 2、國家級 68、地方級 17、暫定地方級 2）。範圍不等於保育利用計畫的功能分區；開發限制以公告計畫為準。僅供參考，不構成法規適用判斷。",

@@ -4,6 +4,7 @@ krSluiceGates,農業水門 Agricultural Sluice Gates,KR,南韓,水資源,custom,
 krWaterQualityStations,水質測站 Water Quality Stations,KR,南韓,水資源,custom,verified,kr_water_quality_stations,,ds_water_resources_kr_water_quality_stations,POINT,2026-10-31,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"南韓水質測定網 1,181 站（2025 年各站最新實測月的 DO、BOD、COD、TN、TP 等）"
 krCoastalErosionFacilities,海岸型態調查點 Coastal Condition Survey Points,KR,南韓,災害,custom,verified,kr_coastal_erosion_facilities,,ds_marine_kr_coastal_erosion_facilities,POINT,2026-10-31,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"南韓沿岸型態調查點 1,982 筆（直立護岸、石砌護岸、自然海岸等；해양수산부 연안침식시설물）"
 krRiversOsm,河川 Rivers (OSM),KR,南韓,水資源,custom,verified,kr_rivers_osm,,ds_water_resources_kr_rivers_osm,LINESTRING,2026-10-31,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"南韓河川 33,341 線段（OSM waterway=river/stream/canal 補缺）"
+krCatchments,河川集水區 River Catchments,KR,南韓,水資源,custom,verified,kr_catchments_camels,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"南韓 282 個水文測站的上游集水範圍，附水庫數、人口、土地覆蓋、雨量與實測流量摘要（CAMELS-KR）"
 krMarinePollutionIncidents,海洋污染事故 Marine Pollution Incidents,KR,南韓,海洋,custom,verified,kr_marine_pollution_incidents,,ds_marine_kr_marine_pollution_incidents,POINT,2026-10-31,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,"南韓海警署海洋污染事故 2,420 件（2017–2025）"
 krMarineEnvSites,海洋環境測點 Marine Environment Survey Sites,KR,南韓,海洋,custom,verified,kr_marine_env_sites,,ds_marine_kr_marine_env_sites,POINT,2026-10-31,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,南韓海洋環境測定網調查定點 426 個（3 測定網、6 生態區）
 krMarineProtectedAreas,海洋保護區 Marine Protected Areas,KR,南韓,海洋,custom,verified,kr_marine_protected_areas,,ds_marine_kr_marine_protected_areas,MULTIPOLYGON+POLYGON,2026-10-31,unknown,yes,spatial,warehouse,warehouse,unknown,,,,,,南韓海洋保護區 38 個多邊形（濕地、海洋生態系、海洋生物、海洋景觀）
@@ -2172,6 +2173,8 @@ bikeStations,公共自行車 Bike Station,TW,臺灣圖層,交通 Move,geojson,ve
 flights,航班 Flight,TW,臺灣圖層,交通 Move,custom,verified,opensky_flights,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,即時／回放航班軌跡（高度誇張倍率 ＋ 光暈球）
 historicalFlightTrails,歷史航班軌跡 Taiwan,TW,臺灣圖層,交通 Move,custom,catalog_missing,,,,,,,yes,none,,missing,,,override: snapshot_candidate: 台灣機場歷史航班樣本軌跡，已是靜態 manifest+GeoJSON 資產（同 jpHistoricalFlightTrails 模式），可入倉做航線廊道分析；coverage 以 manifest 為準、非完整航班或即時軌跡。,,,snapshot_candidate: 台灣機場歷史航班樣本軌跡，已是靜態 manifest+GeoJSON 資產（同 jpHistoricalFlightTrails 模式），可入倉做航線廊道分析；coverage 以 manifest 為準、非完整航班或即時軌跡。,台灣機場的歷史航班樣本軌跡，保留資料缺口與原始點位品質資訊。
 ships,船舶 Ship,TW,臺灣圖層,交通 Move,custom,verified,ship,,ds_transportation_ship,POINT,2026-05-19,14 counties,yes,spatial,warehouse,warehouse,unknown,,,,,,AIS 即時／回放船舶位置（依船種分色 ＋ 拖尾；可開「漁火模擬」：依 AIS 位置與太陽高度模擬的漁船燈光，不是衛星觀測）
+aisNetMarkers,漁網標 Fishing Gear Beacons,TW,臺灣圖層,交通 Move,custom,verified,ship,,ds_transportation_ship,POINT,2026-05-19,14 counties,yes,spatial,warehouse,warehouse,unknown,,,,,,綁在漁網或浮標上的 AIS 發報器，不是船。依名稱帶的電量、電壓、網具字樣或「船號＋序號」判斷；所屬船號是名稱自填，未經查證
+aisUnknownSignals,身分未明訊號 Unidentified AIS Signals,TW,臺灣圖層,交通 Move,custom,verified,ship,,ds_transportation_ship,POINT,2026-05-19,14 counties,yes,spatial,warehouse,warehouse,unknown,,,,,,AIS 收到但分不出是船還是漁網標的訊號：沒有名稱、名稱是亂碼或資訊不足，也包含落水求救器與氣象浮標
 busLive,公車 Bus,TW,臺灣圖層,交通 Move,custom,verified,bus_realtime,,,,,,yes,browser_reader,browser,missing,,,dataset_not_in_warehouse,,,,市區公車即時／回放位置（八大區域可多選，依路線 progress 插值）
 busIntercityLive,公路客運 Intercity,TW,臺灣圖層,交通 Move,custom,verified,bus_realtime,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,公路客運即時／回放位置（全國單一資料源）
 touristShuttleLive,台灣好行 Tourist Shuttle,TW,臺灣圖層,交通 Move,custom,verified,bus_realtime,,,,,,yes,none,,missing,,,dataset_not_in_warehouse,,,,台灣好行觀光巴士即時／回放位置
@@ -3469,6 +3472,48 @@ inSports,球場、泳池與健身房 Sports Venues,IN,印度,運動休閒,custom
 inParks,公園與遊戲場 Parks & Playgrounds,IN,印度,運動休閒,custom,verified,in_parks,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度公園、遊戲場與花園
 inWaterRecreation,海灘與水上樂園 Beaches & Water Parks,IN,印度,運動休閒,custom,verified,in_water_recreation,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度海灘、水上樂園與游泳點
 inVetPet,獸醫與寵物店 Vets & Pet Shops,IN,印度,農業,custom,verified,in_vet_pet,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,印度獸醫院、獸醫站與寵物店
+laAdminBoundaries,行政區界（省、郡） Administrative Boundaries,LA,寮國,底圖,custom,verified,la_admin_boundaries,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 18 省、148 郡（2019 版）的行政界線
+laBuildings,建物（六角格與輪廓） Buildings,LA,寮國,人口社經,custom,verified,la_buildings_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國建物分布，拉遠看格內棟數，放大看輪廓
+laVillages,村落位置 Villages,LA,寮國,底圖,custom,verified,la_villages_odm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,"寮國 8,464 個村的中心點與村名，授權未明示"
+laPopulation,郡人口密度（2024 推估） District Population Density (2024),LA,寮國,人口社經,custom,verified,la_population,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 148 郡人口密度與年齡結構，2024 年推估值
+laVillageCensus,村普查（2015） Village Census 2015,LA,寮國,人口社經,custom,verified,la_village_census_2015,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 2015 年村級普查：人口、用電、識字、飲水，授權未明示
+laEthnicGreg,族群分布（1960 年代來源） Ethnic Groups (GREG),LA,寮國,人口社經,custom,verified,la_ethnic_greg,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國族群概略分布，依 1960 年代民族地圖集
+laEthnolinguistic,族語群居住區（四類） Ethnolinguistic Areas,LA,寮國,人口社經,custom,verified,la_ethnolinguistic_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國四語族的村級居住區（2005 年普查基礎），原樣呈現
+laPoverty,郡貧窮指標（2015） District Poverty 2015,LA,寮國,人口社經,custom,verified,la_poverty_district,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 148 郡貧窮率與生活設施普及率，2015 年值
+laAirports,機場與起降場 Airports,LA,寮國,交通,custom,verified,la_airports,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國機場、跑道與熱氣球起降場
+laRoads,道路網 Roads,LA,寮國,交通,custom,verified,la_roads_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國各級道路，越放大越細
+laStations,車站、客運站與渡輪碼頭 Stations & Ferry Terminals,LA,寮國,交通,custom,verified,la_stations_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國鐵路車站、客運總站、公車站牌與渡輪碼頭
+laBridgesTunnels,橋梁與隧道 Bridges & Tunnels,LA,寮國,交通,custom,verified,la_bridges_tunnels_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國道路與鐵路的橋梁、隧道路段
+laRailways,鐵路路線 Railways,LA,寮國,交通,custom,verified,la_railways_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國鐵路路線，含寮中鐵路
+laFuel,加油站 Fuel Stations,LA,寮國,能源,custom,verified,la_fuel_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國加油站位置
+laPowerOsm,電力設施（線路、變電所、電廠） Power Facilities,LA,寮國,能源,custom,verified,la_power_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國輸電線、變電所、電廠、風機與充電站（OpenStreetMap）
+laPowerPlants,電廠（2021 舊版） Power Plants (2021),LA,寮國,能源,custom,verified,la_power_plants_gppd,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 20 座電廠的裝置容量與燃料，2021 年停更
+laTransmission,輸電網（2005） Transmission Network (2005),LA,寮國,能源,custom,verified,la_transmission_wb,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 2005 年輸電網示意圖，含當時的規劃線
+laProtectedAreas,保護區（非商用） Protected Areas,LA,寮國,自然保育,custom,verified,la_protected_areas,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國國家保護區、保安林與生產林範圍，不可商用
+laSpeciesGrid,物種紀錄格 Species Records Grid,LA,寮國,自然保育,custom,verified,la_species_grid_gbif,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國生物觀測紀錄筆數格網，反映調查熱度
+laForest,森林分區（2016） Forest Categories 2016,LA,寮國,自然保育,custom,verified,la_forest_category,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國三類森林分區，2016 年版，授權未明示
+laTracks,農路與步道（放大顯示） Tracks & Paths,LA,寮國,農業,custom,verified,la_tracks_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國農路、林道與步道
+laSoil,表土酸鹼值（模型推估） Topsoil pH,LA,寮國,農業,custom,verified,la_soil_ph,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國表土酸鹼值分級，SoilGrids 模型推估
+laLivestock,村牲畜頭數（2011） Village Livestock 2011,LA,寮國,農業,custom,verified,la_livestock_2011,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 2011 年村級牛、水牛、豬、山羊頭數，授權未明示
+laDams,水壩與水庫 Dams & Reservoirs,LA,寮國,水資源,custom,verified,la_dams_gdw,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國水壩位置與水庫水面
+laWaterways,河川、渠道與水面 Rivers & Water Bodies,LA,寮國,水資源,custom,verified,la_waterways_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國河流、渠道、溪流與湖泊水面
+laEarthquakes,地震（2000 年起） Earthquakes since 2000,LA,寮國,災害,custom,verified,la_earthquakes_usgs,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國境內規模 4 以上地震紀錄
+laFlood,郡淹水暴露（代理指標） District Flood Exposure,LA,寮國,災害,custom,verified,la_flood_exposure_heigit,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國各郡洪水暴露人口與設施的模型推估，不是淹水範圍
+laHealth,醫療院所與藥局 Health Facilities,LA,寮國,醫療,custom,verified,la_health_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國醫院、診所、藥局與牙醫
+laCovid,COVID-19 病例（2021-06） COVID-19 Cases (June 2021),LA,寮國,醫療,custom,verified,la_covid_2021,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 2021-06-25 各省累計病例的歷史快照
+laCulture,文化場館 Cultural Venues,LA,寮國,文化,custom,verified,la_culture_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國博物館、圖書館、社區中心與劇院
+laSchools,學校（2014） Schools 2014,LA,寮國,教育,custom,verified,la_schools_2014,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 2014 年學校位置與師生人數，授權未明示
+laFinance,"銀行、ATM 與換匯 Banks, ATMs & Exchange",LA,寮國,基礎建設,custom,verified,la_finance_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國銀行、ATM 與換匯匯款據點
+laReligion,寺院與宗教場所 Places of Worship,LA,寮國,宗教,custom,verified,la_religion_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國佛寺、教堂等宗教場所
+laPostTelecom,有郵電所的村 Villages with Post or Telecom,LA,寮國,基礎建設,custom,verified,la_post_telecom_villages,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國普查登記有郵局或電信所的村，授權未明示
+laNatureSpots,"瀑布、洞穴與觀景點 Waterfalls, Caves & Viewpoints",LA,寮國,觀光,custom,verified,la_nature_spots_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國瀑布、洞穴、觀景點與景點
+laStayEat,住宿與餐飲 Places to Stay & Eat,LA,寮國,觀光,custom,verified,la_stay_eat_osm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國旅館、民宿、餐廳與咖啡店
+laMining,礦場地表範圍 Mining Areas,LA,寮國,基礎建設,custom,verified,la_mining_areas_maus,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國衛星影像判讀的礦場地表範圍
+laSez,經濟特區 Special Economic Zones,LA,寮國,基礎建設,custom,verified,la_sez_odm,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 12 個經濟特區的位置與特許年限
+laMarkets,糧價監測市場 Price Monitoring Markets,LA,寮國,農業,custom,verified,la_markets_wfp,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國 WFP 糧價監測的 78 個市場
+laEmissions,PM2.5 排放源（推估） PM2.5 Emission Sources,LA,寮國,環境氣候,custom,verified,la_emission_sources_climate_trace,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國主要 PM2.5 排放源的推估排放量
+laWeather,氣象站位置 Weather Stations,LA,寮國,環境氣候,custom,verified,la_weather_stations_isd,,,,,,yes,none,,warehouse,,,dataset_not_in_warehouse,,,,寮國氣象站位置表，含已停用站
+laTerrain,地形（標高與陰影） Terrain,LA,寮國,底圖,custom,verified,"la_terrain_relief,la_terrain_hillshade",,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,寮國色別標高疊山體陰影（Copernicus DEM，約 90 m）
 statsParkGreenspaceAreaTownship,公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsParkGreenspacePerResidentTownship,每人公園綠地廣場面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
 statsLandUseClassAreaTownship,國土利用一級用地面積（鄉鎮市區）,TW,統計,環境與資源 Environment & Resources,custom,verified,land_use_survey_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,內政部國土測繪中心國土利用現況調查鄉鎮市區統計（111–112、113–114 年兩期，108 年版分類）
@@ -3690,3 +3735,207 @@ droughtWells,公有抗旱井 Public Drought Wells,TW,臺灣圖層,水資源 Wate
 legislativeDistricts11,立委選舉區（第 11 屆） Legislative Districts (11th),TW,臺灣圖層,政治 Politics,pmtiles,verified,legislative_districts_11,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,第 11 屆區域立法委員 73 個選舉區的範圍，點選看包含哪些鄉鎮市區。
 eastScreenlineTraffic,東部公路車流量調查點 Eastern Highway Traffic Counts,TW,臺灣圖層,交通 Move,pmtiles,verified,screenline_traffic,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,宜蘭、花蓮、臺東與通往東部的公路 66 個調查點，平日與假日一天的車流量。
 disusedRailways,廢棄與停用鐵道 Disused & Abandoned Railways,TW,臺灣圖層,交通 Move,pmtiles,verified,disused_railways,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"糖鐵、林鐵與改線後的鐵道舊線，約 1,376 公里，許多已改成自行車道。"
+railStructures,"軌道高架、平面與地下段 Rail by Structure (Elevated, Surface, Underground)",TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"臺鐵、高鐵、捷運與輕軌約 2,060 公里，分成高架、平面、地下與隧道。"
+stationExits,車站出入口與電梯 Station Exits & Elevators,TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,臺北、高雄、臺中、桃園等地車站的出入口，北捷另有電梯與無障礙坡道，共 817 處。
+railYards,鐵道機廠與站場股道 Rail Depots & Yard Tracks,TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,機廠、車輛基地、調車場與貨場 39 處，加上站場股道與側線約 937 公里。
+railTrackPoints,"道岔、止衝擋與里程標 Switches, Buffer Stops & Kilometre Posts",TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"道岔、軌道盡頭的止衝擋、臺鐵里程標與高鐵每公里里程點，共 7,258 處。"
+hsrLimitZone,高鐵沿線限建範圍 High-Speed Rail Building Limit Zone,TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,高鐵臺北到左營沿線限制建築的範圍（2016 年版），約 58 平方公里。
+portStructures,"防波堤、突堤與碼頭 Breakwaters, Piers & Quays",TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"防波堤、突堤、碼頭岸壁與海岸突堤 1,642 段，看得出港口外形。"
+fishingPortAreas,漁港範圍與開放垂釣區 Fishing Port Areas & Angling Zones,TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,全臺漁港的實際範圍 224 處，加上第一類漁港開放垂釣的 6 個區域。
+wharfPoints,"碼頭、遊艇港與渡輪站 Wharves, Marinas & Ferry Terminals",TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,商港、工業港、遊艇碼頭、渡輪站、藍色公路碼頭與繫船浮球，共 180 處。
+navAids,"助航燈標與浮標 Lights, Beacons & Buoys",TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,燈塔與港口燈桿的燈光節奏、燈高與光程，加上浮標與立標，共 393 處。
+ferryRoutes,渡輪航線 Ferry Routes,TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,離島、跨海與河口渡輪的概略航線 90 段。
+airfieldSurfaces,"機場跑道、滑行道與航廈 Airport Runways, Taxiways & Terminals",TW,臺灣圖層,交通 Move,pmtiles,verified,airport_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"17 座民用機場的跑道、滑行道、停機坪、航廈與空橋，共 1,043 筆。"
+helipads,直升機起降場 Helipads,TW,臺灣圖層,交通 Move,pmtiles,verified,airport_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,空勤臨時起降場地、民營飛行場、緊急起降點與其他直升機坪，共 1,029 處。
+airportPoints,登機門與進場燈 Airport Gates & Approach Lights,TW,臺灣圖層,交通 Move,pmtiles,verified,airport_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,8 座機場的登機門、進場燈、下滑角指示燈與風向袋，共 187 處。
+sidewalks,人行道淨寬 Sidewalks by Clear Width,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"22 縣市人行道 92,321 段，依能走的淨寬分色。"
+pedestrianCrossings,行人穿越道 Pedestrian Crossings,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"全臺行人穿越道 56,628 處，分有號誌、有標線與沒有標線。"
+crosswalksTpe,臺北市行穿線 Taipei Crosswalk Markings,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"臺北市 19,643 塊行穿線的實際範圍與標線樣式。"
+paintedSidewalksTpe,臺北市標線型人行道 Taipei Painted Sidewalks,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"臺北市 4,513 塊漆在路面上的綠色人行道。"
+footbridges,人行天橋、步橋與地下道 Footbridges & Underpasses,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"行人天橋、步橋、步道橋、自行車橋與人行地下道 9,238 筆。"
+curbRamps,路緣斜坡（臺北、臺中） Curb Ramps (Taipei & Taichung),TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"臺北市與臺中市人行道的路緣斜坡 38,986 處。"
+highwayBridges,國道與省道橋梁路段 Freeway & Provincial Highway Bridges,TW,臺灣圖層,交通 Move,pmtiles,verified,road_facilities_misc,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"國道、快速公路與省道上有名稱的橋梁路段 2,093 座。"
+cityTrafficDevices,市區車輛偵測器與看板 City Traffic Detectors & Message Signs,TW,臺灣圖層,交通 Move,pmtiles,verified,road_facilities_misc,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"臺北、桃園、臺中、臺南、基隆的車輛偵測器與資訊可變看板位置 1,480 處。"
+busTerminals,公車轉運站與候車亭 Bus Terminals & Shelters,TW,臺灣圖層,交通 Move,pmtiles,verified,road_facilities_misc,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,轉運站、客運站與彰化縣候車亭，共 362 處。
+busLanes,公車專用道 Bus Lanes,TW,臺灣圖層,交通 Move,pmtiles,verified,road_facilities_misc,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,臺北市公車專用道 15 條，加上其他縣市 102 段。
+ropeways,纜車與索道 Ropeways & Cable Cars,TW,臺灣圖層,交通 Move,pmtiles,verified,road_facilities_misc,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,貓空、日月潭等載客纜車，以及水泥廠與礦場的貨運索道。
+curbRampDensity,人行道斜坡密度 Curb Ramp Density,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,342 個鄉鎮市區每公里人行道的斜坡數。
+crosswalkJunctionsTnn,臺南市行穿線路口 Tainan Crosswalk Junctions,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,臺南市 387 處畫有行穿線的路口，位置依路名推算。
+tunnelSystem,隧道與地下路段 Tunnels & Underground Sections,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,全臺公路、臺鐵、高鐵、捷運的隧道與地下路段，加上明隧道、步道與停用鐵道隧道共 640 座。
+tunnelVents,隧道與地下設施通風口 Tunnel & Underground Vents,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,雪山、八卦山等隧道的通風豎井，以及都會區地下軌道附近的通風口，共 84 處（含推定）。
+hkAdminBoundaries,18 區界線 District Boundaries,HK,香港,底圖,custom,verified,hk_admin_boundaries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港 18 區界線與 2021 普查人口
+hkBuildings,建物輪廓 Buildings,HK,香港,底圖,custom,verified,hk_buildings,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,地政總署建物面約 34 萬個（放大才顯示）
+hkLots,地段 Land Lots,HK,香港,底圖,custom,verified,hk_lots,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,約 37.5 萬個地段面（放大才顯示）
+hkGazetteer,地名 Place Names,HK,香港,底圖,custom,verified,hk_gazetteer,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"香港地名 2,706 筆"
+hkVillages,鄉村範圍 Village Boundaries,HK,香港,底圖,custom,verified,hk_villages,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,認可鄉村範圍與鄉郊代表選舉村界
+hkOzpPlanningAreas,法定圖則計劃區範圍 Statutory Plan Areas,HK,香港,底圖,custom,verified,hk_ozp_planning_areas,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,法定圖則的計劃區範圍（非用途分區）
+hkDcConstituencies,區議會地方選區 District Council Constituencies,HK,香港,底圖,custom,verified,hk_dc_constituencies,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,2023 改制版 44 個區議會地方選區
+hkHarbourLimit,海事處港界線 Harbour Limits,HK,香港,底圖,custom,verified,hk_harbour_limit,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港管轄水域內的港界線
+hkContours,等高線 Contour Lines,HK,香港,底圖,custom,verified,hk_terrain_contour,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,每 50 公尺一條的等高線
+hkPublicOpenSpace,私人發展公眾空間 Privately Provided Open Space,HK,香港,運動休閒,custom,verified,hk_public_open_space,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,私人物業內公眾空間 336 處
+hkPopulation,人口（2021 普查） Population (2021 Census),HK,香港,人口社經,custom,verified,hk_population_2021,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,18 區與小型規劃單位組別的 2021 普查人口與收入中位數
+hkEstablishments,機構單位數（按 18 區） Establishments by District,HK,香港,工商登記,custom,verified,hk_establishments,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,18 區機構單位數
+hkBuildingAge,樓宇落成年份 Building Age Records,HK,香港,房地產,custom,verified,hk_building_age,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"入伙紙樓宇點 51,354 筆"
+hkHosTransactions2024,居屋 2024 出售成交 HOS 2024 Sales,HK,香港,房地產,custom,verified,hk_hos_transactions_2024,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,房委會居屋 2024 出售成交中位價
+hkHousingProgramme,公營房屋建設計劃 Housing Programme,HK,香港,房地產,custom,verified,hk_housing_programme,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,房委會與房協建設計劃及用地
+hkLandSales,賣地紀錄 Government Land Sales,HK,香港,房地產,custom,verified,hk_land_sales,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,政府賣地與換地紀錄
+hkPresaleConsents,預售樓花同意書 Pre-sale Consents,HK,香港,房地產,custom,verified,hk_presale_consents,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,地政總署批出的預售樓花同意書
+hkPublicHousing,公屋與居屋屋苑 Public Housing Estates,HK,香港,房地產,custom,verified,hk_public_housing,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公共屋邨與居屋屋苑
+hkRvdValuation,差餉估價（按地區） Rateable Values,HK,香港,房地產,custom,verified,hk_rvd_valuation,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,18 地區物業數目與應課差餉租值
+hkIndustrialLand,工業用地分區 Industrial Land Zones,HK,香港,土地利用,custom,verified,hk_industrial_land,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,工業用地研究分區
+hkRoads,道路與路網 Roads and Networks,HK,香港,交通,custom,verified,hk_roads,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,道路中心線、單車徑、鐵路與車速限制
+hkTransitStops,公共交通站點 Transit Stops,HK,香港,交通,custom,verified,hk_transit_stops,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,巴士、專線小巴、公眾碼頭與鐵路車站
+hkTramFerry,電車、渡輪與山頂纜車 Trams and Ferries,HK,香港,交通,custom,verified,hk_tram_ferry,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,電車站、渡輪碼頭、山頂纜車與小巴路線
+hkPedestrianFacilities,行人設施 Pedestrian Facilities,HK,香港,交通,custom,verified,hk_pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,行人天橋、隧道、有蓋通道與行人專用街
+hkRoadStructures,橋樑與隧道 Bridges and Tunnels,HK,香港,交通,custom,verified,hk_road_structures,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,官方橋樑面與 OSM 隧道
+hkBorderControl,口岸與執法基地 Control Points,HK,香港,交通,custom,verified,hk_border_control,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,出入境管制站、廉署與水警基地
+hkAirports,機場與直升機坪 Airports and Helipads,HK,香港,交通,custom,verified,hk_airports,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,機場與直升機坪 144 處
+hkCargoWorkingAreas,公眾貨物裝卸區 Cargo Working Areas,HK,香港,交通,custom,verified,hk_cargo_working_areas,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公眾貨物裝卸區 6 處
+hkMeteredParking,停車場與咪錶車位 Parking,HK,香港,交通,custom,verified,hk_metered_parking,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,停車場與咪錶車位約 2.1 萬
+hkTrafficFacilities,交通設施 Traffic Facilities,HK,香港,交通,custom,verified,hk_traffic_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,交通探測器、攝影機路口與的士站
+hkJunctionBlacksites,交通黑點路口 Accident Black Spots,HK,香港,交通,custom,verified,hk_junction_blacksites,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,交通黑點路口 62 個
+hkPowerPlants,發電廠 Power Plants,HK,香港,能源,custom,verified,hk_power_plants,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,發電廠 7 座與裝置容量
+hkPowerGridOsm,電網設施（OSM 稀疏） Power Grid,HK,香港,能源,custom,verified,hk_power_grid_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,OSM 電網設施（很不完整）
+hkFuelStations,加油站與加氣站 Fuel and LPG Stations,HK,香港,能源,custom,verified,hk_fuel_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,官方 LPG 加氣站與 OSM 加油站
+hkOilStorage,持牌貯油裝置 Oil Storage,HK,香港,能源,custom,verified,hk_oil_storage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,持牌貯油裝置 23 處
+hkBankBranches,銀行分行與提款機 Banks and ATMs,HK,香港,基礎建設,custom,verified,hk_bank_branches,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,銀行分行與自動櫃員機
+hkPostOffices,郵政局與郵筒 Post Offices,HK,香港,基礎建設,custom,verified,hk_post_offices,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,郵政局與街邊郵箱
+hkFehdFacilities,食環署公共設施 FEHD Facilities,HK,香港,基礎建設,custom,verified,hk_fehd_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公廁、垃圾收集站、街市、飲水機等
+hkMarkets,公眾街市 Public Markets,HK,香港,基礎建設,custom,verified,hk_markets,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公眾街市 102 個
+hkBurialGrounds,殯葬用地與墳場 Burial Grounds,HK,香港,殯葬,custom,verified,hk_burial_grounds,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,認可殯葬區與墳場
+hkFuneralFacilities,殯葬服務 Funeral Services,HK,香港,殯葬,custom,verified,hk_funeral_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,殮葬牌照與私營骨灰安置所
+hkTemples,廟宇與宗教場所 Temples and Worship,HK,香港,宗教,custom,verified,hk_temples,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,廟宇與宗教場所
+hkDrainage,排水與河溪 Drainage and Streams,HK,香港,水資源,custom,verified,hk_drainage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,明渠、暗渠、雨水抽水站與天然河溪
+hkWaterSupply,供水設施 Water Supply,HK,香港,水資源,custom,verified,hk_water_supply,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,濾水廠、抽水站與配水庫
+hkSeawallsOsm,海堤與防波堤（OSM 補缺） Seawalls and Breakwaters,HK,香港,海洋,custom,verified,hk_seawalls_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,OSM 堤壩與防波堤
+hkFloodProneAreas,水浸與低窪名單 Flood-prone Locations,HK,香港,災害,custom,verified,hk_flood_prone_areas,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,水浸黑點與沿岸低窪地區名單
+hkTyphoonTracks,熱帶氣旋路徑 Cyclone Tracks,HK,香港,災害,custom,verified,hk_typhoon_tracks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,經過香港 500 公里內的熱帶氣旋路徑
+hkLandslides,山泥傾瀉事故紀錄 Landslide Incidents,HK,香港,災害,custom,verified,hk_landslides,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,山泥傾瀉事故紀錄約 1.1 萬
+hkSlopes,登記斜坡 Registered Slopes,HK,香港,災害,custom,verified,hk_slopes,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,登記斜坡約 6.1 萬（放大才顯示）
+hkFireCalls,消防召喚（按 18 區） Fire Calls by District,HK,香港,消防,custom,verified,hk_fire_calls,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,2024 年 18 區消防召喚
+hkFireStations,消防局與救護站 Fire and Ambulance Stations,HK,香港,消防,custom,verified,hk_fire_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,消防局與救護站
+hkGeology,地質與填方 Geology and Fill,HK,香港,災害,custom,verified,hk_geology,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,基岩、表層沉積與填方地質
+hkHillsideWorks,山坡防治工程 Hillside Works,HK,香港,災害,custom,verified,hk_hillside_works,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,人造斜坡與天然山坡防治工程
+hkTemporaryShelters,臨時避暑避寒中心 Heat and Cold Shelters,HK,香港,民防避難,custom,verified,hk_temporary_shelters,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,臨時避暑避寒中心 37 所
+hkPolice,警署與警崗 Police Stations,HK,香港,執法治安,custom,verified,hk_police,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,警署與警崗
+hkCorrectional,懲教與羈留設施 Correctional Facilities,HK,香港,執法治安,custom,verified,hk_correctional,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,懲教院所與入境拘留中心
+hkAed,自動體外心臟去顫器（AED） Defibrillators,HK,香港,醫療,custom,verified,hk_aed,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"自願登記 AED 4,661 部"
+hkDrugTreatment,戒毒治療服務 Drug Treatment,HK,香港,醫療,custom,verified,hk_drug_treatment,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,戒毒治療服務 47 處
+hkHealthFacilities,"醫療院所與藥房 Hospitals, Clinics and Pharmacies",HK,香港,醫療,custom,verified,hk_health_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公私營醫療機構與藥房
+hkCareServices,日間照顧與幼兒中心 Day Care,HK,香港,社福長照,custom,verified,hk_care_services,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,長者日間護理與資助幼兒中心
+hkElderlyResidential,安老與殘疾人士院舍 Care Homes,HK,香港,社福長照,custom,verified,hk_elderly_residential,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,安老院舍與殘疾人士院舍
+hkSocialServiceCentres,社會服務中心 Social Service Centres,HK,香港,社福長照,custom,verified,hk_social_service_centres,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,社署三類服務中心
+hkSchools,中小學與專上院校 Schools and Colleges,HK,香港,教育,custom,verified,hk_schools,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,中小學與專上院校點位
+hkKindergartens,幼稚園 Kindergartens,HK,香港,教育,custom,verified,hk_kindergartens,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"幼稚園 1,200 筆"
+hkSchoolPremises,校舍與推定校地 School Premises,HK,香港,教育,custom,verified,hk_school_premises,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,校舍點與推定校地地段
+hkSchoolNets,小一入學學校網 Primary School Nets,HK,香港,教育,custom,verified,hk_school_nets,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,小一入學 36 個學校網
+hkAircraftNoise,飛機噪音監測站 Aircraft Noise Monitors,HK,香港,環境氣候,custom,verified,hk_aircraft_noise,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,飛機噪音監測站與分貝占比
+hkRaingauges,雨量站與水塘 Rain Gauges and Reservoirs,HK,香港,水資源,custom,verified,hk_raingauges,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,雨量站與水塘
+hkRecyclingPoints,回收點 Recycling Points,HK,香港,廢棄物,custom,verified,hk_recycling_points,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,回收點與舊衣回收箱
+hkSewageFacilities,污水處理設施 Sewage Facilities,HK,香港,水資源,custom,verified,hk_sewage_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,污水處理廠與泵房
+hkShorelineCleanliness,海岸清潔度監察點 Shoreline Cleanliness,HK,香港,環境氣候,custom,verified,hk_shoreline_cleanliness,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,海岸清潔度評級 33 處
+hkWasteFacilities,廢物處理與建築廢料設施 Waste Facilities,HK,香港,廢棄物,custom,verified,hk_waste_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,廢物處理與建築廢料設施
+hkBeachWater,泳灘水質 Beach Water Quality,HK,香港,環境氣候,custom,verified,hk_beach_water,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,41 個泳灘的大腸桿菌監測
+hkArtificialReefs,人工魚礁 Artificial Reefs,HK,香港,海洋,custom,verified,hk_artificial_reefs,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,人工魚礁與投放範圍
+hkFishCultureZones,魚類養殖區與海岸公園 Fish Culture and Marine Parks,HK,香港,海洋,custom,verified,hk_fish_culture_zones,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,魚類養殖區、魚排與海岸公園
+hkNavigation,航道與避風塘 Fairways and Typhoon Shelters,HK,香港,海洋,custom,verified,hk_navigation,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,分道航行航道與避風塘
+hkTideStations,潮位站 Tide Stations,HK,香港,海洋,custom,verified,hk_tide_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,潮位站 7 個
+hkRedTide,紅潮紀錄 Red Tide Records,HK,香港,海洋,custom,verified,hk_red_tide,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,1975 年起紅潮個案
+hkCountryParks,郊野公園與保護區 Country Parks,HK,香港,自然保育,custom,verified,hk_country_parks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,郊野公園官方點位與 OSM 邊界面
+hkPriorityConservation,優先保育地點與河溪 Priority Conservation,HK,香港,自然保育,custom,verified,hk_priority_conservation,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,優先保育地點與重要生態河溪
+hkWetlands,濕地（生境判讀） Wetlands,HK,香港,自然保育,custom,verified,hk_wetlands,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,沼澤、蘆葦床與紅樹林
+hkWoodland,林地（生境判讀） Woodland,HK,香港,林業,custom,verified,hk_woodland,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,生境判讀林地約 7.2 萬面
+hkTrees,路旁樹木（路政署） Roadside Trees,HK,香港,林業,custom,verified,hk_trees,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,路政署護養的路旁樹 30 萬棵
+hkFarmland,農地（生境判讀） Farmland,HK,香港,農業,custom,verified,hk_farmland,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,生境判讀農地
+hkFarms,登記農場 Registered Farms,HK,香港,農業,custom,verified,hk_farms,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,登記作物農場與休閒農場
+hkLivestockFarms,持牌禽畜農場與屠房 Livestock and Slaughterhouses,HK,香港,農業,custom,verified,hk_livestock_farms,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,持牌禽畜農場與屠房
+hkAnimalServices,動物服務設施 Animal Services,HK,香港,動物福利,custom,verified,hk_animal_services,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,寄養所、動物管理中心與寵物公園
+hkParks,公園 Parks,HK,香港,運動休閒,custom,verified,hk_parks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,公園點位 124 個
+hkSportsVenues,康文署運動場地 Sports Venues,HK,香港,運動休閒,custom,verified,hk_sports_venues,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,康文署體育館、泳池與運動場
+hkHikingTrails,遠足徑、單車徑與燒烤場 Hiking and MTB Trails,HK,香港,運動休閒,custom,verified,hk_hiking_trails,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,遠足徑、越野單車徑、燒烤場與標距柱
+hkTrailFacilities,郊野涼亭、觀景台與遊客中心 Trail Facilities,HK,香港,運動休閒,custom,verified,hk_trail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,郊野公園涼亭、觀景台與遊客中心
+hkCultureFacilities,圖書館、博物館與表演場地 Libraries and Museums,HK,香港,文化,custom,verified,hk_culture_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,圖書館、博物館與表演場地
+hkHeritage,古蹟、歷史建築與文物徑 Heritage,HK,香港,文化,custom,verified,hk_heritage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,法定古蹟、評級建築與文物徑
+hkCampsites,露營地點 Campsites,HK,香港,運動休閒,custom,verified,hk_campsites,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,露營地點 41 個
+hkCountryParkAttractions,郊野景點與觀景點 Attractions and Viewpoints,HK,香港,觀光,custom,verified,hk_country_park_attractions,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,郊野公園景點與策略性觀景點
+hkHotels,持牌酒店及賓館 Hotels and Guesthouses,HK,香港,觀光,custom,verified,hk_hotels,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"持牌酒店及賓館 1,803 間"
+hkDttCoverage,數碼電視覆蓋估算 Digital TV Coverage,HK,香港,通訊,custom,verified,hk_dtt_coverage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,約 14 萬地址點的數碼電視接收估算
+hkTerrain,地形（標高與陰影） Terrain,HK,香港,底圖,custom,verified,"hk_terrain_relief,hk_terrain_hillshade",,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港色別標高疊山體陰影（5 m 地形模型）
+moAdminBoundaries,堂區界與路氹填海區 Parishes & Cotai Area,MO,澳門,底圖,custom,verified,mo_admin_boundaries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 7 堂區界線，另列路氹填海區
+moBuildings,建物輪廓 Buildings,MO,澳門,底圖,custom,verified,mo_buildings,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"澳門官方建物面 10,969 棟"
+moGazetteer,街道與地名 Streets & Place Names,MO,澳門,底圖,custom,verified,mo_gazetteer,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門街道名（官方）與地名（OSM 補缺）
+moTerrain,地形（標高與陰影） Terrain,MO,澳門,底圖,custom,verified,"mo_terrain_relief,mo_terrain_hillshade",,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門色別標高疊山體陰影（Copernicus DEM，約 30 m）
+moPopulation,人口（2021 普查） Population (2021 Census),MO,澳門,人口社經,custom,verified,mo_population_2021,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 2021 普查的堂區與街區人口（由街區欄位推定）
+moParishExpense,堂區住戶開支 Parish Household Expenditure,MO,澳門,人口社經,custom,verified,mo_parish_expense,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 7 堂區每月住戶開支，統計期未載
+moRoads,道路網 Roads,MO,澳門,交通,custom,verified,mo_roads,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門道路網：OpenStreetMap 分級道路與官方中心線
+moLrt,輕軌路線與車站 Light Rapid Transit,MO,澳門,交通,custom,verified,mo_lrt,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門輕軌路線與 15 個車站
+moTransportHubs,"口岸、碼頭與機場 Border Posts, Piers & Airport",MO,澳門,交通,custom,verified,mo_transport_hubs,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 11 處陸路口岸、客運碼頭、機場與直升機場
+moCarparks,停車場 Car Parks,MO,澳門,交通,custom,verified,mo_carparks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門公共停車場 96 處，另有地下停車場與地下客運總站範圍
+moTaxiStands,的士站（計程車招呼站） Taxi Stands,MO,澳門,交通,custom,verified,mo_taxi_stands,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門的士站與上落客區
+moVehicleOverpass,行車天橋 Vehicle Flyovers,MO,澳門,交通,custom,verified,mo_vehicle_overpass,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門行車天橋與跨線結構
+moPedestrianOverpass,行人天橋 Footbridges,MO,澳門,交通,custom,verified,mo_pedestrian_overpass,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門行人天橋
+moPowerPlants,發電廠 Power Plants,MO,澳門,能源,custom,verified,mo_power_plants,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 3 座發電廠（2021 年版），位置為推定
+moSubstations,變電站（OSM 補缺） Substations (OSM),MO,澳門,能源,custom,verified,mo_substations_osm,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,OSM 補缺・僅變電站
+moFuelStations,加油站 Fuel Stations,MO,澳門,能源,custom,verified,mo_fuel_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門加油站 22 處
+moLandUse,城市規劃用途 Planned Land Use,MO,澳門,土地利用,custom,verified,mo_land_use,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門總體規劃與東區-2 詳細規劃的用途分區
+moPlanningConditions,規劃條件圖地塊 Planning Condition Parcels,MO,澳門,土地利用,custom,verified,mo_planning_conditions,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門已有規劃條件圖的地塊範圍
+moReclamation,填海與歷年陸地範圍 Reclamation by Year,MO,澳門,土地利用,custom,verified,mo_reclamation,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 1912–2023 各年份陸地範圍與新城填海區
+moIndustrial,工業用地 Industrial Land,MO,澳門,基礎建設,custom,verified,mo_industrial,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門規劃工業區與 OSM 現況工業用地
+moPostalServices,郵政與便民據點 Post & Services,MO,澳門,基礎建設,custom,verified,mo_postal_services,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門郵政局、郵筒、便利店與政府服務中心
+moToilets,公廁 Public Toilets,MO,澳門,基礎建設,custom,verified,mo_toilets,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門公廁 193 處
+moFinance,銀行與找換店 Banks & Money Changers,MO,澳門,基礎建設,custom,verified,mo_finance,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門銀行分行與找換店
+moWaterSewage,污水處理與水質監測 Sewage & Water Quality,MO,澳門,水資源,custom,verified,mo_water_sewage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門污水處理廠與水質監測站
+moWaterLevelStations,水位與水質監測站 Water Level Stations,MO,澳門,水資源,custom,verified,mo_water_level_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門水位站與水質監測站位置
+moStormSurgeZones,風暴潮警告分區 Storm Surge Warning Zones,MO,澳門,災害,custom,verified,mo_storm_surge_zones,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門風暴潮警告分區，不是淹水範圍
+moShelters,避險中心 Emergency Shelters,MO,澳門,災害,custom,verified,mo_shelters,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 17 處避險中心
+moSlopes,斜坡 Slopes,MO,澳門,災害,custom,verified,mo_slopes,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門列管斜坡與風險等級
+moEarthquakes,鄰近地震 Nearby Earthquakes,MO,澳門,災害,custom,verified,mo_earthquakes,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門周邊 150 公里內地震紀錄，震央都在境外
+moFloodWorks,防災減災工程 Flood-mitigation Works,MO,澳門,災害,custom,verified,mo_flood_works,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門防災減災工程項目的位置
+moPolice,警務及保安部隊 Police & Security Forces,MO,澳門,執法治安,custom,verified,mo_police,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門保安部隊與警務單位
+moFireStations,消防局 Fire Stations,MO,澳門,執法治安,custom,verified,mo_fire_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門消防局及行動站
+moJustice,司法機關 Justice Institutions,MO,澳門,執法治安,custom,verified,mo_justice,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門司法機關據點
+moCustomsImmigration,"海關、出入境與廉署 Customs, Immigration & CCAC",MO,澳門,執法治安,custom,verified,mo_customs_immigration,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門海關、出入境及廉政公署據點
+moHealth,"醫院、衛生中心與藥房 Hospitals, Clinics & Pharmacies",MO,澳門,醫療,custom,verified,mo_health,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"澳門 1,033 處醫療院所與中西藥房"
+moElderlyServices,長者服務設施 Elderly Services,MO,澳門,社福長照,custom,verified,mo_elderly_services,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門長者服務設施 70 處
+moChildcare,托兒所 Nurseries,MO,澳門,社福長照,custom,verified,mo_childcare,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門托兒所 52 處
+moSocialServices,社會服務設施 Social Services,MO,澳門,社福長照,custom,verified,mo_social_services,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門社會服務與青年設施
+moSchools,學校 Schools,MO,澳門,教育,custom,verified,mo_schools,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門中小幼、特教學校與高等院校
+moPublicHousing,公共房屋 Public Housing,MO,澳門,人口社經,custom,verified,mo_public_housing,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門社會房屋與經濟房屋
+moMarkets,街市 Municipal Markets,MO,澳門,基礎建設,custom,verified,mo_markets,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門市政街市 8 處
+moWeatherStations,氣象站 Weather Stations,MO,澳門,環境氣候,custom,verified,mo_weather_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門氣象站位置
+moNoiseStations,噪音監測站 Noise Monitoring Stations,MO,澳門,環境氣候,custom,verified,mo_noise_stations,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門噪音監測站位置
+moRecycling,回收點與垃圾房 Recycling Points & Refuse Rooms,MO,澳門,環境氣候,custom,verified,mo_recycling,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門資源回收點與垃圾房
+moWasteFacilities,焚化及廢物處理 Waste Treatment Facilities,MO,澳門,環境氣候,custom,verified,mo_waste_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門焚化及廢物處理設施
+moEcoHotels,環保酒店（非商業使用） Green Hotel Awards,MO,澳門,觀光,custom,verified,mo_eco_hotels,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門環保酒店得獎名單，僅限非商業使用
+moSpeciesGrid,物種紀錄格 Species Records Grid,MO,澳門,自然保育,custom,verified,mo_species_grid,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門生物觀測紀錄格網
+moTreeCover,樹木覆蓋（衛星分類） Tree Cover (satellite),MO,澳門,自然保育,custom,verified,mo_tree_cover,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門樹木覆蓋，ESA WorldCover 2021
+moWetlands,草本濕地（衛星分類） Herbaceous Wetlands (satellite),MO,澳門,自然保育,custom,verified,mo_wetlands,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門草本濕地，ESA WorldCover 2021
+moSoil,表土酸鹼值（模型值） Topsoil pH (modelled),MO,澳門,農業,custom,verified,mo_soil,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門表土酸鹼值與有機碳，SoilGrids 模型值
+moSports,體育設施與游泳池 Sports Facilities & Pools,MO,澳門,運動休閒,custom,verified,mo_sports,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門體育設施與游泳池
+moParks,公園與花園 Parks & Gardens,MO,澳門,運動休閒,custom,verified,mo_parks,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門公園與花園 110 處
+moTrails,步行徑與單車徑 Trails & Walking Routes,MO,澳門,運動休閒,custom,verified,mo_trails,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門步行徑、單車徑與街道漫步路線
+moTrailPavilions,步行徑涼亭與設施點 Trail Rest Points,MO,澳門,運動休閒,custom,verified,mo_trail_pavilions,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門步行徑沿線設施點
+moCultureFacilities,"博物館、圖書館與展演 Museums, Libraries & Venues",MO,澳門,文化,custom,verified,mo_culture_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門博物館、圖書館、展演場地與文創空間
+moHeritage,文化財產與保護範圍 Heritage & Protection Areas,MO,澳門,文化,custom,verified,mo_heritage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門被評定不動產與保護範圍
+moWorldHeritage,世界遺產歷史城區 World Heritage Sites,MO,澳門,文化,custom,verified,mo_world_heritage,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門歷史城區世界遺產點位
+moCemeteries,墳場與墓地 Cemeteries,MO,澳門,基礎建設,custom,verified,mo_cemeteries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門市政墳場與墓地範圍
+moStayEat,酒店與餐飲 Hotels & Restaurants,MO,澳門,觀光,custom,verified,mo_stay_eat,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門酒店、經濟型住宿與餐飲
+moShops,特色小店與文創 Distinctive & Creative Shops,MO,澳門,觀光,custom,verified,mo_shops,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門特色小店與文創據點
+moWalkingTour,步行旅遊路線 Walking Tour Routes,MO,澳門,觀光,custom,verified,mo_walking_tour,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門 8 條步行旅遊路線與沿線景點
+moCasinos,娛樂場（賭場） Casinos,MO,澳門,觀光,custom,verified,mo_casinos,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門娛樂場 23 處
+moReligion,廟宇與教堂 Temples & Churches,MO,澳門,宗教,custom,verified,mo_religion,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,澳門廟宇與教堂
+statsTelecomTownshipWeekdayNight,電信人口 平日夜間停留人數（鄉鎮）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。"
+statsTelecomTownshipWeekdayDay,電信人口 平日日間活動人數（鄉鎮）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。"
+statsTelecomTownshipWeekendNight,電信人口 假日夜間停留人數（鄉鎮）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。"
+statsTelecomTownshipWeekendDay,電信人口 假日日間活動人數（鄉鎮）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。"
+statsTelecomTownshipWeekdayDayNightRatio,電信人口 平日日間÷平日夜間（鄉鎮）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。平日日間活動人數÷平日夜間停留人數×100。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。"
+statsTelecomTownshipWeekendDayRatio,電信人口 假日日間÷平日日間（鄉鎮）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。假日日間活動人數÷平日日間活動人數×100。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。"
+statsTelecomTownshipNightRegisteredRatio,電信人口 平日夜間÷戶籍人口（鄉鎮）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_township,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。平日夜間停留人數÷同年 12 月底戶籍人口×100（分子是當年 9 或 11 月）；戶籍不足 100 人不計算。桃園市大園區的推估人數從 2020 年 11.1 萬變成 2023 年 26.7 萬，原因未查。"
+statsTelecomCountyWeekdayNight,電信人口 平日夜間停留人數（縣市）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_county,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。"
+statsTelecomCountyWeekdayDay,電信人口 平日日間活動人數（縣市）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_county,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。"
+statsTelecomCountyWeekendNight,電信人口 假日夜間停留人數（縣市）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_county,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。"
+statsTelecomCountyWeekendDay,電信人口 假日日間活動人數（縣市）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_county,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。"
+statsTelecomCountyWeekdayDayNightRatio,電信人口 平日日間÷平日夜間（縣市）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_county,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。平日日間活動人數÷平日夜間停留人數×100。"
+statsTelecomCountyWeekendDayRatio,電信人口 假日日間÷平日日間（縣市）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_county,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。假日日間活動人數÷平日日間活動人數×100。"
+statsTelecomCountyNightRegisteredRatio,電信人口 平日夜間÷戶籍人口（縣市）,TW,統計,人口與教育 Population & Education,custom,verified,telecom_population_county,,,,,,yes,none,,statistics,,,dataset_not_in_warehouse,,,,"手機訊號推估的停留／活動人數，不等於常住人口或戶籍人口，每期只代表一個月（2020 年 11 月、2023 年 11 月、2025 年 9 月）。2020 年採內政部修訂版。三期全國合計基準不同（約 2,387 萬與 2,339 萬），跨期小幅變化不要當成真實增減。與「日夜人口網格」「人流模擬」（最小統計區模擬值）是不同資料。平日夜間停留人數÷同年 12 月底戶籍人口×100（分子是當年 9 或 11 月）；戶籍不足 100 人不計算。"
+solarDetected,大面積光電（衛星判讀，彰化、雲林、臺南） Large Solar Sites (Satellite-Detected; Changhua Yunlin Tainan),TW,臺灣圖層,能源 Energy,pmtiles,verified,tw_solar_detected,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,彰化、雲林、臺南 0.3 公頃以上光電的實際範圍 1243 處約 2875 公頃，由衛星特徵模型判讀，非官方統計。

@@ -222,6 +222,19 @@ export const BRUNEI_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(BRUNEI_T
 export const MALAYSIA_THEMES = withoutStatisticsLayers(scopeThemes("MY"));
 /** 馬來西亞：沿用全站大分類。 */
 export const MALAYSIA_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(MALAYSIA_THEMES);
+/** 寮國（第 0–7 波）：統計不涵蓋。 */
+export const LAOS_THEMES = withoutStatisticsLayers(scopeThemes("LA"));
+/** 寮國：沿用全站大分類。 */
+export const LAOS_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(LAOS_THEMES);
+/** 澳門（站主限定）：統計不涵蓋。 */
+export const MACAU_THEMES = withoutStatisticsLayers(scopeThemes("MO"));
+/** 澳門：沿用全站大分類。 */
+export const MACAU_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(MACAU_THEMES);
+
+// 香港全部圖層站主限定，統計不涵蓋。
+export const HONGKONG_THEMES = withoutStatisticsLayers(scopeThemes("HK"));
+
+export const HONGKONG_MACRO_GROUPS: PanelMacroGroup[] = sharedMacroGroups(HONGKONG_THEMES);
 /** 印度（第 0–1 波，依實際管轄的 36 邦與中央直轄區）：統計不涵蓋。 */
 export const INDIA_THEMES = withoutStatisticsLayers(scopeThemes("IN"));
 /** 印度：沿用全站大分類。 */
@@ -266,6 +279,9 @@ const COUNTRY_LAYER_THEMES: Record<CountryCode, { themes: ThemeDef[]; macroGroup
   BN: { themes: BRUNEI_THEMES, macroGroups: BRUNEI_MACRO_GROUPS },
   MY: { themes: MALAYSIA_THEMES, macroGroups: MALAYSIA_MACRO_GROUPS },
   IN: { themes: INDIA_THEMES, macroGroups: INDIA_MACRO_GROUPS },
+  LA: { themes: LAOS_THEMES, macroGroups: LAOS_MACRO_GROUPS },
+  MO: { themes: MACAU_THEMES, macroGroups: MACAU_MACRO_GROUPS },
+  HK: { themes: HONGKONG_THEMES, macroGroups: HONGKONG_MACRO_GROUPS },
   CN: { themes: CHINA_THEMES, macroGroups: CHINA_MACRO_GROUPS },
   PR: { themes: PUERTO_RICO_THEMES, macroGroups: PUERTO_RICO_MACRO_GROUPS },
   GU: { themes: GUAM_THEMES, macroGroups: GUAM_MACRO_GROUPS },

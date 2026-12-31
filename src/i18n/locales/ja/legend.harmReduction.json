@@ -1,5 +1,5 @@
 {
-  "legend.harmReduction.precision": "座標は住所から特定しています。一部は推定位置です（ポップアップに表示）。",
+  "legend.harmReduction.precision": "位置は住所から求めました。一部は推定で、クリックするとその旨を表示します。",
   "legend.harmReduction.needleRow": "衛生教育相談所・注射器具自動サービス機・回収箱",
   "legend.harmReduction.needleNote": "1つの拠点で複数のサービスを提供できます。絞り込みでは、チェックした種類のいずれかに該当すれば表示します。{precision}出典：衛生福利部疾病管制署の清潔な注射器具実施拠点名簿（2026-07-14）＋県市衛生局の名簿。",
   "legend.harmReduction.treatmentNote": "130か所に維持療法の服薬人数を付記しています（衛生福利部月報 2026-01–08）。{precision}",
@@ -16,7 +16,7 @@
   "legend.harmReduction.smokingNote": "{precision}出典：衛生福利部国民健康署の禁煙サービス契約機関（公式サイトから2026-10-06にエクスポート）。",
   "legend.harmReduction.pharmacyRow": "新北の防毒保衛ステーション／高雄の地域薬物防止ケアステーション",
   "legend.harmReduction.pharmacyNote": "新北市と高雄市のみ（他の県市には公開名簿がありません）。",
-  "legend.harmReduction.condomNote": "高雄市・新竹市・屏東県・嘉義市のみ（他の県市には公開名簿がありません）。一部の地点は品目が要確認です（ポップアップに表示）。",
+  "legend.harmReduction.condomNote": "高雄市・新竹市・屏東県・嘉義市のみ（ほかの県市には公開名簿がありません）。一部の地点は品目が未確認で、クリックするとその旨を表示します。",
   "legend.harmReduction.communityRow": "衛生福利部の薬物依存治療共同体・地域リハビリ事業の受託機関",
   "legend.harmReduction.communityNote": "座標は機関の事務所の位置であり、収容先ではありません。位置が不明な2か所は描画していません。",
   "legend.harmReduction.duiNote": "民国107〜114年（2018〜2025年）のA1＋A2事故。いずれかの当事者の原因が飲酒運転であれば収録します（1事故につき1点）。縮小時は熱区で表示します。減害サービス群のアルコール依存治療・飲酒運転者の依存評価の機関と照らし合わせられます。"

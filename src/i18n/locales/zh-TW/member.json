@@ -59,7 +59,7 @@
   "member.updateToCurrent": "更新為目前畫面",
   "member.delete": "刪除",
   "member.placeHint": "保存自己選定的位置或範圍，不把圖層的代表點當成事件事發地。",
-  "member.needGeometry": "請先選取位置，或輸入有效 GeoJSON geometry。",
+  "member.needGeometry": "請先在地圖上選一個位置，或輸入有效的 GeoJSON。",
   "member.placeName": "地點／範圍名稱",
   "member.placeNamePlaceholder": "例如：車站周邊",
   "member.mapCenter": "地圖中心",

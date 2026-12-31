@@ -380,7 +380,7 @@ import {
   MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS, PLACE_NAMES_MIN_ZOOM, POLLUTION_LEVEL_OPTIONS, ROAD_SIGN_SERIES_OPTIONS,
   ROAD_SIGNS_POINT_MIN_ZOOM, ROAD_SIGNS_TILE_MIN_ZOOM, RURAL_COMMUNITY_OPTIONS, RURAL_MIN_ZOOM, STRANDING_YEARS,
   STRUCTURE_CATEGORY_OPTIONS, SWCB_PHOTO_CATEGORY_OPTIONS, TURTLE_SPECIES_OPTIONS, DREDGING_STATUS_OPTIONS, COASTAL_AREA_TYPE_OPTIONS, MARINE_WILDLIFE_AREA_OPTIONS,
-  EXCLUSIVE_FISHERY_STATUS_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS, WATER_1944_POLYGON_MIN_ZOOM,
+  EXCLUSIVE_FISHERY_STATUS_OPTIONS, SOLAR_DETECTED_TYPE_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS, WATER_1944_POLYGON_MIN_ZOOM,
   WATER_RECREATION_KIND_OPTIONS, BATTERY_SWAP_OPERATOR_OPTIONS,
   CULTURE_COIN_CATEGORY_OPTIONS, CULTURAL_HEALTH_KIND_OPTIONS,
   DIALECT_GROUP_OPTIONS, HAKKA_ACCENT_OPTIONS, TOUR_SERVICE_SITE_OPTIONS, visitorColorExpr,
@@ -389,7 +389,7 @@ import {
   SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, securitiesFuturesFilter,
   atlasMultiSelectFilter, atlasYearFilter, ecoLevelColorExpr, ecologyColorExpr, emergencyBayColorExpr, flaggedColorExpr,
   AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, petitionCountColorExpr, petitionPeriodFilter, airControlColorExpr,
-  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
+  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, SIDEWALK_OPTIONS, CROSSING_OPTIONS, CROSSWALK_TPE_OPTIONS, FOOTBRIDGE_OPTIONS, CURB_RAMP_OPTIONS, HIGHWAY_BRIDGE_OPTIONS, CITY_DEVICE_OPTIONS, BUS_TERMINAL_OPTIONS, BUS_LANE_OPTIONS, ROPEWAY_OPTIONS, RAMP_DENSITY_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, alishanRailColorExpr, mountainMobileColorExpr, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, airportSurfaceColorExpr, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, freewayRoadkillPeriodFilter, freewayRoadkillPeriodWeight, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, B7_COUNTY_COVERAGE, welfareUncoveredCounties, STREETLIGHT_GRID_STEPS, streetlightLedColorExpr, ATLAS_OTHER_COLOR, type B7CoverageKey, GOV_HR_BRANCH_COLOR, GOV_HR_BRANCH_FILTER_INDEX, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, vegClassFilter, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   pollutionZoneColorExpr, pollutionZoneStatusFilter, landslideEventColorExpr, landslideEventFilter,
   DEBRIS_RISK_OPTIONS,
@@ -644,11 +644,14 @@ function publicLifePointOverlay(
     dense?: { pointsFromZoom: number; intensity: number; weight?: (params?: Record<string, number>) => unknown };
     /** circle-sort-key（值大者畫在上層），例如讓少數嚴重事件不被大量輕微事件蓋住。 */
     sortKey?: unknown;
+    /** 符合條件的點畫成空心圓（例：位置只是推定），圖例用 `hollow` 列對應。 */
+    hollow?: unknown[];
   },
 ): OverlayConfig {
   const paramFilter = options?.filter;
   const sortLayout = options?.sortKey === undefined ? {} : { layout: { "circle-sort-key": options.sortKey } };
   const filterProps = paramFilter ? { filter: paramFilter } : {};
+  const hollow = options?.hollow;
   const dense = options?.dense;
   const pointMinzoom = dense ? { minzoom: dense.pointsFromZoom } : {};
   // 透明度 fallback 跟滑桿預設一致（P-3 依點數分階）
@@ -684,12 +687,12 @@ function publicLifePointOverlay(
     { suffix: "glow", type: "circle", ...pointMinzoom, paint: (_dark, p) => {
       const scale = p?.[`${id}Scale`] ?? 1;
       const opacity = p?.[`${id}Opacity`] ?? opacityDefault;
-      return { "circle-color": color, "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, Math.max(.9, radius[0] * .5) * scale, 5, radius[0] * 1.8 * scale, 12, radius[1] * 1.8 * scale], "circle-blur": .8, "circle-opacity": opacity * .28 };
+      return { "circle-color": color, "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, Math.max(.9, radius[0] * .5) * scale, 5, radius[0] * 1.8 * scale, 12, radius[1] * 1.8 * scale], "circle-blur": .8, "circle-opacity": hollow ? ["case", hollow, 0, opacity * .28] : opacity * .28 };
     }, ...sortLayout, ...filterProps },
     { suffix: "circle", type: "circle", ...pointMinzoom, paint: (dark, p) => {
       const scale = p?.[`${id}Scale`] ?? 1;
       const opacity = p?.[`${id}Opacity`] ?? opacityDefault;
-      return { "circle-color": color, "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, Math.max(.7, radius[0] * .35) * scale, 5, radius[0] * scale, 12, radius[1] * scale], "circle-opacity": opacity, "circle-stroke-color": dark ? "#0f172a" : "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 0, .25, 5, .6, 12, 1.2], "circle-stroke-opacity": opacity };
+      return { "circle-color": color, "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, Math.max(.7, radius[0] * .35) * scale, 5, radius[0] * scale, 12, radius[1] * scale], "circle-opacity": hollow ? ["case", hollow, opacity * .15, opacity] : opacity, "circle-stroke-color": hollow ? ["case", hollow, color, dark ? "#0f172a" : "#fff"] : dark ? "#0f172a" : "#fff", "circle-stroke-width": hollow ? ["interpolate", ["linear"], ["zoom"], 0, ["case", hollow, .5, .25], 5, ["case", hollow, 1.2, .6], 12, ["case", hollow, 2.4, 1.2]] : ["interpolate", ["linear"], ["zoom"], 0, .25, 5, .6, 12, 1.2], "circle-stroke-opacity": opacity };
     }, ...sortLayout, ...filterProps },
     ...labelLayers,
   ] };
@@ -12248,7 +12251,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
   },
   {
     id: "changhuaTrafficSignals", sourceUrl: "./network_structures/changhua_traffic_signals_20260924.pmtiles", sourceId: "changhua-traffic-signals",
-    pmtiles: { sourceLayer: "changhua_traffic_signals", minzoom: 7, maxzoom: 15 },
+    pmtiles: { sourceLayer: "changhua_traffic_signals", minzoom: 7, maxzoom: 16 },
     attribution: "彰化縣政府號誌清冊（政府資料開放授權條款第 1 版）",
     layers: [{ suffix: "circle", type: "circle", paint: (_d, p) => ({ "circle-color": "#84cc16", "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 2 * (p?.changhuaTrafficSignalsScale ?? 1), 12, 4.5 * (p?.changhuaTrafficSignalsScale ?? 1), 16, 7 * (p?.changhuaTrafficSignalsScale ?? 1)], "circle-opacity": p?.changhuaTrafficSignalsOpacity ?? 0.8, "circle-stroke-color": "#fff", "circle-stroke-width": 0.8 }) }],
   },
@@ -12899,6 +12902,152 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
       paint: (_dark, p) => ({ "line-color": matchColorExpr("status", DISUSED_RAILWAYS_OPTIONS), "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1.2, 10, 2.5, 14, 5], "line-opacity": p?.disusedRailwaysOpacity ?? 0.9 }),
     }],
   },
+  // 港口設施（2026-12-31）
+  {
+    id: "fishingPortAreas", sourceUrl: "./geo/fishing_port_areas_20261231.pmtiles", sourceId: "fishing-port-areas", pmtiles: { sourceLayer: "fishing_port_areas", minzoom: 6, maxzoom: 14 },
+    attribution: `農業部漁業署 漁港區域電子圖資（data.gov.tw 174140、127578、41755）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: [
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", FISHING_PORT_AREA_OPTIONS), "fill-opacity": (p?.fishingPortAreasOpacity ?? 0.9) * 0.75 }) },
+      { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", FISHING_PORT_AREA_OPTIONS), "line-width": lineWidthExpr("standard", p?.fishingPortAreasScale ?? 1), "line-opacity": p?.fishingPortAreasOpacity ?? 0.9 }) },
+    ],
+  },
+  {
+    id: "portStructures", sourceUrl: "./geo/port_structures_20261231.pmtiles", sourceId: "port-structures", pmtiles: { sourceLayer: "port_structures", minzoom: 6, maxzoom: 14 },
+    attribution: `© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["fill", "outline", "line"],
+    layers: [
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", PORT_STRUCTURE_OPTIONS), "fill-opacity": (p?.portStructuresOpacity ?? 0.9) * 0.55 }) },
+      { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", PORT_STRUCTURE_OPTIONS), "line-width": lineWidthExpr("standard", p?.portStructuresScale ?? 1), "line-opacity": p?.portStructuresOpacity ?? 0.9 }) },
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", PORT_STRUCTURE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.portStructuresScale ?? 1), "line-opacity": p?.portStructuresOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("wharfPoints", "./geo/wharf_points_20261231.pmtiles", "wharf-points", matchColorExpr("kind", WHARF_OPTIONS), { sourceLayer: "wharf_points", minzoom: 5, maxzoom: 14 }, `內政部國土測繪中心（data.gov.tw 73227、73228）；交通部航港局（126692）；交通部觀光署（102465）；新北市（125214）；臺北市（143888）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [3, 6.5]),
+  publicLifePointOverlay("navAids", "./geo/nav_aids_20261231.pmtiles", "nav-aids", matchColorExpr("kind", NAV_AID_OPTIONS), { sourceLayer: "nav_aids", minzoom: 5, maxzoom: 14 }, `交通部航港局 燈塔燈質表（data.gov.tw 28142）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [2.5, 6]),
+  {
+    id: "ferryRoutes", sourceUrl: "./geo/ferry_routes_20261231.pmtiles", sourceId: "ferry-routes", pmtiles: { sourceLayer: "ferry_routes", minzoom: 4, maxzoom: 14 },
+    attribution: `© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["line"],
+    layers: [
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", FERRY_ROUTE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.ferryRoutesScale ?? 1), "line-opacity": p?.ferryRoutesOpacity ?? 0.8 }) },
+    ],
+  },
+  // 航空設施（2026-12-31）
+  {
+    id: "airfieldSurfaces", sourceUrl: "./geo/airfield_surfaces_20261231.pmtiles", sourceId: "airfield-surfaces", pmtiles: { sourceLayer: "airfield_surfaces", minzoom: 7, maxzoom: 14 },
+    attribution: `© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["fill", "outline", "line"],
+    layers: [
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", AIRFIELD_OPTIONS), "fill-opacity": (p?.airfieldSurfacesOpacity ?? 0.9) * 0.75 }) },
+      { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", AIRFIELD_OPTIONS), "line-width": lineWidthExpr("standard", p?.airfieldSurfacesScale ?? 1), "line-opacity": p?.airfieldSurfacesOpacity ?? 0.9 }) },
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", AIRFIELD_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.airfieldSurfacesScale ?? 1), "line-opacity": p?.airfieldSurfacesOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("helipads", "./geo/helipads_20261231b.pmtiles", "helipads", matchColorExpr("kind", HELIPAD_OPTIONS), { sourceLayer: "helipads", minzoom: 5, maxzoom: 14 }, `內政部空中勤務總隊；交通部民用航空局；臺北市政府消防局（data.gov.tw 135118）；玉山國家公園管理處（163703）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [3, 6.5]),
+  publicLifePointOverlay("airportPoints", "./geo/airport_points_20261231.pmtiles", "airport-points", matchColorExpr("kind", AIRPORT_POINT_OPTIONS), { sourceLayer: "airport_points", minzoom: 9, maxzoom: 14 }, `© OpenStreetMap contributors（ODbL）`, [2.5, 6]),
+  // 行人設施（2026-12-31）
+  {
+    id: "sidewalks", sourceUrl: "./geo/sidewalks_20261231b.pmtiles", sourceId: "sidewalks", pmtiles: { sourceLayer: "sidewalks", minzoom: 12, maxzoom: 14 },
+    attribution: `內政部國土管理署 人行道（data.gov.tw 58791）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: [
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", SIDEWALK_OPTIONS), "fill-opacity": (p?.sidewalksOpacity ?? 0.9) * 0.75 }) },
+      { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", SIDEWALK_OPTIONS), "line-width": lineWidthExpr("standard", p?.sidewalksScale ?? 1), "line-opacity": p?.sidewalksOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("pedestrianCrossings", "./geo/pedestrian_crossings_20261231.pmtiles", "pedestrian-crossings", matchColorExpr("kind", CROSSING_OPTIONS), { sourceLayer: "pedestrian_crossings", minzoom: 11, maxzoom: 14 }, `© OpenStreetMap contributors（ODbL）`, [2, 5], { dense: { pointsFromZoom: 13, intensity: 0.12 } }),
+  {
+    id: "crosswalksTpe", sourceUrl: "./geo/crosswalks_tpe_20261231.pmtiles", sourceId: "crosswalks-tpe", pmtiles: { sourceLayer: "crosswalks_tpe", minzoom: 13, maxzoom: 14 },
+    attribution: `臺北市政府 行穿線（data.gov.tw 151593）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: [
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", CROSSWALK_TPE_OPTIONS), "fill-opacity": (p?.crosswalksTpeOpacity ?? 0.9) * 0.85 }) },
+      { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", CROSSWALK_TPE_OPTIONS), "line-width": lineWidthExpr("standard", p?.crosswalksTpeScale ?? 1), "line-opacity": p?.crosswalksTpeOpacity ?? 0.9 }) },
+    ],
+  },
+  {
+    id: "paintedSidewalksTpe", sourceUrl: "./geo/painted_sidewalks_tpe_20261231.pmtiles", sourceId: "painted-sidewalks-tpe", pmtiles: { sourceLayer: "painted_sidewalks_tpe", minzoom: 11, maxzoom: 14 },
+    attribution: `臺北市政府 標線型人行道（data.gov.tw 145867）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: [
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": ATLAS_LAYER_COLORS.paintedSidewalksTpe, "fill-opacity": (p?.paintedSidewalksTpeOpacity ?? 0.9) * 0.85 }) },
+      { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": ATLAS_LAYER_COLORS.paintedSidewalksTpe, "line-width": lineWidthExpr("standard", p?.paintedSidewalksTpeScale ?? 1), "line-opacity": p?.paintedSidewalksTpeOpacity ?? 0.9 }) },
+    ],
+  },
+  {
+    id: "footbridges", sourceUrl: "./geo/footbridges_20261231b.pmtiles", sourceId: "footbridges", pmtiles: { sourceLayer: "footbridges", minzoom: 9, maxzoom: 14 },
+    attribution: `臺北市（data.gov.tw 128907、128939）、臺南市（130226、139103）、新竹市政府（86541）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["line", "site"],
+    layers: [
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", FOOTBRIDGE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.footbridgesScale ?? 1), "line-opacity": p?.footbridgesOpacity ?? 0.9 }) },
+      { suffix: "site", type: "circle", filter: () => ["==", ["geometry-type"], "Point"], paint: (dark, p) => ({ "circle-color": matchColorExpr("kind", FOOTBRIDGE_OPTIONS), "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 3.5 * (p?.footbridgesScale ?? 1), 12, 7 * (p?.footbridgesScale ?? 1)], "circle-opacity": p?.footbridgesOpacity ?? 0.9, "circle-stroke-color": mapSeamColor(dark), "circle-stroke-width": 1, "circle-stroke-opacity": p?.footbridgesOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("curbRamps", "./geo/curb_ramps_20261231.pmtiles", "curb-ramps", matchColorExpr("kind", CURB_RAMP_OPTIONS), { sourceLayer: "curb_ramps", minzoom: 11, maxzoom: 14 }, `臺北市政府（data.gov.tw 134909）；臺中市政府（84493）· ${OGDL_ATTR}`, [2, 5], { dense: { pointsFromZoom: 13, intensity: 0.12 } }),
+  // 道路與其他交通設施（2026-12-31）
+  {
+    id: "highwayBridges", sourceUrl: "./geo/highway_bridges_20261231.pmtiles", sourceId: "highway-bridges", pmtiles: { sourceLayer: "highway_bridges", minzoom: 6, maxzoom: 14 },
+    attribution: `內政部國土測繪中心 通用電子地圖國道省道中線（data.gov.tw 73232）· ${OGDL_ATTR}`, rebuildOnParamChange: ["line"],
+    layers: [
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", HIGHWAY_BRIDGE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.highwayBridgesScale ?? 1), "line-opacity": p?.highwayBridgesOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("cityTrafficDevices", "./geo/city_traffic_devices_20261231.pmtiles", "city-traffic-devices", matchColorExpr("kind", CITY_DEVICE_OPTIONS), { sourceLayer: "city_traffic_devices", minzoom: 6, maxzoom: 14 }, `臺北市（data.gov.tw 135704、135705）；桃園市（139407、139410）；臺中市（84656、84657）；臺南市（166138、166141）；基隆市（59456）· ${OGDL_ATTR}`, [2.5, 6]),
+  publicLifePointOverlay("busTerminals", "./geo/bus_terminals_20261231.pmtiles", "bus-terminals", matchColorExpr("kind", BUS_TERMINAL_OPTIONS), { sourceLayer: "bus_terminals", minzoom: 5, maxzoom: 14 }, `臺北市（data.gov.tw 135522）；臺南市（53570）；彰化縣（173691）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [3, 6.5]),
+  {
+    id: "busLanes", sourceUrl: "./geo/bus_lanes_20261231.pmtiles", sourceId: "bus-lanes", pmtiles: { sourceLayer: "bus_lanes", minzoom: 7, maxzoom: 14 },
+    attribution: `臺北市政府 公車專用道（data.gov.tw 121180）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["line"],
+    layers: [
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", BUS_LANE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.busLanesScale ?? 1), "line-opacity": p?.busLanesOpacity ?? 0.9 }) },
+    ],
+  },
+  {
+    id: "ropeways", sourceUrl: "./geo/ropeways_20261231.pmtiles", sourceId: "ropeways", pmtiles: { sourceLayer: "ropeways", minzoom: 6, maxzoom: 14 },
+    attribution: `© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["line", "site"],
+    layers: [
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", ROPEWAY_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.ropewaysScale ?? 1), "line-opacity": p?.ropewaysOpacity ?? 0.9 }) },
+      { suffix: "site", type: "circle", filter: () => ["==", ["geometry-type"], "Point"], paint: (dark, p) => ({ "circle-color": matchColorExpr("kind", ROPEWAY_OPTIONS), "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 3.5 * (p?.ropewaysScale ?? 1), 12, 7 * (p?.ropewaysScale ?? 1)], "circle-opacity": p?.ropewaysOpacity ?? 0.9, "circle-stroke-color": mapSeamColor(dark), "circle-stroke-width": 1, "circle-stroke-opacity": p?.ropewaysOpacity ?? 0.9 }) },
+    ],
+  },
+  // 行人設施補充（2026-12-31）
+  {
+    id: "curbRampDensity", sourceUrl: "./geo/curb_ramp_density_20261231.pmtiles", sourceId: "curb-ramp-density", pmtiles: { sourceLayer: "curb_ramp_density", minzoom: 6, maxzoom: 14 },
+    attribution: `內政部國土管理署 人行道（data.gov.tw 58791）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: [
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", RAMP_DENSITY_OPTIONS), "fill-opacity": (p?.curbRampDensityOpacity ?? 0.9) * 0.75 }) },
+      { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", RAMP_DENSITY_OPTIONS), "line-width": lineWidthExpr("standard", p?.curbRampDensityScale ?? 1), "line-opacity": p?.curbRampDensityOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("crosswalkJunctionsTnn", "./geo/crosswalk_junctions_tnn_20261231.pmtiles", "crosswalk-junctions-tnn", ATLAS_LAYER_COLORS.crosswalkJunctionsTnn, { sourceLayer: "crosswalk_junctions_tnn", minzoom: 8, maxzoom: 14 }, `臺南市政府 行人穿越線（data.gov.tw 176787）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [3, 6.5]),
+  // 軌道設施（2026-12-31）
+  {
+    id: "hsrLimitZone", sourceUrl: "./geo/hsr_limit_zone_20261231.pmtiles", sourceId: "hsr-limit-zone", pmtiles: { sourceLayer: "hsr_limit_zone", minzoom: 5, maxzoom: 14 },
+    attribution: `交通部鐵道局 高速鐵路沿線毗鄰地區限建範圍圖（data.gov.tw 113916）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("hsrLimitZone", ATLAS_LAYER_COLORS.hsrLimitZone, 0.65),
+  },
+  {
+    id: "railStructures", sourceUrl: "./geo/rail_structures_20261231.pmtiles", sourceId: "rail-structures", pmtiles: { sourceLayer: "rail_structures", minzoom: 5, maxzoom: 14 },
+    attribution: `內政部國土測繪中心 通用電子地圖（data.gov.tw 73220、73221、73222、73229）；交通部鐵道局（97071）· ${OGDL_ATTR}`, rebuildOnParamChange: ["line"],
+    layers: [{
+      suffix: "line", type: "line", layout: { "line-join": "round", "line-cap": "round" },
+      paint: (_dark, p) => ({ "line-color": matchColorExpr("structure", RAIL_STRUCTURE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.railStructuresScale ?? 1), "line-opacity": p?.railStructuresOpacity ?? 0.9 }),
+    }],
+  },
+  {
+    // 同一個圖磚層有面（廠區）、線（股道）、點（廠區代表點，z12 以下用）
+    id: "railYards", sourceUrl: "./geo/rail_yards_20261231.pmtiles", sourceId: "rail-yards", pmtiles: { sourceLayer: "rail_yards", minzoom: 6, maxzoom: 14 },
+    attribution: "© OpenStreetMap contributors（ODbL）", rebuildOnParamChange: ["fill", "track", "site"],
+    layers: [
+      { suffix: "fill", type: "fill", minzoom: 10, filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", RAIL_YARD_OPTIONS), "fill-opacity": (p?.railYardsOpacity ?? 0.9) * 0.4 }) },
+      { suffix: "track", type: "line", minzoom: 9, filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", RAIL_YARD_OPTIONS), "line-width": lineWidthExpr("standard", p?.railYardsScale ?? 1), "line-opacity": p?.railYardsOpacity ?? 0.9 }) },
+      { suffix: "site", type: "circle", maxzoom: 12, filter: () => ["==", ["geometry-type"], "Point"], paint: (dark, p) => ({ "circle-color": matchColorExpr("kind", RAIL_YARD_OPTIONS), "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 4 * (p?.railYardsScale ?? 1), 12, 9 * (p?.railYardsScale ?? 1)], "circle-opacity": p?.railYardsOpacity ?? 0.9, "circle-stroke-color": mapSeamColor(dark), "circle-stroke-width": 1, "circle-stroke-opacity": p?.railYardsOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("railTrackPoints", "./geo/rail_track_points_20261231.pmtiles", "rail-track-points", matchColorExpr("kind", RAIL_POINT_OPTIONS), { sourceLayer: "rail_track_points", minzoom: 7, maxzoom: 14 }, `© OpenStreetMap contributors（ODbL）；高鐵里程：交通部鐵道局（data.gov.tw 96939）· ${OGDL_ATTR}`, [1.5, 4]),
+  publicLifePointOverlay("stationExits", "./geo/station_exits_20261231.pmtiles", "station-exits", matchColorExpr("category", STATION_EXIT_OPTIONS), { sourceLayer: "station_exits", minzoom: 7, maxzoom: 14 }, `臺北大眾捷運公司（data.gov.tw 128428、128414）；桃園捷運公司（128437）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [3, 6.5], { hollow: ["==", ["get", "position"], "approx"] }),
+  // 隧道系統（2026-12-30）
+  {
+    id: "tunnelSystem", sourceUrl: "./geo/tunnel_lines_20261230.pmtiles", sourceId: "tunnel-system",
+    pmtiles: { sourceLayer: "tunnel_lines", minzoom: 5, maxzoom: 14 },
+    attribution: `內政部國土測繪中心 通用電子地圖（data.gov.tw 73232、73220、73221、73222、73229）；交通部高速公路局（95069）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["line"],
+    layers: [{
+      suffix: "line", type: "line", layout: { "line-join": "round", "line-cap": "round" },
+      paint: (_dark, p) => ({ "line-color": matchColorExpr("category", TUNNEL_KIND_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.tunnelSystemScale ?? 1), "line-opacity": p?.tunnelSystemOpacity ?? 0.9 }),
+    }],
+  },
+  publicLifePointOverlay("tunnelVents", "./geo/tunnel_vents_20261230b.pmtiles", "tunnel-vents", matchColorExpr("facility", TUNNEL_VENT_OPTIONS), { sourceLayer: "tunnel_vents", minzoom: 5, maxzoom: 14 }, "© OpenStreetMap contributors（ODbL）；公路隧道豎井另對照高速公路局論文與國土測繪中心正射影像；高雄鐵路地下化由國土測繪中心正射影像判讀", [4, 9], { hollow: ["==", ["get", "confidence"], "inferred"] }),
   // 台灣圖層延伸 B7（2026-11-21）
   publicLifePointOverlay("hakkaLivingSchools", "./indigenous_rural/hakka_living_schools_v1.pmtiles", "hakka-living-schools", matchColorExpr("school_kind", HAKKA_SCHOOL_KIND_OPTIONS), { sourceLayer: "hakka_living_schools", minzoom: 4, maxzoom: 14 }, `客家委員會 客語生活學校（data.gov.tw 162475，地址定位）· ${OGDL_ATTR}`, [4, 8]),
   publicLifePointOverlay("sandGravelPlants", "./industrial_zone/sand_gravel_plants_v1.pmtiles", "sand-gravel-plants", matchColorExpr("registration", SAND_GRAVEL_REG_OPTIONS), { sourceLayer: "sand_gravel_plants", minzoom: 4, maxzoom: 14 }, `經濟部地質調查及礦業管理中心 砂石碎解洗選場（data.gov.tw 32708，地址定位）· ${OGDL_ATTR}`, [4, 8]),
@@ -13054,6 +13203,15 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
   publicLifePointOverlay("toxicChemicalFacilities", "./hazards/toxic_chemical_facilities.pmtiles", "toxic-chemical-facilities", ATLAS_LAYER_COLORS.toxicChemicalFacilities, { sourceLayer: "toxic_chemical_facilities", minzoom: 5, maxzoom: 12 }, `環境部 毒性及關注化學物質運作場所（data.gov.tw 161616）· ${OGDL_ATTR}`, [2, 5]),
   publicLifePointOverlay("majorOccupationalAccidents", "./hazards/major_occupational_accidents.geojson", "major-occupational-accidents", matchColorExpr("accident_type", OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS), undefined, `勞動部職業安全衛生署 重大職業災害公開網（data.gov.tw 126835）· ${OGDL_ATTR}`, [3, 6]),
   publicLifePointOverlay("renewablePermitsNational", "./energy/renewable_permits_national.pmtiles", "renewable-permits-national", matchColorExpr("symbiotic_class", RENEWABLE_PERMIT_CLASS_OPTIONS), { sourceLayer: "renewable_permits_national", minzoom: 5, maxzoom: 12 }, `經濟部能源署 太陽光電案場土地地號（data.gov.tw 176025）· ${OGDL_ATTR}`, [2, 5]),
+  {
+    id: "solarDetected", sourceUrl: "./energy/solar_detected_3c_20261231.pmtiles", sourceId: "solar-detected",
+    pmtiles: { sourceLayer: "solar_detected", minzoom: 6, maxzoom: 13 },
+    attribution: "TESSERA (CC0) · © OpenStreetMap contributors", rebuildOnParamChange: ["fill", "outline"],
+    // 多數案場不到 2 公頃，低縮放只剩外框看得到：外框用類型色、加粗
+    layers: polygonLayers("solarDetected", matchColorExpr("type", SOLAR_DETECTED_TYPE_OPTIONS), 0.7).map((l) => (l.suffix === "outline" ? {
+      ...l, paint: (dark: boolean, p?: Record<string, number>) => ({ ...l.paint(dark, p), "line-color": matchColorExpr("type", SOLAR_DETECTED_TYPE_OPTIONS), "line-width": ["interpolate", ["linear"], ["zoom"], 7, 2, 11, 2, 14, 1.4] }),
+    } : l)),
+  },
   publicLifePointOverlay("batterySwapStations", "./energy/battery_swap_stations.geojson", "battery-swap-stations", matchColorExpr("operator", BATTERY_SWAP_OPERATOR_OPTIONS), undefined, `台灣中油 換電服務加油站（data.gov.tw 106247）、台灣電力公司 換電站租賃據點（165894）· ${OGDL_ATTR}`, [3, 6], { labelMinzoom: 13 }),
   publicLifePointOverlay("marineEcologicalMonitoringSites", "./marine/marine_ecological_monitoring_sites.geojson", "marine-ecological-monitoring-sites", ATLAS_LAYER_COLORS.marineEcologicalMonitoringSites, undefined, `國家海洋研究院 全海域生態系調查點位（data.gov.tw 171350）· ${OGDL_ATTR}`, undefined, { labelMinzoom: 11 }),
   // ── 地名 ──

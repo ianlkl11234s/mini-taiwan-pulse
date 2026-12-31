@@ -11,7 +11,7 @@
   "popup.japan.lodgingCount": "{count} lodgings",
   "popup.japan.perKm2": "Per km²",
   "popup.japan.countContract": "Counting rule",
-  "popup.japan.countContractValue": "Counts only canonical entities that can be drawn; OSM coverage is not layered on, and records without geometry are not added.",
+  "popup.japan.countContractValue": "Counts only places with coordinates. OpenStreetMap data is not included.",
   "popup.japan.waterDefault": "Japan water resource data",
   "popup.japan.classBySubtype": "Source subtype: {match}",
   "popup.japan.classByName": "Inferred from facility name \"{match}\"",

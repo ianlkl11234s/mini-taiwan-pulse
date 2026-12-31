@@ -119,6 +119,13 @@
   ]
  },
  {
+  "key": "airfieldSurfaces",
+  "country": "TW",
+  "datasets": [
+   "airport_facilities"
+  ]
+ },
+ {
   "key": "airportHeightSurfaces",
   "country": "TW",
   "datasets": [
@@ -126,10 +133,31 @@
   ]
  },
  {
+  "key": "airportPoints",
+  "country": "TW",
+  "datasets": [
+   "airport_facilities"
+  ]
+ },
+ {
   "key": "airports",
   "country": "TW",
   "datasets": [
    "airport"
+  ]
+ },
+ {
+  "key": "aisNetMarkers",
+  "country": "TW",
+  "datasets": [
+   "ship"
+  ]
+ },
+ {
+  "key": "aisUnknownSignals",
+  "country": "TW",
+  "datasets": [
+   "ship"
   ]
  },
  {
@@ -1177,6 +1205,13 @@
   ]
  },
  {
+  "key": "busLanes",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
+  ]
+ },
+ {
   "key": "busLive",
   "country": "TW",
   "datasets": [
@@ -1195,6 +1230,13 @@
   "country": "TW",
   "datasets": [
    "bus"
+  ]
+ },
+ {
+  "key": "busTerminals",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
   ]
  },
  {
@@ -2190,6 +2232,13 @@
   ]
  },
  {
+  "key": "cityTrafficDevices",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
+  ]
+ },
+ {
   "key": "civilDefenseShelter",
   "country": "TW",
   "datasets": [
@@ -2517,6 +2566,20 @@
   ]
  },
  {
+  "key": "crosswalkJunctionsTnn",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
+  "key": "crosswalksTpe",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "culturalFacilities",
   "country": "TW",
   "datasets": [
@@ -2549,6 +2612,20 @@
   "country": "TW",
   "datasets": [
    "cup_recycle_points"
+  ]
+ },
+ {
+  "key": "curbRampDensity",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
+  "key": "curbRamps",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {
@@ -3678,6 +3755,13 @@
   ]
  },
  {
+  "key": "ferryRoutes",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
+  ]
+ },
+ {
   "key": "fiAccommodationOsm",
   "country": "FI",
   "datasets": [
@@ -4211,6 +4295,13 @@
   "datasets": []
  },
  {
+  "key": "fishingPortAreas",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
+  ]
+ },
+ {
   "key": "flights",
   "country": "TW",
   "datasets": [
@@ -4243,6 +4334,13 @@
   "country": "TW",
   "datasets": [
    "water.uswg_measurements"
+  ]
+ },
+ {
+  "key": "footbridges",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {
@@ -6120,6 +6218,20 @@
   ]
  },
  {
+  "key": "helipads",
+  "country": "TW",
+  "datasets": [
+   "airport_facilities"
+  ]
+ },
+ {
+  "key": "highwayBridges",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
+  ]
+ },
+ {
   "key": "highwayDisasterHistory",
   "country": "TW",
   "datasets": [
@@ -6181,6 +6293,700 @@
   "key": "historicalThematic",
   "country": "TW",
   "datasets": []
+ },
+ {
+  "key": "hkAdminBoundaries",
+  "country": "HK",
+  "datasets": [
+   "hk_admin_boundaries"
+  ]
+ },
+ {
+  "key": "hkAed",
+  "country": "HK",
+  "datasets": [
+   "hk_aed"
+  ]
+ },
+ {
+  "key": "hkAircraftNoise",
+  "country": "HK",
+  "datasets": [
+   "hk_aircraft_noise"
+  ]
+ },
+ {
+  "key": "hkAirports",
+  "country": "HK",
+  "datasets": [
+   "hk_airports"
+  ]
+ },
+ {
+  "key": "hkAnimalServices",
+  "country": "HK",
+  "datasets": [
+   "hk_animal_services"
+  ]
+ },
+ {
+  "key": "hkArtificialReefs",
+  "country": "HK",
+  "datasets": [
+   "hk_artificial_reefs"
+  ]
+ },
+ {
+  "key": "hkBankBranches",
+  "country": "HK",
+  "datasets": [
+   "hk_bank_branches"
+  ]
+ },
+ {
+  "key": "hkBeachWater",
+  "country": "HK",
+  "datasets": [
+   "hk_beach_water"
+  ]
+ },
+ {
+  "key": "hkBorderControl",
+  "country": "HK",
+  "datasets": [
+   "hk_border_control"
+  ]
+ },
+ {
+  "key": "hkBuildingAge",
+  "country": "HK",
+  "datasets": [
+   "hk_building_age"
+  ]
+ },
+ {
+  "key": "hkBuildings",
+  "country": "HK",
+  "datasets": [
+   "hk_buildings"
+  ]
+ },
+ {
+  "key": "hkBurialGrounds",
+  "country": "HK",
+  "datasets": [
+   "hk_burial_grounds"
+  ]
+ },
+ {
+  "key": "hkCampsites",
+  "country": "HK",
+  "datasets": [
+   "hk_campsites"
+  ]
+ },
+ {
+  "key": "hkCareServices",
+  "country": "HK",
+  "datasets": [
+   "hk_care_services"
+  ]
+ },
+ {
+  "key": "hkCargoWorkingAreas",
+  "country": "HK",
+  "datasets": [
+   "hk_cargo_working_areas"
+  ]
+ },
+ {
+  "key": "hkContours",
+  "country": "HK",
+  "datasets": [
+   "hk_terrain_contour"
+  ]
+ },
+ {
+  "key": "hkCorrectional",
+  "country": "HK",
+  "datasets": [
+   "hk_correctional"
+  ]
+ },
+ {
+  "key": "hkCountryParkAttractions",
+  "country": "HK",
+  "datasets": [
+   "hk_country_park_attractions"
+  ]
+ },
+ {
+  "key": "hkCountryParks",
+  "country": "HK",
+  "datasets": [
+   "hk_country_parks"
+  ]
+ },
+ {
+  "key": "hkCultureFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_culture_facilities"
+  ]
+ },
+ {
+  "key": "hkDcConstituencies",
+  "country": "HK",
+  "datasets": [
+   "hk_dc_constituencies"
+  ]
+ },
+ {
+  "key": "hkDrainage",
+  "country": "HK",
+  "datasets": [
+   "hk_drainage"
+  ]
+ },
+ {
+  "key": "hkDrugTreatment",
+  "country": "HK",
+  "datasets": [
+   "hk_drug_treatment"
+  ]
+ },
+ {
+  "key": "hkDttCoverage",
+  "country": "HK",
+  "datasets": [
+   "hk_dtt_coverage"
+  ]
+ },
+ {
+  "key": "hkElderlyResidential",
+  "country": "HK",
+  "datasets": [
+   "hk_elderly_residential"
+  ]
+ },
+ {
+  "key": "hkEstablishments",
+  "country": "HK",
+  "datasets": [
+   "hk_establishments"
+  ]
+ },
+ {
+  "key": "hkFarmland",
+  "country": "HK",
+  "datasets": [
+   "hk_farmland"
+  ]
+ },
+ {
+  "key": "hkFarms",
+  "country": "HK",
+  "datasets": [
+   "hk_farms"
+  ]
+ },
+ {
+  "key": "hkFehdFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_fehd_facilities"
+  ]
+ },
+ {
+  "key": "hkFireCalls",
+  "country": "HK",
+  "datasets": [
+   "hk_fire_calls"
+  ]
+ },
+ {
+  "key": "hkFireStations",
+  "country": "HK",
+  "datasets": [
+   "hk_fire_stations"
+  ]
+ },
+ {
+  "key": "hkFishCultureZones",
+  "country": "HK",
+  "datasets": [
+   "hk_fish_culture_zones"
+  ]
+ },
+ {
+  "key": "hkFloodProneAreas",
+  "country": "HK",
+  "datasets": [
+   "hk_flood_prone_areas"
+  ]
+ },
+ {
+  "key": "hkFuelStations",
+  "country": "HK",
+  "datasets": [
+   "hk_fuel_stations"
+  ]
+ },
+ {
+  "key": "hkFuneralFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_funeral_facilities"
+  ]
+ },
+ {
+  "key": "hkGazetteer",
+  "country": "HK",
+  "datasets": [
+   "hk_gazetteer"
+  ]
+ },
+ {
+  "key": "hkGeology",
+  "country": "HK",
+  "datasets": [
+   "hk_geology"
+  ]
+ },
+ {
+  "key": "hkHarbourLimit",
+  "country": "HK",
+  "datasets": [
+   "hk_harbour_limit"
+  ]
+ },
+ {
+  "key": "hkHealthFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_health_facilities"
+  ]
+ },
+ {
+  "key": "hkHeritage",
+  "country": "HK",
+  "datasets": [
+   "hk_heritage"
+  ]
+ },
+ {
+  "key": "hkHikingTrails",
+  "country": "HK",
+  "datasets": [
+   "hk_hiking_trails"
+  ]
+ },
+ {
+  "key": "hkHillsideWorks",
+  "country": "HK",
+  "datasets": [
+   "hk_hillside_works"
+  ]
+ },
+ {
+  "key": "hkHosTransactions2024",
+  "country": "HK",
+  "datasets": [
+   "hk_hos_transactions_2024"
+  ]
+ },
+ {
+  "key": "hkHotels",
+  "country": "HK",
+  "datasets": [
+   "hk_hotels"
+  ]
+ },
+ {
+  "key": "hkHousingProgramme",
+  "country": "HK",
+  "datasets": [
+   "hk_housing_programme"
+  ]
+ },
+ {
+  "key": "hkIndustrialLand",
+  "country": "HK",
+  "datasets": [
+   "hk_industrial_land"
+  ]
+ },
+ {
+  "key": "hkJunctionBlacksites",
+  "country": "HK",
+  "datasets": [
+   "hk_junction_blacksites"
+  ]
+ },
+ {
+  "key": "hkKindergartens",
+  "country": "HK",
+  "datasets": [
+   "hk_kindergartens"
+  ]
+ },
+ {
+  "key": "hkLandSales",
+  "country": "HK",
+  "datasets": [
+   "hk_land_sales"
+  ]
+ },
+ {
+  "key": "hkLandslides",
+  "country": "HK",
+  "datasets": [
+   "hk_landslides"
+  ]
+ },
+ {
+  "key": "hkLivestockFarms",
+  "country": "HK",
+  "datasets": [
+   "hk_livestock_farms"
+  ]
+ },
+ {
+  "key": "hkLots",
+  "country": "HK",
+  "datasets": [
+   "hk_lots"
+  ]
+ },
+ {
+  "key": "hkMarkets",
+  "country": "HK",
+  "datasets": [
+   "hk_markets"
+  ]
+ },
+ {
+  "key": "hkMeteredParking",
+  "country": "HK",
+  "datasets": [
+   "hk_metered_parking"
+  ]
+ },
+ {
+  "key": "hkNavigation",
+  "country": "HK",
+  "datasets": [
+   "hk_navigation"
+  ]
+ },
+ {
+  "key": "hkOilStorage",
+  "country": "HK",
+  "datasets": [
+   "hk_oil_storage"
+  ]
+ },
+ {
+  "key": "hkOzpPlanningAreas",
+  "country": "HK",
+  "datasets": [
+   "hk_ozp_planning_areas"
+  ]
+ },
+ {
+  "key": "hkParks",
+  "country": "HK",
+  "datasets": [
+   "hk_parks"
+  ]
+ },
+ {
+  "key": "hkPedestrianFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_pedestrian_facilities"
+  ]
+ },
+ {
+  "key": "hkPolice",
+  "country": "HK",
+  "datasets": [
+   "hk_police"
+  ]
+ },
+ {
+  "key": "hkPopulation",
+  "country": "HK",
+  "datasets": [
+   "hk_population_2021"
+  ]
+ },
+ {
+  "key": "hkPostOffices",
+  "country": "HK",
+  "datasets": [
+   "hk_post_offices"
+  ]
+ },
+ {
+  "key": "hkPowerGridOsm",
+  "country": "HK",
+  "datasets": [
+   "hk_power_grid_osm"
+  ]
+ },
+ {
+  "key": "hkPowerPlants",
+  "country": "HK",
+  "datasets": [
+   "hk_power_plants"
+  ]
+ },
+ {
+  "key": "hkPresaleConsents",
+  "country": "HK",
+  "datasets": [
+   "hk_presale_consents"
+  ]
+ },
+ {
+  "key": "hkPriorityConservation",
+  "country": "HK",
+  "datasets": [
+   "hk_priority_conservation"
+  ]
+ },
+ {
+  "key": "hkPublicHousing",
+  "country": "HK",
+  "datasets": [
+   "hk_public_housing"
+  ]
+ },
+ {
+  "key": "hkPublicOpenSpace",
+  "country": "HK",
+  "datasets": [
+   "hk_public_open_space"
+  ]
+ },
+ {
+  "key": "hkRaingauges",
+  "country": "HK",
+  "datasets": [
+   "hk_raingauges"
+  ]
+ },
+ {
+  "key": "hkRecyclingPoints",
+  "country": "HK",
+  "datasets": [
+   "hk_recycling_points"
+  ]
+ },
+ {
+  "key": "hkRedTide",
+  "country": "HK",
+  "datasets": [
+   "hk_red_tide"
+  ]
+ },
+ {
+  "key": "hkRoadStructures",
+  "country": "HK",
+  "datasets": [
+   "hk_road_structures"
+  ]
+ },
+ {
+  "key": "hkRoads",
+  "country": "HK",
+  "datasets": [
+   "hk_roads"
+  ]
+ },
+ {
+  "key": "hkRvdValuation",
+  "country": "HK",
+  "datasets": [
+   "hk_rvd_valuation"
+  ]
+ },
+ {
+  "key": "hkSchoolNets",
+  "country": "HK",
+  "datasets": [
+   "hk_school_nets"
+  ]
+ },
+ {
+  "key": "hkSchoolPremises",
+  "country": "HK",
+  "datasets": [
+   "hk_school_premises"
+  ]
+ },
+ {
+  "key": "hkSchools",
+  "country": "HK",
+  "datasets": [
+   "hk_schools"
+  ]
+ },
+ {
+  "key": "hkSeawallsOsm",
+  "country": "HK",
+  "datasets": [
+   "hk_seawalls_osm"
+  ]
+ },
+ {
+  "key": "hkSewageFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_sewage_facilities"
+  ]
+ },
+ {
+  "key": "hkShorelineCleanliness",
+  "country": "HK",
+  "datasets": [
+   "hk_shoreline_cleanliness"
+  ]
+ },
+ {
+  "key": "hkSlopes",
+  "country": "HK",
+  "datasets": [
+   "hk_slopes"
+  ]
+ },
+ {
+  "key": "hkSocialServiceCentres",
+  "country": "HK",
+  "datasets": [
+   "hk_social_service_centres"
+  ]
+ },
+ {
+  "key": "hkSportsVenues",
+  "country": "HK",
+  "datasets": [
+   "hk_sports_venues"
+  ]
+ },
+ {
+  "key": "hkTemples",
+  "country": "HK",
+  "datasets": [
+   "hk_temples"
+  ]
+ },
+ {
+  "key": "hkTemporaryShelters",
+  "country": "HK",
+  "datasets": [
+   "hk_temporary_shelters"
+  ]
+ },
+ {
+  "key": "hkTerrain",
+  "country": "HK",
+  "datasets": [
+   "hk_terrain_relief",
+   "hk_terrain_hillshade"
+  ]
+ },
+ {
+  "key": "hkTideStations",
+  "country": "HK",
+  "datasets": [
+   "hk_tide_stations"
+  ]
+ },
+ {
+  "key": "hkTrafficFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_traffic_facilities"
+  ]
+ },
+ {
+  "key": "hkTrailFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_trail_facilities"
+  ]
+ },
+ {
+  "key": "hkTramFerry",
+  "country": "HK",
+  "datasets": [
+   "hk_tram_ferry"
+  ]
+ },
+ {
+  "key": "hkTransitStops",
+  "country": "HK",
+  "datasets": [
+   "hk_transit_stops"
+  ]
+ },
+ {
+  "key": "hkTrees",
+  "country": "HK",
+  "datasets": [
+   "hk_trees"
+  ]
+ },
+ {
+  "key": "hkTyphoonTracks",
+  "country": "HK",
+  "datasets": [
+   "hk_typhoon_tracks"
+  ]
+ },
+ {
+  "key": "hkVillages",
+  "country": "HK",
+  "datasets": [
+   "hk_villages"
+  ]
+ },
+ {
+  "key": "hkWasteFacilities",
+  "country": "HK",
+  "datasets": [
+   "hk_waste_facilities"
+  ]
+ },
+ {
+  "key": "hkWaterSupply",
+  "country": "HK",
+  "datasets": [
+   "hk_water_supply"
+  ]
+ },
+ {
+  "key": "hkWetlands",
+  "country": "HK",
+  "datasets": [
+   "hk_wetlands"
+  ]
+ },
+ {
+  "key": "hkWoodland",
+  "country": "HK",
+  "datasets": [
+   "hk_woodland"
+  ]
+ },
+ {
+  "key": "hsrLimitZone",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
  },
  {
   "key": "iOceanFishing",
@@ -9277,6 +10083,13 @@
   ]
  },
  {
+  "key": "krCatchments",
+  "country": "KR",
+  "datasets": [
+   "kr_catchments_camels"
+  ]
+ },
+ {
   "key": "krCemeteriesOsm",
   "country": "KR",
   "datasets": [
@@ -9811,6 +10624,301 @@
   "country": "KR",
   "datasets": [
    "kr_water_quality_stations"
+  ]
+ },
+ {
+  "key": "laAdminBoundaries",
+  "country": "LA",
+  "datasets": [
+   "la_admin_boundaries"
+  ]
+ },
+ {
+  "key": "laAirports",
+  "country": "LA",
+  "datasets": [
+   "la_airports"
+  ]
+ },
+ {
+  "key": "laBridgesTunnels",
+  "country": "LA",
+  "datasets": [
+   "la_bridges_tunnels_osm"
+  ]
+ },
+ {
+  "key": "laBuildings",
+  "country": "LA",
+  "datasets": [
+   "la_buildings_osm"
+  ]
+ },
+ {
+  "key": "laCovid",
+  "country": "LA",
+  "datasets": [
+   "la_covid_2021"
+  ]
+ },
+ {
+  "key": "laCulture",
+  "country": "LA",
+  "datasets": [
+   "la_culture_osm"
+  ]
+ },
+ {
+  "key": "laDams",
+  "country": "LA",
+  "datasets": [
+   "la_dams_gdw"
+  ]
+ },
+ {
+  "key": "laEarthquakes",
+  "country": "LA",
+  "datasets": [
+   "la_earthquakes_usgs"
+  ]
+ },
+ {
+  "key": "laEmissions",
+  "country": "LA",
+  "datasets": [
+   "la_emission_sources_climate_trace"
+  ]
+ },
+ {
+  "key": "laEthnicGreg",
+  "country": "LA",
+  "datasets": [
+   "la_ethnic_greg"
+  ]
+ },
+ {
+  "key": "laEthnolinguistic",
+  "country": "LA",
+  "datasets": [
+   "la_ethnolinguistic_areas"
+  ]
+ },
+ {
+  "key": "laFinance",
+  "country": "LA",
+  "datasets": [
+   "la_finance_osm"
+  ]
+ },
+ {
+  "key": "laFlood",
+  "country": "LA",
+  "datasets": [
+   "la_flood_exposure_heigit"
+  ]
+ },
+ {
+  "key": "laForest",
+  "country": "LA",
+  "datasets": [
+   "la_forest_category"
+  ]
+ },
+ {
+  "key": "laFuel",
+  "country": "LA",
+  "datasets": [
+   "la_fuel_osm"
+  ]
+ },
+ {
+  "key": "laHealth",
+  "country": "LA",
+  "datasets": [
+   "la_health_osm"
+  ]
+ },
+ {
+  "key": "laLivestock",
+  "country": "LA",
+  "datasets": [
+   "la_livestock_2011"
+  ]
+ },
+ {
+  "key": "laMarkets",
+  "country": "LA",
+  "datasets": [
+   "la_markets_wfp"
+  ]
+ },
+ {
+  "key": "laMining",
+  "country": "LA",
+  "datasets": [
+   "la_mining_areas_maus"
+  ]
+ },
+ {
+  "key": "laNatureSpots",
+  "country": "LA",
+  "datasets": [
+   "la_nature_spots_osm"
+  ]
+ },
+ {
+  "key": "laPopulation",
+  "country": "LA",
+  "datasets": [
+   "la_population"
+  ]
+ },
+ {
+  "key": "laPostTelecom",
+  "country": "LA",
+  "datasets": [
+   "la_post_telecom_villages"
+  ]
+ },
+ {
+  "key": "laPoverty",
+  "country": "LA",
+  "datasets": [
+   "la_poverty_district"
+  ]
+ },
+ {
+  "key": "laPowerOsm",
+  "country": "LA",
+  "datasets": [
+   "la_power_osm"
+  ]
+ },
+ {
+  "key": "laPowerPlants",
+  "country": "LA",
+  "datasets": [
+   "la_power_plants_gppd"
+  ]
+ },
+ {
+  "key": "laProtectedAreas",
+  "country": "LA",
+  "datasets": [
+   "la_protected_areas"
+  ]
+ },
+ {
+  "key": "laRailways",
+  "country": "LA",
+  "datasets": [
+   "la_railways_osm"
+  ]
+ },
+ {
+  "key": "laReligion",
+  "country": "LA",
+  "datasets": [
+   "la_religion_osm"
+  ]
+ },
+ {
+  "key": "laRoads",
+  "country": "LA",
+  "datasets": [
+   "la_roads_osm"
+  ]
+ },
+ {
+  "key": "laSchools",
+  "country": "LA",
+  "datasets": [
+   "la_schools_2014"
+  ]
+ },
+ {
+  "key": "laSez",
+  "country": "LA",
+  "datasets": [
+   "la_sez_odm"
+  ]
+ },
+ {
+  "key": "laSoil",
+  "country": "LA",
+  "datasets": [
+   "la_soil_ph"
+  ]
+ },
+ {
+  "key": "laSpeciesGrid",
+  "country": "LA",
+  "datasets": [
+   "la_species_grid_gbif"
+  ]
+ },
+ {
+  "key": "laStations",
+  "country": "LA",
+  "datasets": [
+   "la_stations_osm"
+  ]
+ },
+ {
+  "key": "laStayEat",
+  "country": "LA",
+  "datasets": [
+   "la_stay_eat_osm"
+  ]
+ },
+ {
+  "key": "laTerrain",
+  "country": "LA",
+  "datasets": [
+   "la_terrain_relief",
+   "la_terrain_hillshade"
+  ]
+ },
+ {
+  "key": "laTracks",
+  "country": "LA",
+  "datasets": [
+   "la_tracks_osm"
+  ]
+ },
+ {
+  "key": "laTransmission",
+  "country": "LA",
+  "datasets": [
+   "la_transmission_wb"
+  ]
+ },
+ {
+  "key": "laVillageCensus",
+  "country": "LA",
+  "datasets": [
+   "la_village_census_2015"
+  ]
+ },
+ {
+  "key": "laVillages",
+  "country": "LA",
+  "datasets": [
+   "la_villages_odm"
+  ]
+ },
+ {
+  "key": "laWaterways",
+  "country": "LA",
+  "datasets": [
+   "la_waterways_osm"
+  ]
+ },
+ {
+  "key": "laWeather",
+  "country": "LA",
+  "datasets": [
+   "la_weather_stations_isd"
   ]
  },
  {
@@ -10837,6 +11945,448 @@
   "country": "TW",
   "datasets": [
    "medical"
+  ]
+ },
+ {
+  "key": "moAdminBoundaries",
+  "country": "MO",
+  "datasets": [
+   "mo_admin_boundaries"
+  ]
+ },
+ {
+  "key": "moBuildings",
+  "country": "MO",
+  "datasets": [
+   "mo_buildings"
+  ]
+ },
+ {
+  "key": "moCarparks",
+  "country": "MO",
+  "datasets": [
+   "mo_carparks"
+  ]
+ },
+ {
+  "key": "moCasinos",
+  "country": "MO",
+  "datasets": [
+   "mo_casinos"
+  ]
+ },
+ {
+  "key": "moCemeteries",
+  "country": "MO",
+  "datasets": [
+   "mo_cemeteries"
+  ]
+ },
+ {
+  "key": "moChildcare",
+  "country": "MO",
+  "datasets": [
+   "mo_childcare"
+  ]
+ },
+ {
+  "key": "moCultureFacilities",
+  "country": "MO",
+  "datasets": [
+   "mo_culture_facilities"
+  ]
+ },
+ {
+  "key": "moCustomsImmigration",
+  "country": "MO",
+  "datasets": [
+   "mo_customs_immigration"
+  ]
+ },
+ {
+  "key": "moEarthquakes",
+  "country": "MO",
+  "datasets": [
+   "mo_earthquakes"
+  ]
+ },
+ {
+  "key": "moEcoHotels",
+  "country": "MO",
+  "datasets": [
+   "mo_eco_hotels"
+  ]
+ },
+ {
+  "key": "moElderlyServices",
+  "country": "MO",
+  "datasets": [
+   "mo_elderly_services"
+  ]
+ },
+ {
+  "key": "moFinance",
+  "country": "MO",
+  "datasets": [
+   "mo_finance"
+  ]
+ },
+ {
+  "key": "moFireStations",
+  "country": "MO",
+  "datasets": [
+   "mo_fire_stations"
+  ]
+ },
+ {
+  "key": "moFloodWorks",
+  "country": "MO",
+  "datasets": [
+   "mo_flood_works"
+  ]
+ },
+ {
+  "key": "moFuelStations",
+  "country": "MO",
+  "datasets": [
+   "mo_fuel_stations"
+  ]
+ },
+ {
+  "key": "moGazetteer",
+  "country": "MO",
+  "datasets": [
+   "mo_gazetteer"
+  ]
+ },
+ {
+  "key": "moHealth",
+  "country": "MO",
+  "datasets": [
+   "mo_health"
+  ]
+ },
+ {
+  "key": "moHeritage",
+  "country": "MO",
+  "datasets": [
+   "mo_heritage"
+  ]
+ },
+ {
+  "key": "moIndustrial",
+  "country": "MO",
+  "datasets": [
+   "mo_industrial"
+  ]
+ },
+ {
+  "key": "moJustice",
+  "country": "MO",
+  "datasets": [
+   "mo_justice"
+  ]
+ },
+ {
+  "key": "moLandUse",
+  "country": "MO",
+  "datasets": [
+   "mo_land_use"
+  ]
+ },
+ {
+  "key": "moLrt",
+  "country": "MO",
+  "datasets": [
+   "mo_lrt"
+  ]
+ },
+ {
+  "key": "moMarkets",
+  "country": "MO",
+  "datasets": [
+   "mo_markets"
+  ]
+ },
+ {
+  "key": "moNoiseStations",
+  "country": "MO",
+  "datasets": [
+   "mo_noise_stations"
+  ]
+ },
+ {
+  "key": "moParishExpense",
+  "country": "MO",
+  "datasets": [
+   "mo_parish_expense"
+  ]
+ },
+ {
+  "key": "moParks",
+  "country": "MO",
+  "datasets": [
+   "mo_parks"
+  ]
+ },
+ {
+  "key": "moPedestrianOverpass",
+  "country": "MO",
+  "datasets": [
+   "mo_pedestrian_overpass"
+  ]
+ },
+ {
+  "key": "moPlanningConditions",
+  "country": "MO",
+  "datasets": [
+   "mo_planning_conditions"
+  ]
+ },
+ {
+  "key": "moPolice",
+  "country": "MO",
+  "datasets": [
+   "mo_police"
+  ]
+ },
+ {
+  "key": "moPopulation",
+  "country": "MO",
+  "datasets": [
+   "mo_population_2021"
+  ]
+ },
+ {
+  "key": "moPostalServices",
+  "country": "MO",
+  "datasets": [
+   "mo_postal_services"
+  ]
+ },
+ {
+  "key": "moPowerPlants",
+  "country": "MO",
+  "datasets": [
+   "mo_power_plants"
+  ]
+ },
+ {
+  "key": "moPublicHousing",
+  "country": "MO",
+  "datasets": [
+   "mo_public_housing"
+  ]
+ },
+ {
+  "key": "moReclamation",
+  "country": "MO",
+  "datasets": [
+   "mo_reclamation"
+  ]
+ },
+ {
+  "key": "moRecycling",
+  "country": "MO",
+  "datasets": [
+   "mo_recycling"
+  ]
+ },
+ {
+  "key": "moReligion",
+  "country": "MO",
+  "datasets": [
+   "mo_religion"
+  ]
+ },
+ {
+  "key": "moRoads",
+  "country": "MO",
+  "datasets": [
+   "mo_roads"
+  ]
+ },
+ {
+  "key": "moSchools",
+  "country": "MO",
+  "datasets": [
+   "mo_schools"
+  ]
+ },
+ {
+  "key": "moShelters",
+  "country": "MO",
+  "datasets": [
+   "mo_shelters"
+  ]
+ },
+ {
+  "key": "moShops",
+  "country": "MO",
+  "datasets": [
+   "mo_shops"
+  ]
+ },
+ {
+  "key": "moSlopes",
+  "country": "MO",
+  "datasets": [
+   "mo_slopes"
+  ]
+ },
+ {
+  "key": "moSocialServices",
+  "country": "MO",
+  "datasets": [
+   "mo_social_services"
+  ]
+ },
+ {
+  "key": "moSoil",
+  "country": "MO",
+  "datasets": [
+   "mo_soil"
+  ]
+ },
+ {
+  "key": "moSpeciesGrid",
+  "country": "MO",
+  "datasets": [
+   "mo_species_grid"
+  ]
+ },
+ {
+  "key": "moSports",
+  "country": "MO",
+  "datasets": [
+   "mo_sports"
+  ]
+ },
+ {
+  "key": "moStayEat",
+  "country": "MO",
+  "datasets": [
+   "mo_stay_eat"
+  ]
+ },
+ {
+  "key": "moStormSurgeZones",
+  "country": "MO",
+  "datasets": [
+   "mo_storm_surge_zones"
+  ]
+ },
+ {
+  "key": "moSubstations",
+  "country": "MO",
+  "datasets": [
+   "mo_substations_osm"
+  ]
+ },
+ {
+  "key": "moTaxiStands",
+  "country": "MO",
+  "datasets": [
+   "mo_taxi_stands"
+  ]
+ },
+ {
+  "key": "moTerrain",
+  "country": "MO",
+  "datasets": [
+   "mo_terrain_relief",
+   "mo_terrain_hillshade"
+  ]
+ },
+ {
+  "key": "moToilets",
+  "country": "MO",
+  "datasets": [
+   "mo_toilets"
+  ]
+ },
+ {
+  "key": "moTrailPavilions",
+  "country": "MO",
+  "datasets": [
+   "mo_trail_pavilions"
+  ]
+ },
+ {
+  "key": "moTrails",
+  "country": "MO",
+  "datasets": [
+   "mo_trails"
+  ]
+ },
+ {
+  "key": "moTransportHubs",
+  "country": "MO",
+  "datasets": [
+   "mo_transport_hubs"
+  ]
+ },
+ {
+  "key": "moTreeCover",
+  "country": "MO",
+  "datasets": [
+   "mo_tree_cover"
+  ]
+ },
+ {
+  "key": "moVehicleOverpass",
+  "country": "MO",
+  "datasets": [
+   "mo_vehicle_overpass"
+  ]
+ },
+ {
+  "key": "moWalkingTour",
+  "country": "MO",
+  "datasets": [
+   "mo_walking_tour"
+  ]
+ },
+ {
+  "key": "moWasteFacilities",
+  "country": "MO",
+  "datasets": [
+   "mo_waste_facilities"
+  ]
+ },
+ {
+  "key": "moWaterLevelStations",
+  "country": "MO",
+  "datasets": [
+   "mo_water_level_stations"
+  ]
+ },
+ {
+  "key": "moWaterSewage",
+  "country": "MO",
+  "datasets": [
+   "mo_water_sewage"
+  ]
+ },
+ {
+  "key": "moWeatherStations",
+  "country": "MO",
+  "datasets": [
+   "mo_weather_stations"
+  ]
+ },
+ {
+  "key": "moWetlands",
+  "country": "MO",
+  "datasets": [
+   "mo_wetlands"
+  ]
+ },
+ {
+  "key": "moWorldHeritage",
+  "country": "MO",
+  "datasets": [
+   "mo_world_heritage"
   ]
  },
  {
@@ -11883,6 +13433,13 @@
   ]
  },
  {
+  "key": "navAids",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
+  ]
+ },
+ {
   "key": "navNotices",
   "country": "TW",
   "datasets": [
@@ -12720,6 +14277,13 @@
   ]
  },
  {
+  "key": "paintedSidewalksTpe",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "parkingOffstreet",
   "country": "TW",
   "datasets": []
@@ -12740,6 +14304,13 @@
   "key": "pbsRoadEventsLive",
   "country": "TW",
   "datasets": []
+ },
+ {
+  "key": "pedestrianCrossings",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
  },
  {
   "key": "pelyrVessels",
@@ -13323,6 +14894,13 @@
   "country": "TW",
   "datasets": [
    "population"
+  ]
+ },
+ {
+  "key": "portStructures",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
   ]
  },
  {
@@ -14092,6 +15670,27 @@
   ]
  },
  {
+  "key": "railStructures",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
+ },
+ {
+  "key": "railTrackPoints",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
+ },
+ {
+  "key": "railYards",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
+ },
+ {
   "key": "rainGauge",
   "country": "TW",
   "datasets": [
@@ -14272,6 +15871,13 @@
   "country": "TW",
   "datasets": [
    "road_excavation"
+  ]
+ },
+ {
+  "key": "ropeways",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
   ]
  },
  {
@@ -15157,6 +16763,13 @@
   ]
  },
  {
+  "key": "sidewalks",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "siteStudyM",
   "country": "TW",
   "datasets": []
@@ -15209,6 +16822,13 @@
   "country": "TW",
   "datasets": [
    "soil_liquefaction_potential"
+  ]
+ },
+ {
+  "key": "solarDetected",
+  "country": "TW",
+  "datasets": [
+   "tw_solar_detected"
   ]
  },
  {
@@ -15289,6 +16909,13 @@
   "country": "TW",
   "datasets": [
    "state_property_tender_listings"
+  ]
+ },
+ {
+  "key": "stationExits",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
   ]
  },
  {
@@ -21937,6 +23564,55 @@
   ]
  },
  {
+  "key": "statsTelecomCountyNightRegisteredRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekdayDay",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekdayDayNightRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekdayNight",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekendDay",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekendDayRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
+  "key": "statsTelecomCountyWeekendNight",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_county"
+  ]
+ },
+ {
   "key": "statsTelecomFraudCasesCounty",
   "country": "TW",
   "datasets": [
@@ -21962,6 +23638,55 @@
   "country": "TW",
   "datasets": [
    "telecom_fraud_township_annual"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipNightRegisteredRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekdayDay",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekdayDayNightRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekdayNight",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekendDay",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekendDayRatio",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
+  ]
+ },
+ {
+  "key": "statsTelecomTownshipWeekendNight",
+  "country": "TW",
+  "datasets": [
+   "telecom_population_township"
   ]
  },
  {
@@ -23561,6 +25286,20 @@
   "datasets": []
  },
  {
+  "key": "tunnelSystem",
+  "country": "TW",
+  "datasets": [
+   "tunnel_system"
+  ]
+ },
+ {
+  "key": "tunnelVents",
+  "country": "TW",
+  "datasets": [
+   "tunnel_system"
+  ]
+ },
+ {
   "key": "twAccidentHotspots",
   "country": "TW",
   "datasets": [
@@ -25049,6 +26788,13 @@
   "country": "TW",
   "datasets": [
    "waste_facilities"
+  ]
+ },
+ {
+  "key": "wharfPoints",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
   ]
  },
  {

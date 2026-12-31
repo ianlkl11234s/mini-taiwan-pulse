@@ -10,6 +10,7 @@
  * - normal 只接受 fresh detector composite 且 metadata 明示 normal quorum；
  *   provider 明細缺席／受限或 NCDR 無通報都不能單獨證明網路正常。
  */
+import { cachedRpc } from "../lib/cachedRpc";
 import { supabase, supabaseConfigured } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { cachedOnce, keyedThunkCache } from "../lib/loaderCache";
@@ -1096,7 +1097,7 @@ async function fetchInternetHealthTimelineUncached(
     `internet-health:timeline:${request.range}:${request.source}:${request.metric}`,
     `網路量測歷史 ${request.range}`,
     Promise.allSettled(chunks.map(async (chunk): Promise<InternetHealthTimelineChunkResult> => {
-      const { data, error } = await supabase.rpc("get_internet_health_timeseries", {
+      const { data, error } = await cachedRpc("get_internet_health_timeseries", {
         p_entity_type: "country",
         p_entity_id: "TW",
         p_from: chunk.from,

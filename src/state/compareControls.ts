@@ -46,7 +46,7 @@ export function buildCompareControls(key: string, snapshot: CompareSideState, i1
     if (snap.options.length <= 1 && !(spec.primary && snap.status !== "ready")) continue;
     const statusText = !carrier ? undefined
       : snap.status === "loading" ? i18n.t("paramsPanel.loading")
-        : snap.status === "error" ? (snap.error ? i18n.t("paramsPanel.loadFailedWith", { error: snap.error }) : i18n.t("paramsPanel.loadFailed"))
+        : snap.status === "error" ? i18n.t("paramsPanel.loadFailed")
           : undefined;
     const control: LinkedSelectConfig = {
       type: "linkedSelect",

@@ -45,6 +45,7 @@
 | 開著的圖層在目前畫面看不到（放大／前往資料範圍） | §5.42.1 |
 | popup 裡「一週哪幾天」的規則（清運日、開放日） | §5.46 |
 | 拉遠看整個地球時的國家上色與國碼標籤 | §5.47 |
+| 第一次進站、還沒開圖層時的起點 | §5.48 |
 
 ## 1. 原則
 
@@ -553,7 +554,7 @@
 - **左右比較**（2026-11-11，§5.45；2026-11-24 改成選單）：lucide `Columns2` 13px 一般圖示按鈕，開啟時 accentFaint 底（`ToolbarButton` `pressed`、`aria-pressed`）；title「左右比較」／「結束左右比較」。點了打開模式選單（§5.45.1「入口」），不直接開關。窄螢幕（手機）不放這顆按鈕，改由標頭「⋯」選單的「兩國切換」進入（§5.45.1）。
 - **語言**（2026-10-12）：lucide `Languages` 13px 圖示按鈕，點開 popover 列出「中文／EN／日本語」，目前語系用 accentFaint 底、accent 字標示；popover 樣式同底圖選單（§5.19）。手機不放工具列，收在 ⋯ 選單（§5.29）。實作 `src/components/toolbar/LanguageMenu.tsx`。`｜` 為 1px×16 直線，色 `palette.controlBorder`（暗 `CONTROL.border`／淡 `LIGHT.controlBorder`）。
 - **項目**：高 26、圓角 4、icon 13px（§5.7）。
-- **拿掉的東西**：Monitor BETA 按鈕（左側 rail「監測模式」保留）、第二排、計數列「flights · ships · 台灣好行」；操作提示移進「說明」。
+- **拿掉的東西**：Monitor BETA 按鈕（左側 rail「監看模式」保留）、第二排、計數列「flights · ships · 台灣好行」；操作提示移進「說明」。
 - **禁止**：在工具列加新的一排或浮動按鈕；把新功能塞成第二個主要按鈕。
 - **例外**：§5.43 地圖導航控制（指北針、縮放、定位、比例尺）是工具列外的正式地圖控制項，不受上一條限制（使用者 2026-11-03 拍板）；其他浮動按鈕仍禁止。
 - **實作**：`src/App.tsx`（組成）、`src/components/toolbar/{ToolbarButton.tsx,toolbarTheme.ts,LanguageMenu.tsx}`、`src/components/ModeToggle.tsx`、`src/components/auth/UserAvatar.tsx`。
@@ -690,7 +691,7 @@
 
 - **層級**：`Z_INDEX.modal`；遮罩 `inset: 0`、半透明黑底，點遮罩關閉。
 - **標頭**：H2（§5.1）——padding `10px 14px`、eyebrow（「說明」「分享」）＋13px bold 標題、下方 `1px --border-panel`；關閉鈕 lucide `<X size={14}/>`、24×24、`RADIUS.md`。
-- **語言切換**（說明視窗）：分段控制「中文／EN」（§5.8），高 24、padding 2、gap 2、`1px` 框；選中底 `COLORS.accentFaint`（淡 `LIGHT.accentFaint`）。不用「ZH／EN」英文縮寫。
+- **語言切換**（說明視窗）：分段控制「中文／EN／日本語」（§5.8，選項讀 `LOCALES`），高 24、padding 2、gap 2、`1px` 框；選中底 `COLORS.accentFaint`（淡 `LIGHT.accentFaint`）。不用「ZH／EN」英文縮寫。
 - **卡片**：底 `CONTROL.bg`、框 `BORDER.soft`、`RADIUS.lg`、padding `12px 14px`；需要強調時左側 3px 色條。
 - **按鍵標籤 `kbd`**：`FONT_DATA` 9.5px 600、透明底、1px 框、圓角 3、padding `1px 4px`。
 - **內文**：`FONT_CJK`；容器不得設 monospace；不用 `uppercase` 與 `▶` 說明文字。
@@ -1227,6 +1228,19 @@
 - **文案**（三語，`globe.*`）：`cardSummary`、`highlights`、`open`、`switchTo`、`viewLayers`、`pin`／`unpin`、`closeCard`、`edgeRow`、`edgeAria`、`allCountries`、`seeAll`、`toggleRow`、`toggleAria`、`toggleHint`、`collapse`、`collapseAria`。
 - **實作**：`src/components/GlobeOverview.tsx`＋`globeOverview.css`、`src/hooks/useGlobeOverview.ts`、`src/map/{globeOverviewModel.ts,globeOverviewLayers.ts,globeCountryCardModel.ts,globeOverviewToggle.ts}`、`src/constants/countryHighlights.ts`、`src/components/sidebar/countryLayerCounts.ts`、`useMapInteraction` 的 `unclaimedClickRef`；掛在 `App.tsx` 視野提示卡旁。
 
+### 5.48 首頁起點卡（2026-12-31）
+
+- **用途**：第一次來的人看到的是空地圖；給三個可以直接點的問題，一次點擊就看到資料。
+- **出現條件**：開場畫面結束、國家是台灣、沒有開任何圖層、網址沒指定圖層。拍攝模式、私人畫面、AI 對話框、Agent 活動卡、說明頁、手機圖層面板展開時不顯示。
+- **關閉**：按 ×、選了問題、或自己開過任何圖層，都記在這個瀏覽器（`pulse.startCard.dismissed.v1`），之後不再出現。
+- **點問題**：飛到台灣全景、打開對應圖層；桌機同時打開圖層面板。
+- **題目**（`src/lib/startCard.ts`）：下雨＝`rainGauge`、飛機＝`flights`、地震＝`earthquakes`。只放持續更新的公開圖層；換題前先確認有當天資料。
+- **位置**：桌機上方置中（`88px ＋ --top-bar-shift`）、手機 `top 32%`；寬 300px；層級 `--z-floating-panel`；外觀沿用 §5.42 提示卡，問題按鈕高至少 36px。
+- **連帶規則**：
+  - 圖層入口的提示是 7px 中性小圓點，不用紅色「!」（紅色留給警告與錯誤）。
+  - Cookie 詢問在畫面下方置中，層級 `--z-toolbar`，低於視窗層，不擋說明頁；「拒絕」與「允許」樣式相同。
+- **實作**：`src/components/StartCard.tsx`＋`startCard.css`。
+
 ## 6. 文案規則
 
 ### 6.1 標籤用目前語系
@@ -1280,6 +1294,29 @@
 - **只在顯示層翻譯**：`section.theme`、manifest `label` 等識別字不翻（§5.5）。
 - **切換器**：桌機在工具列帳號左側（§5.17），手機在 ⋯ 選單（§5.29）；選項文字用各自語言寫法「中文／EN／日本語」。
 - **缺字**：回退到下一個語系（日文 → 英文 → 中文），不顯示空白。
+
+### 6.7 白話（2026-12-31）
+
+使用者看得到的文字，寫給沒看過本站的人。原則參考 [digital.gov 白話指南](https://digital.gov/guides/plain-language)。
+
+- **先講最重要的事**：一句講一件事；數字帶單位與年份。
+- **同一件事只用一個詞**：例「監看模式」，不另寫「監測模式」。
+- **限制要留著，換成白話**：涵蓋範圍、缺值、推估都要寫，不因改短而刪掉數字。
+- **術語第一次出現就解釋**：例「金鑰（API key）」。
+
+| 不寫 | 改寫成 |
+|---|---|
+| zoom ≥ 13 | 放大地圖後才會顯示 |
+| polygon／geometry | 區域、範圍／位置、座標 |
+| v1 僅／coverage | 目前只有／涵蓋範圍 |
+| null 不補 0 | 沒有資料的日子會留白，不當成 0 |
+| 見 popup | 點開可看 |
+| 上游未提供 | 來源沒有提供（河川的「上游」照用） |
+| 快照 | 資料日期、每天更新 |
+| 幾何／粒度 | 圖形、位置／單位（日、月、縣市…） |
+
+- **錯誤訊息＝哪個沒載入＋可以怎麼做**：例「近 24 小時的趨勢沒有載入，請關閉後再點一次」。寫的做法要真的有效；有重試按鈕就寫「請按重試」。程式錯誤原文放 `title`，不放進句子。
+- **自動檢查**：`src/i18n/__tests__/plainLanguage.test.ts` 掃 `zh-TW/*.json`；正當例外列在 `plainLanguage.allow.json`。英日文不自動擋，改中文時一起改。
 
 ## 7. 禁止事項總表
 
