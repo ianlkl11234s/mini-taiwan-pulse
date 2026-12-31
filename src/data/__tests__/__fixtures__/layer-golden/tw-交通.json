@@ -1,5 +1,5 @@
 {
-  "count": 73,
+  "count": 78,
   "gisLayers": {
     "airport": {
       "layers": [
@@ -222,6 +222,12 @@
       ],
       "type": "highway"
     },
+    "hsrLimitZone": {
+      "layers": [
+        "hsr-limit-zone-fill"
+      ],
+      "type": "hsrLimitZone"
+    },
     "lighthouse": {
       "layers": [
         "lighthouses-circle",
@@ -394,6 +400,27 @@
       ],
       "type": "railStation"
     },
+    "railStructures": {
+      "layers": [
+        "rail-structures-line"
+      ],
+      "type": "railStructures"
+    },
+    "railTrackPoints": {
+      "layers": [
+        "rail-track-points-circle",
+        "rail-track-points-glow"
+      ],
+      "type": "railTrackPoints"
+    },
+    "railYards": {
+      "layers": [
+        "rail-yards-site",
+        "rail-yards-track",
+        "rail-yards-fill"
+      ],
+      "type": "railYards"
+    },
     "roadCongestion": {
       "layers": [
         "road-congestion-hit"
@@ -433,6 +460,13 @@
         "service-area-polygon-points-circle-polygon"
       ],
       "type": "serviceAreaPolygon"
+    },
+    "stationExits": {
+      "layers": [
+        "station-exits-circle",
+        "station-exits-glow"
+      ],
+      "type": "stationExits"
     },
     "tainanBridgeInspections": {
       "layers": [
@@ -4044,6 +4078,84 @@
       "sourceId": "national-highways",
       "sourceUrl": "./geo/national_highway.pmtiles"
     },
+    "hsrLimitZone": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "hsrLimitZone",
+      "layers": [
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": "#f472b6",
+              "fill-opacity": 0.65
+            },
+            "light": {
+              "fill-color": "#f472b6",
+              "fill-opacity": 0.65
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": null,
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": "#e2e8f0",
+              "line-opacity": 0.95,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": "#f472b6",
+              "line-opacity": 0.95,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                8,
+                0.4,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 5,
+        "sourceLayer": "hsr_limit_zone"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "hsr-limit-zone",
+      "sourceUrl": "./geo/hsr_limit_zone_20261231.pmtiles"
+    },
     "lighthouses": {
       "dynamicData": null,
       "filter": null,
@@ -6936,6 +7048,577 @@
       "sourceId": "rail-routes",
       "sourceUrl": "./rail/routes_static.geojson"
     },
+    "railStructures": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "railStructures",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "structure"
+                ],
+                "elevated",
+                "#38bdf8",
+                "surface",
+                "#a3e635",
+                "underground",
+                "#f472b6",
+                "tunnel",
+                "#f59e0b",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "structure"
+                ],
+                "elevated",
+                "#38bdf8",
+                "surface",
+                "#a3e635",
+                "underground",
+                "#f472b6",
+                "tunnel",
+                "#f59e0b",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                2,
+                14,
+                3.5
+              ]
+            }
+          },
+          "suffix": "line",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 5,
+        "sourceLayer": "rail_structures"
+      },
+      "rebuildOnParamChange": [
+        "line"
+      ],
+      "sourceId": "rail-structures",
+      "sourceUrl": "./geo/rail_structures_20261231.pmtiles"
+    },
+    "railTrackPoints": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "railTrackPoints",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "switch",
+                "#4ade80",
+                "buffer_stop",
+                "#f87171",
+                "hsr_km",
+                "#f472b6",
+                "milestone",
+                "#facc15",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.9,
+                5,
+                2.7,
+                12,
+                7.2
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "switch",
+                "#4ade80",
+                "buffer_stop",
+                "#f87171",
+                "hsr_km",
+                "#f472b6",
+                "milestone",
+                "#facc15",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.9,
+                5,
+                2.7,
+                12,
+                7.2
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "switch",
+                "#4ade80",
+                "buffer_stop",
+                "#f87171",
+                "hsr_km",
+                "#f472b6",
+                "milestone",
+                "#facc15",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.7,
+                5,
+                1.5,
+                12,
+                4
+              ],
+              "circle-stroke-color": "#0f172a",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "switch",
+                "#4ade80",
+                "buffer_stop",
+                "#f87171",
+                "hsr_km",
+                "#f472b6",
+                "milestone",
+                "#facc15",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.7,
+                5,
+                1.5,
+                12,
+                4
+              ],
+              "circle-stroke-color": "#fff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                0.25,
+                5,
+                0.6,
+                12,
+                1.2
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 7,
+        "sourceLayer": "rail_track_points"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "rail-track-points",
+      "sourceUrl": "./geo/rail_track_points_20261231.pmtiles"
+    },
+    "railYards": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "railYards",
+      "layers": [
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "Polygon"
+          ],
+          "layout": null,
+          "minzoom": 10,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "depot",
+                "#f59e0b",
+                "freight_yard",
+                "#f87171",
+                "rail_land",
+                "#94a3b8",
+                "track_yard",
+                "#22d3ee",
+                "track_siding",
+                "#a3e635",
+                "track_spur",
+                "#c084fc",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.36000000000000004
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "depot",
+                "#f59e0b",
+                "freight_yard",
+                "#f87171",
+                "rail_land",
+                "#94a3b8",
+                "track_yard",
+                "#22d3ee",
+                "track_siding",
+                "#a3e635",
+                "track_spur",
+                "#c084fc",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.36000000000000004
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "LineString"
+          ],
+          "layout": {
+            "line-cap": "round",
+            "line-join": "round"
+          },
+          "minzoom": 9,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "depot",
+                "#f59e0b",
+                "freight_yard",
+                "#f87171",
+                "rail_land",
+                "#94a3b8",
+                "track_yard",
+                "#22d3ee",
+                "track_siding",
+                "#a3e635",
+                "track_spur",
+                "#c084fc",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "depot",
+                "#f59e0b",
+                "freight_yard",
+                "#f87171",
+                "rail_land",
+                "#94a3b8",
+                "track_yard",
+                "#22d3ee",
+                "track_siding",
+                "#a3e635",
+                "track_spur",
+                "#c084fc",
+                "#94a3b8"
+              ],
+              "line-opacity": 0.9,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                10,
+                1,
+                14,
+                2
+              ]
+            }
+          },
+          "suffix": "track",
+          "type": "line"
+        },
+        {
+          "filter": [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "Point"
+          ],
+          "layout": null,
+          "maxzoom": 12,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "depot",
+                "#f59e0b",
+                "freight_yard",
+                "#f87171",
+                "rail_land",
+                "#94a3b8",
+                "track_yard",
+                "#22d3ee",
+                "track_siding",
+                "#a3e635",
+                "track_spur",
+                "#c084fc",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                4,
+                12,
+                9
+              ],
+              "circle-stroke-color": "#0a0a14",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "kind"
+                ],
+                "depot",
+                "#f59e0b",
+                "freight_yard",
+                "#f87171",
+                "rail_land",
+                "#94a3b8",
+                "track_yard",
+                "#22d3ee",
+                "track_siding",
+                "#a3e635",
+                "track_spur",
+                "#c084fc",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.9,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                4,
+                12,
+                9
+              ],
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "site",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 6,
+        "sourceLayer": "rail_yards"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "track",
+        "site"
+      ],
+      "sourceId": "rail-yards",
+      "sourceUrl": "./geo/rail_yards_20261231.pmtiles"
+    },
     "serviceArea": {
       "dynamicData": null,
       "filter": null,
@@ -7144,6 +7827,380 @@
       "rebuildOnParamChange": null,
       "sourceId": "service-area-polygon-points",
       "sourceUrl": "./geo/service_area_polygon.geojson"
+    },
+    "stationExits": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "stationExits",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "category"
+                ],
+                "exit_yes",
+                "#4ade80",
+                "exit_no",
+                "#fbbf24",
+                "exit_unknown",
+                "#94a3b8",
+                "elevator",
+                "#38bdf8",
+                "ramp",
+                "#c084fc",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.5,
+                5,
+                5.4,
+                12,
+                11.700000000000001
+              ]
+            },
+            "light": {
+              "circle-blur": 0.8,
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "category"
+                ],
+                "exit_yes",
+                "#4ade80",
+                "exit_no",
+                "#fbbf24",
+                "exit_unknown",
+                "#94a3b8",
+                "elevator",
+                "#38bdf8",
+                "ramp",
+                "#c084fc",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.5,
+                5,
+                5.4,
+                12,
+                11.700000000000001
+              ]
+            }
+          },
+          "suffix": "glow",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "category"
+                ],
+                "exit_yes",
+                "#4ade80",
+                "exit_no",
+                "#fbbf24",
+                "exit_unknown",
+                "#94a3b8",
+                "elevator",
+                "#38bdf8",
+                "ramp",
+                "#c084fc",
+                "#94a3b8"
+              ],
+              "circle-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "position"
+                  ],
+                  "approx"
+                ],
+                0.135,
+                0.9
+              ],
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.0499999999999998,
+                5,
+                3,
+                12,
+                6.5
+              ],
+              "circle-stroke-color": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "position"
+                  ],
+                  "approx"
+                ],
+                [
+                  "match",
+                  [
+                    "get",
+                    "category"
+                  ],
+                  "exit_yes",
+                  "#4ade80",
+                  "exit_no",
+                  "#fbbf24",
+                  "exit_unknown",
+                  "#94a3b8",
+                  "elevator",
+                  "#38bdf8",
+                  "ramp",
+                  "#c084fc",
+                  "#94a3b8"
+                ],
+                "#0f172a"
+              ],
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "position"
+                    ],
+                    "approx"
+                  ],
+                  0.5,
+                  0.25
+                ],
+                5,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "position"
+                    ],
+                    "approx"
+                  ],
+                  1.2,
+                  0.6
+                ],
+                12,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "position"
+                    ],
+                    "approx"
+                  ],
+                  2.4,
+                  1.2
+                ]
+              ]
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "category"
+                ],
+                "exit_yes",
+                "#4ade80",
+                "exit_no",
+                "#fbbf24",
+                "exit_unknown",
+                "#94a3b8",
+                "elevator",
+                "#38bdf8",
+                "ramp",
+                "#c084fc",
+                "#94a3b8"
+              ],
+              "circle-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "position"
+                  ],
+                  "approx"
+                ],
+                0.135,
+                0.9
+              ],
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.0499999999999998,
+                5,
+                3,
+                12,
+                6.5
+              ],
+              "circle-stroke-color": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "position"
+                  ],
+                  "approx"
+                ],
+                [
+                  "match",
+                  [
+                    "get",
+                    "category"
+                  ],
+                  "exit_yes",
+                  "#4ade80",
+                  "exit_no",
+                  "#fbbf24",
+                  "exit_unknown",
+                  "#94a3b8",
+                  "elevator",
+                  "#38bdf8",
+                  "ramp",
+                  "#c084fc",
+                  "#94a3b8"
+                ],
+                "#fff"
+              ],
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "position"
+                    ],
+                    "approx"
+                  ],
+                  0.5,
+                  0.25
+                ],
+                5,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "position"
+                    ],
+                    "approx"
+                  ],
+                  1.2,
+                  0.6
+                ],
+                12,
+                [
+                  "case",
+                  [
+                    "==",
+                    [
+                      "get",
+                      "position"
+                    ],
+                    "approx"
+                  ],
+                  2.4,
+                  1.2
+                ]
+              ]
+            }
+          },
+          "suffix": "circle",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 14,
+        "minzoom": 7,
+        "sourceLayer": "station_exits"
+      },
+      "rebuildOnParamChange": [
+        "glow",
+        "circle"
+      ],
+      "sourceId": "station-exits",
+      "sourceUrl": "./geo/station_exits_20261231.pmtiles"
     },
     "stationsMetro": {
       "dynamicData": null,
@@ -11519,6 +12576,17 @@
         "valueText": "0.75"
       }
     ],
+    "hsrLimitZone": [
+      {
+        "label": "透明度 0.65",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.65,
+        "valueText": "0.65"
+      }
+    ],
     "lighthouses": [
       {
         "label": "立體效果",
@@ -12276,6 +13344,160 @@
         "valueText": "1.0"
       }
     ],
+    "railStructures": [
+      {
+        "label": "型式",
+        "options": [
+          {
+            "label": "高架或橋梁",
+            "value": "elevated"
+          },
+          {
+            "label": "平面",
+            "value": "surface"
+          },
+          {
+            "label": "地下化",
+            "value": "underground"
+          },
+          {
+            "label": "隧道",
+            "value": "tunnel"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "elevated",
+          "surface",
+          "underground",
+          "tunnel"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "railTrackPoints": [
+      {
+        "label": "種類",
+        "options": [
+          {
+            "label": "道岔",
+            "value": "switch"
+          },
+          {
+            "label": "止衝擋",
+            "value": "buffer_stop"
+          },
+          {
+            "label": "高鐵里程（每公里）",
+            "value": "hsr_km"
+          },
+          {
+            "label": "臺鐵里程標",
+            "value": "milestone"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "switch",
+          "buffer_stop",
+          "hsr_km",
+          "milestone"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
+    "railYards": [
+      {
+        "label": "種類",
+        "options": [
+          {
+            "label": "機廠與車輛基地",
+            "value": "depot"
+          },
+          {
+            "label": "調車場與貨場",
+            "value": "freight_yard"
+          },
+          {
+            "label": "車站與其他鐵路用地",
+            "value": "rail_land"
+          },
+          {
+            "label": "站場股道",
+            "value": "track_yard"
+          },
+          {
+            "label": "側線",
+            "value": "track_siding"
+          },
+          {
+            "label": "支線與專用線",
+            "value": "track_spur"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "depot",
+          "freight_yard",
+          "rail_land",
+          "track_yard",
+          "track_siding",
+          "track_spur"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      }
+    ],
     "roadCongestion": [
       {
         "label": "透明度 0.85",
@@ -12644,6 +13866,59 @@
         "label": "漁火模擬",
         "type": "toggle",
         "value": false
+      }
+    ],
+    "stationExits": [
+      {
+        "label": "種類",
+        "options": [
+          {
+            "label": "無障礙出入口",
+            "value": "exit_yes"
+          },
+          {
+            "label": "一般出入口（非無障礙）",
+            "value": "exit_no"
+          },
+          {
+            "label": "出入口（無障礙資訊不明）",
+            "value": "exit_unknown"
+          },
+          {
+            "label": "出入口電梯",
+            "value": "elevator"
+          },
+          {
+            "label": "無障礙坡道",
+            "value": "ramp"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "exit_yes",
+          "exit_no",
+          "exit_unknown",
+          "elevator",
+          "ramp"
+        ]
+      },
+      {
+        "label": "透明度 0.90",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.9,
+        "valueText": "0.90"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
       }
     ],
     "stationsMetro": [

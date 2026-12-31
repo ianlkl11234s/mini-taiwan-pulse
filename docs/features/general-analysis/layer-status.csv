@@ -3735,6 +3735,11 @@ droughtWells,公有抗旱井 Public Drought Wells,TW,臺灣圖層,水資源 Wate
 legislativeDistricts11,立委選舉區（第 11 屆） Legislative Districts (11th),TW,臺灣圖層,政治 Politics,pmtiles,verified,legislative_districts_11,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,第 11 屆區域立法委員 73 個選舉區的範圍，點選看包含哪些鄉鎮市區。
 eastScreenlineTraffic,東部公路車流量調查點 Eastern Highway Traffic Counts,TW,臺灣圖層,交通 Move,pmtiles,verified,screenline_traffic,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,宜蘭、花蓮、臺東與通往東部的公路 66 個調查點，平日與假日一天的車流量。
 disusedRailways,廢棄與停用鐵道 Disused & Abandoned Railways,TW,臺灣圖層,交通 Move,pmtiles,verified,disused_railways,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"糖鐵、林鐵與改線後的鐵道舊線，約 1,376 公里，許多已改成自行車道。"
+railStructures,"軌道高架、平面與地下段 Rail by Structure (Elevated, Surface, Underground)",TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"臺鐵、高鐵、捷運與輕軌約 2,060 公里，分成高架、平面、地下與隧道。"
+stationExits,車站出入口與電梯 Station Exits & Elevators,TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,臺北、高雄、臺中、桃園等地車站的出入口，北捷另有電梯與無障礙坡道，共 817 處。
+railYards,鐵道機廠與站場股道 Rail Depots & Yard Tracks,TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,機廠、車輛基地、調車場與貨場 39 處，加上站場股道與側線約 937 公里。
+railTrackPoints,"道岔、止衝擋與里程標 Switches, Buffer Stops & Kilometre Posts",TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"道岔、軌道盡頭的止衝擋、臺鐵里程標與高鐵每公里里程點，共 7,258 處。"
+hsrLimitZone,高鐵沿線限建範圍 High-Speed Rail Building Limit Zone,TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,高鐵臺北到左營沿線限制建築的範圍（2016 年版），約 58 平方公里。
 tunnelSystem,隧道與地下路段 Tunnels & Underground Sections,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,全臺公路、臺鐵、高鐵、捷運的隧道與地下路段，加上明隧道、步道與停用鐵道隧道共 640 座。
 tunnelVents,隧道與地下設施通風口 Tunnel & Underground Vents,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,雪山、八卦山等隧道的通風豎井，以及都會區地下軌道附近的通風口，共 84 處（含推定）。
 hkAdminBoundaries,18 區界線 District Boundaries,HK,香港,底圖,custom,verified,hk_admin_boundaries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港 18 區界線與 2021 普查人口

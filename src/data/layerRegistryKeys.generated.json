@@ -6884,6 +6884,13 @@
   ]
  },
  {
+  "key": "hsrLimitZone",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
+ },
+ {
   "key": "iOceanFishing",
   "country": "TW",
   "datasets": [
@@ -15537,6 +15544,27 @@
   ]
  },
  {
+  "key": "railStructures",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
+ },
+ {
+  "key": "railTrackPoints",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
+ },
+ {
+  "key": "railYards",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
+ },
+ {
   "key": "rainGauge",
   "country": "TW",
   "datasets": [
@@ -16734,6 +16762,13 @@
   "country": "TW",
   "datasets": [
    "state_property_tender_listings"
+  ]
+ },
+ {
+  "key": "stationExits",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
   ]
  },
  {

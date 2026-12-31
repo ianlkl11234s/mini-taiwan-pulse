@@ -18,20 +18,20 @@
   ]
  },
  "summary": {
-  "layerKeys": 3913,
-  "overlayConfigs": 645,
-  "runtimeSublayers": 1266,
+  "layerKeys": 3918,
+  "overlayConfigs": 650,
+  "runtimeSublayers": 1276,
   "byResolution": {
-   "runtime": 532,
+   "runtime": 537,
    "static-scan": 367,
    "unresolved": 1940,
    "shared-renderer": 1074
   },
   "byGeometry": {
-   "point": 723,
+   "point": 726,
    "heatmap": 264,
-   "line": 430,
-   "polygon": 1464,
+   "line": 433,
+   "polygon": 1466,
    "raster": 89,
    "label": 64,
    "3d": 30,
@@ -43,18 +43,18 @@
    "有渲染檔但無 paint 字面值": 23,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 3664,
+  "legendEntries": 3669,
   "legendTypes": {
-   "square-swatch": 616,
-   "svg-icon": 251,
-   "dot-swatch": 1235,
+   "square-swatch": 617,
+   "svg-icon": 252,
+   "dot-swatch": 1237,
    "gradient+dot-swatch": 94,
+   "square-swatch+svg-icon": 1113,
    "dot-swatch+hatch(missing)": 3,
    "dot-swatch+square-swatch+hatch(missing)": 2,
    "gradient+dot-swatch+svg-icon": 3,
    "dot-swatch+svg-icon": 73,
    "size+dot-swatch+svg-icon": 4,
-   "square-swatch+svg-icon": 1112,
    "gradient+size+dot-swatch": 5,
    "square-swatch+hatch(missing)": 7,
    "hatch(missing)": 3,
@@ -79,7 +79,7 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch+svg-icon": 1
   },
   "legendResolution": {
-   "ssr": 3619,
+   "ssr": 3624,
    "static": 45
   },
   "legendsWithIssues": 182,
@@ -108,7 +108,7 @@
  "stats": {
   "distributions": {
    "circle-radius@z10": {
-    "n": 440,
+    "n": 443,
     "min": 1.75,
     "p25": 4.5,
     "median": 4.5,
@@ -121,16 +121,16 @@
      "6.5×16",
      "6.857×16",
      "5×9",
-     "3.45×7",
-     "4.143×7"
+     "5.5×8",
+     "3.45×7"
     ],
     "dataDrivenCounted": 50,
     "notSet": 0,
     "unresolved": 23,
-    "decorationExcluded": 211
+    "decorationExcluded": 213
    },
    "circle-radius@z14": {
-    "n": 440,
+    "n": 443,
     "min": 2.6,
     "p25": 4.5,
     "median": 4.5,
@@ -140,27 +140,27 @@
      "4.5×220",
      "6×48",
      "3×47",
-     "6.5×23",
+     "6.5×24",
      "8×18",
      "7×15",
      "5×12",
-     "9×9"
+     "9×10"
     ],
     "dataDrivenCounted": 50,
     "notSet": 0,
     "unresolved": 23,
-    "decorationExcluded": 211
+    "decorationExcluded": 213
    },
    "circle-stroke-width@z14": {
-    "n": 463,
+    "n": 466,
     "min": 0,
     "p25": 1,
     "median": 1,
     "p75": 1.2,
     "max": 2.2,
     "mostCommon": [
-     "1×316",
-     "1.2×101",
+     "1×317",
+     "1.2×102",
      "1.4×12",
      "1.5×5",
      "1.3×4",
@@ -168,45 +168,45 @@
      "1.7×3",
      "0.6×2"
     ],
-    "dataDrivenCounted": 41,
+    "dataDrivenCounted": 42,
     "notSet": 0,
     "unresolved": 0,
-    "decorationExcluded": 211
+    "decorationExcluded": 213
    },
    "circle-opacity": {
-    "n": 459,
+    "n": 462,
     "min": 0,
     "p25": 0.75,
-    "median": 0.81,
+    "median": 0.828,
     "p75": 0.85,
     "max": 1,
     "mostCommon": [
      "0.85×143",
      "0.8×94",
-     "0.9×70",
+     "0.9×72",
      "0.75×55",
      "0.6×16",
      "0.45×15",
      "0.95×8",
      "0.54×7"
     ],
-    "dataDrivenCounted": 47,
+    "dataDrivenCounted": 48,
     "notSet": 0,
     "unresolved": 4,
-    "decorationExcluded": 211
+    "decorationExcluded": 213
    },
    "line-width@z10": {
-    "n": 206,
+    "n": 209,
     "min": 0.15,
     "p25": 0.733,
     "median": 1,
     "p75": 1,
     "max": 3,
     "mostCommon": [
-     "1×72",
-     "0.733×44",
+     "1×73",
+     "0.733×45",
      "0.5×34",
-     "2×13",
+     "2×14",
      "0.35×4",
      "1.075×4",
      "0.15×3",
@@ -218,18 +218,18 @@
     "decorationExcluded": 31
    },
    "line-width@z14": {
-    "n": 206,
+    "n": 209,
     "min": 0.15,
     "p25": 1,
-    "median": 1.225,
-    "p75": 1.933,
+    "median": 1.4,
+    "p75": 2,
     "max": 5,
     "mostCommon": [
      "1×53",
-     "1.4×45",
+     "1.4×46",
      "0.5×28",
-     "2×26",
-     "3.5×12",
+     "2×27",
+     "3.5×13",
      "1.2×8",
      "5×4",
      "0.7×4"
@@ -240,7 +240,7 @@
     "decorationExcluded": 31
    },
    "line-opacity": {
-    "n": 209,
+    "n": 212,
     "min": 0.04,
     "p25": 0.6,
     "median": 0.8,
@@ -250,7 +250,7 @@
      "0.6×59",
      "0.85×42",
      "0.8×40",
-     "0.9×16",
+     "0.9×18",
      "1×12",
      "0.65×11",
      "0.75×11",
@@ -262,7 +262,7 @@
     "decorationExcluded": 31
    },
    "fill-opacity": {
-    "n": 184,
+    "n": 186,
     "min": 0,
     "p25": 0.35,
     "median": 0.5,
@@ -473,14 +473,13 @@
     "officialBridgesHsinchu/line=3.5",
     "officialBridgesNewTaipei/line=3.5",
     "osmExpressway/line=3.5",
+    "railStructures/line=3.5",
     "riverRpiSegments/line=3.5",
     "riverRpiSegments/tidal=3.5",
     "speedZoneSegment/line=3.5",
     "sportsEventRoutes/focus=3.5",
     "tunnelSystem/line=3.5",
     "debrisFlowPotential/line=3.25",
-    "landSubsidenceCumulative/cumulative-line=2.6",
-    "landSubsidenceRate/rate-line=2.6",
     "activeFaults/line=0.5",
     "airports/line=0.5",
     "aviationNoiseZones/outline=0.5",
@@ -548,27 +547,28 @@
    "text-halo-width": []
   },
   "circleStroke": {
-   "隨底圖切換": 459,
+   "隨底圖切換": 462,
    "資料驅動": 2,
    "固定 #c2410c": 1,
    "無描邊（未設或寬 0）": 1
   },
   "circleStrokeThemePairs": {
    "暗 #e5e7eb → 淡 #ffffff": 318,
-   "暗 #0f172a → 淡 #ffffff": 104,
+   "暗 #0f172a → 淡 #ffffff": 105,
    "暗 #f8fafc → 淡 #0f172a": 1,
    "暗 #ffffff → 淡 #1a1a2e": 1,
    "暗 #0d1117 → 淡 #ffffff": 1,
-   "暗 #e5e7eb → 淡 #475569": 1
+   "暗 #e5e7eb → 淡 #475569": 1,
+   "暗 #0a0a14 → 淡 #ffffff": 1
   },
   "decorationSublayers": {
-   "count": 243,
+   "count": 245,
    "byType": {
-    "circle": 211,
+    "circle": 213,
     "line": 31,
     "fill": 1
    },
-   "keys": 209
+   "keys": 211
   },
   "lineDash": [
    "debrisFlowPotential/outline=[4,3]",
@@ -588,19 +588,19 @@
    "waterBasins/line=[2,2]"
   ],
   "lineCapJoin": {
-   "cap=(預設 butt) join=(預設 miter)": 148,
-   "cap=round join=round": 53,
+   "cap=(預設 butt) join=(預設 miter)": 149,
+   "cap=round join=round": 55,
    "cap=butt join=miter": 6,
    "cap=(預設 butt) join=round": 2
   },
   "themeDiff": {
-   "sublayersWithDiff": 940,
-   "of": 1266,
+   "sublayersWithDiff": 944,
+   "of": 1276,
    "byProperty": {
-    "circle-stroke-color": 459,
+    "circle-stroke-color": 462,
     "circle-stroke-opacity": 353,
     "circle-color": 287,
-    "line-color": 179,
+    "line-color": 180,
     "fill-opacity": 96,
     "heatmap-color": 85,
     "text-color": 65,
@@ -614,14 +614,14 @@
    }
   },
   "colorEncoding": {
-   "circle:categorical": 362,
+   "circle:categorical": 367,
    "circle:constant": 280,
-   "line:constant": 166,
-   "fill:categorical": 91,
+   "line:constant": 167,
+   "fill:categorical": 92,
    "heatmap:sequential": 89,
-   "line:categorical": 67,
+   "line:categorical": 69,
    "symbol:constant": 65,
-   "fill:constant": 46,
+   "fill:constant": 47,
    "fill:sequential-step": 19,
    "fill:sequential": 18,
    "circle:data-driven": 17,
@@ -1602,6 +1602,7 @@
   {"id":"hkWaterSupply","members":["hkWaterSupply"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch+square-swatch","features":{"dot":2,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●","12x10"],"swatchColorCount":3,"paintComparable":false},
   {"id":"hkWetlands","members":["hkWetlands"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":2,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":2,"paintComparable":false},
   {"id":"hkWoodland","members":["hkWoodland"],"components":[],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":false},
+  {"id":"hsrLimitZone","members":["hsrLimitZone"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":true},
   {"id":"idAccommodation","members":["idAccommodation"],"components":["IdDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":6,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":6,"paintComparable":false},
   {"id":"idAdminBoundaries","members":["idAdminBoundaries"],"components":["IdAdminBoundariesLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"svg-icon","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":3,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":1,"paintComparable":false},
   {"id":"idAquaculture","members":["idAquaculture"],"components":["IdDataLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":false},
@@ -2801,6 +2802,9 @@
   {"id":"publicWasteBaskets","members":["publicWasteBaskets"],"components":["PublicLifeOsmLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":1,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9],"swatchSizes":["10x10●"],"swatchColorCount":1,"paintComparable":true},
   {"id":"rail","members":["rail"],"components":["RailLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":9,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":9,"paintComparable":false},
   {"id":"railRoutes","members":["railRoutes"],"components":["RailRoutesLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"svg-icon","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":10,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":10,"paintComparable":true,"colorsNotInPaint":["#008659","#0cab2c","#43aa8b","#a8a8a8","#c48c31","#d90023","#e2211c","#ee6c00","#f8981d","#f8b61c"],"issues":["色票全數不在圖層 paint 中"]},
+  {"id":"railStructures","members":["railStructures"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"svg-icon","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":4,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":4,"paintComparable":true},
+  {"id":"railTrackPoints","members":["railTrackPoints"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":4,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":4,"paintComparable":true},
+  {"id":"railYards","members":["railYards"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch+svg-icon","features":{"dot":0,"square":3,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":3,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":6,"paintComparable":true},
   {"id":"rainGauge","members":["rainGauge"],"components":["RainGaugeLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":7,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":7,"paintComparable":false},
   {"id":"realEstateRentalGrid","members":["realEstatePresaleGrid","realEstatePresalePoint","realEstateRentalGrid","realEstateRentalPoint","realEstateSaleGrid","realEstateSalePoint"],"components":["RealEstateLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":5,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":21,"paintComparable":false},
   {"id":"regulatedFacilities","members":["regulatedFacilities"],"components":["RegulatedFacilitiesLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":1,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":8,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
@@ -2938,6 +2942,7 @@
   {"id":"sportsEvents","members":["sportsEvents"],"components":["SportsEventsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"size+dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":true},"fontSizes":[],"swatchColorCount":0,"paintComparable":true},
   {"id":"sportsSchool","members":["sportsCenter","sportsPark","sportsPrivate","sportsPublicOther","sportsSchool"],"components":["SportsVenueLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":27,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":34,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"statePropertyTenderListings","members":["statePropertyTenderListings"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":2,"paintComparable":true},
+  {"id":"stationExits","members":["stationExits"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":6,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":5,"paintComparable":true},
   {"id":"stationsMetro","members":["stationsMetro"],"components":["MetroStationsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":16,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":16,"paintComparable":true,"colorsNotInPaint":["#0070c0","#008659","#06b8e6","#0cab2c","#43aa8b","#6db7d0","#8246af","#8cc540","#a4ce4e","#c48c31","#d90023","#e2211c"],"issues":["15/16 個色票不在圖層 paint 中","圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"statsA1AccidentCount","members":["statsA1AccidentCount"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch+svg-icon","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":1,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":5,"paintComparable":false},
   {"id":"statsA1DeathCount","members":["statsA1DeathCount"],"components":["StatisticsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch+svg-icon","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":1,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":5,"paintComparable":false},
@@ -5357,6 +5362,7 @@
   "hkWaterSupply": {"label":"供水設施 Water Supply","theme":"水資源","dataClass":"D","color":"#2d82ff","legend":"hkWaterSupply","legendType":"dot-swatch+square-swatch","popup":"hkWaterSupply","params":{"opacity":{"name":"hkWaterSupplyOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"hkWaterSupplyScale","default":1,"min":0.3,"max":3},"controls":3},"hooks":["useHkWaterSupplyLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "hkWetlands": {"label":"濕地（生境判讀） Wetlands","theme":"自然保育","dataClass":"D","color":"#00b6a6","legend":"hkWetlands","legendType":"square-swatch","popup":"hkWetlands","params":{"opacity":{"name":"hkWetlandsOpacity","default":0.85,"min":0.1,"max":1},"controls":2},"hooks":["useHkWetlandsLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "hkWoodland": {"label":"林地（生境判讀） Woodland","theme":"林業","dataClass":"D","color":"#0c9743","legend":"hkWoodland","legendType":"square-swatch","popup":"hkWoodland","params":{"opacity":{"name":"hkWoodlandOpacity","default":0.85,"min":0.1,"max":1},"controls":2},"hooks":["useHkWoodlandLayer"],"siblings":[],"resolution":"unresolved","unresolvedReason":"hook 名無對應 export（Host 直接呼叫 factory），且 src/map 無引用本 key 的檔","evidence":[],"geometry":[],"render":["unknown"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "hsrLimitZone": {"label":"高鐵沿線限建範圍 High-Speed Rail Building Limit Zone","theme":"交通 Move","dataClass":"B","color":"#f472b6","legend":"hsrLimitZone","legendType":"square-swatch","popup":"hsrLimitZone","params":{"opacity":{"name":"hsrLimitZoneOpacity","default":0.65,"min":0.1,"max":1},"controls":1},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.65},"colors":{"fill-color":{"kind":"constant","count":1,"dark":["#f472b6"]}}},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.733,"z14":1.4},"line-opacity":0.95},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#e2e8f0"],"lightDiffers":true,"light":["#f472b6"]}},"themeDiff":["line-color"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "iOceanFishing": {"label":"iOcean 垂釣回報 iOcean Recreational Fishing Reports","theme":"海洋 Marine","dataClass":"B","color":"#0ea5e9","legend":"iOceanFishing","legendType":"gradient+dot-swatch","popup":"iOceanFishing","params":{"opacity":{"name":"iOceanFishingOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"iOceanFishingScale","default":1,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":10.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":1,"heatmap-weight":{"min":0,"max":1}},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":2.5,"z14":5},"circle-stroke-width":{"z10":0.6,"z14":0.6},"circle-opacity":0.8,"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"categorical","count":9,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "iOceanSightings": {"label":"iOcean 海洋生物目擊 iOcean Marine Wildlife Sightings","theme":"海洋 Marine","dataClass":"B","color":"#2563eb","legend":"iOceanSightings","legendType":"dot-swatch","popup":"iOceanSightings","params":{"opacity":{"name":"iOceanSightingsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"iOceanSightingsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.9,"z14":11.7},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":10}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.5,"z14":6.5},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"categorical","count":10},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "iPostBoxes": {"label":"i郵箱 iPost Box","theme":"基礎建設 Infrastructure","dataClass":"A","color":"#ef6c00","legend":null,"legendType":null,"popup":"iPostBox","params":{"opacity":{"name":"iPostBoxesOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"iPostBoxesScale","default":1,"min":0.3,"max":3},"controls":2},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":10,"z14":12},"circle-opacity":0,"circle-blur":1},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ef6c00"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.8,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ef6c00"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":false,"popup":true}},
@@ -6626,6 +6632,9 @@
   "publicWasteBaskets": {"label":"公共垃圾桶 Waste Baskets","theme":"基礎建設 Infrastructure","dataClass":"A","color":"#d97706","legend":"publicWasteBaskets","legendType":"dot-swatch","popup":"publicWasteBaskets","params":{"opacity":{"name":"publicWasteBasketsOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"publicWasteBasketsScale","default":1,"min":0.3,"max":3},"controls":2},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.257,"z14":10.8},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#d97706"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.85,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#d97706"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]},{"suffix":"label","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":15,"values":{"text-size":{"z10":10,"z14":12},"text-opacity":0.85,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":false},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]}],"geometry":["label","point"],"render":["circle","text"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "rail": {"label":"鐵道 Rail","theme":"交通 Move","dataClass":"D","color":"#ee6c00","legend":"rail","legendType":"dot-swatch","popup":null,"params":{"opacity":{"name":"railTrackOpacity","default":0.35,"min":0.05,"max":1},"size":{"name":"railOrbScale","default":0.00001,"min":0.000001,"max":0.00002},"height":{"name":"railAltOffset","default":110,"min":0,"max":500},"controls":6},"hooks":["railTracks"],"siblings":[],"resolution":"static-scan","scope":"hook","evidence":["src/map/lineFillSpec.ts","src/map/railTracks.ts"],"staticValues":{"fill-opacity":["non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts"],"line-cap":["unresolved:\"round\"","unresolved:\"butt\"","unresolved:\"round\""],"line-color":[{"kind":"expression"}],"line-dasharray":["non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts"],"line-join":["unresolved:\"round\"","unresolved:\"miter\"","unresolved:\"round\""],"line-opacity":["non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/railTracks.ts"],"line-width":["non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/railTracks.ts"]},"geometry":["line"],"render":["line"],"ironRules":{"opacity":true,"legend":true,"popup":false}},
   "railRoutes": {"label":"軌道路線 Rail Routes","theme":"交通 Move","dataClass":"A","color":"#ee6c00","legend":"railRoutes","legendType":"svg-icon","popup":"railRoutes","params":{"opacity":{"name":"railRoutesOpacity","default":0.9,"min":0.1,"max":1},"lineWidth":{"name":"railRoutesWidth","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1.933,"z14":3.533},"line-offset":{"z10":"unresolved:[\"get\",\"offset_slot\"]","z14":"unresolved:[\"get\",\"offset_slot\"]"},"line-opacity":0.9,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"data-driven","count":1,"dark":["#9ca3af"]}}}],"geometry":["line"],"render":["line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "railStructures": {"label":"軌道高架、平面與地下段 Rail by Structure (Elevated, Surface, Underground)","theme":"交通 Move","dataClass":"B","color":"#38bdf8","legend":"railStructures","legendType":"svg-icon","popup":"railStructures","params":{"opacity":{"name":"railStructuresOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"railStructuresScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":2,"z14":3.5},"line-opacity":0.9,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"categorical","count":5}}}],"geometry":["line"],"render":["line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "railTrackPoints": {"label":"道岔、止衝擋與里程標 Switches, Buffer Stops & Kilometre Posts","theme":"交通 Move","dataClass":"B","color":"#4ade80","legend":"railTrackPoints","legendType":"dot-swatch","popup":"railTrackPoints","params":{"opacity":{"name":"railTrackPointsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"railTrackPointsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.914,"z14":7.2},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":5}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":3.286,"z14":4},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"categorical","count":5},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
+  "railYards": {"label":"鐵道機廠與站場股道 Rail Depots & Yard Tracks","theme":"交通 Move","dataClass":"B","color":"#f59e0b","legend":"railYards","legendType":"square-swatch+svg-icon","popup":"railYards","params":{"opacity":{"name":"railYardsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"railYardsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","minzoom":10,"values":{"fill-opacity":0.36},"colors":{"fill-color":{"kind":"categorical","count":6}}},{"suffix":"track","type":"line","role":"main","geometry":"line","render":"line","minzoom":9,"values":{"line-width":{"z10":1,"z14":2},"line-opacity":0.9,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"categorical","count":6}}},{"suffix":"site","type":"circle","role":"main","geometry":"point","render":"circle","maxzoom":12,"values":{"circle-radius":{"z10":7.571,"z14":9},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"categorical","count":6},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0a0a14"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "rainGauge": {"label":"即時雨量 Rain Gauge","theme":"水資源 Water","dataClass":"D","color":"#3b82f6","legend":"rainGauge","legendType":"dot-swatch","popup":"rainGauge","params":{"opacity":{"name":"rainGaugeOpacity","default":1,"min":0.1,"max":1},"size":{"name":"rainGaugeScale","default":1,"min":0.5,"max":3},"controls":2},"hooks":["useRainGaugeLayer"],"siblings":[],"resolution":"static-scan","scope":"hook","evidence":["src/hooks/useRainGaugeLayer.ts","src/map/mapStyleScale.ts"],"staticValues":{"circle-blur":[0.8],"circle-color":["non-literal @src/hooks/useRainGaugeLayer.ts","non-literal @src/hooks/useRainGaugeLayer.ts"],"circle-opacity":["non-literal @src/hooks/useRainGaugeLayer.ts","non-literal @src/hooks/useRainGaugeLayer.ts"],"circle-radius":["non-literal @src/hooks/useRainGaugeLayer.ts","non-literal @src/hooks/useRainGaugeLayer.ts"],"circle-stroke-color":["non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"circle-stroke-opacity":["non-literal @src/hooks/useRainGaugeLayer.ts","non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"circle-stroke-width":["non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"heatmap-color":["non-literal @src/hooks/useRainGaugeLayer.ts","non-literal @src/map/mapStyleScale.ts"],"heatmap-intensity":[2.5,"non-literal @src/map/mapStyleScale.ts"],"heatmap-opacity":["non-literal @src/hooks/useRainGaugeLayer.ts","non-literal @src/map/mapStyleScale.ts"],"heatmap-radius":["non-literal @src/hooks/useRainGaugeLayer.ts","non-literal @src/map/mapStyleScale.ts"],"heatmap-weight":["non-literal @src/hooks/useRainGaugeLayer.ts","non-literal @src/map/mapStyleScale.ts"],"line-color":["non-literal @src/map/mapStyleScale.ts"],"line-opacity":["non-literal @src/map/mapStyleScale.ts"],"line-width":["non-literal @src/map/mapStyleScale.ts"],"text-allow-overlap":[0,1],"text-halo-color":["non-literal @src/map/mapStyleScale.ts"],"text-halo-width":["non-literal @src/map/mapStyleScale.ts"],"text-ignore-placement":[1],"text-size":["non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"]},"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "realEstatePresaleGrid": {"label":"預售熱力圖 Presale Grid","theme":"房地產 Real Estate","dataClass":"B","color":"#fd8d3c","legend":"realEstateRentalGrid","legendType":"gradient","popup":null,"params":{"opacity":{"name":"realEstateOpacity","default":0.7,"min":0.1,"max":1},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"presale-fill","type":"fill","role":"main","geometry":"grid","render":"fill","values":{"fill-opacity":0.8},"colors":{"fill-color":{"kind":"sequential","count":3,"dark":["#9a3504","#f27d1b","#ffefac"],"lightDiffers":true,"light":["#f5841e","#b94303","#662506"]}},"themeDiff":["fill-color","fill-opacity"]},{"suffix":"presale-line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.5,"z14":0.5},"line-opacity":0.6},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#a5a6b5"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["line-color","line-opacity"]}],"geometry":["grid","line"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":false}},
   "realEstatePresalePoint": {"label":"預售交易點 Presale Point","theme":"房地產 Real Estate","dataClass":"D","color":"#fd8d3c","legend":"realEstateRentalGrid","legendType":"gradient","popup":null,"params":{"opacity":{"name":"realEstateOpacity","default":0.7,"min":0.1,"max":1},"controls":2},"hooks":["useRealEstateTimeline","useRealEstatePointsLayer"],"siblings":["realEstatePresaleGrid","realEstateRentalGrid","realEstateRentalPoint","realEstateSaleGrid","realEstateSalePoint"],"resolution":"unresolved","unresolvedReason":"Three.js／WebGL CustomLayer，數值在 shader／材質（src/map/lazyThreeLayers.ts）","evidence":["src/map/lazyThreeLayers.ts"],"geometry":["3d"],"render":["three/custom"],"ironRules":{"opacity":true,"legend":true,"popup":false}},
@@ -6799,6 +6808,7 @@
   "sportsPublicOther": {"label":"其他公共場館 Other Public Venues","theme":"運動休閒 Sports & Leisure","dataClass":"A","color":"#26a69a","legend":"sportsSchool","legendType":"gradient+dot-swatch","popup":"sportsVenue","params":{"opacity":{"name":"sportsPublicOtherOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"sportsPublicOtherScale","default":0.5,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"public-other","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":7,"values":{"circle-radius":{"z10":{"min":1.5,"max":8},"z14":{"min":1.5,"max":8}},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":{"min":0.28,"max":0.8},"circle-stroke-opacity":{"min":0.224,"max":0.45}},"colors":{"circle-color":{"kind":"categorical","count":28,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "sportsSchool": {"label":"學校場館 School","theme":"運動休閒 Sports & Leisure","dataClass":"A","color":"#5c6bc0","legend":"sportsSchool","legendType":"gradient+dot-swatch","popup":"sportsVenue","params":{"opacity":{"name":"sportsSchoolOpacity","default":0.75,"min":0.1,"max":1},"size":{"name":"sportsSchoolScale","default":0.5,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"school-heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":10.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":3,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"school","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":{"min":1.5,"max":8},"z14":{"min":1.5,"max":8}},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":{"min":0.262,"max":0.75},"circle-stroke-opacity":{"min":0.21,"max":0.45}},"colors":{"circle-color":{"kind":"categorical","count":28,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "statePropertyTenderListings": {"label":"國有財產待標售標的 State Property for Tender","theme":"房地產 Real Estate","dataClass":"A","color":"#9333ea","legend":"statePropertyTenderListings","legendType":"dot-swatch","popup":"statePropertyTenderListings","params":{"opacity":{"name":"statePropertyTenderListingsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"statePropertyTenderListingsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9,"z14":10.8},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#9333ea","#db2777","#94a3b8"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5,"z14":6},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#a64dff","#e63480","#94a3b8"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]},{"suffix":"label","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":14,"values":{"text-size":{"z10":10,"z14":12},"text-opacity":0.9,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":false},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]}],"geometry":["label","point"],"render":["circle","text"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
+  "stationExits": {"label":"車站出入口與電梯 Station Exits & Elevators","theme":"交通 Move","dataClass":"B","color":"#4ade80","legend":"stationExits","legendType":"dot-swatch","popup":"stationExits","params":{"opacity":{"name":"stationExitsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"stationExitsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.9,"z14":11.7},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":5}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.5,"z14":6.5},"circle-stroke-width":{"z10":{"min":1.029,"max":2.057},"z14":{"min":1.2,"max":2.4}},"circle-opacity":{"min":0.135,"max":0.9},"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"categorical","count":5},"circle-stroke-color":{"kind":"categorical","count":6,"lightDiffers":true}},"themeDiff":["circle-stroke-color"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "stationsMetro": {"label":"捷運站 Metro Station","theme":"交通 Move","dataClass":"A","color":"#00bcd4","legend":"stationsMetro","legendType":"dot-swatch","popup":"railStation","params":{"opacity":{"name":"metroOpacity","default":1,"min":0.1,"max":1},"size":{"name":"stationScale","default":1,"min":0.3,"max":3},"height":{"name":"metroPillarHeight","default":0.2,"min":0.2,"max":3},"controls":5},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"metro-overview-point-glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":12.25,"z14":16},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"data-driven","count":0,"dark":[]}}},{"suffix":"metro-overview-point-core","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":{"min":1,"max":2},"z14":{"min":1,"max":2}},"circle-opacity":0.92,"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ffffff"]},"circle-stroke-color":{"kind":"categorical","count":2,"dark":["#6b7280","#0a0a14"],"lightDiffers":true,"light":["#1f2937","#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]},{"suffix":"metro-lowzoom-core","type":"circle","role":"main","geometry":"point","render":"circle","maxzoom":10,"values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":{"min":1,"max":2},"z14":{"min":1,"max":2}},"circle-opacity":0.92,"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ffffff"]},"circle-stroke-color":{"kind":"categorical","count":2,"dark":["#6b7280","#0a0a14"],"lightDiffers":true,"light":["#1f2937","#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]},{"suffix":"metro-pt-range","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":11,"values":{"circle-radius":{"z10":40,"z14":40},"circle-opacity":0.03,"circle-blur":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ffffff"],"lightDiffers":true,"light":["#00838f"]}},"themeDiff":["circle-color","circle-opacity"]},{"suffix":"metro-pt-glow-2","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":12.5,"z14":12.5},"circle-opacity":0.06,"circle-blur":1},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#00bcd4"],"lightDiffers":true,"light":["#00838f"]}},"themeDiff":["circle-color","circle-opacity"]},{"suffix":"metro-pt-glow-1","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":7.5,"z14":7.5},"circle-opacity":0.12,"circle-blur":0.6},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#00bcd4"],"lightDiffers":true,"light":["#00838f"]}},"themeDiff":["circle-color","circle-opacity"]},{"suffix":"metro-pt-fill","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":5,"z14":5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.08,"circle-stroke-opacity":0.3},"colors":{"circle-color":{"kind":"data-driven","count":0,"dark":[]},"circle-stroke-color":{"kind":"data-driven","count":0,"dark":[]}},"themeDiff":["circle-opacity","circle-stroke-opacity","circle-stroke-width"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "stationsTHSR": {"label":"高鐵站 THSR Station","theme":"交通 Move","dataClass":"A","color":"#ff8c00","legend":null,"legendType":null,"popup":"railStation","params":{"opacity":{"name":"thsrOpacity","default":1,"min":0.1,"max":1},"size":{"name":"stationScale","default":1,"min":0.3,"max":3},"height":{"name":"thsrPillarHeight","default":0.6,"min":0.2,"max":3},"controls":5},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"thsr-poly-glow-2","type":"line","role":"decoration","geometry":"line","render":"line","values":{"line-width":{"z10":15,"z14":15},"line-blur":{"z10":8,"z14":8},"line-opacity":0},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#ff8c00"],"lightDiffers":true,"light":["#cc7000"]}},"themeDiff":["line-color"]},{"suffix":"thsr-poly-glow-1","type":"line","role":"decoration","geometry":"line","render":"line","values":{"line-width":{"z10":6,"z14":6},"line-blur":{"z10":3,"z14":3},"line-opacity":0},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#ff8c00"],"lightDiffers":true,"light":["#cc7000"]}},"themeDiff":["line-color"]},{"suffix":"thsr-poly-fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.3},"colors":{"fill-color":{"kind":"constant","count":1,"dark":["#ff8c00"],"lightDiffers":true,"light":["#e8a040"]}},"themeDiff":["fill-color","fill-opacity"]},{"suffix":"thsr-poly-line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.5,"z14":0.5},"line-opacity":0.6},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#9ca3af"],"lightDiffers":true,"light":["#374151"]}},"themeDiff":["line-color"]},{"suffix":"thsr-point-glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":12.25,"z14":16},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ff8c00"]}}},{"suffix":"thsr-point-core","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.92,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ff8c00"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":false,"popup":true}},
   "stationsTRA": {"label":"台鐵站 TRA Station","theme":"交通 Move","dataClass":"A","color":"#b8a080","legend":null,"legendType":null,"popup":"railStation","params":{"opacity":{"name":"traOpacity","default":1,"min":0.1,"max":1},"size":{"name":"stationScale","default":1,"min":0.3,"max":3},"height":{"name":"traPillarHeight","default":0.5,"min":0.2,"max":3},"controls":5},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"tra-poly-glow-2","type":"line","role":"decoration","geometry":"line","render":"line","values":{"line-width":{"z10":15,"z14":15},"line-blur":{"z10":8,"z14":8},"line-opacity":0},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#ffffff"],"lightDiffers":true,"light":["#d4c4a8"]}},"themeDiff":["line-color"]},{"suffix":"tra-poly-glow-1","type":"line","role":"decoration","geometry":"line","render":"line","values":{"line-width":{"z10":6,"z14":6},"line-blur":{"z10":3,"z14":3},"line-opacity":0},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#ffffff"],"lightDiffers":true,"light":["#d4c4a8"]}},"themeDiff":["line-color"]},{"suffix":"tra-poly-fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.3},"colors":{"fill-color":{"kind":"constant","count":1,"dark":["#ffffff"],"lightDiffers":true,"light":["#e8dcc8"]}},"themeDiff":["fill-color","fill-opacity"]},{"suffix":"tra-poly-line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.5,"z14":0.5},"line-opacity":0.6},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#9ca3af"],"lightDiffers":true,"light":["#374151"]}},"themeDiff":["line-color"]},{"suffix":"tra-point-glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":12.25,"z14":16},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#b8a080"]}}},{"suffix":"tra-point-core","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.92,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#b8a080"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]},{"suffix":"tra-overview-point-glow","type":"circle","role":"decoration","geometry":"point","render":"circle","maxzoom":10,"values":{"circle-radius":{"z10":12.25,"z14":16},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#b8a080"]}}},{"suffix":"tra-overview-point-core","type":"circle","role":"main","geometry":"point","render":"circle","maxzoom":10,"values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.92,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#b8a080"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]},{"suffix":"tra-pt-glow-2","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":12.5,"z14":12.5},"circle-opacity":0,"circle-blur":1},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ffffff"],"lightDiffers":true,"light":["#d4c4a8"]}},"themeDiff":["circle-color"]},{"suffix":"tra-pt-glow-1","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":7.5,"z14":7.5},"circle-opacity":0,"circle-blur":0.6},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ffffff"],"lightDiffers":true,"light":["#d4c4a8"]}},"themeDiff":["circle-color"]},{"suffix":"tra-pt-fill","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.08,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#b8a080"],"lightDiffers":true,"light":["#a08060"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-opacity","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":false,"popup":true}},

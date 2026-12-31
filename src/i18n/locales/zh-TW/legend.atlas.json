@@ -97,5 +97,7 @@
   "legend.atlas.groundwaterRechargeZones": "地下水補注地質敏感區",
   "legend.atlas.geologicalHeritageZones": "地質遺跡地質敏感區",
   "legend.atlas.volcanoScenario": "災害種類：{scenario}",
-  "legend.atlas.legislativeDistricts11": "立委選舉區"
+  "legend.atlas.legislativeDistricts11": "立委選舉區",
+  "legend.atlas.exitApprox": "空心圓：位置約略，誤差可達 100 公尺",
+  "legend.atlas.hsrLimit": "高鐵沿線限建範圍"
 }

@@ -120,6 +120,11 @@ public/geo/freeway_interchanges.geojson
 public/geo/freeway_roadkill_records_20261124.pmtiles
 public/geo/freeway_roadside_devices_20261124.pmtiles
 public/geo/freeway_special_sections_20261124.pmtiles
+public/geo/hsr_limit_zone_20261231.pmtiles
+public/geo/rail_structures_20261231.pmtiles
+public/geo/rail_track_points_20261231.pmtiles
+public/geo/rail_yards_20261231.pmtiles
+public/geo/station_exits_20261231.pmtiles
 public/geo/tunnel_lines_20261230.pmtiles
 public/geo/tunnel_vents_20261230b.pmtiles
 public/geo/freeway_traffic_signs_v2.pmtiles

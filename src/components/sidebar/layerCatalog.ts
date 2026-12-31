@@ -1359,6 +1359,11 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("railRoutes"),
           fromManifest("disusedRailways"), // 台灣圖層補洞第二批（2026-12-23）
+          fromManifest("railStructures"), // 軌道設施（2026-12-31）
+          fromManifest("stationExits"),
+          fromManifest("railYards"),
+          fromManifest("railTrackPoints"),
+          fromManifest("hsrLimitZone"),
           fromManifest("highways"),
           fromManifest("osmExpressway"),
           fromManifest("provincialRoads"),
