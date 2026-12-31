@@ -4810,11 +4810,11 @@
    "s3_key": "deploy-assets/geo/h3_territory/tw_h3_grid_20261215.pmtiles"
   },
   {
-   "path": "public/geo/helipads_20261231.pmtiles",
-   "bytes": 127351,
-   "sha256": "9861f5efb47f419b442ae062a6da260b0ffb5092d8607c8ba4c01de6b8cb2f6b",
+   "path": "public/geo/helipads_20261231b.pmtiles",
+   "bytes": 813444,
+   "sha256": "a13b7af239adb943a79e656bebd69b217993040c0c5e83cd56bbc1d06b2dcab6",
    "delivery": "r2",
-   "s3_key": "deploy-assets/geo/helipads_20261231.pmtiles"
+   "s3_key": "deploy-assets/geo/helipads_20261231b.pmtiles"
   },
   {
    "path": "public/geo/historical_water_1944_taipei.geojson",
@@ -5155,11 +5155,11 @@
    "s3_key": "deploy-assets/geo/curb_ramps_20261231.pmtiles"
   },
   {
-   "path": "public/geo/footbridges_20261231.pmtiles",
-   "bytes": 1641256,
-   "sha256": "ebced9961673d4a5623397edeef5f1b10b76edb5684c982b783c4ba1d6d8a035",
+   "path": "public/geo/footbridges_20261231b.pmtiles",
+   "bytes": 1763423,
+   "sha256": "58d33d14362c897cb70b1c518bdc34c4ae3262ef9c383ed1e6b3e1ce3f8816ae",
    "delivery": "r2",
-   "s3_key": "deploy-assets/geo/footbridges_20261231.pmtiles"
+   "s3_key": "deploy-assets/geo/footbridges_20261231b.pmtiles"
   },
   {
    "path": "public/geo/painted_sidewalks_tpe_20261231.pmtiles",
@@ -5176,11 +5176,11 @@
    "s3_key": "deploy-assets/geo/pedestrian_crossings_20261231.pmtiles"
   },
   {
-   "path": "public/geo/sidewalks_20261231.pmtiles",
-   "bytes": 14016245,
-   "sha256": "683616affcfca5ae3f665b3461c5d22c5bdd83776102e71d4d131b17dfea8532",
+   "path": "public/geo/sidewalks_20261231b.pmtiles",
+   "bytes": 14256438,
+   "sha256": "4a0e2601482d37d075f23c73cb58302260f6e27ce16369d584699679c02c41a7",
    "delivery": "r2",
-   "s3_key": "deploy-assets/geo/sidewalks_20261231.pmtiles"
+   "s3_key": "deploy-assets/geo/sidewalks_20261231b.pmtiles"
   },
   {
    "path": "public/geo/bus_lanes_20261231.pmtiles",
@@ -5216,6 +5216,20 @@
    "sha256": "ef8b7940138c1946087aba16e1a1067482246ca4f4ff6e4e3242bc3a765ae62d",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/ropeways_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/crosswalk_junctions_tnn_20261231.pmtiles",
+   "bytes": 88827,
+   "sha256": "13f49571527d3da30a0874f9485c355e38f34f58a5fcac4bc02bc4082bacfb62",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/crosswalk_junctions_tnn_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/curb_ramp_density_20261231.pmtiles",
+   "bytes": 3333945,
+   "sha256": "5ede8bfa5797077efdf48a1d5ab0879d1ea6c4fcbc04e8c33bde1ad4b281fc36",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/curb_ramp_density_20261231.pmtiles"
   },
   {
    "path": "public/geo/tunnel_lines_20261230.pmtiles",

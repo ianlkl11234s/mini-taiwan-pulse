@@ -1652,5 +1652,7 @@
   "layer.cityTrafficDevices": "市街地の車両感知器・情報板",
   "layer.busTerminals": "バスターミナル・待合所",
   "layer.busLanes": "バス専用レーン",
-  "layer.ropeways": "ロープウェイ・索道"
+  "layer.ropeways": "ロープウェイ・索道",
+  "layer.curbRampDensity": "歩道スロープの密度",
+  "layer.crosswalkJunctionsTnn": "台南市の横断歩道のある交差点"
 }

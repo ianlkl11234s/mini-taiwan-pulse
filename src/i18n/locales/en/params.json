@@ -3569,5 +3569,12 @@
   "param.ropeways.載客纜車": "Passenger ropeway",
   "param.ropeways.貨運索道與流籠": "Goods ropeway",
   "param.ropeways.車站": "Station",
-  "param.ropeways.塔柱": "Pylon"
+  "param.ropeways.塔柱": "Pylon",
+  "param.curbRampDensity.未滿 10 個": "Under 10",
+  "param.curbRampDensity.10 到未滿 20 個": "10 to under 20",
+  "param.curbRampDensity.20 到未滿 30 個": "20 to under 30",
+  "param.curbRampDensity.30 個以上": "30 or more",
+  "param.curbRampDensity.人行道不到 1 公里": "Under 1 km of sidewalk",
+  "param.helipads.空勤臨時起降場地": "Temporary site, Air Service Corps",
+  "param.helipads.民營飛行場": "Private heliport"
 }

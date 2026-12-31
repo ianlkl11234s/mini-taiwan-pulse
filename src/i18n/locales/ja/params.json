@@ -3675,5 +3675,12 @@
   "param.ropeways.載客纜車": "旅客ロープウェイ",
   "param.ropeways.貨運索道與流籠": "貨物索道",
   "param.ropeways.車站": "駅",
-  "param.ropeways.塔柱": "支柱"
+  "param.ropeways.塔柱": "支柱",
+  "param.curbRampDensity.未滿 10 個": "10 未満",
+  "param.curbRampDensity.10 到未滿 20 個": "10 以上 20 未満",
+  "param.curbRampDensity.20 到未滿 30 個": "20 以上 30 未満",
+  "param.curbRampDensity.30 個以上": "30 以上",
+  "param.curbRampDensity.人行道不到 1 公里": "歩道が 1 km 未満",
+  "param.helipads.空勤臨時起降場地": "空勤総隊の臨時離着陸場",
+  "param.helipads.民營飛行場": "民間ヘリポート"
 }

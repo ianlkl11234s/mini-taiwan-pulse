@@ -1652,5 +1652,7 @@
   "layer.cityTrafficDevices": "City Traffic Detectors & Message Signs",
   "layer.busTerminals": "Bus Terminals & Shelters",
   "layer.busLanes": "Bus Lanes",
-  "layer.ropeways": "Ropeways & Cable Cars"
+  "layer.ropeways": "Ropeways & Cable Cars",
+  "layer.curbRampDensity": "Curb Ramp Density",
+  "layer.crosswalkJunctionsTnn": "Tainan Crosswalk Junctions"
 }

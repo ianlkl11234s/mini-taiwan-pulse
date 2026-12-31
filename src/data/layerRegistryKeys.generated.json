@@ -2566,6 +2566,13 @@
   ]
  },
  {
+  "key": "crosswalkJunctionsTnn",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "crosswalksTpe",
   "country": "TW",
   "datasets": [
@@ -2605,6 +2612,13 @@
   "country": "TW",
   "datasets": [
    "cup_recycle_points"
+  ]
+ },
+ {
+  "key": "curbRampDensity",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {

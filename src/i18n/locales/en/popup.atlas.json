@@ -655,5 +655,10 @@
   "popup.atlas.rdAddress": "Address",
   "popup.atlas.rdLayout": "Lane position",
   "popup.atlas.rdDirection": "Direction",
-  "popup.atlas.rdOpened": "Opened (ROC year)"
+  "popup.atlas.rdOpened": "Opened (ROC year)",
+  "popup.atlas.pdRamps": "Ramps",
+  "popup.atlas.pdKm": "Sidewalk length",
+  "popup.atlas.pdPerKm": "Ramps per km",
+  "popup.atlas.pdHeight": "Clear height",
+  "popup.atlas.afLoc": "Position check"
 }
