@@ -5043,6 +5043,41 @@
    "s3_key": "deploy-assets/geo/triangulation_points_moi.geojson"
   },
   {
+   "path": "public/geo/hsr_limit_zone_20261231.pmtiles",
+   "bytes": 163990,
+   "sha256": "4add4447964b924f0985c1848ad1da29338f28ca7bb5da2dbcdea8876f17b74a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/hsr_limit_zone_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/rail_structures_20261231.pmtiles",
+   "bytes": 1251782,
+   "sha256": "7d66e553ebe9575803a8d812176e6803169d5efd79584adab8df5731708bbd46",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/rail_structures_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/rail_track_points_20261231.pmtiles",
+   "bytes": 732919,
+   "sha256": "6b925ffb7b5f1204e8518b9460ffffcde820f645173292ed3d0af68a77f77a5d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/rail_track_points_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/rail_yards_20261231.pmtiles",
+   "bytes": 861932,
+   "sha256": "74fafab106e4c77412e5a66f296ccb98e025a38134046f491bf65f250a39e16e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/rail_yards_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/station_exits_20261231.pmtiles",
+   "bytes": 199563,
+   "sha256": "6689b2c82fe38d93212237301f57c00c2540117adcbd0185593ec1dd7020e748",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/station_exits_20261231.pmtiles"
+  },
+  {
    "path": "public/geo/tunnel_lines_20261230.pmtiles",
    "bytes": 738152,
    "sha256": "7515372a7828fae5c1b370aa5c022c0408f4d6bc45ae6305b40aecac53690411",

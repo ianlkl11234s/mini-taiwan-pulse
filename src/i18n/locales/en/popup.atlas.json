@@ -612,5 +612,13 @@
   "popup.atlas.tunDiameter": "Inner diameter",
   "popup.atlas.tunMileage": "Freeway mileage",
   "popup.atlas.tunConfidence": "Location confidence",
-  "popup.atlas.tunLicenseMixed": "Open Government Data License v1.0 (Taiwan); OpenStreetMap parts under ODbL"
+  "popup.atlas.tunLicenseMixed": "Open Government Data License v1.0 (Taiwan); OpenStreetMap parts under ODbL",
+  "popup.atlas.rfSystem": "System",
+  "popup.atlas.rfLength": "Mapped length",
+  "popup.atlas.rfElev": "Track elevation",
+  "popup.atlas.rfPosition": "Position source",
+  "popup.atlas.rfSite": "Site",
+  "popup.atlas.rfTrack": "Track length on site",
+  "popup.atlas.rfArea": "Area",
+  "popup.atlas.rfFileDate": "File date"
 }

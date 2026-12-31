@@ -612,5 +612,13 @@
   "popup.atlas.tunDiameter": "内径",
   "popup.atlas.tunMileage": "国道キロ程",
   "popup.atlas.tunConfidence": "位置の確度",
-  "popup.atlas.tunLicenseMixed": "台湾政府オープンデータライセンス第1版（OpenStreetMap 部分は ODbL）"
+  "popup.atlas.tunLicenseMixed": "台湾政府オープンデータライセンス第1版（OpenStreetMap 部分は ODbL）",
+  "popup.atlas.rfSystem": "路線の種類",
+  "popup.atlas.rfLength": "図上の長さ",
+  "popup.atlas.rfElev": "軌道の標高",
+  "popup.atlas.rfPosition": "位置の出典",
+  "popup.atlas.rfSite": "所在施設",
+  "popup.atlas.rfTrack": "構内の線路延長",
+  "popup.atlas.rfArea": "面積",
+  "popup.atlas.rfFileDate": "データの日付"
 }

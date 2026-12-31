@@ -284,6 +284,49 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       { value: "rail_disused", zh: "停用鐵道隧道" },
     ],
   },
+  railStructures: {
+    property: "structure",
+    label: "型式",
+    options: [
+      { value: "elevated", zh: "高架或橋梁" },
+      { value: "surface", zh: "平面" },
+      { value: "underground", zh: "地下化" },
+      { value: "tunnel", zh: "隧道" },
+    ],
+  },
+  stationExits: {
+    property: "category",
+    label: "種類",
+    options: [
+      { value: "exit_yes", zh: "無障礙出入口" },
+      { value: "exit_no", zh: "一般出入口（非無障礙）" },
+      { value: "exit_unknown", zh: "出入口（無障礙資訊不明）" },
+      { value: "elevator", zh: "出入口電梯" },
+      { value: "ramp", zh: "無障礙坡道" },
+    ],
+  },
+  railYards: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "depot", zh: "機廠與車輛基地" },
+      { value: "freight_yard", zh: "調車場與貨場" },
+      { value: "rail_land", zh: "車站與其他鐵路用地" },
+      { value: "track_yard", zh: "站場股道" },
+      { value: "track_siding", zh: "側線" },
+      { value: "track_spur", zh: "支線與專用線" },
+    ],
+  },
+  railTrackPoints: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "switch", zh: "道岔" },
+      { value: "buffer_stop", zh: "止衝擋" },
+      { value: "hsr_km", zh: "高鐵里程（每公里）" },
+      { value: "milestone", zh: "臺鐵里程標" },
+    ],
+  },
   tunnelVents: {
     property: "facility",
     label: "設施種類",

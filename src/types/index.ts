@@ -206,6 +206,7 @@ export type ExpandableLayerKey =
   | "pollutionPetitionHotspots" | "airQualityZones" | "airPollutionControlZones" | "nationalParkHazardSpots" | "publicArtworks" | "indigenousReservedLand" | "coolingSpots" | "hakkaSites" | "lifeJacketStations" | "groundwaterRechargeZones" | "geologicalHeritageZones" // 台灣圖層補洞第一批（2026-12-23）
   | "volcanoHazardPotential" | "nationalParkZoning" | "feederHostingCapacity" | "trafficSignalsMultiCity" | "coastOilSensitivity" | "irrigationWaterQuality" | "droughtWells" | "legislativeDistricts11" | "eastScreenlineTraffic" | "disusedRailways" // 台灣圖層補洞第二批（2026-12-23）
   | "tunnelSystem" | "tunnelVents" // 隧道系統（2026-12-30）
+  | "railStructures" | "stationExits" | "railYards" | "railTrackPoints" | "hsrLimitZone" // 軌道設施（2026-12-31）
   | "indigenousTraditionalTerritory" // 原住民族傳統領域（2026-12-23）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
   | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
@@ -1038,6 +1039,11 @@ export interface FeatureInfo {
     | "disusedRailways"
     | "tunnelSystem"
     | "tunnelVents"
+    | "railStructures"
+    | "stationExits"
+    | "railYards"
+    | "railTrackPoints"
+    | "hsrLimitZone"
     | "pollutionPetitionHotspots"
     | "airQualityZones"
     | "airPollutionControlZones"
@@ -1717,6 +1723,16 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   tunnelSystem: boolean;
   /** 隧道與地下設施通風口 */
   tunnelVents: boolean;
+  /** 軌道高架、平面與地下段 */
+  railStructures: boolean;
+  /** 車站出入口與電梯 */
+  stationExits: boolean;
+  /** 鐵道機廠與站場股道 */
+  railYards: boolean;
+  /** 道岔、止衝擋與里程標 */
+  railTrackPoints: boolean;
+  /** 高鐵沿線限建範圍 */
+  hsrLimitZone: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：公害陳情熱區 */
   pollutionPetitionHotspots: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：空氣品質區 */

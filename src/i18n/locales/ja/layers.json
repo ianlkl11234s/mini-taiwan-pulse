@@ -1625,5 +1625,10 @@
   "layer.statsTelecomCountyWeekendDay": "携帯信号人口：休日日中の活動人口（県市）",
   "layer.statsTelecomCountyWeekdayDayNightRatio": "携帯信号人口：平日日中÷平日夜間（県市）",
   "layer.statsTelecomCountyWeekendDayRatio": "携帯信号人口：休日日中÷平日日中（県市）",
-  "layer.statsTelecomCountyNightRegisteredRatio": "携帯信号人口：平日夜間÷戸籍人口（県市）"
+  "layer.statsTelecomCountyNightRegisteredRatio": "携帯信号人口：平日夜間÷戸籍人口（県市）",
+  "layer.railStructures": "鉄道の高架・地上・地下区間",
+  "layer.stationExits": "駅の出入口とエレベーター",
+  "layer.railYards": "車両基地と構内線",
+  "layer.railTrackPoints": "分岐器・車止め・距離標",
+  "layer.hsrLimitZone": "高速鉄道沿線の建築制限範囲"
 }
