@@ -102,7 +102,7 @@
   "popup.field.industry": "行業",
   "popup.common.missingValue": "缺值",
   "popup.common.no": "否",
-  "popup.field.snapshot": "快照",
+  "popup.field.snapshot": "資料日期",
   "popup.field.version": "版本",
   "popup.field.brand": "品牌",
   "popup.field.facilityType": "設施類型",
@@ -120,7 +120,7 @@
   "popup.field.publicPrivate": "公私別",
   "popup.field.dataAge": "資料年齡",
   "popup.field.dataVersion": "資料版本",
-  "popup.field.snapshotDate": "快照日期",
+  "popup.field.snapshotDate": "資料日期",
   "popup.field.coordPrecision": "座標精度",
   "popup.field.coverageScope": "涵蓋範圍",
   "popup.field.serviceHours": "服務時間",
@@ -134,5 +134,5 @@
   "popup.field.penaltyDate": "裁處日期",
   "popup.field.penaltyType": "裁處類型",
   "popup.field.severityReason": "分層原因",
-  "popup.field.snapshotAt": "快照時間"
+  "popup.field.snapshotAt": "資料時間"
 }

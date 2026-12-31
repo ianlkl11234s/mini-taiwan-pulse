@@ -489,7 +489,7 @@ function JpHeightCoverageNote({ kind }: { kind: "buildings" | "canopy" }) {
   const canopyOverview = loaded && loaded.status !== "unavailable" ? loaded.catalog.canopyOverview : undefined;
   const canopyResolution = canopyOverview?.pixelSizeProjectedM === undefined ? i18n.t("legend.urban.canopyResolutionUnknown") : i18n.t("legend.urban.canopyResolution", { m: canopyOverview.pixelSizeProjectedM });
   return <div style={{ fontSize: FONT_SIZE.xs, lineHeight: 1.5, marginTop: 5 }}>
-    {state.status === "loading" ? i18n.t("legend.urban.jpCoverageLoading") : state.status === "unavailable" ? i18n.t("legend.urban.jpCoverageUnavailable", { error: state.error ?? i18n.t("legend.urban.jpCoverageRetry") }) : <>
+    {state.status === "loading" ? i18n.t("legend.urban.jpCoverageLoading") : state.status === "unavailable" ? <span title={state.error ?? undefined}>{i18n.t("legend.urban.jpCoverageUnavailable")}</span> : <>
       <div>{i18n.t("legend.urban.jpCoverageRegions", { regions: regions.length, active })}</div>
       <div>{regions.length === 0 ? i18n.t("legend.urban.jpCoverageNone") : i18n.t("legend.urban.jpCoverageList")}</div>
       {canopyOverviewActive && <div>{i18n.t("legend.urban.canopyOverview", { resolution: canopyResolution, coverage: canopyOverview?.coverage === "source-coverage" ? i18n.t("legend.urban.coverageSource") : i18n.t("legend.urban.coveragePartial") })}</div>}

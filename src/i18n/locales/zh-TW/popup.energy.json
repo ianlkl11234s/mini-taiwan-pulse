@@ -1,5 +1,5 @@
 {
-  "popup.energy.outputLoadFailed": "24h 時序載入失敗",
+  "popup.energy.outputLoadFailed": "近 24 小時的發電量沒有載入，請關閉後再點一次",
   "popup.energy.outputLoading": "24h 時序載入中…",
   "popup.energy.outputNoData": "24h 內無機組資料",
   "popup.energy.output24h": "24h 出力（MW）",
@@ -51,7 +51,7 @@
   "popup.energy.figureDesc": "圖件說明",
   "popup.energy.openReport": "開報告 ↗",
   "popup.energy.openFigure": "開圖件 ↗",
-  "popup.energy.permitNote": "⚠ 政府原始資料位置精度約 1km，呈網格狀； 設置日 / 行政區欄位上游未提供",
+  "popup.energy.permitNote": "⚠ 政府原始資料位置精度約 1km，呈網格狀；來源沒有提供設置日與行政區",
   "popup.energy.operatingEntity": "營運",
   "popup.energy.chargingPoints": "充電位",
   "popup.energy.spaces": "車位",

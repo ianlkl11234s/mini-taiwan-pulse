@@ -158,10 +158,10 @@ export function LegendNotesDisclosure({ children, resetKey }: { children: ReactN
   </div>;
 }
 
-export function LegendNote({ children, style }: { children: ReactNode; style?: CSSProperties }) {
+export function LegendNote({ children, style, title }: { children: ReactNode; style?: CSSProperties; title?: string }) {
   const t = useLegendTheme();
   if (useLegendCompact()) return null;
-  return <div style={{ marginTop: 4, fontSize: FONT_SIZE.xs, color: t.textDim, lineHeight: 1.4, ...style }}>{children}</div>;
+  return <div title={title} style={{ marginTop: 4, fontSize: FONT_SIZE.xs, color: t.textDim, lineHeight: 1.4, ...style }}>{children}</div>;
 }
 
 const RESTRICTION_KEYS: Record<RestrictionKind, "legend.restriction.nonCommercial" | "legend.restriction.noDerivatives" | "legend.restriction.ownerOnly" | "legend.restriction.noRedistribution" | "legend.restriction.commercialConditions"> = {

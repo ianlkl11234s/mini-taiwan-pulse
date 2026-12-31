@@ -47,7 +47,7 @@ describe("鄉鎮檔案圖表資料：載入", () => {
       createElement(DetailView, { state, retry: () => {}, code: "x", theme: DARK_FEATURE, isDark: true, children: () => "CHART" }));
     const err = render({ status: "error" });
     expect(err).toContain('role="alert"');
-    expect(err).toContain("圖表資料載入失敗");
+    expect(err).toContain("圖表沒有載入");
     expect(err).toContain("重試");
     expect(err).not.toContain("CHART");
     expect(err).not.toMatch(/>0</);

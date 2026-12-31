@@ -46,7 +46,7 @@ export function OwnerDataFailure({ asset, i18n }: { asset: OwnerDataAssetName; i
   const get = () => ownerDataStatus.get(asset);
   const st = useSyncExternalStore(ownerDataStatus.subscribe, get, get);
   if (st.state !== "error") return null;
-  return <LegendNote>{i18n.t("legend.agri.ownerDataLoadFailed", { reason: st.error })}</LegendNote>;
+  return <LegendNote title={st.error}>{i18n.t("legend.agri.ownerDataLoadFailed")}</LegendNote>;
 }
 
 export function LivestockFarmLegend() {

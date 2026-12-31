@@ -17,7 +17,7 @@
   "chat.error.generic": "Something went wrong. Please try again later.",
   "chat.error.auth": "Invalid key or no permission",
   "chat.error.network": "Can't reach this AI service. Check your connection or try another provider.",
-  "chat.error.testFailed": "Connection test failed",
+  "chat.error.testFailed": "Couldn't connect. Check your key and network.",
   "chat.key.title": "Key settings",
   "chat.key.back": "Back to chat",
   "chat.key.modelDefault": "{name} (fast・default)",
@@ -37,6 +37,6 @@
   "chat.key.delete": "Delete key",
   "chat.key.risk": "Your key stays in this browser, for as long as you choose above. Chats go straight to the AI service you pick. They don't pass through this site's servers, and we never record your key. Consider a separate key with a low limit (such as an OpenAI project key with a monthly spending cap, an Anthropic workspace key, or the Gemini free tier) to limit the damage if it leaks.",
   "chat.toolDone": "Map action done",
-  "chat.toolFailed": "Tool failed",
+  "chat.toolFailed": "This step didn't finish. Try asking another way.",
   "chat.key.testOk": "Key verified"
 }

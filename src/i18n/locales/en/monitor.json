@@ -129,7 +129,7 @@
   "monitor.wall.channelsAvailable": "{count} channels available",
   "monitor.wall.emergencyBadge": "Disaster",
   "monitor.wall.inOther": "Playing in another slot",
-  "monitor.wall.resolveFailed": "Resolve failed",
+  "monitor.wall.resolveFailed": "Stream not found",
   "monitor.wall.resolving": "Resolving…",
   "monitor.wall.liveBadge": "Live",
   "monitor.wall.waiting": "Waiting to resolve the live stream of {handle}",

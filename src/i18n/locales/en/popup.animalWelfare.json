@@ -22,7 +22,7 @@
   "popup.animalWelfare.utilization": "Capacity utilization",
   "popup.animalWelfare.inShelter": "Animals in care",
   "popup.animalWelfare.approvedCapacity": "Approved capacity",
-  "popup.animalWelfare.asOfNote": "Data as of {period}; monthly granularity, not a live status. Official totals use only the same source monthly report and are not summed across sources.",
+  "popup.animalWelfare.asOfNote": "Data as of {period}; one record per month, not live. Official totals use only the same source's monthly report and are not added across sources.",
   "popup.animalWelfare.officialMonthFallback": "the month returned by the official source",
   "popup.animalWelfare.serviceSite": "Animal service site",
   "popup.animalWelfare.service": "Services",

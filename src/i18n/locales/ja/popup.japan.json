@@ -11,7 +11,7 @@
   "popup.japan.lodgingCount": "{count}軒",
   "popup.japan.perKm2": "1km²あたり",
   "popup.japan.countContract": "集計ルール",
-  "popup.japan.countContractValue": "描画可能な正規エンティティのみを集計します。OSM のカバレッジは重ねず、ジオメトリのないデータは補いません。",
+  "popup.japan.countContractValue": "座標のある宿泊施設だけを集計しています。OpenStreetMapのデータは含みません。",
   "popup.japan.waterDefault": "日本の水資源データ",
   "popup.japan.classBySubtype": "出典データのサブタイプ {match}",
   "popup.japan.classByName": "施設名「{match}」から推定",

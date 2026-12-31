@@ -26,7 +26,7 @@
   "smallMultiples.current": "目前",
   "smallMultiples.boundaryDiffers": "邊界版本不同",
   "smallMultiples.loading": "載入中…",
-  "smallMultiples.failed": "載入失敗：{error}",
+  "smallMultiples.failed": "這一年沒有載入，請按重試",
   "smallMultiples.retry": "重試",
   "smallMultiples.missingCount": "缺值 {count} 區",
   "smallMultiples.suppressedCount": "遮蔽 {count} 區",
