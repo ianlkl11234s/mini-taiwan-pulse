@@ -29,3 +29,7 @@
   cursor: pointer;
 }
 .analytics-choice button:hover { background: var(--control-bg-hover); }
+/* 手機：底部有收合的圖層面板，往上讓開 */
+@media (max-width: 768px) {
+  .analytics-choice { bottom: calc(env(safe-area-inset-bottom, 0px) + 52px); }
+}
