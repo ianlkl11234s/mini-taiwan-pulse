@@ -2,7 +2,7 @@ import { supabase } from "./supabase";
 
 /** 走 Worker 共用快取的 RPC（deploy/cloudflare/src/live-rpc.js 的白名單，兩邊要一起改） */
 export type CachedRpcName =
-  | "get_ship_dates" | "get_ship_trails"
+  | "get_ship_dates" | "get_ship_trails" | "get_ais_signals_day"
   | "get_flight_dates" | "get_flight_trails"
   | "get_bus_trails" | "get_bus_intercity_trails" | "get_tourist_shuttle_trails"
   | "get_road_events_day" | "get_road_congestion_day" | "get_freeway_congestion_day"

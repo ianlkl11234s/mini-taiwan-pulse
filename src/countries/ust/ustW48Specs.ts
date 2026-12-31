@@ -4,9 +4,9 @@
  * HOLD 不接；表演場館與遊樂類依名稱細分類收錄、動物收容救援照收（站主 2026-12-24 決定）。子圖層 id 寫成字面值（gisClickRegistry 測試以字面比對）。
  * 本檔只 import 型別（避免循環相依）。
  */
-import type { L3, PhCat, PhCatGetter, PhField, PhPart } from "./intlLayerShared";
+import type { L3, PhCat, PhCatGetter, PhField, PhPart } from "../../data/intlLayerShared";
 import type { UstCc, UstLayerSpec, UstPartFile } from "./ustDataLayers";
-import type { UstDataKey } from "./ustDataKeys";
+import type { UstDataKey } from "./keys";
 import type { UstW23Helpers } from "./ustW23Specs";
 
 const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });

@@ -2,9 +2,9 @@
  * 美國屬地第 2–3 波（2026-12-24）分級面：一層多指標用面板切換，缺值畫灰「無資料」（0 是 0，不是缺值）。
  * 引擎：hook `useUstMetricLayers.ts`、圖例 `ustLegends.tsx`、popup 重用 `makePhPanel`。
  */
-import type { L3, PhField, PhLayerSpec, PhNote } from "./intlLayerShared";
-import type { UstMetricKey } from "./ustDataKeys";
-import type { LayerSourceInfo } from "./layerSourceInfo";
+import type { L3, PhField, PhLayerSpec, PhNote } from "../../data/intlLayerShared";
+import type { UstMetricKey } from "./keys";
+import type { LayerSourceInfo } from "../../data/layerSourceInfo";
 
 export const UST_METRIC_FETCHED_AT = "2026-12-24";
 

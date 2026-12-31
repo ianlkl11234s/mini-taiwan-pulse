@@ -3,17 +3,11 @@
 // 「來源機關／授權」（from: "catalog"，與 metadata.data_catalog 同一解析規則）一次產生，之後手動維護。
 // 字串值是原文；{ key } 是既有 i18n key；{ "zh-TW", en, ja } 是三語各自的原文。
 // 型別與解析在 ./layerSourceInfo.ts。
-import { UST_SOURCE_INFO } from "./ustDataLayers";
-import { UST_METRIC_SOURCE_INFO } from "./ustMetricLayers";
-import { US_SOURCE_INFO } from "./usDataLayers";
 import type { LayerSourceInfo, SourceText } from "./layerSourceInfo";
 import { extensibleRecord } from "../countries/slots";
 import { WORLD_SKI_SOURCE_INFO } from "./worldSkiSpecs";
 
 export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibleRecord("layerSourceInfo", {
-  ...US_SOURCE_INFO,
-  ...UST_SOURCE_INFO,
-  ...UST_METRIC_SOURCE_INFO,
   a1AccidentRealtime: { org: "內政部警政署（NPA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://data.gov.tw/dataset/12197", from: "catalog" },
   accessibleParkFacilities: { org: "OpenStreetMap contributors", license: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", attribution: ["© OpenStreetMap contributors"], from: "legend" },
   activeFaults: { org: "中央氣象署（CWA）、經濟部地質調查及礦業管理中心（GSMMA）", license: "政府資料開放授權 OGDL-Taiwan-1.0", url: "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/E-A0073-001", from: "catalog" },
@@ -494,6 +488,8 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   serviceAreaPolygon: { org: "OpenStreetMap（範圍幾何）+ 交通部高速公路局", license: "ODbL（OSM 幾何）", url: "https://data.gov.tw/dataset/8161", from: "catalog" },
   setNetFishingAreas: { org: { "zh-TW": "農業部漁業署", en: { key: "enum.atlasOrg.fa" }, ja: { key: "enum.atlasOrg.fa" } }, license: { key: "legend.atlas.licenseFaCopyright" }, from: "legend" },
   sewageTreatmentPlants: { org: { key: "popup.environmentLayer.srcSewage" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/26496", from: "popup" },
+  aisNetMarkers: { org: "交通部航港局（MPB） / TDX", license: "政府資料開放（部分端點需設 Referer）", url: "https://mpbais.motcmpb.gov.tw/aismpb/tools/geojsonais.ashx", from: "catalog" },
+  aisUnknownSignals: { org: "交通部航港局（MPB） / TDX", license: "政府資料開放（部分端點需設 Referer）", url: "https://mpbais.motcmpb.gov.tw/aismpb/tools/geojsonais.ashx", from: "catalog" },
   ships: { org: "交通部航港局（MPB） / TDX", license: "政府資料開放（部分端點需設 Referer）", url: "https://mpbais.motcmpb.gov.tw/aismpb/tools/geojsonais.ashx", from: "catalog" },
   landslideSensitiveZones: { org: { "zh-TW": "經濟部地質調查及礦業管理中心", en: { key: "enum.atlasOrg.gsmb" }, ja: { key: "enum.atlasOrg.gsmb" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/27744", asOf: "2022-12-26", from: "popup" },
   slopelandSwcAct: { org: { "zh-TW": "農業部農村發展及水土保持署", en: { key: "enum.atlasOrg.swcb" }, ja: { key: "enum.atlasOrg.swcb" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/178645", from: "popup" },

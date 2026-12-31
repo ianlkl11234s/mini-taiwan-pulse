@@ -1,11 +1,11 @@
 // 美國 Layer Host（2026-11-25 第 0–1 波）。比照 hosts/indonesiaHosts.tsx：一個 key 一個 Host；規格驅動層重用 usePhDataLayer。
 
 import { usePhDataLayer } from "../../hooks/intlPhSpecLayers";
-import { useUsAdminLayers, useUsCountyMetricLayer, useUsLegislativeLayers, useUsPopulationLayers } from "../../hooks/useUsLayers";
-import { US_SPEC_BY_KEY } from "../../data/usDataLayers";
-import type { UsDataKey } from "../../data/usDataKeys";
-import { bumpHostRender, type LayerHostComponent } from "../layerHostDeps";
-import { useKeyOverlayParams } from "../layerParamsAccess";
+import { useUsAdminLayers, useUsCountyMetricLayer, useUsLegislativeLayers, useUsPopulationLayers } from "./useUsLayers";
+import { US_SPEC_BY_KEY } from "./usDataLayers";
+import type { UsDataKey } from "./keys";
+import { bumpHostRender, type LayerHostComponent } from "../../layers/layerHostDeps";
+import { useKeyOverlayParams } from "../../layers/layerParamsAccess";
 
 /** 行政邊界：州、郡兩層級（同一個 PMTiles，select 切換）。 */
 export const UsAdminHost: LayerHostComponent = ({ deps }) => {

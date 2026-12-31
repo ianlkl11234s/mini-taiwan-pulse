@@ -1,13 +1,13 @@
 // 美國屬地 Layer Host（2026-11-25 波多黎各、關島第 0–1 波）。比照 hosts/indonesiaHosts.tsx：一個 key 一個 Host；規格驅動層重用 usePhDataLayer。
 
 import { usePhDataLayer } from "../../hooks/intlPhSpecLayers";
-import { useGuAdminLayers, useGuPopulationLayers, usePrAdminLayers, usePrPopulationLayers } from "../../hooks/useUstLayers";
-import { UST_SPEC_BY_KEY, ustFileGroups } from "../../data/ustDataLayers";
-import { UST_METRIC_KEYS, type UstDataKey, type UstMetricKey } from "../../data/ustDataKeys";
-import { UST_METRIC_BY_KEY } from "../../data/ustMetricLayers";
-import { useUstMetricLayer } from "../../hooks/useUstMetricLayers";
-import { bumpHostRender, type LayerHostComponent } from "../layerHostDeps";
-import { useKeyOverlayParams } from "../layerParamsAccess";
+import { useGuAdminLayers, useGuPopulationLayers, usePrAdminLayers, usePrPopulationLayers } from "./useUstLayers";
+import { UST_SPEC_BY_KEY, ustFileGroups } from "./ustDataLayers";
+import { UST_METRIC_KEYS, type UstDataKey, type UstMetricKey } from "./keys";
+import { UST_METRIC_BY_KEY } from "./ustMetricLayers";
+import { useUstMetricLayer } from "./useUstMetricLayers";
+import { bumpHostRender, type LayerHostComponent } from "../../layers/layerHostDeps";
+import { useKeyOverlayParams } from "../../layers/layerParamsAccess";
 
 /** 波多黎各行政邊界：屬地、78 市、901 區。 */
 export const PrAdminHost: LayerHostComponent = ({ deps }) => {

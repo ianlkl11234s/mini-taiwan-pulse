@@ -1,17 +1,17 @@
 // 美國屬地圖例（2026-11-25 波多黎各、關島第 0–1 波）：行政邊界、人口密度、規格驅動 8×2 層（重用菲律賓 PhSpecLegend）。SSOT：data/ustDataLayers.ts。
 // 來源、授權、資料日期在圖層「說明・來源」，圖例只留色階、單位、縮放與涵蓋範圍提示。
-import { LegendNote, LegendRestrictions, LegendRow, LegendTitle, SwatchLine, SwatchSquare, useLegendTheme } from "./legendKit";
+import { LegendNote, LegendRestrictions, LegendRow, LegendTitle, SwatchLine, SwatchSquare, useLegendTheme } from "../../components/legend/legendKit";
 import { LAYER_MANIFEST, type LayerName } from "../../data/layerManifest";
 import { localizeLayerName } from "../../i18n/layerText";
 import { useLocale } from "../../state/localeStore";
 import { BOUNDARY_GRAY, LINE_WIDTH } from "../../map/mapStyleScale";
-import { UST_ADMIN_LEVELS, UST_ADMIN_NOTES, UST_NOT_COVERED_COLOR, UST_POP_LEVELS, UST_POP_NOTES, UST_SPEC_BY_KEY, pickL3, ustDensityLabels, type UstCc } from "../../data/ustDataLayers";
-import type { UstDataKey, UstMetricKey } from "../../data/ustDataKeys";
-import { UST_METRIC_BY_KEY } from "../../data/ustMetricLayers";
-import { ustMetricColors } from "../../hooks/useUstMetricLayers";
+import { UST_ADMIN_LEVELS, UST_ADMIN_NOTES, UST_NOT_COVERED_COLOR, UST_POP_LEVELS, UST_POP_NOTES, UST_SPEC_BY_KEY, pickL3, ustDensityLabels, type UstCc } from "./ustDataLayers";
+import type { UstDataKey, UstMetricKey } from "./keys";
+import { UST_METRIC_BY_KEY } from "./ustMetricLayers";
+import { ustMetricColors } from "./useUstMetricLayers";
 import { useKeyOverlayParams } from "../../layers/layerParamsAccess";
-import { ustDensityColors } from "../../hooks/useUstLayers";
-import { PhSpecLegend } from "./intlSpecLegend";
+import { ustDensityColors } from "./useUstLayers";
+import { PhSpecLegend } from "../../components/legend/intlSpecLegend";
 
 function useLayerTitle(key: string): string {
   const i18n = useLocale();

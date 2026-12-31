@@ -1,13 +1,13 @@
 // 美國屬地圖層 popup（2026-11-25 波多黎各、關島第 0–1 波）。規格 SSOT 在 data/ustDataLayers.ts；規格驅動層重用菲律賓 makePhPanel。
 // 來源與授權由 panel 自掛 SourceFooter。空值列由 Row 自動隱藏，不寫 0；沒有人口值的區塊群寫「未涵蓋」。
 import type { FC } from "react";
-import { Row, SourceFooter, Title } from "./shared";
+import { Row, SourceFooter, Title } from "../../components/featureInfo/shared";
 import { useLocale } from "../../state/localeStore";
 import { caText } from "../../data/intlLayerShared";
-import { makePhPanel } from "./intlSpecPanel";
-import { UST_ADMIN_COLOR, UST_AREA_SOURCE, UST_DATA_SPECS, UST_FETCHED_AT, UST_NOT_COVERED_COLOR, pickL3, type L3, type UstCc } from "../../data/ustDataLayers";
-import type { UstAreaKey, UstDataKey, UstMetricKey } from "../../data/ustDataKeys";
-import { UST_METRIC_SPECS, ustMetricPanelSpec } from "../../data/ustMetricLayers";
+import { makePhPanel } from "../../components/featureInfo/intlSpecPanel";
+import { UST_ADMIN_COLOR, UST_AREA_SOURCE, UST_DATA_SPECS, UST_FETCHED_AT, UST_NOT_COVERED_COLOR, pickL3, type L3, type UstCc } from "./ustDataLayers";
+import type { UstAreaKey, UstDataKey, UstMetricKey } from "./keys";
+import { UST_METRIC_SPECS, ustMetricPanelSpec } from "./ustMetricLayers";
 
 type P = { props: Record<string, unknown> };
 

@@ -4,6 +4,7 @@ import { withLoading } from "../lib/loadingRegistry";
 import { cachedRpc } from "../lib/cachedRpc";
 // trail 解析 / GPS 異常過濾 / ship_type 映射已抽成純函數共用件（EM-16 Phase 2）：
 // `/embed` 回放讀靜態快照鏡像，走的是同一條解析路徑。見 src/data/shipTrails.ts。
+import { fetchAisSignalRows } from "./aisSignalsLoader";
 import { shipRowsToShips, type ShipTrailRow } from "./shipTrails";
 
 export interface ShipDateInfo {
@@ -30,17 +31,21 @@ export async function fetchShipDates(): Promise<ShipDateInfo[]> {
   }));
 }
 
-/** 載入單日船舶資料 */
-export async function fetchShipDayArrow(date: string): Promise<ShipData> {
-  const t0 = performance.now();
+/** 分類函式還沒部署時的退路：不分船與漁網標，且只有前 2 萬筆 */
+async function fetchAllSignalTrails(date: string): Promise<ShipTrailRow[]> {
   const { data, error } = await withLoading(
     `ship:${date}`,
     `船舶軌跡 ${date}`,
     cachedRpc("get_ship_trails", { target_date: date }),
   );
   if (error) throw new Error(`Supabase get_ship_trails: ${error.message}`);
+  return data as ShipTrailRow[];
+}
 
-  const rows = data as ShipTrailRow[];
+/** 載入單日船舶資料（只含判斷為船的訊號；漁網標與未明訊號是另外兩個圖層） */
+export async function fetchShipDayArrow(date: string): Promise<ShipData> {
+  const t0 = performance.now();
+  const rows = (await fetchAisSignalRows(date, "ship")) ?? (await fetchAllSignalTrails(date));
   const { ships, timeRange, filteredPoints } = shipRowsToShips(rows);
 
   const elapsed = (performance.now() - t0).toFixed(0);

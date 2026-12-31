@@ -1,14 +1,14 @@
 // 美國圖例（2026-11-25 第 0–1 波）：行政邊界、人口密度、規格驅動 9 層（重用菲律賓 PhSpecLegend）。SSOT：data/usDataLayers.ts。
 // 來源、授權、資料日期在圖層「說明・來源」，圖例只留色階、單位、縮放與涵蓋範圍提示。
-import { LegendNote, LegendRow, LegendTitle, SwatchLine, SwatchSquare, useLegendTheme } from "./legendKit";
+import { LegendNote, LegendRow, LegendTitle, SwatchLine, SwatchSquare, useLegendTheme } from "../../components/legend/legendKit";
 import { LAYER_MANIFEST, type LayerName } from "../../data/layerManifest";
 import { localizeLayerName } from "../../i18n/layerText";
 import { useLocale } from "../../state/localeStore";
 import { BOUNDARY_GRAY, LINE_WIDTH } from "../../map/mapStyleScale";
-import { US_ADMIN_NOTES, US_DENSITY_LABELS_BY_LEVEL, US_NOT_COVERED_COLOR, US_POPULATION_NOTES, US_SPEC_BY_KEY, US_HOUSING_METRICS, US_BUSINESS_METRICS, US_BUSINESS_NOTES, US_LIVESTOCK_METRICS, US_LIVESTOCK_NOTES, US_HOUSING_NOTES, US_NIBRS_METRICS, US_NIBRS_NOTES, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_NOTES, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_LEGIS_NOTES, US_SOCIO_METRICS, US_SOCIO_NOTES, US_RISK_METRICS, US_RISK_NOTES, pickL3, type UsCountyMetric } from "../../data/usDataLayers";
-import type { UsDataKey } from "../../data/usDataKeys";
-import { usDensityColors, usMetricColors } from "../../hooks/useUsLayers";
-import { PhSpecLegend } from "./intlSpecLegend";
+import { US_ADMIN_NOTES, US_DENSITY_LABELS_BY_LEVEL, US_NOT_COVERED_COLOR, US_POPULATION_NOTES, US_SPEC_BY_KEY, US_HOUSING_METRICS, US_BUSINESS_METRICS, US_BUSINESS_NOTES, US_LIVESTOCK_METRICS, US_LIVESTOCK_NOTES, US_HOUSING_NOTES, US_NIBRS_METRICS, US_NIBRS_NOTES, US_PRESIDENT_METRICS, US_PRESIDENT_NODATA, US_PRESIDENT_NOTES, US_PRESIDENT_PARTIAL, US_LEGIS_LEVELS, US_LEGIS_NOTES, US_SOCIO_METRICS, US_SOCIO_NOTES, US_RISK_METRICS, US_RISK_NOTES, pickL3, type UsCountyMetric } from "./usDataLayers";
+import type { UsDataKey } from "./keys";
+import { usDensityColors, usMetricColors } from "./useUsLayers";
+import { PhSpecLegend } from "../../components/legend/intlSpecLegend";
 import { useKeyOverlayParams } from "../../layers/layerParamsAccess";
 
 function useLayerTitle(key: string): string {

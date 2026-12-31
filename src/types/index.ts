@@ -1,3 +1,4 @@
+import type { UsLayerKey } from "../countries/us/keys";
 import type { FrLayerKey } from "../countries/fr/keys";
 import type { NoDataKey } from "../countries/no/keys";
 import type { EeDataKey } from "../countries/ee/keys";
@@ -18,8 +19,8 @@ import type { LaLayerKey } from "../countries/la/keys";
 import type { MoLayerKey } from "../countries/mo/keys";
 import type { HkLayerKey } from "../countries/hk/keys";
 import type { PackLayerKey, PackPopupType } from "../countries/packKeys";
-import type { UsDataKey } from '../data/usDataKeys';
-import type { UstAreaKey, UstDataKey, UstMetricKey } from '../data/ustDataKeys';
+import type { UsDataKey } from '../countries/us/keys';
+import type { UstAreaKey, UstDataKey, UstMetricKey } from '../countries/ust/keys';
 import type { JpLayerKey } from "../countries/jp/keys";
 import type { IdLayerKey } from "../countries/id/keys";
 import type { VnLayerKey } from "../countries/vn/keys";
@@ -545,6 +546,8 @@ export interface MapStyle {
 
 export interface Ship {
   mmsi: string;
+  /** AIS 自報船名；舊資料來源沒有 */
+  name?: string;
   vessel_type: number;
   path: TrailPoint[]; // 復用 [lat, lng, 0, unix_ts]
   /** 最後一點之後仍停在原地顯示到這個時間（unix 秒）；沒給＝過了最後一點就消失 */
@@ -888,7 +891,7 @@ export interface FeatureInfo {
     | "drinkingWaterPoints" | "publicWasteBaskets" | "materialRecyclingPoints" | "disasterShelters"
     | "playgrounds" | "accessibleParkFacilities" | "bicycleSupport" | "nationalParks" | "visitorCentres" | "publicLifeOsmCoverage"
     | "weatherStation" | "bikeStation" | "busStation" | "lighthouse" | "railStation"
-    | "port" | "airport" | "ship" | "cctv" | "etcGantry" | "serviceArea" | "serviceAreaPolygon" | "taxiStand"
+    | "port" | "airport" | "ship" | "aisSignal" | "cctv" | "etcGantry" | "serviceArea" | "serviceAreaPolygon" | "taxiStand"
     | "historicalFlightTrails"
     | "activeFault" | "newsEvent" | "globalEvent" | "disasterAlert" | "plaActivity" | "vesselWatch"
     | "electionEvents2026" | "pollingStations2024" | "councilDistricts2026"
@@ -1175,17 +1178,7 @@ export interface FeatureInfo {
 
 // ── 圖層控制 ──
 
-export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | InLayerKey | LaLayerKey | MoLayerKey | HkLayerKey | SgLayerKey | KhLayerKey | TlLayerKey | BnLayerKey | MyDataKey | UstAreaKey | UstDataKey | UstMetricKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey, boolean> {
-  usAdminBoundaries: boolean;
-  usPopulation: boolean;
-  usCountySocioeconomic: boolean;
-  usCountyHousing: boolean;
-  usNibrsCounty: boolean;
-  usCountyRisk: boolean;
-  usCountyBusiness: boolean;
-  usCountyLivestock: boolean;
-  usPresident2024: boolean;
-  usLegislativeDistricts: boolean;
+export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKey | NlDataKey | ChDataKey | LuDataKey | AtDataKey | FiDataKey | DkDataKey | MtDataKey | InLayerKey | LaLayerKey | MoLayerKey | HkLayerKey | SgLayerKey | KhLayerKey | TlLayerKey | BnLayerKey | MyDataKey | UstAreaKey | UstDataKey | UstMetricKey | KrDataKey | IeDataKey | PhDataKey | PhRasterKey | VnDataKey | VnRasterKey | ThDataKey | ThRasterKey | IdDataKey | IdRasterKey | CnDataKey | CnRasterKey | CaWaveKey | ComparisonStatisticsLayerKey | LaborStatisticsLayerKey | EnvironmentStatisticsLayerKey | DemographicsStatisticsLayerKey | AddictionStatisticsLayerKey | LandslideStatisticsLayerKey | AtlasStatisticsLayerKey | GbLayerKey | IeLayerKey | KrLayerKey | CaLayerKey | ThLayerKey | PhLayerKey | VnLayerKey | IdLayerKey | JpLayerKey | FrLayerKey | UsLayerKey, boolean> {
   statsWasteRecyclingRate: boolean;
   statsEducationCountyInstitutionCount: boolean;
   statsEducationCountyTeacherCount: boolean;
@@ -1312,6 +1305,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   flights: boolean;
   historicalFlightTrails: boolean;
   ships: boolean;
+  aisNetMarkers: boolean;
+  aisUnknownSignals: boolean;
   rail: boolean;
   railRoutes: boolean;
   stationsTHSR: boolean;
