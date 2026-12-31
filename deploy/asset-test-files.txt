@@ -125,6 +125,11 @@ public/geo/rail_structures_20261231.pmtiles
 public/geo/rail_track_points_20261231.pmtiles
 public/geo/rail_yards_20261231.pmtiles
 public/geo/station_exits_20261231.pmtiles
+public/geo/ferry_routes_20261231.pmtiles
+public/geo/fishing_port_areas_20261231.pmtiles
+public/geo/nav_aids_20261231.pmtiles
+public/geo/port_structures_20261231.pmtiles
+public/geo/wharf_points_20261231.pmtiles
 public/geo/tunnel_lines_20261230.pmtiles
 public/geo/tunnel_vents_20261230b.pmtiles
 public/geo/freeway_traffic_signs_v2.pmtiles

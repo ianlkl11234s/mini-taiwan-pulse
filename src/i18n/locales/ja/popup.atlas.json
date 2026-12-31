@@ -620,5 +620,14 @@
   "popup.atlas.rfSite": "所在施設",
   "popup.atlas.rfTrack": "構内の線路延長",
   "popup.atlas.rfArea": "面積",
-  "popup.atlas.rfFileDate": "データの日付"
+  "popup.atlas.rfFileDate": "データの日付",
+  "popup.atlas.pfLength": "図上の長さ",
+  "popup.atlas.pfPhone": "電話",
+  "popup.atlas.pfBerthWater": "水上バース",
+  "popup.atlas.pfBerthLand": "陸上バース",
+  "popup.atlas.pfNote": "近くの公園",
+  "popup.atlas.pfLight": "灯質",
+  "popup.atlas.pfHeight": "灯高",
+  "popup.atlas.pfRange": "光達距離",
+  "popup.atlas.pfOperator": "運営者"
 }
