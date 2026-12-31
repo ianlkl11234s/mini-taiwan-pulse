@@ -123,7 +123,7 @@ export const CATEGORY_FILTERS_C: Record<string, CategoryFilterDef | readonly Cat
     ],
   },
   solarDetected: [
-    { id: "Type", property: "type", label: "類型", options: [{ value: "land", zh: "陸地" }, { value: "pond", zh: "魚塭、埤塘水面" }, { value: "roof", zh: "屋頂、棚架" }] },
+    { id: "Type", property: "type", label: "類型", options: [{ value: "land", zh: "陸地" }, { value: "pond", zh: "水面（魚塭、埤塘、沿海）" }, { value: "roof", zh: "屋頂、棚架" }] },
     { id: "Period", property: "period", label: "期間", options: [{ value: "existing", zh: "2021 年初已有" }, { value: "expanded", zh: "2021 年初已有，之後擴建" }, { value: "added", zh: "2021–2024 年新增" }] },
   ],
   renewablePermitsTaipei: {

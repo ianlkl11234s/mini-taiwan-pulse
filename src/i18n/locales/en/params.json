@@ -3518,7 +3518,7 @@
   "param.ferryRoutes.離島與跨海航線（5 公里以上）": "Island or sea route (5 km or longer)",
   "param.ferryRoutes.短程渡輪（未滿 5 公里）": "Short crossing (under 5 km)",
   "param.solarDetected.陸地": "Land",
-  "param.solarDetected.魚塭、埤塘水面": "Fish pond or reservoir surface",
+  "param.solarDetected.水面（魚塭、埤塘、沿海）": "On water (fish ponds, reservoirs, coast)",
   "param.solarDetected.屋頂、棚架": "Roof or canopy",
   "param.solarDetected.2021 年初已有": "Already there in early 2021",
   "param.solarDetected.2021 年初已有，之後擴建": "There in early 2021, expanded since",
