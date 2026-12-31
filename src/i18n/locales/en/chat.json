@@ -17,6 +17,7 @@
   "chat.error.generic": "Something went wrong. Please try again later.",
   "chat.error.auth": "Invalid key or no permission",
   "chat.error.network": "Can't reach this AI service. Check your connection or try another provider.",
+  "chat.error.model": "This model isn't available. Choose another one in key settings.",
   "chat.error.testFailed": "Couldn't connect. Check your key and network.",
   "chat.key.title": "Key settings",
   "chat.key.back": "Back to chat",

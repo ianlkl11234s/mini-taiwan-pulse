@@ -17,6 +17,7 @@
   "chat.error.generic": "会話中にエラーが発生しました。しばらくしてからもう一度お試しください。",
   "chat.error.auth": "キーが無効、または権限がありません",
   "chat.error.network": "この AI サービスに接続できません。ネットワークを確認するか、別のサービスをお試しください。",
+  "chat.error.model": "このモデルは現在使えません。キー設定で別のモデルを選んでください。",
   "chat.error.testFailed": "接続できません。キーとネットワークをご確認ください",
   "chat.key.title": "キー設定",
   "chat.key.back": "会話に戻る",

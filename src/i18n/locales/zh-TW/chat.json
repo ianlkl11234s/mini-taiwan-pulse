@@ -17,6 +17,7 @@
   "chat.error.generic": "對話發生錯誤，請稍後再試",
   "chat.error.auth": "金鑰無效或無權限",
   "chat.error.network": "連不上這個 AI 服務。請檢查網路，或改用另一家。",
+  "chat.error.model": "這個模型目前不能用。請到金鑰設定換一個模型。",
   "chat.error.testFailed": "連不上，請檢查金鑰和網路",
   "chat.key.title": "金鑰設定",
   "chat.key.back": "返回對話",
