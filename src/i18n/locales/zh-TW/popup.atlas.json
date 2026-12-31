@@ -620,5 +620,14 @@
   "popup.atlas.rfSite": "所在廠區",
   "popup.atlas.rfTrack": "廠區內股道長度",
   "popup.atlas.rfArea": "面積",
-  "popup.atlas.rfFileDate": "檔案日期"
+  "popup.atlas.rfFileDate": "檔案日期",
+  "popup.atlas.pfLength": "圖上長度",
+  "popup.atlas.pfPhone": "電話",
+  "popup.atlas.pfBerthWater": "水上泊位",
+  "popup.atlas.pfBerthLand": "陸上泊位",
+  "popup.atlas.pfNote": "鄰近公園",
+  "popup.atlas.pfLight": "燈質",
+  "popup.atlas.pfHeight": "燈高",
+  "popup.atlas.pfRange": "光程",
+  "popup.atlas.pfOperator": "營運單位"
 }

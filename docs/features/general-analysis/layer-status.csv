@@ -3740,6 +3740,11 @@ stationExits,車站出入口與電梯 Station Exits & Elevators,TW,臺灣圖層,
 railYards,鐵道機廠與站場股道 Rail Depots & Yard Tracks,TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,機廠、車輛基地、調車場與貨場 39 處，加上站場股道與側線約 937 公里。
 railTrackPoints,"道岔、止衝擋與里程標 Switches, Buffer Stops & Kilometre Posts",TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"道岔、軌道盡頭的止衝擋、臺鐵里程標與高鐵每公里里程點，共 7,258 處。"
 hsrLimitZone,高鐵沿線限建範圍 High-Speed Rail Building Limit Zone,TW,臺灣圖層,交通 Move,pmtiles,verified,rail_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,高鐵臺北到左營沿線限制建築的範圍（2016 年版），約 58 平方公里。
+portStructures,"防波堤、突堤與碼頭 Breakwaters, Piers & Quays",TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"防波堤、突堤、碼頭岸壁與海岸突堤 1,642 段，看得出港口外形。"
+fishingPortAreas,漁港範圍與開放垂釣區 Fishing Port Areas & Angling Zones,TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,全臺漁港的實際範圍 224 處，加上第一類漁港開放垂釣的 6 個區域。
+wharfPoints,"碼頭、遊艇港與渡輪站 Wharves, Marinas & Ferry Terminals",TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,商港、工業港、遊艇碼頭、渡輪站、藍色公路碼頭與繫船浮球，共 180 處。
+navAids,"助航燈標與浮標 Lights, Beacons & Buoys",TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,燈塔與港口燈桿的燈光節奏、燈高與光程，加上浮標與立標，共 393 處。
+ferryRoutes,渡輪航線 Ferry Routes,TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,離島、跨海與河口渡輪的概略航線 90 段。
 tunnelSystem,隧道與地下路段 Tunnels & Underground Sections,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,全臺公路、臺鐵、高鐵、捷運的隧道與地下路段，加上明隧道、步道與停用鐵道隧道共 640 座。
 tunnelVents,隧道與地下設施通風口 Tunnel & Underground Vents,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,雪山、八卦山等隧道的通風豎井，以及都會區地下軌道附近的通風口，共 84 處（含推定）。
 hkAdminBoundaries,18 區界線 District Boundaries,HK,香港,底圖,custom,verified,hk_admin_boundaries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港 18 區界線與 2021 普查人口
