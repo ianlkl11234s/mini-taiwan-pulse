@@ -1324,6 +1324,8 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("flights"),
           fromManifest("ships"),
+          fromManifest("aisNetMarkers"),
+          fromManifest("aisUnknownSignals"),
           fromManifest("rail"),
           fromManifest("busLive"),
           fromManifest("busIntercityLive"),
@@ -1372,8 +1374,13 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "樞紐節點",
         layers: [
           fromManifest("ports"),
+          fromManifest("portStructures"), // 港口設施（2026-12-31）
+          fromManifest("fishingPortAreas"),
+          fromManifest("wharfPoints"),
+          fromManifest("ferryRoutes"),
           fromManifest("airports"),
           fromManifest("lighthouses"),
+          fromManifest("navAids"), // 港口設施（2026-12-31）
           fromManifest("aviationControl"),
           fromManifest("aviationRestricted"),
           // Bloom 視覺實驗層（站主限定，manifest topics OWNER_ONLY；TWL-12 2026-11-08 從本機 DEV 改回正式目錄）

@@ -70,6 +70,7 @@ import { statisticsManifestParams } from "./statisticsParamsSpec";
 //    而且 tsc 不會叫）。所以 manifest 的 color 欄寫 `RELIGION_LAYER_COLORS.religionTemples`。
 
 import type { LucideIcon } from "lucide-react";
+import { LifeBuoy, CircleHelp } from "lucide-react";
 import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
@@ -2002,6 +2003,51 @@ const STATIC_LAYER_MANIFEST = {
     legend: "hsrLimitZone", popup: "hsrLimitZone", params: { count: 1, kinds: ["slider"] },
     description: "高鐵臺北到左營沿線限制建築的範圍（2016 年版），約 58 平方公里。",
     topics: ["高鐵", "限建", "禁限建"],
+  },
+  portStructures: {
+    key: "portStructures", country: "TW", section: { theme: "交通 Move", group: "樞紐節點" }, ...layerName({ zh: "防波堤、突堤與碼頭", alt: "Breakwaters, Piers & Quays" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.portStructures, icon: Waves,
+    upstream: { status: "verified", datasets: [{ datasetId: "port_facilities", confidence: "MED" }], processing: "analytics pipelines/transportation/port_facilities：OpenStreetMap man_made=breakwater／pier／quay／groyne" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "port-structures", url: "./geo/port_structures_20261231.pmtiles", sourceLayer: "port_structures", minzoom: 6, maxzoom: 14 },
+    legend: "portStructures", popup: "portStructures", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "防波堤、突堤、碼頭岸壁與海岸突堤 1,642 段，看得出港口外形。",
+    topics: ["防波堤", "碼頭", "突堤", "港口"],
+  },
+  fishingPortAreas: {
+    key: "fishingPortAreas", country: "TW", section: { theme: "交通 Move", group: "樞紐節點" }, ...layerName({ zh: "漁港範圍與開放垂釣區", alt: "Fishing Port Areas & Angling Zones" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.fishingPortAreas, icon: Fish,
+    upstream: { status: "verified", datasets: [{ datasetId: "port_facilities", confidence: "HIGH" }], processing: "analytics pipelines/transportation/port_facilities：漁業署 174140 範圍面、127578 四角點連成外框、41755 補電話" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "fishing-port-areas", url: "./geo/fishing_port_areas_20261231.pmtiles", sourceLayer: "fishing_port_areas", minzoom: 6, maxzoom: 14 },
+    legend: "fishingPortAreas", popup: "fishingPortAreas", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "全臺漁港的實際範圍 224 處，加上第一類漁港開放垂釣的 6 個區域。",
+    topics: ["漁港", "垂釣", "釣魚", "範圍"],
+  },
+  wharfPoints: {
+    key: "wharfPoints", country: "TW", section: { theme: "交通 Move", group: "樞紐節點" }, ...layerName({ zh: "碼頭、遊艇港與渡輪站", alt: "Wharves, Marinas & Ferry Terminals" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.wharfPoints, icon: Anchor,
+    upstream: { status: "verified", datasets: [{ datasetId: "port_facilities", confidence: "MED" }], processing: "analytics pipelines/transportation/port_facilities：國土測繪中心地標碼頭（排除漁港）＋航港局遊艇泊位＋觀光署繫錨點＋雙北藍色公路＋OSM 渡輪站" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "wharf-points", url: "./geo/wharf_points_20261231.pmtiles", sourceLayer: "wharf_points", minzoom: 5, maxzoom: 14 },
+    legend: "wharfPoints", popup: "wharfPoints", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "商港、工業港、遊艇碼頭、渡輪站、藍色公路碼頭與繫船浮球，共 180 處。",
+    topics: ["碼頭", "遊艇", "渡輪", "藍色公路"],
+  },
+  navAids: {
+    key: "navAids", country: "TW", section: { theme: "交通 Move", group: "樞紐節點" }, ...layerName({ zh: "助航燈標與浮標", alt: "Lights, Beacons & Buoys" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.navAids, icon: Lightbulb,
+    upstream: { status: "verified", datasets: [{ datasetId: "port_facilities", confidence: "MED" }], processing: "analytics pipelines/transportation/port_facilities：航港局 28142 燈塔燈質表＋OSM seamark（150 公尺內與官方重複者剔除）" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "nav-aids", url: "./geo/nav_aids_20261231.pmtiles", sourceLayer: "nav_aids", minzoom: 5, maxzoom: 14 },
+    legend: "navAids", popup: "navAids", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "燈塔與港口燈桿的燈光節奏、燈高與光程，加上浮標與立標，共 393 處。",
+    topics: ["燈塔", "浮標", "航標", "燈桿"],
+  },
+  ferryRoutes: {
+    key: "ferryRoutes", country: "TW", section: { theme: "交通 Move", group: "樞紐節點" }, ...layerName({ zh: "渡輪航線", alt: "Ferry Routes" }), expandable: true,
+    color: ATLAS_LAYER_COLORS.ferryRoutes, icon: Ship,
+    upstream: { status: "verified", datasets: [{ datasetId: "port_facilities", confidence: "MED" }], processing: "analytics pipelines/transportation/port_facilities：OpenStreetMap route=ferry" },
+    dataClass: "B", source: { kind: "pmtiles", sourceId: "ferry-routes", url: "./geo/ferry_routes_20261231.pmtiles", sourceLayer: "ferry_routes", minzoom: 4, maxzoom: 14 },
+    legend: "ferryRoutes", popup: "ferryRoutes", params: { count: 3, kinds: ["multiSelect", "slider", "slider"] },
+    description: "離島、跨海與河口渡輪的概略航線 90 段。",
+    topics: ["渡輪", "航線", "離島", "船"],
   },
   tunnelSystem: {
     key: "tunnelSystem", country: "TW", section: { theme: "交通 Move", group: "道路設施 Road Facilities" }, ...layerName({ zh: "隧道與地下路段", alt: "Tunnels & Underground Sections" }), expandable: true,
@@ -12564,6 +12610,54 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 3, kinds: ["slider", "slider", "toggle"] },
     description: "AIS 即時／回放船舶位置（依船種分色 ＋ 拖尾；可開「漁火模擬」：依 AIS 位置與太陽高度模擬的漁船燈光，不是衛星觀測）",
     topics: ["交通", "海運", "即時"],
+  },
+
+  aisNetMarkers: {
+    key: "aisNetMarkers",
+    country: "TW", section: { theme: "交通 Move", group: "即時運具" },
+    ...layerName({ zh: "漁網標", alt: "Fishing Gear Beacons" }),
+    expandable: true,
+    color: "#f472b6",
+    icon: LifeBuoy,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "ship", confidence: "HIGH" }],
+      note: "與 ships 同一份 AIS；依名稱、MMSI、自報船種分類，規則見 docs/features/ais-signals/README.md",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useAisSignalsLayer：get_ais_signals_day(日期, gear) → Mapbox circle（id ais-net-markers-circle），位置隨時間軸內插",
+    },
+    legend: "aisNetMarkers",
+    popup: "aisSignal",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "綁在漁網或浮標上的 AIS 發報器，不是船。依名稱帶的電量、電壓、網具字樣或「船號＋序號」判斷；所屬船號是名稱自填，未經查證",
+    topics: ["交通", "海運", "漁業", "即時"],
+  },
+
+  aisUnknownSignals: {
+    key: "aisUnknownSignals",
+    country: "TW", section: { theme: "交通 Move", group: "即時運具" },
+    ...layerName({ zh: "身分未明訊號", alt: "Unidentified AIS Signals" }),
+    expandable: true,
+    color: "#cbd5e1",
+    icon: CircleHelp,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "ship", confidence: "HIGH" }],
+      note: "與 ships 同一份 AIS；依名稱、MMSI、自報船種分類，規則見 docs/features/ais-signals/README.md",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useAisSignalsLayer：get_ais_signals_day(日期, unknown) → Mapbox circle（id ais-unknown-signals-circle）",
+    },
+    legend: "aisUnknownSignals",
+    popup: "aisSignal",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "AIS 收到但分不出是船還是漁網標的訊號：沒有名稱、名稱是亂碼或資訊不足，也包含落水求救器與氣象浮標",
+    topics: ["交通", "海運", "漁業", "即時"],
   },
 
   busLive: {

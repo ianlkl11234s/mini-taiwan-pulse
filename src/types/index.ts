@@ -206,6 +206,7 @@ export type ExpandableLayerKey =
   | "pollutionPetitionHotspots" | "airQualityZones" | "airPollutionControlZones" | "nationalParkHazardSpots" | "publicArtworks" | "indigenousReservedLand" | "coolingSpots" | "hakkaSites" | "lifeJacketStations" | "groundwaterRechargeZones" | "geologicalHeritageZones" // 台灣圖層補洞第一批（2026-12-23）
   | "volcanoHazardPotential" | "nationalParkZoning" | "feederHostingCapacity" | "trafficSignalsMultiCity" | "coastOilSensitivity" | "irrigationWaterQuality" | "droughtWells" | "legislativeDistricts11" | "eastScreenlineTraffic" | "disusedRailways" // 台灣圖層補洞第二批（2026-12-23）
   | "tunnelSystem" | "tunnelVents" // 隧道系統（2026-12-30）
+  | "portStructures" | "fishingPortAreas" | "wharfPoints" | "navAids" | "ferryRoutes" // 港口設施（2026-12-31）
   | "railStructures" | "stationExits" | "railYards" | "railTrackPoints" | "hsrLimitZone" // 軌道設施（2026-12-31）
   | "indigenousTraditionalTerritory" // 原住民族傳統領域（2026-12-23）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
@@ -548,6 +549,8 @@ export interface MapStyle {
 
 export interface Ship {
   mmsi: string;
+  /** AIS 自報船名；舊資料來源沒有 */
+  name?: string;
   vessel_type: number;
   path: TrailPoint[]; // 復用 [lat, lng, 0, unix_ts]
   /** 最後一點之後仍停在原地顯示到這個時間（unix 秒）；沒給＝過了最後一點就消失 */
@@ -891,7 +894,7 @@ export interface FeatureInfo {
     | "drinkingWaterPoints" | "publicWasteBaskets" | "materialRecyclingPoints" | "disasterShelters"
     | "playgrounds" | "accessibleParkFacilities" | "bicycleSupport" | "nationalParks" | "visitorCentres" | "publicLifeOsmCoverage"
     | "weatherStation" | "bikeStation" | "busStation" | "lighthouse" | "railStation"
-    | "port" | "airport" | "ship" | "cctv" | "etcGantry" | "serviceArea" | "serviceAreaPolygon" | "taxiStand"
+    | "port" | "airport" | "ship" | "aisSignal" | "cctv" | "etcGantry" | "serviceArea" | "serviceAreaPolygon" | "taxiStand"
     | "historicalFlightTrails"
     | "activeFault" | "newsEvent" | "globalEvent" | "disasterAlert" | "plaActivity" | "vesselWatch"
     | "electionEvents2026" | "pollingStations2024" | "councilDistricts2026"
@@ -1039,6 +1042,11 @@ export interface FeatureInfo {
     | "disusedRailways"
     | "tunnelSystem"
     | "tunnelVents"
+    | "portStructures"
+    | "fishingPortAreas"
+    | "wharfPoints"
+    | "navAids"
+    | "ferryRoutes"
     | "railStructures"
     | "stationExits"
     | "railYards"
@@ -1312,6 +1320,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   flights: boolean;
   historicalFlightTrails: boolean;
   ships: boolean;
+  aisNetMarkers: boolean;
+  aisUnknownSignals: boolean;
   rail: boolean;
   railRoutes: boolean;
   stationsTHSR: boolean;
@@ -1724,6 +1734,16 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   tunnelSystem: boolean;
   /** 隧道與地下設施通風口 */
   tunnelVents: boolean;
+  /** 防波堤、突堤與碼頭 */
+  portStructures: boolean;
+  /** 漁港範圍與開放垂釣區 */
+  fishingPortAreas: boolean;
+  /** 碼頭、遊艇港與渡輪站 */
+  wharfPoints: boolean;
+  /** 助航燈標與浮標 */
+  navAids: boolean;
+  /** 渡輪航線 */
+  ferryRoutes: boolean;
   /** 軌道高架、平面與地下段 */
   railStructures: boolean;
   /** 車站出入口與電梯 */

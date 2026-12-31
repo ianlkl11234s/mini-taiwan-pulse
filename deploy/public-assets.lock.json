@@ -3907,6 +3907,13 @@
    "s3_key": "deploy-assets/geo/etc_gantry.geojson"
   },
   {
+   "path": "public/geo/ferry_routes_20261231.pmtiles",
+   "bytes": 1176585,
+   "sha256": "2437b76a0189fb35f7c9543310d7c3dcca14a6f84c46df66120ff54ab58246c8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/ferry_routes_20261231.pmtiles"
+  },
+  {
    "path": "public/geo/fire_hydrants_national_v3.pmtiles",
    "bytes": 12677784,
    "sha256": "ef34df5d6810b05b4f35f6e3fc393e4b91e71c86b862ec7c9e6e30debcbdbb8a",
@@ -3919,6 +3926,13 @@
    "sha256": "72bac27b8f08e6b0c17c3d313caf71a4116c46fc2e799d893d514c9db7806653",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/fireworks_sites_7070_v2.pmtiles"
+  },
+  {
+   "path": "public/geo/fishing_port_areas_20261231.pmtiles",
+   "bytes": 272312,
+   "sha256": "54fdec47cbd4a5a1c98c7b1152ecf13b1701b7f8e1ba60ef66c1ea02d0dcc518",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/fishing_port_areas_20261231.pmtiles"
   },
   {
    "path": "public/geo/freeway_eco_friendly_facilities_20261124.pmtiles",
@@ -4859,6 +4873,13 @@
    "s3_key": "deploy-assets/geo/national_park_zoning_20261223.pmtiles"
   },
   {
+   "path": "public/geo/nav_aids_20261231.pmtiles",
+   "bytes": 220803,
+   "sha256": "051654752bf78840fcdcad3c6c4340a2fadb941cadc07dd70851f2c1469c102f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/nav_aids_20261231.pmtiles"
+  },
+  {
    "path": "public/geo/news_events.geojson",
    "bytes": 18245,
    "sha256": "fa1608df08aa44a1826c2c10ca40919126d2b66a75c27dea30ddf0206e94655a",
@@ -4929,6 +4950,13 @@
    "sha256": "2cdb4dde7208a79eb9245ab5f9ef2978bb47827c524fffd6d97998d4ef9e4ca8",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/port_polygons.geojson"
+  },
+  {
+   "path": "public/geo/port_structures_20261231.pmtiles",
+   "bytes": 487836,
+   "sha256": "d39bc96016e4b773799a7c88a553cf7c7d9d42f1dbb1c3572d01371234efdd1a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/port_structures_20261231.pmtiles"
   },
   {
    "path": "public/geo/provincial_road_emergency_bays.geojson",
@@ -5280,6 +5308,13 @@
    "sha256": "14ad32f18358c67402957517761e519aca7fc2f3c40ceac88ec55c59bba1159a",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/water_flood_650mm_24hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/wharf_points_20261231.pmtiles",
+   "bytes": 112696,
+   "sha256": "619a19624c8a14839089416d65ae0db3235b15cf6744075b076168dd4519ae37",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/wharf_points_20261231.pmtiles"
   },
   {
    "path": "public/geo/wind_plan.geojson",

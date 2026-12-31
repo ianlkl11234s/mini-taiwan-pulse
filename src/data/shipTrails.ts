@@ -24,6 +24,8 @@ import type { Ship, TrailPoint } from "../types";
 export interface ShipTrailRow {
   mmsi: string;
   ship_type: string | null;
+  /** AIS 自報船名；只有新的分類函式會給 */
+  ship_name?: string | null;
   /** `"lat,lng,ts;lat,lng,ts;..."` */
   trail: string;
 }
@@ -187,7 +189,7 @@ export function shipRowsToShips(rows: readonly ShipTrailRow[]): ShipRowsResult {
       if (pt[3] < tsMin) tsMin = pt[3];
       if (pt[3] > tsMax) tsMax = pt[3];
     }
-    return { mmsi: row.mmsi, vessel_type: parseShipType(row.ship_type), path };
+    return { mmsi: row.mmsi, ...(row.ship_name ? { name: row.ship_name } : {}), vessel_type: parseShipType(row.ship_type), path };
   });
 
   return {

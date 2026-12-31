@@ -635,6 +635,7 @@ export const G53_SELF_FOOTER_KEYS = [
   // 台灣圖層補洞第二批（2026-12-23）
   "volcanoHazardPotential", "nationalParkZoning", "feederHostingCapacity", "trafficSignalsMultiCity", "coastOilSensitivity", "irrigationWaterQuality", "droughtWells", "legislativeDistricts11", "eastScreenlineTraffic", "disusedRailways",
   "tunnelSystem", "tunnelVents",
+  "portStructures", "fishingPortAreas", "wharfPoints", "navAids", "ferryRoutes",
   "solarDetected", // 大面積光電（衛星判讀，2026-12-31）
   "railStructures", "stationExits", "railYards", "railTrackPoints", "hsrLimitZone",
   "indigenousTraditionalTerritory",
@@ -1151,6 +1152,43 @@ export const RAIL_POINT_OPTIONS: readonly AtlasOption[] = [
   { value: "hsr_km", label: "高鐵里程（每公里）", color: "#f472b6" },
   { value: "milestone", label: "臺鐵里程標", color: "#facc15" },
 ];
+/** 防波堤、突堤與碼頭分類（英日文 enum.atlasPortStructure.*） */
+export const PORT_STRUCTURE_OPTIONS: readonly AtlasOption[] = [
+  { value: "breakwater", label: "防波堤", color: "#38bdf8" },
+  { value: "pier", label: "突堤與棧橋", color: "#fbbf24" },
+  { value: "quay", label: "碼頭岸壁", color: "#f472b6" },
+  { value: "groyne", label: "海岸突堤", color: "#a3e635" },
+];
+/** 漁港範圍與開放垂釣區分類（英日文 enum.atlasFishingPortArea.*） */
+export const FISHING_PORT_AREA_OPTIONS: readonly AtlasOption[] = [
+  { value: "class1", label: "第一類漁港", color: "#f59e0b" },
+  { value: "class2", label: "第二類漁港", color: "#4ade80" },
+  { value: "angling", label: "開放垂釣區", color: "#f472b6" },
+];
+/** 碼頭、遊艇港與渡輪站分類（英日文 enum.atlasWharf.*） */
+export const WHARF_OPTIONS: readonly AtlasOption[] = [
+  { value: "commercial", label: "商港", color: "#38bdf8" },
+  { value: "industrial", label: "工業專用港", color: "#f87171" },
+  { value: "yacht", label: "遊艇碼頭", color: "#f472b6" },
+  { value: "ferry", label: "渡輪與客運碼頭", color: "#fbbf24" },
+  { value: "river", label: "藍色公路碼頭", color: "#4ade80" },
+  { value: "mooring", label: "繫船浮球", color: "#c084fc" },
+  { value: "other", label: "其他碼頭", color: "#94a3b8" },
+];
+/** 助航燈標與浮標分類（英日文 enum.atlasNavAid.*） */
+export const NAV_AID_OPTIONS: readonly AtlasOption[] = [
+  { value: "lighthouse", label: "燈塔", color: "#facc15" },
+  { value: "harbour_light", label: "港口燈桿", color: "#fb923c" },
+  { value: "minor_light", label: "其他燈號", color: "#38bdf8" },
+  { value: "beacon", label: "立標", color: "#4ade80" },
+  { value: "buoy", label: "浮標", color: "#f472b6" },
+  { value: "virtual", label: "虛擬航標", color: "#c084fc" },
+];
+/** 渡輪航線分類（英日文 enum.atlasFerryRoute.*） */
+export const FERRY_ROUTE_OPTIONS: readonly AtlasOption[] = [
+  { value: "sea", label: "離島與跨海航線（5 公里以上）", color: "#22d3ee" },
+  { value: "river", label: "短程渡輪（未滿 5 公里）", color: "#4ade80" },
+];
 /** 隧道系統資訊卡：代碼 → 中文正本（英日文在 enums.atlas.json 的同名 domain） */
 export const TUNNEL_CODE_LABELS: Record<string, Record<string, string>> = {
   atlasTunnelStructure: { tunnel: "隧道", underground: "地下化路段", gallery: "明隧道（防落石棚）", underpass: "地下道" },
@@ -1360,6 +1398,11 @@ export const ATLAS_NOTES = {
   legislativeDistricts11: "2024 年第 11 屆區域立法委員的 73 個選舉區。中選會只公布文字範圍，這裡用內政部村里界拼成圖形；選舉後改編的里（桃園市 6 里）以接壤最長的選舉區補上，邊界僅供參考。原住民與不分區立委沒有地理範圍，不在圖層裡。",
   eastScreenlineTraffic: "交通部運輸需求模式的屏柵線調查，2021 到 2022 年平日與假日各調查一天，雙向合計，每種車都算一輛。這是單日數字，不是年平均；各點的調查日與方法（人工、國道電子收費感應、公路局）不同，比較時要留意。只有東部與通往東部的公路。",
   tunnelSystem: "全臺 640 座隧道與地下路段。國道、省道、臺鐵、高鐵、捷運的位置來自內政部國土測繪中心 2026 年 11 月前後的通用電子地圖；縣市道路、步道與停用鐵道多半只有 OpenStreetMap 有，所以可能不齊。長度是圖上單孔長度，雙孔不相加；國道與台2己線另列高速公路局公布的長度，兩者可能不同。",
+  portStructures: "共 1,642 段，全部來自 OpenStreetMap，不完整。防波堤擋浪，突堤與碼頭供船停靠；海岸突堤是保護沙灘用的，不一定在港口。各地繪製程度不同，不適合比較縣市多寡。",
+  fishingPortAreas: "漁港範圍 224 處，加上第一類漁港公告開放垂釣的 6 個區域，來自漁業署。第一類漁港由中央主管，第二類由縣市主管。垂釣區只有四個角點，畫成的外框是概略位置，現場以公告與標示為準。",
+  wharfPoints: "共 180 處。商港與工業港來自國土測繪中心，遊艇泊位來自航港局，藍色公路碼頭來自臺北市與新北市。渡輪站 104 處來自 OpenStreetMap，不完整，也可能含已停駛的站。漁港請看「漁港範圍」。",
+  navAids: "共 393 處，不可用於航行。燈塔 35 座與港口燈桿 44 支來自航港局燈質表，附燈光節奏、燈高與光程；浮標、立標與其他燈號來自 OpenStreetMap，不完整，位置可能已變動。",
+  ferryRoutes: "共 90 段，來自 OpenStreetMap。畫的是概略路徑，不是實際航跡，也不代表目前有開航，搭船前請查船公司公告。",
   tunnelVents: "84 處通風設施。公路隧道 7 處對過空拍影像，其中草埔隧道 1 處是推定。高雄鐵路地下化 20 處是從空拍找出來的：7 處街景看得到百葉，13 處只有空拍、標為推定，可能是逃生口或機房。其餘 57 處來自 OpenStreetMap，集中在臺北。捷運與臺南鐵路地下化還沒找齊，沒有點不代表沒有通風口。附近的地下軌道多為距離推算，不是實際歸屬。",
   railStructures: "臺鐵、林鐵、高鐵、捷運與輕軌約 2,060 公里，依高架、平面、地下、隧道分色。線形與型式來自內政部國土測繪中心 2024 年 4 月到 2026 年 11 月的圖資，高架包含一般橋梁。桃園機場捷運另有軌道高程，來自交通部鐵道局。",
   stationExits: "共 817 處。臺北捷運與新北環狀線的出入口、電梯和坡道來自臺北捷運公司，最完整。高雄、臺中、輕軌與臺鐵的出入口來自 OpenStreetMap，不齊全，沒畫出來不代表沒有。桃園機場捷運有 15 處官方座標較粗，畫成空心圓。",

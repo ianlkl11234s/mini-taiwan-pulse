@@ -389,7 +389,7 @@ import {
   SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, securitiesFuturesFilter,
   atlasMultiSelectFilter, atlasYearFilter, ecoLevelColorExpr, ecologyColorExpr, emergencyBayColorExpr, flaggedColorExpr,
   AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, petitionCountColorExpr, petitionPeriodFilter, airControlColorExpr,
-  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
+  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, alishanRailColorExpr, mountainMobileColorExpr, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, airportSurfaceColorExpr, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, freewayRoadkillPeriodFilter, freewayRoadkillPeriodWeight, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, B7_COUNTY_COVERAGE, welfareUncoveredCounties, STREETLIGHT_GRID_STEPS, streetlightLedColorExpr, ATLAS_OTHER_COLOR, type B7CoverageKey, GOV_HR_BRANCH_COLOR, GOV_HR_BRANCH_FILTER_INDEX, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, vegClassFilter, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   pollutionZoneColorExpr, pollutionZoneStatusFilter, landslideEventColorExpr, landslideEventFilter,
   DEBRIS_RISK_OPTIONS,
@@ -12901,6 +12901,33 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
       suffix: "line", type: "line", layout: { "line-join": "round", "line-cap": "round" },
       paint: (_dark, p) => ({ "line-color": matchColorExpr("status", DISUSED_RAILWAYS_OPTIONS), "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1.2, 10, 2.5, 14, 5], "line-opacity": p?.disusedRailwaysOpacity ?? 0.9 }),
     }],
+  },
+  // 港口設施（2026-12-31）
+  {
+    id: "fishingPortAreas", sourceUrl: "./geo/fishing_port_areas_20261231.pmtiles", sourceId: "fishing-port-areas", pmtiles: { sourceLayer: "fishing_port_areas", minzoom: 6, maxzoom: 14 },
+    attribution: `農業部漁業署 漁港區域電子圖資（data.gov.tw 174140、127578、41755）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: [
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", FISHING_PORT_AREA_OPTIONS), "fill-opacity": (p?.fishingPortAreasOpacity ?? 0.9) * 0.75 }) },
+      { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", FISHING_PORT_AREA_OPTIONS), "line-width": lineWidthExpr("standard", p?.fishingPortAreasScale ?? 1), "line-opacity": p?.fishingPortAreasOpacity ?? 0.9 }) },
+    ],
+  },
+  {
+    id: "portStructures", sourceUrl: "./geo/port_structures_20261231.pmtiles", sourceId: "port-structures", pmtiles: { sourceLayer: "port_structures", minzoom: 6, maxzoom: 14 },
+    attribution: `© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["fill", "outline", "line"],
+    layers: [
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", PORT_STRUCTURE_OPTIONS), "fill-opacity": (p?.portStructuresOpacity ?? 0.9) * 0.55 }) },
+      { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", PORT_STRUCTURE_OPTIONS), "line-width": lineWidthExpr("standard", p?.portStructuresScale ?? 1), "line-opacity": p?.portStructuresOpacity ?? 0.9 }) },
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", PORT_STRUCTURE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.portStructuresScale ?? 1), "line-opacity": p?.portStructuresOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("wharfPoints", "./geo/wharf_points_20261231.pmtiles", "wharf-points", matchColorExpr("kind", WHARF_OPTIONS), { sourceLayer: "wharf_points", minzoom: 5, maxzoom: 14 }, `內政部國土測繪中心（data.gov.tw 73227、73228）；交通部航港局（126692）；交通部觀光署（102465）；新北市（125214）；臺北市（143888）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [3, 6.5]),
+  publicLifePointOverlay("navAids", "./geo/nav_aids_20261231.pmtiles", "nav-aids", matchColorExpr("kind", NAV_AID_OPTIONS), { sourceLayer: "nav_aids", minzoom: 5, maxzoom: 14 }, `交通部航港局 燈塔燈質表（data.gov.tw 28142）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [2.5, 6]),
+  {
+    id: "ferryRoutes", sourceUrl: "./geo/ferry_routes_20261231.pmtiles", sourceId: "ferry-routes", pmtiles: { sourceLayer: "ferry_routes", minzoom: 4, maxzoom: 14 },
+    attribution: `© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["line"],
+    layers: [
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", FERRY_ROUTE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.ferryRoutesScale ?? 1), "line-opacity": p?.ferryRoutesOpacity ?? 0.8 }) },
+    ],
   },
   // 軌道設施（2026-12-31）
   {
