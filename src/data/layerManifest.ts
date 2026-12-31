@@ -13323,6 +13323,54 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["交通", "海運", "即時"],
   },
 
+  aisNetMarkers: {
+    key: "aisNetMarkers",
+    country: "TW", section: { theme: "交通 Move", group: "即時運具" },
+    ...layerName({ zh: "漁網標", alt: "Fishing Gear Beacons" }),
+    expandable: true,
+    color: "#f472b6",
+    icon: LifeBuoy,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "ship", confidence: "HIGH" }],
+      note: "與 ships 同一份 AIS；依名稱、MMSI、自報船種分類，規則見 docs/features/ais-signals/README.md",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useAisSignalsLayer：get_ais_signals_day(日期, gear) → Mapbox circle（id ais-net-markers-circle），位置隨時間軸內插",
+    },
+    legend: "aisNetMarkers",
+    popup: "aisSignal",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "綁在漁網或浮標上的 AIS 發報器，不是船。依名稱帶的電量、電壓、網具字樣或「船號＋序號」判斷；所屬船號是名稱自填，未經查證",
+    topics: ["交通", "海運", "漁業", "即時"],
+  },
+
+  aisUnknownSignals: {
+    key: "aisUnknownSignals",
+    country: "TW", section: { theme: "交通 Move", group: "即時運具" },
+    ...layerName({ zh: "身分未明訊號", alt: "Unidentified AIS Signals" }),
+    expandable: true,
+    color: "#cbd5e1",
+    icon: CircleHelp,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "ship", confidence: "HIGH" }],
+      note: "與 ships 同一份 AIS；依名稱、MMSI、自報船種分類，規則見 docs/features/ais-signals/README.md",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useAisSignalsLayer：get_ais_signals_day(日期, unknown) → Mapbox circle（id ais-unknown-signals-circle）",
+    },
+    legend: "aisUnknownSignals",
+    popup: "aisSignal",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "AIS 收到但分不出是船還是漁網標的訊號：沒有名稱、名稱是亂碼或資訊不足，也包含落水求救器與氣象浮標",
+    topics: ["交通", "海運", "漁業", "即時"],
+  },
+
   busLive: {
     key: "busLive",
     country: "TW", section: { theme: "交通 Move", group: "即時運具" },
