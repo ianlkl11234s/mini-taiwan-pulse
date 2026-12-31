@@ -327,6 +327,58 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       { value: "milestone", zh: "臺鐵里程標" },
     ],
   },
+  portStructures: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "breakwater", zh: "防波堤" },
+      { value: "pier", zh: "突堤與棧橋" },
+      { value: "quay", zh: "碼頭岸壁" },
+      { value: "groyne", zh: "海岸突堤" },
+    ],
+  },
+  fishingPortAreas: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "class1", zh: "第一類漁港" },
+      { value: "class2", zh: "第二類漁港" },
+      { value: "angling", zh: "開放垂釣區" },
+    ],
+  },
+  wharfPoints: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "commercial", zh: "商港" },
+      { value: "industrial", zh: "工業專用港" },
+      { value: "yacht", zh: "遊艇碼頭" },
+      { value: "ferry", zh: "渡輪與客運碼頭" },
+      { value: "river", zh: "藍色公路碼頭" },
+      { value: "mooring", zh: "繫船浮球" },
+      { value: "other", zh: "其他碼頭" },
+    ],
+  },
+  navAids: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "lighthouse", zh: "燈塔" },
+      { value: "harbour_light", zh: "港口燈桿" },
+      { value: "minor_light", zh: "其他燈號" },
+      { value: "beacon", zh: "立標" },
+      { value: "buoy", zh: "浮標" },
+      { value: "virtual", zh: "虛擬航標" },
+    ],
+  },
+  ferryRoutes: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "sea", zh: "離島與跨海航線（5 公里以上）" },
+      { value: "river", zh: "短程渡輪（未滿 5 公里）" },
+    ],
+  },
   tunnelVents: {
     property: "facility",
     label: "設施種類",

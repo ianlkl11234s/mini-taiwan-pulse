@@ -1632,5 +1632,10 @@
   "layer.stationExits": "駅の出入口とエレベーター",
   "layer.railYards": "車両基地と構内線",
   "layer.railTrackPoints": "分岐器・車止め・距離標",
-  "layer.hsrLimitZone": "高速鉄道沿線の建築制限範囲"
+  "layer.hsrLimitZone": "高速鉄道沿線の建築制限範囲",
+  "layer.portStructures": "防波堤・桟橋・岸壁",
+  "layer.fishingPortAreas": "漁港区域と釣り開放区域",
+  "layer.wharfPoints": "埠頭・マリーナ・渡船場",
+  "layer.navAids": "灯標・立標・浮標",
+  "layer.ferryRoutes": "フェリー航路"
 }
