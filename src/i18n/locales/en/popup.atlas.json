@@ -620,5 +620,13 @@
   "popup.atlas.rfSite": "Site",
   "popup.atlas.rfTrack": "Track length on site",
   "popup.atlas.rfArea": "Area",
-  "popup.atlas.rfFileDate": "File date"
+  "popup.atlas.rfFileDate": "File date",
+  "popup.atlas.sdTitle": "Solar, about {ha} ha",
+  "popup.atlas.sdPeriod": "When it appeared",
+  "popup.atlas.sdPermit": "Construction permit",
+  "popup.atlas.sdNoPermit": "No match within 50 m (the register ends in 2024; this does not mean no application was made)",
+  "popup.atlas.sdTypeNote": "Reading",
+  "popup.atlas.sdTypeUnsure": "Type is unclear in the aerial photo",
+  "popup.atlas.sdSource": "Model reading of satellite data (TESSERA embeddings)",
+  "popup.atlas.sdLicense": "TESSERA: CC0; permits: Open Government Data License v1.0; © OpenStreetMap contributors (ODbL)"
 }

@@ -3600,5 +3600,11 @@
   "param.railTrackPoints.道岔": "分岐器",
   "param.railTrackPoints.止衝擋": "車止め",
   "param.railTrackPoints.高鐵里程（每公里）": "高速鉄道キロ程（1kmごと）",
-  "param.railTrackPoints.臺鐵里程標": "在来線の距離標"
+  "param.railTrackPoints.臺鐵里程標": "在来線の距離標",
+  "param.solarDetected.陸地": "陸地",
+  "param.solarDetected.魚塭、埤塘水面": "養殖池・ため池の水面",
+  "param.solarDetected.屋頂、棚架": "屋根・上屋",
+  "param.solarDetected.2021 年初已有": "2021 年初めに既存",
+  "param.solarDetected.2021 年初已有，之後擴建": "2021 年初めに既存、その後拡張",
+  "param.solarDetected.2021–2024 年新增": "2021～2024 年に新設"
 }

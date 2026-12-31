@@ -1630,5 +1630,6 @@
   "layer.stationExits": "Station Exits & Elevators",
   "layer.railYards": "Rail Depots & Yard Tracks",
   "layer.railTrackPoints": "Switches, Buffer Stops & Kilometre Posts",
-  "layer.hsrLimitZone": "High-Speed Rail Building Limit Zone"
+  "layer.hsrLimitZone": "High-Speed Rail Building Limit Zone",
+  "layer.solarDetected": "Large Solar Sites (Satellite-Detected, Tainan)"
 }

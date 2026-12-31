@@ -9,7 +9,7 @@ import {
   GATE_KIND_OPTIONS, INTERCHANGE_TYPE_OPTIONS, ISOLATION_CAUSE_OPTIONS, MICROPLASTIC_STEPS, MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS,
   POLLUTION_LEVEL_OPTIONS, ROAD_SIGN_SERIES_OPTIONS, RURAL_COMMUNITY_OPTIONS, STRUCTURE_CATEGORY_OPTIONS, SWCB_PHOTO_CATEGORY_OPTIONS,
   TRIANGULATION_GRADE_OPTIONS, TRIBE_LEGEND_OPTIONS, COASTAL_AREA_TYPE_OPTIONS, MARINE_WILDLIFE_AREA_OPTIONS, MARINE_PROTECTION_ORGS,
-  EXCLUSIVE_FISHERY_STATUS_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS, HISTORY_ORGS,
+  EXCLUSIVE_FISHERY_STATUS_OPTIONS, SOLAR_DETECTED_TYPE_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS, HISTORY_ORGS,
   WATER_RECREATION_KIND_OPTIONS, BATTERY_SWAP_OPERATOR_OPTIONS, G37_ORGS, TRIBE_NOT_APPROVED_COLOR, TURTLE_SPECIES_OPTIONS,
   CULTURE_COIN_CATEGORY_OPTIONS, CULTURE_COIN_ORGS, CULTURAL_HEALTH_KIND_OPTIONS,
   TWC_OFFICE_TYPE_OPTIONS, TWC_FACILITY_TYPE_OPTIONS, STATE_TENDER_KIND_OPTIONS, STATE_ASSET_ORGS,
@@ -47,6 +47,7 @@ function swatchOf(kind: Swatch, color: string): ReactNode {
 
 /** 來源機關（中文正本；英日文在 enums.atlas.json 的 enum.atlasOrg.*） */
 export const ATLAS_ORGS = {
+  tessera: "衛星影像模型判讀（TESSERA 特徵）",
   cip: "原住民族委員會", swcb: "農業部農村發展及水土保持署", thb: "交通部公路局", freeway: "交通部高速公路局",
   ncdr: "國家災害防救科技中心", taipeiHydraulic: "臺北市政府工務局水利工程處", marn: "海洋委員會海洋保育署 MARN",
   oca: "海洋委員會海洋保育署", moenv: "環境部", oac: "海洋委員會", namr: "國家海洋研究院",
@@ -479,6 +480,7 @@ export const ATLAS_LEGENDS: Record<AtlasLayerKey, () => ReactNode> = {
   majorOccupationalAccidents: () => <AtlasLegend layer="majorOccupationalAccidents" en="Major Occupational Accidents" source={src("osha", ["126835"])} domain="atlasOccAccident"
     rows={[...OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, { labelKey: "legend.atlas.otherAccidentType", color: ATLAS_OTHER_COLOR }]} />,
   renewablePermitsNational: () => <AtlasLegend layer="renewablePermitsNational" en="Solar Permits (land parcels)" source={src("moeaea", ["176025"])} domain="atlasRenewableClass" rows={RENEWABLE_PERMIT_CLASS_OPTIONS} />,
+  solarDetected: () => <AtlasLegend layer="solarDetected" en="Large Solar Sites (Satellite-Detected)" kind="square" source={{ org: "tessera" }} domain="atlasSolarType" rows={SOLAR_DETECTED_TYPE_OPTIONS} />,
   importantWetlands: () => <AtlasLegend layer="importantWetlands" en="Wetlands of Importance" kind="square" source={src("nps", ["25659"])} domain="atlasWetlandLevel" rows={WETLAND_LEVEL_OPTIONS} />,
   water1944Taipei: () => <AtlasLegend layer="water1944Taipei" en="1944 Waterbodies" kind="square" source={src("sinicaGis")} license="legend.atlas.licenseSinicaCcByNc" domain="atlasWater1944Status" rows={WATER_1944_STATUS_OPTIONS} />,
   importantWetlandZones: () => <AtlasLegend layer="importantWetlandZones" en="Wetland Conservation Zoning" kind="square" source={src("nps", ["25659"])} domain="atlasWetlandZone" rows={WETLAND_ZONE_OPTIONS} />,

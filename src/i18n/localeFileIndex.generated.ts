@@ -118,6 +118,8 @@ export const LOCALE_FILE_INDEX: Readonly<Record<string, readonly string[]>> = {
   "enum.atlasSignalCity": ["enums.atlas"],
   "enum.atlasSmokeVenue": ["enums.atlas"],
   "enum.atlasSmokingAreaKind": ["enums.atlas"],
+  "enum.atlasSolarPeriod": ["enums.atlas"],
+  "enum.atlasSolarType": ["enums.atlas"],
   "enum.atlasSpecies": ["enums.atlas"],
   "enum.atlasSpotType": ["enums.atlas"],
   "enum.atlasStatePrecision": ["enums.atlas"],

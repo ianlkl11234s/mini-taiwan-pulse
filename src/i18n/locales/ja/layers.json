@@ -1630,5 +1630,6 @@
   "layer.stationExits": "駅の出入口とエレベーター",
   "layer.railYards": "車両基地と構内線",
   "layer.railTrackPoints": "分岐器・車止め・距離標",
-  "layer.hsrLimitZone": "高速鉄道沿線の建築制限範囲"
+  "layer.hsrLimitZone": "高速鉄道沿線の建築制限範囲",
+  "layer.solarDetected": "大規模太陽光発電（衛星判読・台南）"
 }

@@ -3494,5 +3494,11 @@
   "param.railTrackPoints.道岔": "Switch",
   "param.railTrackPoints.止衝擋": "Buffer stop",
   "param.railTrackPoints.高鐵里程（每公里）": "High-speed rail kilometre point",
-  "param.railTrackPoints.臺鐵里程標": "Railway kilometre post"
+  "param.railTrackPoints.臺鐵里程標": "Railway kilometre post",
+  "param.solarDetected.陸地": "Land",
+  "param.solarDetected.魚塭、埤塘水面": "Fish pond or reservoir surface",
+  "param.solarDetected.屋頂、棚架": "Roof or canopy",
+  "param.solarDetected.2021 年初已有": "Already there in early 2021",
+  "param.solarDetected.2021 年初已有，之後擴建": "There in early 2021, expanded since",
+  "param.solarDetected.2021–2024 年新增": "Added 2021–2024"
 }

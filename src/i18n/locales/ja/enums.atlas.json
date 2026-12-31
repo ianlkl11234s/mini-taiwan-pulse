@@ -961,5 +961,13 @@
   "enum.atlasOrg.railPointSources": "交通部鉄道局、OpenStreetMap 貢献者",
   "enum.atlasOrg.railwayBureau": "交通部鉄道局",
   "enum.atlasOrg.trtc": "台北大衆捷運公司",
-  "enum.atlasOrg.tymc": "桃園捷運公司"
+  "enum.atlasOrg.tymc": "桃園捷運公司",
+  "enum.atlasSolarType.land": "陸地",
+  "enum.atlasSolarType.pond": "養殖池・ため池の水面",
+  "enum.atlasSolarType.roof": "屋根・上屋",
+  "enum.atlasSolarPeriod.existing": "2021 年初めに既存",
+  "enum.atlasSolarPeriod.expanded": "2021 年初めに既存、その後拡張",
+  "enum.atlasSolarPeriod.added": "2021～2024 年に新設",
+  "enum.atlasNote.solarDetected": "現在は台南市のみ。衛星データの特徴量で学習したモデルが、2025 年初めに存在した 0.3 ha 以上の太陽光発電を抽出したものです（588 か所、約 1,400 ha）。公式統計ではなく、見落としや誤判定があります。輪郭は 10 m 格子から描いたおおよその範囲です。種類は航空写真を 1 か所ずつ見て付けました。屋根・上屋には工場、畜舎、温室、駐車場の屋根を含みます。",
+  "enum.atlasOrg.tessera": "衛星データのモデル判読（TESSERA 特徴量）"
 }
