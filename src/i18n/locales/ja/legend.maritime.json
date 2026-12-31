@@ -110,5 +110,12 @@
   "legend.maritime.gbMpaSacSpa": "海域を含む SAC／SPA は「保護地域」レイヤーを参照",
   "legend.maritime.gbMpaNav": "航海には使用できません",
   "legend.maritime.fishingLightsRow": "漁火シミュレーション（漁船、夜間のみ）",
-  "legend.maritime.fishingLightsNote": "AIS 位置と太陽高度から模擬した灯火で、衛星観測ではありません。AIS を積まない小型漁船も多く、実際の漁火はもっと多くなります。"
+  "legend.maritime.fishingLightsNote": "AIS 位置と太陽高度から模擬した灯火で、衛星観測ではありません。AIS を積まない小型漁船も多く、実際の漁火はもっと多くなります。",
+  "legend.maritime.gearTitle": "漁具用 AIS 発信器",
+  "legend.maritime.gearDirect": "名称に電池残量・電圧・網の表記あり",
+  "legend.maritime.gearInferred": "推定：船番号と通し番号のみ",
+  "legend.maritime.gearNote": "網やブイに付ける発信器で、船ではありません。名称は自己申告で、船籍を確認したものではありません。",
+  "legend.maritime.unknownTitle": "正体不明の AIS 信号",
+  "legend.maritime.unknownRow": "船か漁具か判別できない信号",
+  "legend.maritime.unknownNote": "多くは名称なし・情報不足。落水者用発信器や気象ブイも含みます。"
 }

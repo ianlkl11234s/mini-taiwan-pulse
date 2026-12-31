@@ -4566,6 +4566,14 @@ const STATIC_LAYER_PARAMS_SPEC = {
     // 漁火模擬（30 天地圖挑戰 Light & dark）：漁船依船位太陽高度畫暖白光暈；Three.js 直接讀 layerParamRefs
     { kind: "toggle", name: "shipFishingLights", label: "漁火模擬", default: false, out: null, category: "look" },
   ],
+  aisNetMarkers: [
+    { ...opacitySlider("aisNetMarkersOpacity", 0.7), out: null },
+    { ...scaleSlider("aisNetMarkersScale", 0.7), out: null },
+  ],
+  aisUnknownSignals: [
+    { ...opacitySlider("aisUnknownSignalsOpacity", 0.8), out: null },
+    { ...scaleSlider("aisUnknownSignalsScale", 0.7), out: null },
+  ],
   rail: [
     { kind: "toggle", name: "railTrainVisible", label: "列車", default: true, out: null },
     // R6 段 3（2026-10-06）：列車的立體效果（Three.js 光球＋3 分鐘拖尾）；關＝Mapbox 平面點、拉近換方向箭頭。

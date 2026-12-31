@@ -110,5 +110,12 @@
   "legend.maritime.gbMpaSacSpa": "SACs/SPAs with marine parts are in the \"Protected Areas\" layer",
   "legend.maritime.gbMpaNav": "Not to be used for navigation",
   "legend.maritime.fishingLightsRow": "Simulated fishing lights (fishing boats, night only)",
-  "legend.maritime.fishingLightsNote": "Simulated lights from AIS positions and sun elevation, not satellite observation; many small fishing boats carry no AIS, so real fishing lights are more numerous."
+  "legend.maritime.fishingLightsNote": "Simulated lights from AIS positions and sun elevation, not satellite observation; many small fishing boats carry no AIS, so real fishing lights are more numerous.",
+  "legend.maritime.gearTitle": "Fishing gear AIS beacons",
+  "legend.maritime.gearDirect": "Name states battery, voltage or net",
+  "legend.maritime.gearInferred": "Inferred: vessel number + serial only",
+  "legend.maritime.gearNote": "Attached to nets or buoys, not vessels. Names are self-entered, not verified registration.",
+  "legend.maritime.unknownTitle": "Unidentified AIS signals",
+  "legend.maritime.unknownRow": "Vessel or gear cannot be determined",
+  "legend.maritime.unknownNote": "Mostly unnamed or too little information; includes man-overboard devices and weather buoys."
 }

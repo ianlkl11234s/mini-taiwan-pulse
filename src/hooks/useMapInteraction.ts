@@ -293,6 +293,7 @@ export function useMapInteraction(
               layerType: "ship",
               properties: {
                 mmsi: hit.ship.mmsi,
+                ship_name: hit.ship.name,
                 vessel_type: hit.ship.vessel_type,
                 lat: hit.lat,
                 lon: hit.lng,
