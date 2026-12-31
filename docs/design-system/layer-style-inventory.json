@@ -18,20 +18,20 @@
   ]
  },
  "summary": {
-  "layerKeys": 3938,
-  "overlayConfigs": 671,
-  "runtimeSublayers": 1318,
+  "layerKeys": 3940,
+  "overlayConfigs": 673,
+  "runtimeSublayers": 1323,
   "byResolution": {
-   "runtime": 557,
+   "runtime": 559,
    "static-scan": 367,
    "unresolved": 1940,
    "shared-renderer": 1074
   },
   "byGeometry": {
-   "point": 736,
+   "point": 738,
    "heatmap": 266,
-   "line": 445,
-   "polygon": 1473,
+   "line": 446,
+   "polygon": 1474,
    "raster": 89,
    "label": 64,
    "3d": 30,
@@ -43,11 +43,11 @@
    "有渲染檔但無 paint 字面值": 23,
    "Three.js／WebGL CustomLayer": 11
   },
-  "legendEntries": 3689,
+  "legendEntries": 3691,
   "legendTypes": {
-   "square-swatch": 622,
+   "square-swatch": 623,
    "svg-icon": 258,
-   "dot-swatch": 1243,
+   "dot-swatch": 1244,
    "gradient+dot-swatch": 96,
    "dot-swatch+svg-icon": 74,
    "square-swatch+svg-icon": 1113,
@@ -79,7 +79,7 @@
    "gradient+size+dot-swatch+square-swatch+line-swatch+svg-icon": 1
   },
   "legendResolution": {
-   "ssr": 3644,
+   "ssr": 3646,
    "static": 45
   },
   "legendsWithIssues": 185,
@@ -108,7 +108,7 @@
  "stats": {
   "distributions": {
    "circle-radius@z10": {
-    "n": 454,
+    "n": 456,
     "min": 1.75,
     "p25": 4.5,
     "median": 4.5,
@@ -121,16 +121,16 @@
      "6.5×16",
      "6.857×16",
      "5×12",
-     "5.5×11",
+     "5.5×12",
      "4.143×9"
     ],
     "dataDrivenCounted": 50,
     "notSet": 0,
     "unresolved": 23,
-    "decorationExcluded": 221
+    "decorationExcluded": 222
    },
    "circle-radius@z14": {
-    "n": 454,
+    "n": 456,
     "min": 2.6,
     "p25": 4.5,
     "median": 4.5,
@@ -140,27 +140,27 @@
      "4.5×222",
      "6×51",
      "3×47",
-     "6.5×27",
+     "6.5×28",
      "8×18",
-     "7×16",
+     "7×17",
      "5×14",
      "9×10"
     ],
     "dataDrivenCounted": 50,
     "notSet": 0,
     "unresolved": 23,
-    "decorationExcluded": 221
+    "decorationExcluded": 222
    },
    "circle-stroke-width@z14": {
-    "n": 477,
+    "n": 479,
     "min": 0,
     "p25": 1,
     "median": 1,
     "p75": 1.2,
     "max": 2.2,
     "mostCommon": [
-     "1×320",
-     "1.2×110",
+     "1×321",
+     "1.2×111",
      "1.4×12",
      "1.5×5",
      "1.3×4",
@@ -171,10 +171,10 @@
     "dataDrivenCounted": 42,
     "notSet": 0,
     "unresolved": 0,
-    "decorationExcluded": 221
+    "decorationExcluded": 222
    },
    "circle-opacity": {
-    "n": 473,
+    "n": 475,
     "min": 0,
     "p25": 0.75,
     "median": 0.85,
@@ -183,7 +183,7 @@
     "mostCommon": [
      "0.85×143",
      "0.8×96",
-     "0.9×81",
+     "0.9×83",
      "0.75×55",
      "0.6×16",
      "0.45×15",
@@ -193,17 +193,17 @@
     "dataDrivenCounted": 48,
     "notSet": 0,
     "unresolved": 4,
-    "decorationExcluded": 221
+    "decorationExcluded": 222
    },
    "line-width@z10": {
-    "n": 223,
+    "n": 224,
     "min": 0.15,
     "p25": 0.733,
     "median": 1,
     "p75": 1,
     "max": 3,
     "mostCommon": [
-     "1×79",
+     "1×80",
      "0.733×45",
      "0.5×34",
      "2×22",
@@ -218,7 +218,7 @@
     "decorationExcluded": 31
    },
    "line-width@z14": {
-    "n": 223,
+    "n": 224,
     "min": 0.15,
     "p25": 1,
     "median": 1.4,
@@ -227,7 +227,7 @@
     "mostCommon": [
      "1×53",
      "1.4×47",
-     "2×33",
+     "2×34",
      "0.5×28",
      "3.5×20",
      "1.2×8",
@@ -240,7 +240,7 @@
     "decorationExcluded": 31
    },
    "line-opacity": {
-    "n": 226,
+    "n": 227,
     "min": 0.04,
     "p25": 0.6,
     "median": 0.8,
@@ -250,7 +250,7 @@
      "0.6×59",
      "0.85×42",
      "0.8×41",
-     "0.9×30",
+     "0.9×31",
      "1×13",
      "0.65×11",
      "0.75×11",
@@ -262,7 +262,7 @@
     "decorationExcluded": 31
    },
    "fill-opacity": {
-    "n": 193,
+    "n": 194,
     "min": 0,
     "p25": 0.35,
     "median": 0.5,
@@ -555,28 +555,28 @@
    "text-halo-width": []
   },
   "circleStroke": {
-   "隨底圖切換": 473,
+   "隨底圖切換": 475,
    "資料驅動": 2,
    "固定 #c2410c": 1,
    "無描邊（未設或寬 0）": 1
   },
   "circleStrokeThemePairs": {
    "暗 #e5e7eb → 淡 #ffffff": 320,
-   "暗 #0f172a → 淡 #ffffff": 113,
-   "暗 #0a0a14 → 淡 #ffffff": 2,
+   "暗 #0f172a → 淡 #ffffff": 114,
+   "暗 #0a0a14 → 淡 #ffffff": 3,
    "暗 #f8fafc → 淡 #0f172a": 1,
    "暗 #ffffff → 淡 #1a1a2e": 1,
    "暗 #0d1117 → 淡 #ffffff": 1,
    "暗 #e5e7eb → 淡 #475569": 1
   },
   "decorationSublayers": {
-   "count": 253,
+   "count": 254,
    "byType": {
-    "circle": 221,
+    "circle": 222,
     "line": 31,
     "fill": 1
    },
-   "keys": 219
+   "keys": 220
   },
   "lineDash": [
    "debrisFlowPotential/outline=[4,3]",
@@ -596,16 +596,16 @@
    "waterBasins/line=[2,2]"
   ],
   "lineCapJoin": {
-   "cap=(預設 butt) join=(預設 miter)": 156,
+   "cap=(預設 butt) join=(預設 miter)": 157,
    "cap=round join=round": 62,
    "cap=butt join=miter": 6,
    "cap=(預設 butt) join=round": 2
   },
   "themeDiff": {
-   "sublayersWithDiff": 957,
-   "of": 1318,
+   "sublayersWithDiff": 959,
+   "of": 1323,
    "byProperty": {
-    "circle-stroke-color": 473,
+    "circle-stroke-color": 475,
     "circle-stroke-opacity": 355,
     "circle-color": 289,
     "line-color": 180,
@@ -622,12 +622,12 @@
    }
   },
   "colorEncoding": {
-   "circle:categorical": 386,
-   "circle:constant": 280,
+   "circle:categorical": 387,
+   "circle:constant": 282,
    "line:constant": 168,
-   "fill:categorical": 98,
+   "fill:categorical": 99,
    "heatmap:sequential": 91,
-   "line:categorical": 82,
+   "line:categorical": 83,
    "symbol:constant": 65,
    "fill:constant": 48,
    "fill:sequential-step": 19,
@@ -1045,12 +1045,14 @@
   {"id":"councilDistricts2026","members":["councilDistricts2026"],"components":["CouncilDistrictsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":1,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":1,"paintComparable":true},
   {"id":"countyStreetlights","members":["countyStreetlights"],"components":["CountyStreetlightsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch+square-swatch+hatch(missing)","features":{"dot":3,"square":7,"line":0,"dashed":0,"gradient":0,"hatch":1,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●","12x10"],"swatchColorCount":10,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"countyWelfarePoints","members":["countyWelfarePoints"],"components":["CountyWelfarePointsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch+hatch(missing)","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":1,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":2,"paintComparable":true},
+  {"id":"crosswalkJunctionsTnn","members":["crosswalkJunctionsTnn"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":1,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":1,"paintComparable":true},
   {"id":"crosswalksTpe","members":["crosswalksTpe"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":3,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":3,"paintComparable":true},
   {"id":"culturalFacilities","members":["culturalFacilities"],"components":["CulturalFacilitiesLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":6,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":6,"paintComparable":true},
   {"id":"culturalHealthStations","members":["culturalHealthStations"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":1,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"culturalMuseums","members":["culturalMuseums"],"components":["CulturalMuseumsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":5,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":5,"paintComparable":true},
   {"id":"cultureCoinVenues","members":["cultureCoinVenues"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":7,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":7,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"cupRecyclePoints","members":["cupRecyclePoints"],"components":["CupRecyclePointsLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":1,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":1,"paintComparable":true},
+  {"id":"curbRampDensity","members":["curbRampDensity"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":5,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":5,"paintComparable":true},
   {"id":"curbRamps","members":["curbRamps"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"gradient+dot-swatch","features":{"dot":4,"square":0,"line":0,"dashed":0,"gradient":1,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":11,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"cwaUvDaily","members":["cwaUvDaily"],"components":["CwaUvDailyLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"static","resolutionNote":"SSR 不支援 useSyncExternalStore（無 getServerSnapshot）→ 原始碼啟發式","type":"dot-swatch","features":{"dot":2,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[],"swatchColorCount":0,"paintComparable":true},
   {"id":"debrisFlowPotential","members":["debrisFlowPotential"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"square-swatch","features":{"dot":0,"square":4,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["12x10"],"swatchColorCount":4,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
@@ -1514,7 +1516,7 @@
   {"id":"harmReductionSmokingCessation","members":["harmReductionSmokingCessation"],"components":["HarmReductionSmokingCessationLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":4,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":4,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"harmReductionTherapeuticCommunities","members":["harmReductionTherapeuticCommunities"],"components":["HarmReductionTherapeuticCommunitiesLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":1,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":1,"paintComparable":true},
   {"id":"harmReductionTreatment","members":["harmReductionTreatment"],"components":["HarmReductionTreatmentLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
-  {"id":"helipads","members":["helipads"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":3,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":3,"paintComparable":true},
+  {"id":"helipads","members":["helipads"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":5,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":5,"paintComparable":true},
   {"id":"highwayBridges","members":["highwayBridges"],"components":["AtlasLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"svg-icon","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":3,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":3,"paintComparable":true},
   {"id":"highwayDisasterHistory","members":["highwayDisasterHistory"],"components":["HighwayDisasterHistoryLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"dot-swatch","features":{"dot":8,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchSizes":["10x10●"],"swatchColorCount":8,"paintComparable":true,"issues":["圖層主色暗／淡不同，但圖例輸出完全相同"]},
   {"id":"historicalBoundaries","members":["historicalBoundaries"],"components":["HistoricalMapLegend"],"evidence":"src/components/LegendPanel.tsx","resolution":"ssr","type":"text-only","features":{"dot":0,"square":0,"line":0,"dashed":0,"gradient":0,"hatch":0,"svg":0,"sizeSeries":false},"fontSizes":[9,10],"swatchColorCount":0,"paintComparable":false},
@@ -4768,12 +4770,14 @@
   "countyWelfarePoints": {"label":"縣市社福據點（關懷據點・實物銀行） County Welfare Points (Care Stations & Food Banks)","theme":"社福長照 Welfare","dataClass":"B","color":"#ec4899","legend":"countyWelfarePoints","legendType":"dot-swatch+hatch(missing)","popup":"countyWelfarePoints","params":{"opacity":{"name":"countyWelfarePointsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"countyWelfarePointsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"hatch","type":"fill","role":"main","geometry":"polygon","render":"fill","minzoom":4,"values":{"fill-opacity":0.9,"fill-pattern":"map-hatch-missing-dark"},"colors":{},"themeDiff":["fill-pattern"]},{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.9,"z14":11.7},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#ec4899","#a3e635","#94a3b8"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.5,"z14":6.5},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"categorical","count":3,"dark":["#ec4899","#a3e635","#94a3b8"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["point","polygon"],"render":["circle","fill"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "court": {"label":"法院 Courts","theme":"執法治安 Law & Order","dataClass":"A","color":"#7c3aed","legend":"policeStation","legendType":"gradient+size+dot-swatch+square-swatch+line-swatch+svg-icon","popup":"court","params":{"opacity":{"name":"courtOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"courtScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":{"min":5.1,"max":10.2},"z14":{"min":7.65,"max":15.3}},"circle-stroke-width":{"z10":{"min":1,"max":1.4},"z14":{"min":1,"max":1.4}},"circle-opacity":0.9,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":6,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "courtJurisdiction": {"label":"法院管轄區 Jurisdiction","theme":"執法治安 Law & Order","dataClass":"B","color":"#c4b5fd","legend":"policeStation","legendType":"gradient+size+dot-swatch+square-swatch+line-swatch+svg-icon","popup":"courtJurisdiction","params":{"opacity":{"name":"courtJurisdictionOpacity","default":0.18,"min":0,"max":0.6},"controls":1},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.3},"colors":{"fill-color":{"kind":"constant","count":1,"dark":["#c4b5fd"]}},"themeDiff":["fill-opacity"]},{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.5,"z14":0.5},"line-opacity":0.6},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#9ca3af"],"lightDiffers":true,"light":["#374151"]}},"themeDiff":["line-color"]}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "crosswalkJunctionsTnn": {"label":"臺南市行穿線路口 Tainan Crosswalk Junctions","theme":"交通 Move","dataClass":"B","color":"#fbbf24","legend":"crosswalkJunctionsTnn","legendType":"dot-swatch","popup":"crosswalkJunctionsTnn","params":{"opacity":{"name":"crosswalkJunctionsTnnOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"crosswalkJunctionsTnnScale","default":1,"min":0.3,"max":3},"controls":2},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.9,"z14":11.7},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#fbbf24"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.5,"z14":6.5},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#fbbf24"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "crosswalksTpe": {"label":"臺北市行穿線 Taipei Crosswalk Markings","theme":"交通 Move","dataClass":"B","color":"#fbbf24","legend":"crosswalksTpe","legendType":"square-swatch","popup":"crosswalksTpe","params":{"opacity":{"name":"crosswalksTpeOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"crosswalksTpeScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.765},"colors":{"fill-color":{"kind":"categorical","count":4}}},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1,"z14":2},"line-opacity":0.9},"colors":{"line-color":{"kind":"categorical","count":4}}}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "culturalFacilities": {"label":"文化設施 Cultural Facilities","theme":"文化 Culture","dataClass":"A","color":"#ef8a3c","legend":"culturalFacilities","legendType":"dot-swatch","popup":"culturalFacilities","params":{"opacity":{"name":"culturalFacilitiesOpacity","default":0.9,"min":0,"max":1},"size":{"name":"culturalFacilitiesRadius","default":1,"min":0.5,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.9,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":7},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "culturalHealthStations": {"label":"原民文化健康站 Indigenous Cultural Health Stations","theme":"社福長照 Welfare","dataClass":"A","color":"#c2410c","legend":"culturalHealthStations","legendType":"dot-swatch","popup":"culturalHealthStations","params":{"opacity":{"name":"culturalHealthStationsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"culturalHealthStationsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"group","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":"unresolved:[\"get\",\"station_count\"]","z14":"unresolved:[\"get\",\"station_count\"]"},"circle-stroke-width":{"z10":1.914,"z14":2.2},"circle-opacity":0.108,"circle-stroke-opacity":0.855},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#c2410c"],"lightDiffers":true,"light":["#d55326"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#c2410c"]}},"themeDiff":["circle-color","circle-stroke-opacity"]},{"suffix":"group-count","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":8,"values":{"text-size":{"z10":11,"z14":11},"text-opacity":0.9,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":true},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#fed7aa"],"lightDiffers":true,"light":["#9a3412"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]},{"suffix":"site","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5,"z14":6},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#d55326"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]},{"suffix":"label","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":13,"values":{"text-size":{"z10":10,"z14":12},"text-opacity":0.9,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":false},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]}],"geometry":["label","point"],"render":["circle","text"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "culturalMuseums": {"label":"地方文化館 Local Museums","theme":"文化 Culture","dataClass":"A","color":"#b5651d","legend":"culturalMuseums","legendType":"dot-swatch","popup":"culturalMuseums","params":{"opacity":{"name":"culturalMuseumsOpacity","default":0.9,"min":0,"max":1},"size":{"name":"culturalMuseumsRadius","default":1,"min":0.5,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.9,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":6},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "cultureCoinVenues": {"label":"文化幣藝文消費點 Culture Coin Venues","theme":"文化 Culture","dataClass":"A","color":"#e11d48","legend":"cultureCoinVenues","legendType":"dot-swatch","popup":"cultureCoinVenues","params":{"opacity":{"name":"cultureCoinVenuesOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"cultureCoinVenuesScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.257,"z14":10.8},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":8}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.143,"z14":6},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.8,"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"categorical","count":8,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]},{"suffix":"label","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":15,"values":{"text-size":{"z10":10,"z14":12},"text-opacity":0.8,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":false},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]}],"geometry":["label","point"],"render":["circle","text"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "cupRecyclePoints": {"label":"空杯回收點 Beverage Cup Recycling Points","theme":"廢棄物 Waste","dataClass":"B","color":"#00b6a6","legend":"cupRecyclePoints","legendType":"dot-swatch","popup":"cupRecyclePoints","params":{"opacity":{"name":"cupRecyclePointsOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"cupRecyclePointsScale","default":1,"min":0.3,"max":3},"controls":2},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.257,"z14":10.8},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#00b6a6"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.143,"z14":6},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.8,"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#00b6a6"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
+  "curbRampDensity": {"label":"人行道斜坡密度 Curb Ramp Density","theme":"交通 Move","dataClass":"B","color":"#4ade80","legend":"curbRampDensity","legendType":"square-swatch","popup":"curbRampDensity","params":{"opacity":{"name":"curbRampDensityOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"curbRampDensityScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.675},"colors":{"fill-color":{"kind":"categorical","count":5}}},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1,"z14":2},"line-opacity":0.9},"colors":{"line-color":{"kind":"categorical","count":5}}}],"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "curbRamps": {"label":"路緣斜坡（臺北、臺中） Curb Ramps (Taipei & Taichung)","theme":"交通 Move","dataClass":"B","color":"#38bdf8","legend":"curbRamps","legendType":"gradient+dot-swatch","popup":"curbRamps","params":{"opacity":{"name":"curbRampsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"curbRampsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":13.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.12,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":13,"values":{"circle-radius":{"z10":7.457,"z14":9},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":4}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":13,"values":{"circle-radius":{"z10":4.143,"z14":5},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"categorical","count":4},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "cwaCloudImagery": {"label":"衛星雲圖 Cloud Imagery","theme":"環境氣候 Environment","dataClass":"D","color":"#b0c4de","legend":null,"legendType":null,"popup":null,"params":{"opacity":{"name":"cwaCloudOpacity","default":0.7,"min":0.3,"max":1},"controls":1},"hooks":["useCwaImageryLayer"],"siblings":["cwaRadarImagery"],"resolution":"static-scan","scope":"hook","evidence":["src/map/cwaImageryLayer.ts"],"staticValues":{"raster-fade-duration":[0],"raster-opacity":["non-literal @src/map/cwaImageryLayer.ts"],"raster-resampling":["non-literal @src/map/cwaImageryLayer.ts"]},"geometry":["raster"],"render":["raster"],"ironRules":{"opacity":true,"legend":false,"popup":false}},
   "cwaRadarImagery": {"label":"雷達回波 Radar Imagery","theme":"環境氣候 Environment","dataClass":"D","color":"#4fc3f7","legend":null,"legendType":null,"popup":null,"params":{"opacity":{"name":"cwaRadarOpacity","default":0.7,"min":0.3,"max":1},"controls":1},"hooks":["useCwaImageryLayer"],"siblings":["cwaCloudImagery"],"resolution":"static-scan","scope":"hook","evidence":["src/map/cwaImageryLayer.ts"],"staticValues":{"raster-fade-duration":[0],"raster-opacity":["non-literal @src/map/cwaImageryLayer.ts"],"raster-resampling":["non-literal @src/map/cwaImageryLayer.ts"]},"geometry":["raster"],"render":["raster"],"ironRules":{"opacity":true,"legend":false,"popup":false}},
@@ -5021,7 +5025,7 @@
   "floodDisasterPointsNcdr": {"label":"淹水災點（NCDR） Flood Disaster Points","theme":"災害 Hazard","dataClass":"B","color":"#0284c7","legend":"floodDisasterPointsNcdr","legendType":"dot-swatch","popup":"floodDisasterPointsNcdr","params":{"opacity":{"name":"floodDisasterPointsNcdrOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"floodDisasterPointsNcdrScale","default":1,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.257,"z14":10.8},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":5}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.143,"z14":6},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.8,"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"categorical","count":5,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "floodSensor": {"label":"都市淹水感測 USWG","theme":"災害 Hazard","dataClass":"D","color":"#ef4444","legend":"floodSensor","legendType":"dot-swatch","popup":"floodSensor","params":{"opacity":{"name":"floodSensorOpacity","default":1,"min":0.1,"max":1},"size":{"name":"floodSensorScale","default":1,"min":0.5,"max":3},"controls":2},"hooks":["useFloodSensorLayer"],"siblings":[],"resolution":"static-scan","scope":"hook","evidence":["src/hooks/useFloodSensorLayer.ts","src/map/mapStyleScale.ts"],"staticValues":{"circle-blur":[0.7],"circle-color":["non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts"],"circle-opacity":["non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts"],"circle-pitch-alignment":["unresolved:\"map\"","unresolved:\"map\""],"circle-radius":["non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts"],"circle-stroke-color":["non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"circle-stroke-opacity":["non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/hooks/useFloodSensorLayer.ts","non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"circle-stroke-width":[{"z10":1,"z14":1},{"z10":1,"z14":1},"non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"],"heatmap-color":["non-literal @src/map/mapStyleScale.ts"],"heatmap-intensity":["non-literal @src/map/mapStyleScale.ts"],"heatmap-opacity":["non-literal @src/map/mapStyleScale.ts"],"heatmap-radius":["non-literal @src/map/mapStyleScale.ts"],"heatmap-weight":["non-literal @src/map/mapStyleScale.ts"],"line-color":["non-literal @src/map/mapStyleScale.ts"],"line-opacity":["non-literal @src/map/mapStyleScale.ts"],"line-width":["non-literal @src/map/mapStyleScale.ts"],"text-allow-overlap":[0,1],"text-halo-color":["non-literal @src/map/mapStyleScale.ts"],"text-halo-width":["non-literal @src/map/mapStyleScale.ts"],"text-ignore-placement":[1],"text-size":["non-literal @src/map/mapStyleScale.ts","non-literal @src/map/mapStyleScale.ts"]},"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "floodSensorIsochrone": {"label":"淹水 3 分步行圈（雙北） Isochrone","theme":"災害 Hazard","dataClass":"D","color":"#ef4444","legend":"floodSensor","legendType":"dot-swatch","popup":"floodSensorIsochrone","params":{"opacity":{"name":"floodSensorIsochroneOpacity","default":0.55,"min":0.1,"max":1},"controls":1},"hooks":["useFloodSensorIsochroneLayer"],"siblings":[],"resolution":"static-scan","scope":"hook","evidence":["src/hooks/useFloodSensorIsochroneLayer.ts","src/map/lineFillSpec.ts"],"staticValues":{"fill-antialias":[0,0],"fill-color":["non-literal @src/hooks/useFloodSensorIsochroneLayer.ts","non-literal @src/hooks/useFloodSensorIsochroneLayer.ts"],"fill-opacity":["non-literal @src/hooks/useFloodSensorIsochroneLayer.ts","non-literal @src/hooks/useFloodSensorIsochroneLayer.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts"],"line-cap":["unresolved:\"round\"","unresolved:\"butt\""],"line-color":[{"kind":"constant"},{"kind":"constant"}],"line-dasharray":["non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts"],"line-join":["unresolved:\"round\"","unresolved:\"miter\""],"line-opacity":["non-literal @src/hooks/useFloodSensorIsochroneLayer.ts","non-literal @src/hooks/useFloodSensorIsochroneLayer.ts","non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts"],"line-width":[{"z10":0.5,"z14":0.5},{"z10":0.5,"z14":0.5},"non-literal @src/map/lineFillSpec.ts","non-literal @src/map/lineFillSpec.ts"]},"geometry":["line","polygon"],"render":["fill","line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
-  "footbridges": {"label":"人行天橋、步橋與地下道 Footbridges & Underpasses","theme":"交通 Move","dataClass":"B","color":"#c084fc","legend":"footbridges","legendType":"svg-icon","popup":"footbridges","params":{"opacity":{"name":"footbridgesOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"footbridgesScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":2,"z14":3.5},"line-opacity":0.9,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"categorical","count":6}}}],"geometry":["line"],"render":["line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
+  "footbridges": {"label":"人行天橋、步橋與地下道 Footbridges & Underpasses","theme":"交通 Move","dataClass":"B","color":"#c084fc","legend":"footbridges","legendType":"svg-icon","popup":"footbridges","params":{"opacity":{"name":"footbridgesOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"footbridgesScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":2,"z14":3.5},"line-opacity":0.9,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"categorical","count":6}}},{"suffix":"site","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":6,"z14":7},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"categorical","count":6},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0a0a14"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["line","point"],"render":["circle","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "forestAlishanRail": {"label":"阿里山鐵路 Alishan Rail","theme":"林業 Forestry","dataClass":"B","color":"#92400E","legend":"forestAlishanRail","legendType":"dot-swatch","popup":"forestAlishanRail","params":{"opacity":{"name":"forestAlishanRailOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"forestAlishanRailScale","default":1.2,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":14.811,"z14":17.28},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":2,"dark":["#92400e","#e0a458"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.9,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":2,"dark":["#bc663a","#e0a458"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "forestCompartments": {"label":"林班 Compartments","theme":"林業 Forestry","dataClass":"B","color":"#15803D","legend":"forestCompartments","legendType":"dot-swatch+square-swatch+svg-icon","popup":"forestryPolygon","params":{"opacity":{"name":"forestCompartmentsOpacity","default":0.45,"min":0.1,"max":1},"size":{"name":"forestCompartmentsScale","default":1,"min":0.3,"max":3},"lineWidth":{"name":"forestCompartmentsOutlineWidth","default":0.5,"min":0,"max":3},"controls":5},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.5},"colors":{"fill-color":{"kind":"constant","count":1,"dark":["#15803d"]}},"themeDiff":["fill-opacity"]},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1,"z14":1},"line-opacity":0.8},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#22c55e"],"lightDiffers":true,"light":["#166534"]}},"themeDiff":["line-color"]},{"suffix":"circle-point","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.8,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#389a55"],"lightDiffers":true,"light":["#15803d"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "forestDamLakes": {"label":"堰塞湖 Dam Lakes","theme":"災害 Hazard","dataClass":"A","color":"#06B6D4","legend":"forestCompartments","legendType":"dot-swatch+square-swatch+svg-icon","popup":"forestryPOI","params":{"opacity":{"name":"forestDamLakesOpacity","default":0.7,"min":0.1,"max":1},"size":{"name":"forestDamLakesScale","default":1.2,"min":0.3,"max":3},"controls":2},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.7,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#06b6d4"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
@@ -5291,7 +5295,7 @@
   "harmReductionSmokingCessation": {"label":"戒菸服務機構 Smoking Cessation Providers","theme":"醫療 Medical","dataClass":"A","color":"#65a30d","legend":"harmReductionSmokingCessation","legendType":"dot-swatch","popup":"harmReductionSmokingCessation","params":{"opacity":{"name":"harmReductionSmokingCessationOpacity","default":0.8,"min":0.1,"max":1},"size":{"name":"harmReductionSmokingCessationScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.257,"z14":10.8},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":5}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.143,"z14":6},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.8,"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"categorical","count":5,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]},{"suffix":"label","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":15,"values":{"text-size":{"z10":10,"z14":12},"text-opacity":0.8,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":false},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]}],"geometry":["label","point"],"render":["circle","text"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "harmReductionTherapeuticCommunities": {"label":"治療性社區與中途之家 Therapeutic Communities & Halfway Houses","theme":"醫療 Medical","dataClass":"A","color":"#15803d","legend":"harmReductionTherapeuticCommunities","legendType":"dot-swatch","popup":"harmReductionTherapeuticCommunities","params":{"opacity":{"name":"harmReductionTherapeuticCommunitiesOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"harmReductionTherapeuticCommunitiesScale","default":1,"min":0.3,"max":3},"controls":2},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":12.343,"z14":14.4},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#15803d"]}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":6.857,"z14":8},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#2a8e4b"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]},{"suffix":"label","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":13,"values":{"text-size":{"z10":10,"z14":12},"text-opacity":0.9,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":false},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]}],"geometry":["label","point"],"render":["circle","text"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "harmReductionTreatment": {"label":"替代療法與藥癮戒治 Substitution & Addiction Treatment","theme":"醫療 Medical","dataClass":"A","color":"#7c3aed","legend":"harmReductionTreatment","legendType":"dot-swatch","popup":"harmReductionTreatment","params":{"opacity":{"name":"harmReductionTreatmentOpacity","default":0.85,"min":0.1,"max":1},"size":{"name":"harmReductionTreatmentScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.257,"z14":10.8},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":4}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.143,"z14":6},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.85,"circle-stroke-opacity":0.85},"colors":{"circle-color":{"kind":"categorical","count":4,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]},{"suffix":"label","type":"symbol","role":"main","geometry":"label","render":"text","minzoom":13,"values":{"text-size":{"z10":10,"z14":12},"text-opacity":0.85,"text-halo-width":1.25,"text-font":["DIN Pro Medium","Arial Unicode MS Regular"],"text-allow-overlap":false},"colors":{"text-color":{"kind":"constant","count":1,"dark":["#f8fafc"],"lightDiffers":true,"light":["#0f172a"]},"text-halo-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["text-color","text-halo-color"]}],"geometry":["label","point"],"render":["circle","text"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
-  "helipads": {"label":"直升機起降場 Helipads","theme":"交通 Move","dataClass":"B","color":"#fb923c","legend":"helipads","legendType":"dot-swatch","popup":"helipads","params":{"opacity":{"name":"helipadsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"helipadsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.9,"z14":11.7},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":4}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.5,"z14":6.5},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"categorical","count":4},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
+  "helipads": {"label":"直升機起降場 Helipads","theme":"交通 Move","dataClass":"B","color":"#fb923c","legend":"helipads","legendType":"dot-swatch","popup":"helipads","params":{"opacity":{"name":"helipadsOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"helipadsScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","values":{"circle-radius":{"z10":9.9,"z14":11.7},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":6}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":5.5,"z14":6.5},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.9,"circle-stroke-opacity":0.9},"colors":{"circle-color":{"kind":"categorical","count":6},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["point"],"render":["circle"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "highwayBridges": {"label":"國道與省道橋梁路段 Freeway & Provincial Highway Bridges","theme":"交通 Move","dataClass":"B","color":"#fbbf24","legend":"highwayBridges","legendType":"svg-icon","popup":"highwayBridges","params":{"opacity":{"name":"highwayBridgesOpacity","default":0.9,"min":0.1,"max":1},"size":{"name":"highwayBridgesScale","default":1,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":2,"z14":3.5},"line-opacity":0.9,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"categorical","count":4}}}],"geometry":["line"],"render":["line"],"ironRules":{"opacity":true,"legend":true,"popup":true}},
   "highwayDisasterHistory": {"label":"省道歷史災情 Highway Disaster History","theme":"災害 Hazard","dataClass":"B","color":"#a16207","legend":"highwayDisasterHistory","legendType":"dot-swatch","popup":"highwayDisaster","params":{"opacity":{"name":"highwayDisasterHistoryOpacity","default":0.75,"min":0.1,"max":1},"size":{"name":"highwayDisasterHistoryScale","default":1,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":[],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":10.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":1,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"glow","type":"circle","role":"decoration","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":9.257,"z14":10.8},"circle-opacity":0,"circle-blur":0.8},"colors":{"circle-color":{"kind":"categorical","count":8}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":5.143,"z14":6},"circle-stroke-width":{"z10":1.029,"z14":1.2},"circle-opacity":0.75,"circle-stroke-opacity":0.75},"colors":{"circle-color":{"kind":"categorical","count":8,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0f172a"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "highways": {"label":"國道 Highway","theme":"交通 Move","dataClass":"B","color":"#ff6b6b","legend":null,"legendType":null,"popup":"highway","params":{"opacity":{"name":"highwaysOpacity","default":1,"min":0.1,"max":1},"lineWidth":{"name":"highwayWidth","default":0.6,"min":0.3,"max":3},"controls":3},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"glow","type":"line","role":"decoration","geometry":"line","render":"line","values":{"line-width":{"z10":2.4,"z14":2.4},"line-blur":{"z10":1.8,"z14":1.8},"line-opacity":0,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#ff6b6b"],"lightDiffers":true,"light":["#cc3333"]}},"themeDiff":["line-color"]},{"suffix":"line","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":1,"z14":2},"line-opacity":0.6,"line-cap":"round","line-join":"round"},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#ff8481"],"lightDiffers":true,"light":["#cc3333"]}},"themeDiff":["line-color"]}],"geometry":["line"],"render":["line"],"ironRules":{"opacity":true,"legend":false,"popup":true}},

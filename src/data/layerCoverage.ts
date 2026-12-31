@@ -156,6 +156,7 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   crosswalksTpe: "taipei",
   paintedSidewalksTpe: "taipei",
   curbRamps: "rampCities",
+  crosswalkJunctionsTnn: "tainan",
   vnAngiangDemo: "anGiang",
   vnAngiangAquaculture: "anGiang",
   vnAngiangCrops: "anGiang",

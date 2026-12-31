@@ -396,6 +396,8 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
     options: [
       { value: "emergency", zh: "臺北市緊急起降點" },
       { value: "mountain", zh: "玉山停機坪與吊掛點" },
+      { value: "rescue", zh: "空勤臨時起降場地" },
+      { value: "private", zh: "民營飛行場" },
       { value: "mapped", zh: "OpenStreetMap 標示" },
     ],
   },
@@ -502,6 +504,17 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       { value: "goods", zh: "貨運索道與流籠" },
       { value: "station", zh: "車站" },
       { value: "pylon", zh: "塔柱" },
+    ],
+  },
+  curbRampDensity: {
+    property: "kind",
+    label: "每公里斜坡數",
+    options: [
+      { value: "r1", zh: "未滿 10 個" },
+      { value: "r2", zh: "10 到未滿 20 個" },
+      { value: "r3", zh: "20 到未滿 30 個" },
+      { value: "r4", zh: "30 個以上" },
+      { value: "unknown", zh: "人行道不到 1 公里" },
     ],
   },
   tunnelVents: {

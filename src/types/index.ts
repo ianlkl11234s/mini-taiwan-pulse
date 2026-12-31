@@ -206,6 +206,7 @@ export type ExpandableLayerKey =
   | "pollutionPetitionHotspots" | "airQualityZones" | "airPollutionControlZones" | "nationalParkHazardSpots" | "publicArtworks" | "indigenousReservedLand" | "coolingSpots" | "hakkaSites" | "lifeJacketStations" | "groundwaterRechargeZones" | "geologicalHeritageZones" // 台灣圖層補洞第一批（2026-12-23）
   | "volcanoHazardPotential" | "nationalParkZoning" | "feederHostingCapacity" | "trafficSignalsMultiCity" | "coastOilSensitivity" | "irrigationWaterQuality" | "droughtWells" | "legislativeDistricts11" | "eastScreenlineTraffic" | "disusedRailways" // 台灣圖層補洞第二批（2026-12-23）
   | "tunnelSystem" | "tunnelVents" // 隧道系統（2026-12-30）
+  | "curbRampDensity" | "crosswalkJunctionsTnn" // 行人設施補充（2026-12-31）
   | "highwayBridges" | "cityTrafficDevices" | "busTerminals" | "busLanes" | "ropeways" // 道路與其他交通設施（2026-12-31）
   | "sidewalks" | "pedestrianCrossings" | "crosswalksTpe" | "paintedSidewalksTpe" | "footbridges" | "curbRamps" // 行人設施（2026-12-31）
   | "airfieldSurfaces" | "helipads" | "airportPoints" // 航空設施（2026-12-31）
@@ -1045,6 +1046,8 @@ export interface FeatureInfo {
     | "disusedRailways"
     | "tunnelSystem"
     | "tunnelVents"
+    | "curbRampDensity"
+    | "crosswalkJunctionsTnn"
     | "highwayBridges"
     | "cityTrafficDevices"
     | "busTerminals"
@@ -1751,6 +1754,10 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   tunnelSystem: boolean;
   /** 隧道與地下設施通風口 */
   tunnelVents: boolean;
+  /** 人行道斜坡密度 */
+  curbRampDensity: boolean;
+  /** 臺南市行穿線路口 */
+  crosswalkJunctionsTnn: boolean;
   /** 國道與省道橋梁路段 */
   highwayBridges: boolean;
   /** 市區車輛偵測器與看板 */

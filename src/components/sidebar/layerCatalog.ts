@@ -1463,6 +1463,8 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("paintedSidewalksTpe"),
           fromManifest("footbridges"),
           fromManifest("curbRamps"),
+          fromManifest("curbRampDensity"), // 行人設施補充（2026-12-31）
+          fromManifest("crosswalkJunctionsTnn"),
           fromManifest("towingYards"), // 台灣圖層延伸 B3（2026-11-20）
           fromManifest("cctv"),
           fromManifest("etcGantry"),

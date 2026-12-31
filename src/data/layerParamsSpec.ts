@@ -5218,6 +5218,8 @@ const STATIC_LAYER_PARAMS_SPEC = {
   busTerminals: [opacitySlider("busTerminalsOpacity", 0.9), scaleSlider("busTerminalsScale", 1)],
   busLanes: [opacitySlider("busLanesOpacity", 0.9), scaleSlider("busLanesScale", 1)],
   ropeways: [opacitySlider("ropewaysOpacity", 0.9), scaleSlider("ropewaysScale", 1)],
+  curbRampDensity: [opacitySlider("curbRampDensityOpacity", 0.9), scaleSlider("curbRampDensityScale", 1)],
+  crosswalkJunctionsTnn: [opacitySlider("crosswalkJunctionsTnnOpacity", 0.9), scaleSlider("crosswalkJunctionsTnnScale", 1)],
   tunnelVents: [opacitySlider("tunnelVentsOpacity", 0.95), scaleSlider("tunnelVentsScale", 1)],
   hakkaLivingSchools: [opacitySlider("hakkaLivingSchoolsOpacity", 0.9), scaleSlider("hakkaLivingSchoolsScale", 1)],
   sandGravelPlants: [opacitySlider("sandGravelPlantsOpacity", 0.9), scaleSlider("sandGravelPlantsScale", 1)],

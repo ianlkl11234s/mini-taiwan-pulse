@@ -655,5 +655,10 @@
   "popup.atlas.rdAddress": "住所",
   "popup.atlas.rdLayout": "設置位置",
   "popup.atlas.rdDirection": "走行方向",
-  "popup.atlas.rdOpened": "開始（民国暦）"
+  "popup.atlas.rdOpened": "開始（民国暦）",
+  "popup.atlas.pdRamps": "スロープ数",
+  "popup.atlas.pdKm": "歩道の長さ",
+  "popup.atlas.pdPerKm": "1 km あたりのスロープ数",
+  "popup.atlas.pdHeight": "有効高さ",
+  "popup.atlas.afLoc": "位置の確認"
 }

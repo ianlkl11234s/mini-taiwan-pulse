@@ -134,6 +134,8 @@ export const ATLAS_LAYER_COLORS = {
   disusedRailways: "#fbbf24",
   tunnelSystem: "#f59e0b",
   tunnelVents: "#22d3ee",
+  curbRampDensity: "#4ade80",
+  crosswalkJunctionsTnn: "#fbbf24",
   highwayBridges: "#fbbf24",
   cityTrafficDevices: "#38bdf8",
   busTerminals: "#fb923c",

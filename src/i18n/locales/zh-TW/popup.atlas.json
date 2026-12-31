@@ -655,5 +655,10 @@
   "popup.atlas.rdAddress": "地址",
   "popup.atlas.rdLayout": "布設位置",
   "popup.atlas.rdDirection": "行駛方向",
-  "popup.atlas.rdOpened": "啟用（民國）"
+  "popup.atlas.rdOpened": "啟用（民國）",
+  "popup.atlas.pdRamps": "斜坡數",
+  "popup.atlas.pdKm": "人行道長度",
+  "popup.atlas.pdPerKm": "每公里斜坡數",
+  "popup.atlas.pdHeight": "淨高",
+  "popup.atlas.afLoc": "位置核對"
 }
