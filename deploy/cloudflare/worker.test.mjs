@@ -504,5 +504,7 @@ test('/assets/ 有預先壓好的 .br：瀏覽器收 br 才送，類型要對；
     const r = await get(path, br);
     assert.equal(await r.text(), 'packed'); assert.equal(r.headers.get('content-encoding'), 'br'); assert.equal(r.headers.get('content-type'), type); assert.match(r.headers.get('cache-control'), /immutable/);
   }
-  for (const r of [await get('/assets/b.js', br), await get('/assets/a.js', {}), await get('/assets/a.js', { ...br, range: 'bytes=0-1' }), await get('/assets/a.js', br, { clientAcceptEncoding: 'gzip' })]) assert.equal(r.headers.get('content-encoding'), null);
+  for (const r of [await get('/assets/b.js', br), await get('/assets/a.js', {}), await get('/assets/a.js', { ...br, range: 'bytes=0-1' }), await get('/assets/a.js', br, { clientAcceptEncoding: 'gzip' }), await get('/assets/a.js', { 'accept-encoding': 'gzip, br;q=0' }), await get('/assets/a.js', br, { clientAcceptEncoding: 'gzip, br;q=0.0' })]) assert.equal(r.headers.get('content-encoding'), null);
+  assert.equal((await get('/assets/a.js', { 'accept-encoding': 'gzip;q=1, br;q=0.5' })).headers.get('content-encoding'), 'br');
+  assert.equal((await get('/assets/a.js', { 'accept-encoding': '*' })).headers.get('content-encoding'), 'br');
 });
