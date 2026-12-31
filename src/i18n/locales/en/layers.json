@@ -1641,5 +1641,11 @@
   "layer.solarDetected": "Large Solar Sites (Satellite-Detected, Tainan)",
   "layer.airfieldSurfaces": "Airport Runways, Taxiways & Terminals",
   "layer.helipads": "Helipads",
-  "layer.airportPoints": "Airport Gates & Approach Lights"
+  "layer.airportPoints": "Airport Gates & Approach Lights",
+  "layer.sidewalks": "Sidewalks by Clear Width",
+  "layer.pedestrianCrossings": "Pedestrian Crossings",
+  "layer.crosswalksTpe": "Taipei Crosswalk Markings",
+  "layer.paintedSidewalksTpe": "Taipei Painted Sidewalks",
+  "layer.footbridges": "Footbridges & Underpasses",
+  "layer.curbRamps": "Curb Ramps (Taipei & Taichung)"
 }

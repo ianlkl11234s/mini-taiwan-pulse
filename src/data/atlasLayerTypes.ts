@@ -635,6 +635,7 @@ export const G53_SELF_FOOTER_KEYS = [
   // 台灣圖層補洞第二批（2026-12-23）
   "volcanoHazardPotential", "nationalParkZoning", "feederHostingCapacity", "trafficSignalsMultiCity", "coastOilSensitivity", "irrigationWaterQuality", "droughtWells", "legislativeDistricts11", "eastScreenlineTraffic", "disusedRailways",
   "tunnelSystem", "tunnelVents",
+  "sidewalks", "pedestrianCrossings", "crosswalksTpe", "paintedSidewalksTpe", "footbridges", "curbRamps",
   "airfieldSurfaces", "helipads", "airportPoints",
   "portStructures", "fishingPortAreas", "wharfPoints", "navAids", "ferryRoutes",
   "solarDetected", // 大面積光電（衛星判讀，2026-12-31）
@@ -1211,6 +1212,42 @@ export const AIRPORT_POINT_OPTIONS: readonly AtlasOption[] = [
   { value: "papi", label: "下滑角指示燈", color: "#f87171" },
   { value: "windsock", label: "風向袋", color: "#4ade80" },
 ];
+/** 人行道淨寬分類（英日文 enum.atlasSidewalk.*） */
+export const SIDEWALK_OPTIONS: readonly AtlasOption[] = [
+  { value: "w1", label: "未滿 0.9 公尺", color: "#f87171" },
+  { value: "w2", label: "0.9 到未滿 1.5 公尺", color: "#fbbf24" },
+  { value: "w3", label: "1.5 到未滿 2.5 公尺", color: "#a3e635" },
+  { value: "w4", label: "2.5 公尺以上", color: "#38bdf8" },
+  { value: "unknown", label: "未填寫", color: "#94a3b8" },
+];
+/** 行人穿越道分類（英日文 enum.atlasCrossing.*） */
+export const CROSSING_OPTIONS: readonly AtlasOption[] = [
+  { value: "signals", label: "有號誌", color: "#4ade80" },
+  { value: "marked", label: "有標線", color: "#38bdf8" },
+  { value: "unmarked", label: "沒有標線", color: "#f87171" },
+  { value: "unknown", label: "未註明", color: "#94a3b8" },
+];
+/** 臺北市行穿線分類（英日文 enum.atlasCrosswalkTpe.*） */
+export const CROSSWALK_TPE_OPTIONS: readonly AtlasOption[] = [
+  { value: "ladder40", label: "枕木紋，間隔 40 公分", color: "#fbbf24" },
+  { value: "ladder80", label: "枕木紋，間隔 80 公分", color: "#4ade80" },
+  { value: "zebra", label: "斑馬紋", color: "#38bdf8" },
+];
+/** 人行天橋、步橋與地下道分類（英日文 enum.atlasFootbridge.*） */
+export const FOOTBRIDGE_OPTIONS: readonly AtlasOption[] = [
+  { value: "overpass", label: "天橋與橋梯", color: "#f472b6" },
+  { value: "footbridge", label: "步橋", color: "#c084fc" },
+  { value: "trail", label: "步道橋", color: "#4ade80" },
+  { value: "cycle", label: "自行車橋與涵洞", color: "#38bdf8" },
+  { value: "underpass", label: "人行地下道", color: "#fbbf24" },
+];
+/** 路緣斜坡（臺北、臺中）分類（英日文 enum.atlasCurbRamp.*） */
+export const CURB_RAMP_OPTIONS: readonly AtlasOption[] = [
+  { value: "tpe", label: "臺北無障礙斜坡道", color: "#38bdf8" },
+  { value: "ok", label: "臺中，通行無礙", color: "#4ade80" },
+  { value: "steep", label: "臺中，坡度過大", color: "#f87171" },
+  { value: "txg", label: "臺中，未註明", color: "#94a3b8" },
+];
 /** 隧道系統資訊卡：代碼 → 中文正本（英日文在 enums.atlas.json 的同名 domain） */
 export const TUNNEL_CODE_LABELS: Record<string, Record<string, string>> = {
   atlasTunnelStructure: { tunnel: "隧道", underground: "地下化路段", gallery: "明隧道（防落石棚）", underpass: "地下道" },
@@ -1428,6 +1465,12 @@ export const ATLAS_NOTES = {
   airfieldSurfaces: "17 座有民航班機或軍民合用的機場，共 1,043 筆，全部來自 OpenStreetMap，不收純軍用機場。同一條跑道可能分成幾段，點到的長度不一定是整條跑道。不可用於飛航。",
   helipads: "共 186 處。臺北市 12 處來自消防局 2023 年勘查，玉山 20 處來自國家公園管理處。其餘 154 處來自 OpenStreetMap，多數沒有名稱，可能已停用，也不完整。不可用於飛航。",
   airportPoints: "共 187 處，來自 OpenStreetMap，只有 8 座機場有人標示，桃園最多，不完整。登機門編號可能已調整，搭機請看機場公告。",
+  sidewalks: "22 縣市共 92,321 段，2026 年 6 月版，放大到街區才會出現。淨寬是扣掉路樹、燈桿等障礙後能走的寬度，由各縣市調查填報，調查範圍不一，沒有畫出來不代表沒有人行道。",
+  pedestrianCrossings: "共 56,628 處，來自 OpenStreetMap，不完整。城市畫得比鄉村細，不適合比較縣市多寡；「沒有號誌」不一定是真的沒有，可能只是沒人標註。",
+  crosswalksTpe: "臺北市交通標線檔的行人穿越道 19,643 塊，放大到路口才會出現。同一條行穿線可能因分隔島分成好幾塊，塊數不等於路口數。",
+  paintedSidewalksTpe: "臺北市 4,513 塊漆在路面上的綠色人行道，沒有高低差。檔案含已停用或施工中的紀錄，現場可能不同。",
+  footbridges: "共 9,266 段，來自 OpenStreetMap，不完整。一座天橋常分成橋面和幾段樓梯，段數不等於座數。步橋包含公園和水溝上的小橋。",
+  curbRamps: "人行道路緣做成斜坡、方便輪椅和推車上下的位置，共 38,986 處。只有臺北市 28,350 處與臺中市 10,636 處有開放資料；臺中市多數沒有填坡度狀況。其他縣市沒有資料，不代表沒有斜坡。",
   tunnelVents: "84 處通風設施。公路隧道 7 處對過空拍影像，其中草埔隧道 1 處是推定。高雄鐵路地下化 20 處是從空拍找出來的：7 處街景看得到百葉，13 處只有空拍、標為推定，可能是逃生口或機房。其餘 57 處來自 OpenStreetMap，集中在臺北。捷運與臺南鐵路地下化還沒找齊，沒有點不代表沒有通風口。附近的地下軌道多為距離推算，不是實際歸屬。",
   railStructures: "臺鐵、林鐵、高鐵、捷運與輕軌約 2,060 公里，依高架、平面、地下、隧道分色。線形與型式來自內政部國土測繪中心 2024 年 4 月到 2026 年 11 月的圖資，高架包含一般橋梁。桃園機場捷運另有軌道高程，來自交通部鐵道局。",
   stationExits: "共 817 處。臺北捷運與新北環狀線的出入口、電梯和坡道來自臺北捷運公司，最完整。高雄、臺中、輕軌與臺鐵的出入口來自 OpenStreetMap，不齊全，沒畫出來不代表沒有。桃園機場捷運有 15 處官方座標較粗，畫成空心圓。",

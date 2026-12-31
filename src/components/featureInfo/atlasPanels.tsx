@@ -26,7 +26,7 @@ import {
   NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
   PUBLIC_ARTWORKS_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, COOLING_SPOTS_OPTIONS, AIR_CONTROL_CLASS_OPTIONS,
-  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, TUNNEL_CODE_LABELS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
+  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, SIDEWALK_OPTIONS, CROSSING_OPTIONS, CROSSWALK_TPE_OPTIONS, FOOTBRIDGE_OPTIONS, CURB_RAMP_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, TUNNEL_CODE_LABELS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
@@ -2230,9 +2230,20 @@ const AIRF_PANELS = {
   helipads: fillPanel("helipads", optTitle("atlasHelipad", "kind", HELIPAD_OPTIONS), [raw("popup.atlas.afSize", "size"), raw("popup.atlas.afGround", "ground"), raw("popup.atlas.afTypes", "types")], { field: "kind", domain: "atlasHelipad", options: HELIPAD_OPTIONS }),
   airportPoints: fillPanel("airportPoints", optTitle("atlasAirportPoint", "kind", AIRPORT_POINT_OPTIONS), [raw("popup.atlas.afAirport", "airport"), raw("popup.atlas.afRef", "ref")], { field: "kind", domain: "atlasAirportPoint", options: AIRPORT_POINT_OPTIONS }),
 } as const;
-const AIRF_SOURCES: Record<string, RowSource> = { tfd: { org: "countyGov", dataset: "135118" }, ysnp: { org: "nlma", dataset: "163703" } };
+const AIRF_SOURCES: Record<string, RowSource> = { tfd: { org: "countyGov", dataset: "135118" }, ysnp: { org: "nps", dataset: "163703" } };
 
-type G53Key = Exclude<(typeof G53_SELF_FOOTER_KEYS)[number], "tunnelSystem" | "tunnelVents" | RailKey | keyof typeof PORT_PANELS | keyof typeof AIRF_PANELS>; // 隧道系統逐筆來源不同，用自己的 TunnelFooter
+/** 行人設施（2026-12-31） */
+const PEDF_PANELS = {
+  sidewalks: fillPanel("sidewalks", (p) => str(p.name), [place, amount("popup.atlas.pdClear", "clear_width_m", "m", 2), amount("popup.atlas.pdWidth", "width_m", "m", 2), amount("popup.atlas.pdLength", "length_m", "m"), raw("popup.atlas.pdSide", "side"), raw("popup.atlas.pdFrom", "from_road"), raw("popup.atlas.pdTo", "to_road")], { field: "kind", domain: "atlasSidewalk", options: SIDEWALK_OPTIONS }),
+  pedestrianCrossings: fillPanel("pedestrianCrossings", optTitle("atlasCrossing", "kind", CROSSING_OPTIONS), [], { field: "kind", domain: "atlasCrossing", options: CROSSING_OPTIONS }),
+  crosswalksTpe: fillPanel("crosswalksTpe", optTitle("atlasCrosswalkTpe", "kind", CROSSWALK_TPE_OPTIONS), [raw("popup.atlas.pdDate", "set_date"), amount("popup.atlas.twfArea", "area_m2", "m²")], { field: "kind", domain: "atlasCrosswalkTpe", options: CROSSWALK_TPE_OPTIONS }),
+  paintedSidewalksTpe: fillPanel("paintedSidewalksTpe", (_p, i18n) => i18n.t("legend.atlas.pdPainted"), [raw("popup.atlas.pdDate", "set_date"), amount("popup.atlas.twfArea", "area_m2", "m²")]),
+  footbridges: fillPanel("footbridges", optTitle("atlasFootbridge", "kind", FOOTBRIDGE_OPTIONS), [amount("popup.atlas.pfLength", "length_m", "m")], { field: "kind", domain: "atlasFootbridge", options: FOOTBRIDGE_OPTIONS }),
+  curbRamps: fillPanel("curbRamps", optTitle("atlasCurbRamp", "kind", CURB_RAMP_OPTIONS), [place], { field: "kind", domain: "atlasCurbRamp", options: CURB_RAMP_OPTIONS }),
+} as const;
+const PEDF_SOURCES: Record<string, RowSource> = { dg58791: { org: "nlma", dataset: "58791" }, dg151593: { org: "countyGov", dataset: "151593" }, dg145867: { org: "countyGov", dataset: "145867" }, dg134909: { org: "countyGov", dataset: "134909" }, dg84493: { org: "countyGov", dataset: "84493" } };
+
+type G53Key = Exclude<(typeof G53_SELF_FOOTER_KEYS)[number], "tunnelSystem" | "tunnelVents" | RailKey | keyof typeof PORT_PANELS | keyof typeof AIRF_PANELS | keyof typeof PEDF_PANELS>; // 隧道系統逐筆來源不同，用自己的 TunnelFooter
 /** G53 批 1 出處（與圖例同一份機關＋data.gov.tw 資料集；土石流依圖徵種類指向溪流／集水區／影響範圍資料集）。 */
 type G53Org = keyof typeof ATLAS_ORGS;
 const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknown>) => G53Org); dataset: (props: Record<string, unknown>) => string; /** 不在 data.gov.tw 的來源頁與授權 */ url?: string; license?: StaticMessageKey }> = {
@@ -2361,12 +2372,18 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   eastScreenlineTraffic: withG53Footer("eastScreenlineTraffic", FILL2_PANELS.eastScreenlineTraffic),
   portStructures: sourcedPanel(PORT_PANELS.portStructures, PORT_SOURCES),
   fishingPortAreas: sourcedPanel(PORT_PANELS.fishingPortAreas, PORT_SOURCES),
-  wharfPoints: sourcedPanel(PORT_PANELS.wharfPoints, PORT_SOURCES),
+  wharfPoints: sourcedPanel(PORT_PANELS.wharfPoints, { ...PORT_SOURCES, mpb: { org: "mpb", dataset: "126692" } }),
   navAids: sourcedPanel(PORT_PANELS.navAids, PORT_SOURCES),
   ferryRoutes: sourcedPanel(PORT_PANELS.ferryRoutes, PORT_SOURCES),
   airfieldSurfaces: sourcedPanel(AIRF_PANELS.airfieldSurfaces, AIRF_SOURCES),
   helipads: sourcedPanel(AIRF_PANELS.helipads, AIRF_SOURCES),
   airportPoints: sourcedPanel(AIRF_PANELS.airportPoints, AIRF_SOURCES),
+  sidewalks: sourcedPanel(PEDF_PANELS.sidewalks, PEDF_SOURCES),
+  pedestrianCrossings: sourcedPanel(PEDF_PANELS.pedestrianCrossings, PEDF_SOURCES),
+  crosswalksTpe: sourcedPanel(PEDF_PANELS.crosswalksTpe, PEDF_SOURCES),
+  paintedSidewalksTpe: sourcedPanel(PEDF_PANELS.paintedSidewalksTpe, PEDF_SOURCES),
+  footbridges: sourcedPanel(PEDF_PANELS.footbridges, PEDF_SOURCES),
+  curbRamps: sourcedPanel(PEDF_PANELS.curbRamps, PEDF_SOURCES),
   railStructures: railPanel("railStructures"),
   stationExits: railPanel("stationExits"),
   railYards: railPanel("railYards"),
@@ -2536,6 +2553,12 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   airfieldSurfaces: manifestZh("airfieldSurfaces"),
   helipads: manifestZh("helipads"),
   airportPoints: manifestZh("airportPoints"),
+  sidewalks: manifestZh("sidewalks"),
+  pedestrianCrossings: manifestZh("pedestrianCrossings"),
+  crosswalksTpe: manifestZh("crosswalksTpe"),
+  paintedSidewalksTpe: manifestZh("paintedSidewalksTpe"),
+  footbridges: manifestZh("footbridges"),
+  curbRamps: manifestZh("curbRamps"),
   railStructures: manifestZh("railStructures"),
   stationExits: manifestZh("stationExits"),
   railYards: manifestZh("railYards"),

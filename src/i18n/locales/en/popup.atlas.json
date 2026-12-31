@@ -642,5 +642,12 @@
   "popup.atlas.afRef": "Number",
   "popup.atlas.afSize": "Pad size",
   "popup.atlas.afTypes": "Suitable aircraft",
-  "popup.atlas.afGround": "Ground"
+  "popup.atlas.afGround": "Ground",
+  "popup.atlas.pdClear": "Clear width",
+  "popup.atlas.pdWidth": "Total width",
+  "popup.atlas.pdFrom": "From",
+  "popup.atlas.pdTo": "To",
+  "popup.atlas.pdSide": "Side",
+  "popup.atlas.pdLength": "Length",
+  "popup.atlas.pdDate": "Marked on"
 }

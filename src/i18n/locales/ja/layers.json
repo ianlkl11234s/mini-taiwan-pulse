@@ -1641,5 +1641,11 @@
   "layer.solarDetected": "大規模太陽光発電（衛星判読・台南）",
   "layer.airfieldSurfaces": "空港の滑走路・誘導路・ターミナル",
   "layer.helipads": "ヘリポート",
-  "layer.airportPoints": "搭乗口・進入灯"
+  "layer.airportPoints": "搭乗口・進入灯",
+  "layer.sidewalks": "歩道の有効幅員",
+  "layer.pedestrianCrossings": "横断歩道",
+  "layer.crosswalksTpe": "台北市の横断歩道標示",
+  "layer.paintedSidewalksTpe": "台北市の標示型歩道",
+  "layer.footbridges": "歩道橋・人道橋・地下道",
+  "layer.curbRamps": "縁石スロープ（台北・台中）"
 }
