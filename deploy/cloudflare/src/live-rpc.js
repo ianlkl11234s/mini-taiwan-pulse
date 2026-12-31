@@ -63,6 +63,9 @@ const LIVE_RPC = {
 };
 const HEAD = { 'Strict-Transport-Security': 'max-age=31536000', 'X-Content-Type-Options': 'nosniff', 'X-Pulse-Src': 'live-rpc' };
 const fail = (status, message) => new Response(JSON.stringify({ message }), { status, headers: { ...HEAD, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+// 同一個 isolate 內「正在查」的登記：Cache API 沒有原子鎖，同一刻進來的請求都會看到「沒人在查」，
+// 所以在任何 await 之前同步認領（key URL → 查詢 promise）；跨 isolate／跨節點仍只靠下面的快取鎖盡力避免。
+const inflight = new Map();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** 回資料庫取一份並寫進快取；回上游狀態碼。先寫快取再讀出來，不必把數十 MB 複製成兩份。 */
@@ -112,13 +115,28 @@ export async function liveRpc(req, name, ctx, { cache = globalThis.caches?.defau
   const age = (r) => now() - Number(r.headers.get('x-fetched-at'));
   const freshCopy = async () => { const r = await cache.match(key); return r && age(r) < ttl.fresh ? r : null; };
 
+  // 認領與檢查之間不可有 await；promise 結束（成功或失敗）就一定移除，不會卡死
+  const start = () => {
+    const p = (async () => { await takeLock(); return load(); })().finally(() => { if (inflight.get(keyUrl) === p) inflight.delete(keyUrl); });
+    inflight.set(keyUrl, p);
+    ctx.waitUntil(p); // 訪客中途離開也把這份寫完，下一位就不用再查
+    return p;
+  };
+  const settle = async (status, kept, state) => {
+    const got = status === 200 ? await cache.match(key) : null;
+    if (got) return reply(got, state);
+    return kept ? reply(kept, 'old') : fail(status === 200 ? 502 : status, 'upstream unavailable');
+  };
+
   const kept = await cache.match(key);
   if (kept && age(kept) < ttl.fresh) return reply(kept, 'hit');
   if (kept && age(kept) < ttl.stale) {
-    if (!(await cache.match(lock))) { await takeLock(); ctx.waitUntil(load()); }
+    const locked = await cache.match(lock);
+    if (!locked && !inflight.has(keyUrl)) start();
     return reply(kept, 'stale');
   }
   // 沒有快取或太舊：同一節點只放一個請求去查，其他人等它寫好；查不到才用太舊的那份撐著
+  if (inflight.has(keyUrl)) return settle(await inflight.get(keyUrl), kept, 'wait');
   if (await cache.match(lock)) {
     for (const ms of WAITS_MS) {
       await wait(ms);
@@ -128,11 +146,6 @@ export async function liveRpc(req, name, ctx, { cache = globalThis.caches?.defau
     }
     if (await cache.match(lock)) return kept ? reply(kept, 'old') : fail(503, 'busy');
   }
-  await takeLock();
-  const work = load();
-  ctx.waitUntil(work); // 訪客中途離開也把這份寫完，下一位就不用再查
-  const status = await work;
-  const got = status === 200 ? await cache.match(key) : null;
-  if (got) return reply(got, 'miss');
-  return kept ? reply(kept, 'old') : fail(status === 200 ? 502 : status, 'upstream unavailable');
+  if (inflight.has(keyUrl)) return settle(await inflight.get(keyUrl), kept, 'wait');
+  return settle(await start(), kept, 'miss');
 }
