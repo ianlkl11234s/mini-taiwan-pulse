@@ -408,7 +408,16 @@ function liveEnv({ upstream = async () => new Response('[{"mmsi":"1"}]'), method
       const out = await Promise.all(all); await Promise.all(waits); return Array.isArray(q) ? out : out[0];
     } finally { globalThis.fetch = real; Date.now = realNow; }
   };
-  return { get, calls, st, store };
+  // 不錯開、同一刻全部送出（真實湧入的樣子）
+  const burst = async (q, n) => {
+    const real = globalThis.fetch;
+    globalThis.fetch = async (u, init) => { calls.push({ url: String(u), headers: new Headers(init.headers) }); return st.upstream(); };
+    try {
+      const all = Array.from({ length: n }, () => liveRpc(new Request(`https://pulse.example/api/live-rpc/${q}`, { method, headers }), q.split('?')[0], { waitUntil: (p) => waits.push(p) }, { cache, now: () => st.now, wait: tick }));
+      const out = await Promise.all(all); await Promise.all(waits); return out;
+    } finally { globalThis.fetch = real; }
+  };
+  return { get, burst, calls, st, store };
 }
 
 test('live-rpc：第一次查資料庫，之後共用同一份，不轉送使用者身分', async () => {
@@ -427,6 +436,36 @@ test('live-rpc：同時多人第一次進站，只查一次資料庫，其他人
   const rs = await e.get([SHIP, SHIP, SHIP]);
   assert.deepEqual(rs.map((r) => r.headers.get('x-pulse-cache')), ['miss', 'wait', 'wait']);
   assert.equal(e.calls.length, 1);
+});
+
+test('live-rpc：同一刻湧入 10 個請求（沒有快取），只查一次資料庫', async () => {
+  const e = liveEnv({ upstream: async () => { for (let i = 0; i < 8; i++) await tick(); return new Response('[1]'); } });
+  const rs = await e.burst(SHIP, 10);
+  assert.equal(e.calls.length, 1);
+  assert.deepEqual(rs.map((r) => r.status), Array(10).fill(200));
+  assert.equal(rs.filter((r) => r.headers.get('x-pulse-cache') === 'miss').length, 1);
+  for (const r of rs) assert.equal(await r.text(), '[1]');
+  assert.equal((await e.get(SHIP)).headers.get('x-pulse-cache'), 'hit');
+});
+
+test('live-rpc：同一刻湧入 10 個請求（快取過期可先用舊的），只背景更新一次', async () => {
+  const e = liveEnv();
+  await e.get(SHIP);
+  e.st.now += 11 * 60_000; e.calls.length = 0;
+  e.st.upstream = async () => { for (let i = 0; i < 8; i++) await tick(); return new Response('[2]'); };
+  const rs = await e.burst(SHIP, 10);
+  assert.equal(e.calls.length, 1);
+  assert.deepEqual(rs.map((r) => r.headers.get('x-pulse-cache')), Array(10).fill('stale'));
+  assert.equal((await e.get(SHIP)).headers.get('x-pulse-cache'), 'hit');
+});
+
+test('live-rpc：湧入時查詢失敗，每個人拿到同樣的錯誤，且之後可以重試', async () => {
+  const e = liveEnv({ upstream: async () => new Response('x', { status: 500 }) });
+  const rs = await e.burst(SHIP, 5);
+  assert.equal(e.calls.length, 1);
+  assert.deepEqual(rs.map((r) => r.status), Array(5).fill(500));
+  e.st.upstream = async () => new Response('[1]');
+  assert.equal((await e.get(SHIP)).headers.get('x-pulse-cache'), 'miss');
 });
 
 test('live-rpc：等太久就回 503，不再多查一次', async () => {
