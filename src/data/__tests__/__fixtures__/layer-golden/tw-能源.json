@@ -1,5 +1,5 @@
 {
-  "count": 44,
+  "count": 45,
   "gisLayers": {
     "batterySwapStations": {
       "layers": [
@@ -263,6 +263,15 @@
         "renewable-permits-national-glow"
       ],
       "type": "renewablePermitsNational"
+    },
+    "solarDetected": {
+      "layers": [
+        "solar-detected-fill",
+        "solar-detected-outline",
+        "solar-detected-points-circle-point",
+        "solar-detected-points-circle-polygon"
+      ],
+      "type": "solarDetected"
     }
   },
   "overlays": {
@@ -5626,6 +5635,297 @@
       "sourceId": "energy-taipei-re",
       "sourceUrl": "./geo/_empty.geojson"
     },
+    "solarDetected": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "solarDetected",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "land",
+                "#f59e0b",
+                "pond",
+                "#0284c7",
+                "roof",
+                "#9333ea",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.7
+            },
+            "light": {
+              "fill-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "land",
+                "#f59e0b",
+                "pond",
+                "#0284c7",
+                "roof",
+                "#9333ea",
+                "#94a3b8"
+              ],
+              "fill-opacity": 0.7
+            }
+          },
+          "suffix": "fill",
+          "type": "fill"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "land",
+                "#f59e0b",
+                "pond",
+                "#0284c7",
+                "roof",
+                "#9333ea",
+                "#94a3b8"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                7,
+                2,
+                11,
+                2,
+                14,
+                1.4
+              ]
+            },
+            "light": {
+              "line-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "land",
+                "#f59e0b",
+                "pond",
+                "#0284c7",
+                "roof",
+                "#9333ea",
+                "#94a3b8"
+              ],
+              "line-opacity": 1,
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                7,
+                2,
+                11,
+                2,
+                14,
+                1.4
+              ]
+            }
+          },
+          "suffix": "outline",
+          "type": "line"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 13,
+        "minzoom": 6,
+        "sourceLayer": "solar_detected"
+      },
+      "rebuildOnParamChange": [
+        "fill",
+        "outline"
+      ],
+      "sourceId": "solar-detected",
+      "sourceUrl": "./energy/solar_detected_20261231.pmtiles"
+    },
+    "solarDetected#2": {
+      "dynamicData": null,
+      "filter": null,
+      "id": "solarDetected",
+      "layers": [
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "none"
+            },
+            "light": {
+              "visibility": "none"
+            }
+          },
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "land",
+                "#f59e0b",
+                "pond",
+                "#1189cc",
+                "roof",
+                "#a957ff",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "land",
+                "#f59e0b",
+                "pond",
+                "#0284c7",
+                "roof",
+                "#9333ea",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-point",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": {
+            "dark": {
+              "visibility": "visible"
+            },
+            "light": {
+              "visibility": "visible"
+            }
+          },
+          "maxzoom": 6,
+          "minzoom": null,
+          "paint": {
+            "dark": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "land",
+                "#f59e0b",
+                "pond",
+                "#1189cc",
+                "roof",
+                "#a957ff",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#e5e7eb",
+              "circle-stroke-opacity": 0.45,
+              "circle-stroke-width": 1
+            },
+            "light": {
+              "circle-color": [
+                "match",
+                [
+                  "get",
+                  "type"
+                ],
+                "land",
+                "#f59e0b",
+                "pond",
+                "#0284c7",
+                "roof",
+                "#9333ea",
+                "#94a3b8"
+              ],
+              "circle-opacity": 0.85,
+              "circle-radius": 4.5,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": 1
+            }
+          },
+          "suffix": "circle-polygon",
+          "type": "circle"
+        }
+      ],
+      "pmtiles": {
+        "maxzoom": 12,
+        "minzoom": 4,
+        "sourceLayer": "solar_detected_points"
+      },
+      "rebuildOnParamChange": [
+        "circle-point",
+        "circle-polygon"
+      ],
+      "sourceId": "solar-detected-points",
+      "sourceUrl": "./energy/solar_detected_20261231_points.pmtiles"
+    },
     "windPlan": {
       "dynamicData": null,
       "filter": null,
@@ -7222,6 +7522,87 @@
         "step": 0.1,
         "value": 1,
         "valueText": "1.0"
+      }
+    ],
+    "solarDetected": [
+      {
+        "label": "類型",
+        "options": [
+          {
+            "label": "陸地",
+            "value": "land"
+          },
+          {
+            "label": "魚塭、埤塘水面",
+            "value": "pond"
+          },
+          {
+            "label": "屋頂、棚架",
+            "value": "roof"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "land",
+          "pond",
+          "roof"
+        ]
+      },
+      {
+        "label": "期間",
+        "options": [
+          {
+            "label": "2021 年初已有",
+            "value": "existing"
+          },
+          {
+            "label": "2021 年初已有，之後擴建",
+            "value": "expanded"
+          },
+          {
+            "label": "2021–2024 年新增",
+            "value": "added"
+          }
+        ],
+        "type": "multiSelect",
+        "value": [
+          "existing",
+          "expanded",
+          "added"
+        ]
+      },
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 1.0",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 1,
+        "valueText": "1.0"
+      },
+      {
+        "label": "樣式",
+        "options": [
+          {
+            "label": "點位",
+            "value": "point"
+          },
+          {
+            "label": "面",
+            "value": "polygon"
+          }
+        ],
+        "type": "select",
+        "value": "polygon"
       }
     ],
     "substationEhvGlow": [
