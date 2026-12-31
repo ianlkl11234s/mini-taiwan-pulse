@@ -133,6 +133,20 @@
   ]
  },
  {
+  "key": "aisNetMarkers",
+  "country": "TW",
+  "datasets": [
+   "ship"
+  ]
+ },
+ {
+  "key": "aisUnknownSignals",
+  "country": "TW",
+  "datasets": [
+   "ship"
+  ]
+ },
+ {
   "key": "aisstreamVessels",
   "country": "WORLD",
   "datasets": [

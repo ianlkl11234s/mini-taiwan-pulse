@@ -1324,6 +1324,8 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("flights"),
           fromManifest("ships"),
+          fromManifest("aisNetMarkers"),
+          fromManifest("aisUnknownSignals"),
           fromManifest("rail"),
           fromManifest("busLive"),
           fromManifest("busIntercityLive"),
