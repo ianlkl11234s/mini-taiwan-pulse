@@ -1,7 +1,7 @@
 {
   "legend.freewayCms.title": "国道情報板リプレイ",
   "legend.freewayCms.loading": "{date} のデータを読み込み中…",
-  "legend.freewayCms.loadError": "データの読み込みに失敗しました：{message}",
+  "legend.freewayCms.loadError": "情報板のデータを読み込めませんでした。ページを再読み込みしてください",
   "legend.freewayCms.noData": "{date} の情報板データはありません",
   "legend.freewayCms.kindTitle": "情報板に表示中のメッセージ種別",
   "legend.freewayCms.kind.event": "事故・工事",

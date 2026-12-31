@@ -1,5 +1,5 @@
 {
-  "legend.harmReduction.precision": "座標由地址定位，少數為推估位置（popup 會標示）。",
+  "legend.harmReduction.precision": "位置由地址換算，少數是推估的，點開會標示。",
   "legend.harmReduction.needleRow": "衛教諮詢站／針具自動服務機／回收桶",
   "legend.harmReduction.needleNote": "一個據點可同時提供多類服務；篩選時符合任一勾選類型即顯示。{precision}衛生福利部疾病管制署清潔針具執行點名冊（2026-07-14）＋縣市衛生局名單。",
   "legend.harmReduction.treatmentNote": "130 處附維持治療服藥人數（衛福部月報 2026-01–08）。{precision}",
@@ -16,7 +16,7 @@
   "legend.harmReduction.smokingNote": "{precision}衛生福利部國民健康署戒菸服務合約機構（2026-10-06 官網匯出）。",
   "legend.harmReduction.pharmacyRow": "新北防毒保衛站／高雄社區毒品防制關懷站",
   "legend.harmReduction.pharmacyNote": "僅新北、高雄（其他縣市無開放名冊）。",
-  "legend.harmReduction.condomNote": "僅高雄、新竹市、屏東、嘉義市（其他縣市無開放名冊）；少數點品項待確認（popup 會標示）。",
+  "legend.harmReduction.condomNote": "只有高雄、新竹市、屏東、嘉義市（其他縣市沒有公開名冊）；少數點的品項待確認，點開會標示。",
   "legend.harmReduction.communityRow": "衛福部藥癮治療性社區／社區復健方案承辦機構",
   "legend.harmReduction.communityNote": "座標為機構辦公處，非安置地點；2 處查無位置未畫。",
   "legend.harmReduction.duiNote": "107–114 年 A1＋A2 事故，任一當事者肇因為酒醉駕駛即收（一事故一點）；縮小時以熱區呈現。與減害服務群組的酒癮治療／酒駕酒癮評估機構可對照。"

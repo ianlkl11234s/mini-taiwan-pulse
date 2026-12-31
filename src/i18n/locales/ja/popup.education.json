@@ -26,7 +26,7 @@
   "popup.education.coveredCounties": "対象県市",
   "popup.education.countiesWithCount": "{counties}（{count}県市）",
   "popup.education.crossDistrictRules": "区域外就学のルール",
-  "popup.education.seniorNote": "このレイヤーは<b>県市レベル</b>の就学区（全国15区）で、小中学校区の<b>里レベル</b>とは粒度が異なります。",
+  "popup.education.seniorNote": "このレイヤーは<b>県市レベル</b>の就学区（全国15区）です。小中学校区は<b>里</b>ごとに分かれています。",
   "popup.education.kindergartenDefault": "幼稚園",
   "popup.education.ownership": "公立・私立",
   "popup.education.academicYear": "学年度",

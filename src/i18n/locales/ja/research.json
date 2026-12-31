@@ -64,7 +64,7 @@
   "research.done.cardDraftDetail": "プレビュー後に「リンクを公開」を押すと共有 URL が作成されます。Agent が代わりに公開することはできません。",
   "research.done.layerReadyTitle": "レイヤーの説明を準備完了",
   "research.done.stepDoneTitle": "このステップが完了",
-  "research.done.summarizeDetail": "出典の記録 {total} 件が該当し、範囲・粒度・欠損も合わせて返しました。",
+  "research.done.summarizeDetail": "出典の記録 {total} 件が見つかりました。範囲・集計単位・欠損の説明も付いています。",
   "research.done.stepDoneDetail": "{total} 件が該当しました。Agent が次のステップを整理しています。",
   "research.done.cardHint": "チャットで Agent に「『{label}』をカードにして」と伝えてください。Agent がまずデータのライセンスを確認し、公開できる場合は下書きがこのパネルに表示されるので、「リンクを公開」を押してください。",
   "research.done.thisResult": "この結果",

@@ -2,7 +2,7 @@
   "legend.marineHeat.loading": "載入 {period} 中…",
   "legend.marineHeat.shownPeriod": "顯示月份",
   "legend.marineHeat.uncoveredPeriod": "{period} 沒有資料（未涵蓋）",
-  "legend.marineHeat.error": "載入失敗：{message}",
+  "legend.marineHeat.error": "海溫資料沒有載入，請重新整理網頁",
   "legend.marineHeat.uncovered": "未涵蓋（海洋格缺值）",
   "legend.marineHeat.mhwNote": "0.25° 網格、月平均海溫距平，依 Hobday et al. 2018 分級；範圍 115–126°E、18–28°N（太平島未涵蓋）；陸地不畫。年份、月份在設定面板切換。",
   "legend.marineHeat.baaTitle": "白化警報等級（當月最高）",

@@ -28,7 +28,7 @@ describe("Network Structures popup semantics", () => {
       osm_type: "way", osm_id: "9", source_date: "2026-09-05T20:22:06Z", geometry_role: "carrier_segment",
       source_url: "javascript:alert(1)",
     } }));
-    expect(html).toContain("OSM 快照截止時間");
+    expect(html).toContain("OSM 資料截止時間");
     expect(html).toContain("OSM 承載路段");
     expect(html).not.toContain("官方詮釋資料");
     expect(html).not.toContain("javascript:");

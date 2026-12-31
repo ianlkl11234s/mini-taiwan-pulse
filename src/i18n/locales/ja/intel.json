@@ -55,7 +55,7 @@
   "intel.panel.noEvents": "条件に一致する出来事はありません",
   "intel.panel.noEventsHint": "分類・期間・県市を調整するか、リアルタイムに戻ってください",
   "intel.feed.loading": "世界情勢を読み込み中…",
-  "intel.feed.loadFailed": "世界情勢の読み込みに失敗しました",
+  "intel.feed.loadFailed": "世界情勢を読み込めませんでした。ページを再読み込みしてください",
   "intel.feed.empty": "条件に一致する国際的な出来事はありません",
   "intel.feed.retryLater": "しばらくしてからやり直してください",
   "intel.feed.noResearched": "過去 24 時間に調査済みまたはコアの出来事はありません",

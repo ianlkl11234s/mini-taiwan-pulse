@@ -23,7 +23,7 @@ function Status({ layerKey }: { layerKey: TwMarineHeatLayerKey }) {
   const i18n = useLocale();
   const s = useTwMarineHeatStatus(layerKey);
   const style = { marginTop: 4, fontSize: FONT_SIZE.xs, color: t.textMuted };
-  if (s.state === "error") return <div role="alert" style={{ ...style, color: t.textDefault }}>{i18n.t("legend.marineHeat.error", { message: s.message ?? "" })}</div>;
+  if (s.state === "error") return <div role="alert" title={s.message ?? undefined} style={{ ...style, color: t.textDefault }}>{i18n.t("legend.marineHeat.error")}</div>;
   if (s.state === "loading") return <div style={style}>{i18n.t("legend.marineHeat.loading", { period: s.period ?? "" })}</div>;
   if (s.state === "uncovered") return <div style={{ ...style, color: t.textDefault }}>{i18n.t("legend.marineHeat.uncoveredPeriod", { period: s.period ?? "" })}</div>;
   if (s.state === "shown") return <div style={style}>{i18n.t("legend.marineHeat.shownPeriod")} <LegendNum>{s.period}</LegendNum></div>;

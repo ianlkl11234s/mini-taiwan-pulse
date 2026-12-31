@@ -24,7 +24,7 @@
   "monitor.pla.trendTitle": "トレンド図は直近{w}日分（区分は引き続き直近{days}日が基準）",
   "monitor.pla.trendRecent": "直近{win}日",
   "monitor.pla.trendCaption": "機数（棒）／中間線越え（重ね色）· 灰＝解析失敗",
-  "monitor.pla.parseFail": "解析失敗",
+  "monitor.pla.parseFail": "この日のデータは読み取れませんでした",
   "monitor.pla.rowSorties": "機数",
   "monitor.pla.rowCrossed": "中間線越え",
   "monitor.pla.trendStats": "この期間：中央値 {p50} · 最大 {max} 機（棒の高さの基準）",

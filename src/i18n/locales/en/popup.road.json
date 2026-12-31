@@ -14,7 +14,7 @@
   "popup.road.completionDate": "Completion date",
   "popup.road.surveyMonthValue": "{year}-{month}",
   "popup.road.provincialSection": "Provincial highway section",
-  "popup.road.congestionNote": "v1 covers provincial highways only; no road name or speed data",
+  "popup.road.congestionNote": "Provincial highways only for now; no road names or speeds",
   "popup.road.freewaySection": "Freeway section",
   "popup.road.freewayNote": "Data are 10-minute snapshots, updated along the timeline",
   "popup.road.freeway": "National freeway",
