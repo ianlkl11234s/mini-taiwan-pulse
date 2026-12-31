@@ -39,6 +39,8 @@ export const COVERAGE_AREAS = {
   signalCities: { label: { zh: "臺南、臺北與澎湖", en: "Tainan, Taipei & Penghu", ja: "台南・台北・澎湖" }, bbox: [119.31, 22.88, 121.67, 25.22] },
   // 東部公路車流調查點外框（2026-12-23）
   easternTaiwan: { label: { zh: "東部", en: "Eastern Taiwan", ja: "台湾東部" }, bbox: [120.60, 22.10, 122.00, 25.15] },
+  // 路緣斜坡只有臺北市與臺中市有開放資料（2026-12-31）
+  rampCities: { label: { zh: "臺北與臺中", en: "Taipei & Taichung", ja: "台北・台中" }, bbox: [120.46, 23.99, 121.69, 25.23], center: [121.54, 25.04] },
   taoyuan: { label: { zh: "桃園市", en: "Taoyuan City", ja: "桃園市" }, bbox: [120.98, 24.59, 121.48, 25.13] },
   hsinchuCity: { label: { zh: "新竹市", en: "Hsinchu City", ja: "新竹市" }, bbox: [120.88, 24.70, 121.03, 24.86] },
   changhua: { label: { zh: "彰化縣", en: "Changhua County", ja: "彰化県" }, bbox: [120.22, 23.78, 120.71, 24.21] },
@@ -149,6 +151,9 @@ export const LAYER_COVERAGE: Partial<Record<keyof LayerVisibility, CoverageAreaI
   mapchallengeDay23TasteGb: "day23Uk",
   mapchallengeDay23TasteJp: "day23Japan",
   tainanRoadTunnels: "tainan",
+  crosswalksTpe: "taipei",
+  paintedSidewalksTpe: "taipei",
+  curbRamps: "rampCities",
   vnAngiangDemo: "anGiang",
   vnAngiangAquaculture: "anGiang",
   vnAngiangCrops: "anGiang",
