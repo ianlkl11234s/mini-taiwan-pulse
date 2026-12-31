@@ -5113,6 +5113,27 @@
    "s3_key": "deploy-assets/geo/wharf_points_20261231.pmtiles"
   },
   {
+   "path": "public/geo/airfield_surfaces_20261231.pmtiles",
+   "bytes": 252652,
+   "sha256": "f0aaf81a2603e1c718e6d2740ceaa74bbf2843cd20da351a30d4e8e5103a3bb9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/airfield_surfaces_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/airport_points_20261231.pmtiles",
+   "bytes": 23689,
+   "sha256": "279084bcaf03a5b05d958624983d024d51a8cdd23ef2c5acb2b339a7958eaf4b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/airport_points_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/helipads_20261231.pmtiles",
+   "bytes": 127351,
+   "sha256": "9861f5efb47f419b442ae062a6da260b0ffb5092d8607c8ba4c01de6b8cb2f6b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/helipads_20261231.pmtiles"
+  },
+  {
    "path": "public/geo/tunnel_lines_20261230.pmtiles",
    "bytes": 738152,
    "sha256": "7515372a7828fae5c1b370aa5c022c0408f4d6bc45ae6305b40aecac53690411",

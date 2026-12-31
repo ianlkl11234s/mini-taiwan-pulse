@@ -1379,6 +1379,9 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("wharfPoints"),
           fromManifest("ferryRoutes"),
           fromManifest("airports"),
+          fromManifest("airfieldSurfaces"), // 航空設施（2026-12-31）
+          fromManifest("helipads"),
+          fromManifest("airportPoints"),
           fromManifest("lighthouses"),
           fromManifest("navAids"), // 港口設施（2026-12-31）
           fromManifest("aviationControl"),

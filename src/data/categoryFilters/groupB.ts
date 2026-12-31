@@ -379,6 +379,36 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       { value: "river", zh: "短程渡輪（未滿 5 公里）" },
     ],
   },
+  airfieldSurfaces: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "runway", zh: "跑道" },
+      { value: "taxiway", zh: "滑行道" },
+      { value: "apron", zh: "停機坪" },
+      { value: "terminal", zh: "航廈" },
+      { value: "jet_bridge", zh: "空橋" },
+    ],
+  },
+  helipads: {
+    property: "kind",
+    label: "來源與用途",
+    options: [
+      { value: "emergency", zh: "臺北市緊急起降點" },
+      { value: "mountain", zh: "玉山停機坪與吊掛點" },
+      { value: "mapped", zh: "OpenStreetMap 標示" },
+    ],
+  },
+  airportPoints: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "gate", zh: "登機門" },
+      { value: "approach_light", zh: "進場燈" },
+      { value: "papi", zh: "下滑角指示燈" },
+      { value: "windsock", zh: "風向袋" },
+    ],
+  },
   tunnelVents: {
     property: "facility",
     label: "設施種類",

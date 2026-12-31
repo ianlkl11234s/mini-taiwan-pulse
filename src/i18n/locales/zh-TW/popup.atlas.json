@@ -629,5 +629,11 @@
   "popup.atlas.pfLight": "燈質",
   "popup.atlas.pfHeight": "燈高",
   "popup.atlas.pfRange": "光程",
-  "popup.atlas.pfOperator": "營運單位"
+  "popup.atlas.pfOperator": "營運單位",
+  "popup.atlas.afAirport": "機場",
+  "popup.atlas.afRef": "編號",
+  "popup.atlas.afSurface": "鋪面",
+  "popup.atlas.afSize": "場地尺寸",
+  "popup.atlas.afTypes": "適合機種",
+  "popup.atlas.afGround": "地面"
 }

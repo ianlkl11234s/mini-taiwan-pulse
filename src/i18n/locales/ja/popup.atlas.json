@@ -629,5 +629,11 @@
   "popup.atlas.pfLight": "灯質",
   "popup.atlas.pfHeight": "灯高",
   "popup.atlas.pfRange": "光達距離",
-  "popup.atlas.pfOperator": "運営者"
+  "popup.atlas.pfOperator": "運営者",
+  "popup.atlas.afAirport": "空港",
+  "popup.atlas.afRef": "番号",
+  "popup.atlas.afSurface": "舗装",
+  "popup.atlas.afSize": "面の大きさ",
+  "popup.atlas.afTypes": "対応機種",
+  "popup.atlas.afGround": "地面"
 }

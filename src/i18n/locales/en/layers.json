@@ -1637,5 +1637,8 @@
   "layer.fishingPortAreas": "Fishing Port Areas & Angling Zones",
   "layer.wharfPoints": "Wharves, Marinas & Ferry Terminals",
   "layer.navAids": "Lights, Beacons & Buoys",
-  "layer.ferryRoutes": "Ferry Routes"
+  "layer.ferryRoutes": "Ferry Routes",
+  "layer.airfieldSurfaces": "Airport Runways, Taxiways & Terminals",
+  "layer.helipads": "Helipads",
+  "layer.airportPoints": "Airport Gates & Approach Lights"
 }

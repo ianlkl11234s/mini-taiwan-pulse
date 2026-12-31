@@ -244,6 +244,7 @@ const NO_HOOK_LEDGER = new Set<string>([
   "volcanoHazardPotential", "nationalParkZoning", "feederHostingCapacity", "trafficSignalsMultiCity", "coastOilSensitivity", "irrigationWaterQuality", "droughtWells", "legislativeDistricts11", "eastScreenlineTraffic", "disusedRailways", // 台灣圖層補洞第二批（2026-12-23）：atlas overlay，無 hook
   "railStructures", "stationExits", "railYards", "railTrackPoints", "hsrLimitZone", // 軌道設施（2026-12-31）：atlas overlay，無 hook
   "portStructures", "fishingPortAreas", "wharfPoints", "navAids", "ferryRoutes", // 港口設施（2026-12-31）：atlas overlay，無 hook
+  "airfieldSurfaces", "helipads", "airportPoints", // 航空設施（2026-12-31）：atlas overlay，無 hook
   "tunnelSystem", "tunnelVents", // 隧道系統（2026-12-30）：atlas overlay，無 hook
   "indigenousTraditionalTerritory", // 原住民族傳統領域（2026-12-23）：atlas overlay，無 hook
   "hakkaLivingSchools", "sandGravelPlants", "countyWelfarePoints", "evMotorcycleCharging", "countyStreetlights", // 台灣圖層延伸 B7（2026-11-21）：atlas overlay，無 hook

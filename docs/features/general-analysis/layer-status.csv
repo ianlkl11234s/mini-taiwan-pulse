@@ -3745,6 +3745,9 @@ fishingPortAreas,漁港範圍與開放垂釣區 Fishing Port Areas & Angling Zon
 wharfPoints,"碼頭、遊艇港與渡輪站 Wharves, Marinas & Ferry Terminals",TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,商港、工業港、遊艇碼頭、渡輪站、藍色公路碼頭與繫船浮球，共 180 處。
 navAids,"助航燈標與浮標 Lights, Beacons & Buoys",TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,燈塔與港口燈桿的燈光節奏、燈高與光程，加上浮標與立標，共 393 處。
 ferryRoutes,渡輪航線 Ferry Routes,TW,臺灣圖層,交通 Move,pmtiles,verified,port_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,離島、跨海與河口渡輪的概略航線 90 段。
+airfieldSurfaces,"機場跑道、滑行道與航廈 Airport Runways, Taxiways & Terminals",TW,臺灣圖層,交通 Move,pmtiles,verified,airport_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"17 座民用機場的跑道、滑行道、停機坪、航廈與空橋，共 1,043 筆。"
+helipads,直升機起降場 Helipads,TW,臺灣圖層,交通 Move,pmtiles,verified,airport_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,臺北市緊急起降點、玉山停機坪與吊掛點，以及其他直升機坪，共 186 處。
+airportPoints,登機門與進場燈 Airport Gates & Approach Lights,TW,臺灣圖層,交通 Move,pmtiles,verified,airport_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,8 座機場的登機門、進場燈、下滑角指示燈與風向袋，共 187 處。
 tunnelSystem,隧道與地下路段 Tunnels & Underground Sections,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,全臺公路、臺鐵、高鐵、捷運的隧道與地下路段，加上明隧道、步道與停用鐵道隧道共 640 座。
 tunnelVents,隧道與地下設施通風口 Tunnel & Underground Vents,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,雪山、八卦山等隧道的通風豎井，以及都會區地下軌道附近的通風口，共 84 處（含推定）。
 hkAdminBoundaries,18 區界線 District Boundaries,HK,香港,底圖,custom,verified,hk_admin_boundaries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港 18 區界線與 2021 普查人口

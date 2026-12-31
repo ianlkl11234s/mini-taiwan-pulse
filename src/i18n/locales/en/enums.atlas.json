@@ -991,5 +991,21 @@
   "enum.atlasFerryRoute.river": "Short crossing (under 5 km)",
   "enum.atlasOrg.mpb": "Maritime and Port Bureau, Ministry of Transportation and Communications",
   "enum.atlasOrg.wharfSources": "National Land Surveying and Mapping Center; Maritime and Port Bureau; Tourism Administration; New Taipei and Taipei City Governments; OpenStreetMap contributors",
-  "enum.atlasOrg.navAidSources": "Maritime and Port Bureau; OpenStreetMap contributors"
+  "enum.atlasOrg.navAidSources": "Maritime and Port Bureau; OpenStreetMap contributors",
+  "enum.atlasNote.airfieldSurfaces": "1,043 features at 17 civil or joint-use airports, all from OpenStreetMap. Military-only airfields are left out. A runway may be split into several segments, so the length shown may not be the full runway. Not for navigation.",
+  "enum.atlasAirfield.runway": "Runway",
+  "enum.atlasAirfield.taxiway": "Taxiway",
+  "enum.atlasAirfield.apron": "Apron",
+  "enum.atlasAirfield.terminal": "Terminal",
+  "enum.atlasAirfield.jet_bridge": "Jet bridge",
+  "enum.atlasNote.helipads": "186 sites. 12 in Taipei come from the Fire Department's 2023 survey and 20 around Yushan from the national park. The other 154 come from OpenStreetMap; most are unnamed, some may be disused and the list is incomplete. Not for navigation.",
+  "enum.atlasHelipad.emergency": "Taipei emergency landing site",
+  "enum.atlasHelipad.mountain": "Yushan landing and hoist site",
+  "enum.atlasHelipad.mapped": "Mapped in OpenStreetMap",
+  "enum.atlasNote.airportPoints": "187 points from OpenStreetMap. Only 8 airports have any, mostly Taoyuan, so coverage is incomplete. Gate numbers may have changed; follow airport information when you fly.",
+  "enum.atlasAirportPoint.gate": "Gate",
+  "enum.atlasAirportPoint.approach_light": "Approach light",
+  "enum.atlasAirportPoint.papi": "PAPI light",
+  "enum.atlasAirportPoint.windsock": "Windsock",
+  "enum.atlasOrg.helipadSources": "Taipei City Fire Department; Yushan National Park; OpenStreetMap contributors"
 }

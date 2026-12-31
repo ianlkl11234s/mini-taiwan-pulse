@@ -1637,5 +1637,8 @@
   "layer.fishingPortAreas": "漁港区域と釣り開放区域",
   "layer.wharfPoints": "埠頭・マリーナ・渡船場",
   "layer.navAids": "灯標・立標・浮標",
-  "layer.ferryRoutes": "フェリー航路"
+  "layer.ferryRoutes": "フェリー航路",
+  "layer.airfieldSurfaces": "空港の滑走路・誘導路・ターミナル",
+  "layer.helipads": "ヘリポート",
+  "layer.airportPoints": "搭乗口・進入灯"
 }

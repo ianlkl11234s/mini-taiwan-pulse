@@ -389,7 +389,7 @@ import {
   SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, securitiesFuturesFilter,
   atlasMultiSelectFilter, atlasYearFilter, ecoLevelColorExpr, ecologyColorExpr, emergencyBayColorExpr, flaggedColorExpr,
   AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, petitionCountColorExpr, petitionPeriodFilter, airControlColorExpr,
-  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
+  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, alishanRailColorExpr, mountainMobileColorExpr, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, airportSurfaceColorExpr, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, freewayRoadkillPeriodFilter, freewayRoadkillPeriodWeight, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, B7_COUNTY_COVERAGE, welfareUncoveredCounties, STREETLIGHT_GRID_STEPS, streetlightLedColorExpr, ATLAS_OTHER_COLOR, type B7CoverageKey, GOV_HR_BRANCH_COLOR, GOV_HR_BRANCH_FILTER_INDEX, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, vegClassFilter, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   pollutionZoneColorExpr, pollutionZoneStatusFilter, landslideEventColorExpr, landslideEventFilter,
   DEBRIS_RISK_OPTIONS,
@@ -12929,6 +12929,18 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
       { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", FERRY_ROUTE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.ferryRoutesScale ?? 1), "line-opacity": p?.ferryRoutesOpacity ?? 0.8 }) },
     ],
   },
+  // 航空設施（2026-12-31）
+  {
+    id: "airfieldSurfaces", sourceUrl: "./geo/airfield_surfaces_20261231.pmtiles", sourceId: "airfield-surfaces", pmtiles: { sourceLayer: "airfield_surfaces", minzoom: 7, maxzoom: 14 },
+    attribution: `© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["fill", "outline", "line"],
+    layers: [
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", AIRFIELD_OPTIONS), "fill-opacity": (p?.airfieldSurfacesOpacity ?? 0.9) * 0.75 }) },
+      { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", AIRFIELD_OPTIONS), "line-width": lineWidthExpr("standard", p?.airfieldSurfacesScale ?? 1), "line-opacity": p?.airfieldSurfacesOpacity ?? 0.9 }) },
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", AIRFIELD_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.airfieldSurfacesScale ?? 1), "line-opacity": p?.airfieldSurfacesOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("helipads", "./geo/helipads_20261231.pmtiles", "helipads", matchColorExpr("kind", HELIPAD_OPTIONS), { sourceLayer: "helipads", minzoom: 5, maxzoom: 14 }, `臺北市政府消防局（data.gov.tw 135118）；玉山國家公園管理處（163703）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [3, 6.5]),
+  publicLifePointOverlay("airportPoints", "./geo/airport_points_20261231.pmtiles", "airport-points", matchColorExpr("kind", AIRPORT_POINT_OPTIONS), { sourceLayer: "airport_points", minzoom: 9, maxzoom: 14 }, `© OpenStreetMap contributors（ODbL）`, [2.5, 6]),
   // 軌道設施（2026-12-31）
   {
     id: "hsrLimitZone", sourceUrl: "./geo/hsr_limit_zone_20261231.pmtiles", sourceId: "hsr-limit-zone", pmtiles: { sourceLayer: "hsr_limit_zone", minzoom: 5, maxzoom: 14 },

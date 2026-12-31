@@ -3516,5 +3516,17 @@
   "param.navAids.浮標": "Buoy",
   "param.navAids.虛擬航標": "Virtual aid",
   "param.ferryRoutes.離島與跨海航線（5 公里以上）": "Island or sea route (5 km or longer)",
-  "param.ferryRoutes.短程渡輪（未滿 5 公里）": "Short crossing (under 5 km)"
+  "param.ferryRoutes.短程渡輪（未滿 5 公里）": "Short crossing (under 5 km)",
+  "param.airfieldSurfaces.跑道": "Runway",
+  "param.airfieldSurfaces.滑行道": "Taxiway",
+  "param.airfieldSurfaces.停機坪": "Apron",
+  "param.airfieldSurfaces.航廈": "Terminal",
+  "param.airfieldSurfaces.空橋": "Jet bridge",
+  "param.helipads.臺北市緊急起降點": "Taipei emergency landing site",
+  "param.helipads.玉山停機坪與吊掛點": "Yushan landing and hoist site",
+  "param.helipads.OpenStreetMap 標示": "Mapped in OpenStreetMap",
+  "param.airportPoints.登機門": "Gate",
+  "param.airportPoints.進場燈": "Approach light",
+  "param.airportPoints.下滑角指示燈": "PAPI light",
+  "param.airportPoints.風向袋": "Windsock"
 }

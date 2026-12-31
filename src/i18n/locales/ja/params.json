@@ -3622,5 +3622,17 @@
   "param.navAids.浮標": "浮標",
   "param.navAids.虛擬航標": "仮想航路標識",
   "param.ferryRoutes.離島與跨海航線（5 公里以上）": "離島・海上航路（5 km 以上）",
-  "param.ferryRoutes.短程渡輪（未滿 5 公里）": "短距離渡船（5 km 未満）"
+  "param.ferryRoutes.短程渡輪（未滿 5 公里）": "短距離渡船（5 km 未満）",
+  "param.airfieldSurfaces.跑道": "滑走路",
+  "param.airfieldSurfaces.滑行道": "誘導路",
+  "param.airfieldSurfaces.停機坪": "駐機場",
+  "param.airfieldSurfaces.航廈": "ターミナル",
+  "param.airfieldSurfaces.空橋": "搭乗橋",
+  "param.helipads.臺北市緊急起降點": "台北市の緊急離着陸場",
+  "param.helipads.玉山停機坪與吊掛點": "玉山の離着陸・吊り下げ地点",
+  "param.helipads.OpenStreetMap 標示": "OpenStreetMap 掲載",
+  "param.airportPoints.登機門": "搭乗口",
+  "param.airportPoints.進場燈": "進入灯",
+  "param.airportPoints.下滑角指示燈": "進入角指示灯",
+  "param.airportPoints.風向袋": "吹流し"
 }
