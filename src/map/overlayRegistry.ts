@@ -389,7 +389,7 @@ import {
   SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, securitiesFuturesFilter,
   atlasMultiSelectFilter, atlasYearFilter, ecoLevelColorExpr, ecologyColorExpr, emergencyBayColorExpr, flaggedColorExpr,
   AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, petitionCountColorExpr, petitionPeriodFilter, airControlColorExpr,
-  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, SIDEWALK_OPTIONS, CROSSING_OPTIONS, CROSSWALK_TPE_OPTIONS, FOOTBRIDGE_OPTIONS, CURB_RAMP_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
+  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, SIDEWALK_OPTIONS, CROSSING_OPTIONS, CROSSWALK_TPE_OPTIONS, FOOTBRIDGE_OPTIONS, CURB_RAMP_OPTIONS, HIGHWAY_BRIDGE_OPTIONS, CITY_DEVICE_OPTIONS, BUS_TERMINAL_OPTIONS, BUS_LANE_OPTIONS, ROPEWAY_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, alishanRailColorExpr, mountainMobileColorExpr, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, airportSurfaceColorExpr, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, freewayRoadkillPeriodFilter, freewayRoadkillPeriodWeight, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, B7_COUNTY_COVERAGE, welfareUncoveredCounties, STREETLIGHT_GRID_STEPS, streetlightLedColorExpr, ATLAS_OTHER_COLOR, type B7CoverageKey, GOV_HR_BRANCH_COLOR, GOV_HR_BRANCH_FILTER_INDEX, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, vegClassFilter, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   pollutionZoneColorExpr, pollutionZoneStatusFilter, landslideEventColorExpr, landslideEventFilter,
   DEBRIS_RISK_OPTIONS,
@@ -12975,6 +12975,31 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
     ],
   },
   publicLifePointOverlay("curbRamps", "./geo/curb_ramps_20261231.pmtiles", "curb-ramps", matchColorExpr("kind", CURB_RAMP_OPTIONS), { sourceLayer: "curb_ramps", minzoom: 11, maxzoom: 14 }, `臺北市政府（data.gov.tw 134909）；臺中市政府（84493）· ${OGDL_ATTR}`, [2, 5], { dense: { pointsFromZoom: 13, intensity: 0.12 } }),
+  // 道路與其他交通設施（2026-12-31）
+  {
+    id: "highwayBridges", sourceUrl: "./geo/highway_bridges_20261231.pmtiles", sourceId: "highway-bridges", pmtiles: { sourceLayer: "highway_bridges", minzoom: 6, maxzoom: 14 },
+    attribution: `內政部國土測繪中心 通用電子地圖國道省道中線（data.gov.tw 73232）· ${OGDL_ATTR}`, rebuildOnParamChange: ["line"],
+    layers: [
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", HIGHWAY_BRIDGE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.highwayBridgesScale ?? 1), "line-opacity": p?.highwayBridgesOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("cityTrafficDevices", "./geo/city_traffic_devices_20261231.pmtiles", "city-traffic-devices", matchColorExpr("kind", CITY_DEVICE_OPTIONS), { sourceLayer: "city_traffic_devices", minzoom: 6, maxzoom: 14 }, `臺北市（data.gov.tw 135704、135705）；桃園市（139407、139410）；臺中市（84656、84657）；臺南市（166138、166141）；基隆市（59456）· ${OGDL_ATTR}`, [2.5, 6]),
+  publicLifePointOverlay("busTerminals", "./geo/bus_terminals_20261231.pmtiles", "bus-terminals", matchColorExpr("kind", BUS_TERMINAL_OPTIONS), { sourceLayer: "bus_terminals", minzoom: 5, maxzoom: 14 }, `臺北市（data.gov.tw 135522）；臺南市（53570）；彰化縣（173691）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [3, 6.5]),
+  {
+    id: "busLanes", sourceUrl: "./geo/bus_lanes_20261231.pmtiles", sourceId: "bus-lanes", pmtiles: { sourceLayer: "bus_lanes", minzoom: 7, maxzoom: 14 },
+    attribution: `臺北市政府 公車專用道（data.gov.tw 121180）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["line"],
+    layers: [
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", BUS_LANE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.busLanesScale ?? 1), "line-opacity": p?.busLanesOpacity ?? 0.9 }) },
+    ],
+  },
+  {
+    id: "ropeways", sourceUrl: "./geo/ropeways_20261231.pmtiles", sourceId: "ropeways", pmtiles: { sourceLayer: "ropeways", minzoom: 6, maxzoom: 14 },
+    attribution: `© OpenStreetMap contributors（ODbL）`, rebuildOnParamChange: ["line", "site"],
+    layers: [
+      { suffix: "line", type: "line", filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", ROPEWAY_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.ropewaysScale ?? 1), "line-opacity": p?.ropewaysOpacity ?? 0.9 }) },
+      { suffix: "site", type: "circle", filter: () => ["==", ["geometry-type"], "Point"], paint: (dark, p) => ({ "circle-color": matchColorExpr("kind", ROPEWAY_OPTIONS), "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 3.5 * (p?.ropewaysScale ?? 1), 12, 7 * (p?.ropewaysScale ?? 1)], "circle-opacity": p?.ropewaysOpacity ?? 0.9, "circle-stroke-color": mapSeamColor(dark), "circle-stroke-width": 1, "circle-stroke-opacity": p?.ropewaysOpacity ?? 0.9 }) },
+    ],
+  },
   // 軌道設施（2026-12-31）
   {
     id: "hsrLimitZone", sourceUrl: "./geo/hsr_limit_zone_20261231.pmtiles", sourceId: "hsr-limit-zone", pmtiles: { sourceLayer: "hsr_limit_zone", minzoom: 5, maxzoom: 14 },

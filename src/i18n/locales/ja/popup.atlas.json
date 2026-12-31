@@ -649,5 +649,11 @@
   "popup.atlas.pdTo": "終点",
   "popup.atlas.pdSide": "位置",
   "popup.atlas.pdLength": "長さ",
-  "popup.atlas.pdDate": "設置日"
+  "popup.atlas.pdDate": "設置日",
+  "popup.atlas.rdDevice": "機器番号",
+  "popup.atlas.rdUpdated": "図面更新年月",
+  "popup.atlas.rdAddress": "住所",
+  "popup.atlas.rdLayout": "設置位置",
+  "popup.atlas.rdDirection": "走行方向",
+  "popup.atlas.rdOpened": "開始（民国暦）"
 }

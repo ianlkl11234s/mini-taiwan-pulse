@@ -1205,6 +1205,13 @@
   ]
  },
  {
+  "key": "busLanes",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
+  ]
+ },
+ {
   "key": "busLive",
   "country": "TW",
   "datasets": [
@@ -1223,6 +1230,13 @@
   "country": "TW",
   "datasets": [
    "bus"
+  ]
+ },
+ {
+  "key": "busTerminals",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
   ]
  },
  {
@@ -2215,6 +2229,13 @@
   "country": "TW",
   "datasets": [
    "roadside_facilities"
+  ]
+ },
+ {
+  "key": "cityTrafficDevices",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
   ]
  },
  {
@@ -6187,6 +6208,13 @@
   "country": "TW",
   "datasets": [
    "airport_facilities"
+  ]
+ },
+ {
+  "key": "highwayBridges",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
   ]
  },
  {
@@ -15829,6 +15857,13 @@
   "country": "TW",
   "datasets": [
    "road_excavation"
+  ]
+ },
+ {
+  "key": "ropeways",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
   ]
  },
  {

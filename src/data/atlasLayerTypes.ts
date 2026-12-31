@@ -635,6 +635,7 @@ export const G53_SELF_FOOTER_KEYS = [
   // 台灣圖層補洞第二批（2026-12-23）
   "volcanoHazardPotential", "nationalParkZoning", "feederHostingCapacity", "trafficSignalsMultiCity", "coastOilSensitivity", "irrigationWaterQuality", "droughtWells", "legislativeDistricts11", "eastScreenlineTraffic", "disusedRailways",
   "tunnelSystem", "tunnelVents",
+  "highwayBridges", "cityTrafficDevices", "busTerminals", "busLanes", "ropeways",
   "sidewalks", "pedestrianCrossings", "crosswalksTpe", "paintedSidewalksTpe", "footbridges", "curbRamps",
   "airfieldSurfaces", "helipads", "airportPoints",
   "portStructures", "fishingPortAreas", "wharfPoints", "navAids", "ferryRoutes",
@@ -1248,6 +1249,35 @@ export const CURB_RAMP_OPTIONS: readonly AtlasOption[] = [
   { value: "steep", label: "臺中，坡度過大", color: "#f87171" },
   { value: "txg", label: "臺中，未註明", color: "#94a3b8" },
 ];
+/** 國道與省道橋梁路段分類（英日文 enum.atlasHighwayBridge.*） */
+export const HIGHWAY_BRIDGE_OPTIONS: readonly AtlasOption[] = [
+  { value: "freeway", label: "國道", color: "#38bdf8" },
+  { value: "expressway", label: "快速公路", color: "#c084fc" },
+  { value: "provincial", label: "省道", color: "#fbbf24" },
+];
+/** 市區車輛偵測器與看板分類（英日文 enum.atlasCityDevice.*） */
+export const CITY_DEVICE_OPTIONS: readonly AtlasOption[] = [
+  { value: "vd", label: "車輛偵測器", color: "#38bdf8" },
+  { value: "cms", label: "資訊可變看板", color: "#fbbf24" },
+];
+/** 公車轉運站與候車亭分類（英日文 enum.atlasBusTerminal.*） */
+export const BUS_TERMINAL_OPTIONS: readonly AtlasOption[] = [
+  { value: "terminal", label: "轉運站（市府資料）", color: "#fb923c" },
+  { value: "osm_terminal", label: "客運站（OpenStreetMap）", color: "#38bdf8" },
+  { value: "shelter", label: "彰化縣候車亭", color: "#4ade80" },
+];
+/** 公車專用道分類（英日文 enum.atlasBusLane.*） */
+export const BUS_LANE_OPTIONS: readonly AtlasOption[] = [
+  { value: "tpe", label: "臺北市公布", color: "#f472b6" },
+  { value: "osm", label: "OpenStreetMap 標示", color: "#38bdf8" },
+];
+/** 纜車與索道分類（英日文 enum.atlasRopeway.*） */
+export const ROPEWAY_OPTIONS: readonly AtlasOption[] = [
+  { value: "passenger", label: "載客纜車", color: "#4ade80" },
+  { value: "goods", label: "貨運索道與流籠", color: "#fbbf24" },
+  { value: "station", label: "車站", color: "#f472b6" },
+  { value: "pylon", label: "塔柱", color: "#94a3b8" },
+];
 /** 隧道系統資訊卡：代碼 → 中文正本（英日文在 enums.atlas.json 的同名 domain） */
 export const TUNNEL_CODE_LABELS: Record<string, Record<string, string>> = {
   atlasTunnelStructure: { tunnel: "隧道", underground: "地下化路段", gallery: "明隧道（防落石棚）", underpass: "地下道" },
@@ -1471,6 +1501,11 @@ export const ATLAS_NOTES = {
   paintedSidewalksTpe: "臺北市 4,513 塊漆在路面上的綠色人行道，沒有高低差。檔案含已停用或施工中的紀錄，現場可能不同。",
   footbridges: "共 9,266 段，來自 OpenStreetMap，不完整。一座天橋常分成橋面和幾段樓梯，段數不等於座數。步橋包含公園和水溝上的小橋。",
   curbRamps: "人行道路緣做成斜坡、方便輪椅和推車上下的位置，共 38,986 處。只有臺北市 28,350 處與臺中市 10,636 處有開放資料；臺中市多數沒有填坡度狀況。其他縣市沒有資料，不代表沒有斜坡。",
+  highwayBridges: "國土測繪中心道路圖上有名字的橋，共 2,093 座。國道只有 14 座有標名稱，所以這裡看起來很少，不是完整清冊。長度是圖上量的，可能和公告長度不同。",
+  cityTrafficDevices: "5 個縣市共 1,480 處：臺北 904、桃園 348、臺中 174、臺南 42、基隆 12。這裡只畫位置，不是即時車流。臺南的偵測器資料只列 2 處，其他縣市沒有納入，不能拿來比較。",
+  busTerminals: "共 362 處。轉運站 22 處來自臺北市與臺南市，客運站 234 處來自 OpenStreetMap，不完整。候車亭只有彰化縣 106 處有開放資料，其他縣市不是沒有候車亭。",
+  busLanes: "臺北市公布的 15 條，加上 OpenStreetMap 標示的 102 段。其他縣市只靠 OpenStreetMap，不完整；同一條路可能分成很多段。",
+  ropeways: "載客纜車 6 段、貨運索道 17 段，加上沿線車站 15 處與塔柱 70 支，來自 OpenStreetMap。貨運索道多半是水泥廠和礦場用的，有些可能已經停用。",
   tunnelVents: "84 處通風設施。公路隧道 7 處對過空拍影像，其中草埔隧道 1 處是推定。高雄鐵路地下化 20 處是從空拍找出來的：7 處街景看得到百葉，13 處只有空拍、標為推定，可能是逃生口或機房。其餘 57 處來自 OpenStreetMap，集中在臺北。捷運與臺南鐵路地下化還沒找齊，沒有點不代表沒有通風口。附近的地下軌道多為距離推算，不是實際歸屬。",
   railStructures: "臺鐵、林鐵、高鐵、捷運與輕軌約 2,060 公里，依高架、平面、地下、隧道分色。線形與型式來自內政部國土測繪中心 2024 年 4 月到 2026 年 11 月的圖資，高架包含一般橋梁。桃園機場捷運另有軌道高程，來自交通部鐵道局。",
   stationExits: "共 817 處。臺北捷運與新北環狀線的出入口、電梯和坡道來自臺北捷運公司，最完整。高雄、臺中、輕軌與臺鐵的出入口來自 OpenStreetMap，不齊全，沒畫出來不代表沒有。桃園機場捷運有 15 處官方座標較粗，畫成空心圓。",
