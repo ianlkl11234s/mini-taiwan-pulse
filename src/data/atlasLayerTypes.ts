@@ -635,6 +635,7 @@ export const G53_SELF_FOOTER_KEYS = [
   // 台灣圖層補洞第二批（2026-12-23）
   "volcanoHazardPotential", "nationalParkZoning", "feederHostingCapacity", "trafficSignalsMultiCity", "coastOilSensitivity", "irrigationWaterQuality", "droughtWells", "legislativeDistricts11", "eastScreenlineTraffic", "disusedRailways",
   "tunnelSystem", "tunnelVents",
+  "airfieldSurfaces", "helipads", "airportPoints",
   "portStructures", "fishingPortAreas", "wharfPoints", "navAids", "ferryRoutes",
   "solarDetected", // 大面積光電（衛星判讀，2026-12-31）
   "railStructures", "stationExits", "railYards", "railTrackPoints", "hsrLimitZone",
@@ -1189,6 +1190,27 @@ export const FERRY_ROUTE_OPTIONS: readonly AtlasOption[] = [
   { value: "sea", label: "離島與跨海航線（5 公里以上）", color: "#22d3ee" },
   { value: "river", label: "短程渡輪（未滿 5 公里）", color: "#4ade80" },
 ];
+/** 機場跑道、滑行道與航廈分類（英日文 enum.atlasAirfield.*） */
+export const AIRFIELD_OPTIONS: readonly AtlasOption[] = [
+  { value: "runway", label: "跑道", color: "#f472b6" },
+  { value: "taxiway", label: "滑行道", color: "#38bdf8" },
+  { value: "apron", label: "停機坪", color: "#a3e635" },
+  { value: "terminal", label: "航廈", color: "#fbbf24" },
+  { value: "jet_bridge", label: "空橋", color: "#c084fc" },
+];
+/** 直升機起降場分類（英日文 enum.atlasHelipad.*） */
+export const HELIPAD_OPTIONS: readonly AtlasOption[] = [
+  { value: "emergency", label: "臺北市緊急起降點", color: "#f87171" },
+  { value: "mountain", label: "玉山停機坪與吊掛點", color: "#4ade80" },
+  { value: "mapped", label: "OpenStreetMap 標示", color: "#38bdf8" },
+];
+/** 登機門與進場燈分類（英日文 enum.atlasAirportPoint.*） */
+export const AIRPORT_POINT_OPTIONS: readonly AtlasOption[] = [
+  { value: "gate", label: "登機門", color: "#fbbf24" },
+  { value: "approach_light", label: "進場燈", color: "#38bdf8" },
+  { value: "papi", label: "下滑角指示燈", color: "#f87171" },
+  { value: "windsock", label: "風向袋", color: "#4ade80" },
+];
 /** 隧道系統資訊卡：代碼 → 中文正本（英日文在 enums.atlas.json 的同名 domain） */
 export const TUNNEL_CODE_LABELS: Record<string, Record<string, string>> = {
   atlasTunnelStructure: { tunnel: "隧道", underground: "地下化路段", gallery: "明隧道（防落石棚）", underpass: "地下道" },
@@ -1403,6 +1425,9 @@ export const ATLAS_NOTES = {
   wharfPoints: "共 180 處。商港與工業港來自國土測繪中心，遊艇泊位來自航港局，藍色公路碼頭來自臺北市與新北市。渡輪站 104 處來自 OpenStreetMap，不完整，也可能含已停駛的站。漁港請看「漁港範圍」。",
   navAids: "共 393 處，不可用於航行。燈塔 35 座與港口燈桿 44 支來自航港局燈質表，附燈光節奏、燈高與光程；浮標、立標與其他燈號來自 OpenStreetMap，不完整，位置可能已變動。",
   ferryRoutes: "共 90 段，來自 OpenStreetMap。畫的是概略路徑，不是實際航跡，也不代表目前有開航，搭船前請查船公司公告。",
+  airfieldSurfaces: "17 座有民航班機或軍民合用的機場，共 1,043 筆，全部來自 OpenStreetMap，不收純軍用機場。同一條跑道可能分成幾段，點到的長度不一定是整條跑道。不可用於飛航。",
+  helipads: "共 186 處。臺北市 12 處來自消防局 2023 年勘查，玉山 20 處來自國家公園管理處。其餘 154 處來自 OpenStreetMap，多數沒有名稱，可能已停用，也不完整。不可用於飛航。",
+  airportPoints: "共 187 處，來自 OpenStreetMap，只有 8 座機場有人標示，桃園最多，不完整。登機門編號可能已調整，搭機請看機場公告。",
   tunnelVents: "84 處通風設施。公路隧道 7 處對過空拍影像，其中草埔隧道 1 處是推定。高雄鐵路地下化 20 處是從空拍找出來的：7 處街景看得到百葉，13 處只有空拍、標為推定，可能是逃生口或機房。其餘 57 處來自 OpenStreetMap，集中在臺北。捷運與臺南鐵路地下化還沒找齊，沒有點不代表沒有通風口。附近的地下軌道多為距離推算，不是實際歸屬。",
   railStructures: "臺鐵、林鐵、高鐵、捷運與輕軌約 2,060 公里，依高架、平面、地下、隧道分色。線形與型式來自內政部國土測繪中心 2024 年 4 月到 2026 年 11 月的圖資，高架包含一般橋梁。桃園機場捷運另有軌道高程，來自交通部鐵道局。",
   stationExits: "共 817 處。臺北捷運與新北環狀線的出入口、電梯和坡道來自臺北捷運公司，最完整。高雄、臺中、輕軌與臺鐵的出入口來自 OpenStreetMap，不齊全，沒畫出來不代表沒有。桃園機場捷運有 15 處官方座標較粗，畫成空心圓。",

@@ -206,6 +206,7 @@ export type ExpandableLayerKey =
   | "pollutionPetitionHotspots" | "airQualityZones" | "airPollutionControlZones" | "nationalParkHazardSpots" | "publicArtworks" | "indigenousReservedLand" | "coolingSpots" | "hakkaSites" | "lifeJacketStations" | "groundwaterRechargeZones" | "geologicalHeritageZones" // 台灣圖層補洞第一批（2026-12-23）
   | "volcanoHazardPotential" | "nationalParkZoning" | "feederHostingCapacity" | "trafficSignalsMultiCity" | "coastOilSensitivity" | "irrigationWaterQuality" | "droughtWells" | "legislativeDistricts11" | "eastScreenlineTraffic" | "disusedRailways" // 台灣圖層補洞第二批（2026-12-23）
   | "tunnelSystem" | "tunnelVents" // 隧道系統（2026-12-30）
+  | "airfieldSurfaces" | "helipads" | "airportPoints" // 航空設施（2026-12-31）
   | "portStructures" | "fishingPortAreas" | "wharfPoints" | "navAids" | "ferryRoutes" // 港口設施（2026-12-31）
   | "railStructures" | "stationExits" | "railYards" | "railTrackPoints" | "hsrLimitZone" // 軌道設施（2026-12-31）
   | "indigenousTraditionalTerritory" // 原住民族傳統領域（2026-12-23）
@@ -1042,6 +1043,9 @@ export interface FeatureInfo {
     | "disusedRailways"
     | "tunnelSystem"
     | "tunnelVents"
+    | "airfieldSurfaces"
+    | "helipads"
+    | "airportPoints"
     | "portStructures"
     | "fishingPortAreas"
     | "wharfPoints"
@@ -1734,6 +1738,12 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   tunnelSystem: boolean;
   /** 隧道與地下設施通風口 */
   tunnelVents: boolean;
+  /** 機場跑道、滑行道與航廈 */
+  airfieldSurfaces: boolean;
+  /** 直升機起降場 */
+  helipads: boolean;
+  /** 登機門與進場燈 */
+  airportPoints: boolean;
   /** 防波堤、突堤與碼頭 */
   portStructures: boolean;
   /** 漁港範圍與開放垂釣區 */

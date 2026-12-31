@@ -637,5 +637,10 @@
   "popup.atlas.sdTypeNote": "Reading",
   "popup.atlas.sdTypeUnsure": "Type is unclear in the aerial photo",
   "popup.atlas.sdSource": "Model reading of satellite data (TESSERA embeddings)",
-  "popup.atlas.sdLicense": "TESSERA: CC0; permits: Open Government Data License v1.0; © OpenStreetMap contributors (ODbL)"
+  "popup.atlas.sdLicense": "TESSERA: CC0; permits: Open Government Data License v1.0; © OpenStreetMap contributors (ODbL)",
+  "popup.atlas.afAirport": "Airport",
+  "popup.atlas.afRef": "Number",
+  "popup.atlas.afSize": "Pad size",
+  "popup.atlas.afTypes": "Suitable aircraft",
+  "popup.atlas.afGround": "Ground"
 }

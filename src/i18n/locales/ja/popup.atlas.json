@@ -637,5 +637,10 @@
   "popup.atlas.sdTypeNote": "判読",
   "popup.atlas.sdTypeUnsure": "航空写真では種類がはっきりしません",
   "popup.atlas.sdSource": "衛星データのモデル判読（TESSERA 特徴量）",
-  "popup.atlas.sdLicense": "TESSERA：CC0、着工許可：政府データ開放利用規約 第1版、© OpenStreetMap contributors（ODbL）"
+  "popup.atlas.sdLicense": "TESSERA：CC0、着工許可：政府データ開放利用規約 第1版、© OpenStreetMap contributors（ODbL）",
+  "popup.atlas.afAirport": "空港",
+  "popup.atlas.afRef": "番号",
+  "popup.atlas.afSize": "面の大きさ",
+  "popup.atlas.afTypes": "対応機種",
+  "popup.atlas.afGround": "地面"
 }

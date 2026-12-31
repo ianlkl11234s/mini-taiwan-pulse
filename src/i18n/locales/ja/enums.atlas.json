@@ -999,5 +999,21 @@
   "enum.atlasSolarPeriod.expanded": "2021 年初めに既存、その後拡張",
   "enum.atlasSolarPeriod.added": "2021～2024 年に新設",
   "enum.atlasNote.solarDetected": "現在は台南市のみ。衛星データの特徴量で学習したモデルが、2025 年初めに存在した 0.3 ha 以上の太陽光発電を抽出したものです（588 か所、約 1,400 ha）。公式統計ではなく、見落としや誤判定があります。輪郭は 10 m 格子から描いたおおよその範囲です。種類は航空写真を 1 か所ずつ見て付けました。屋根・上屋には工場、畜舎、温室、駐車場の屋根を含みます。",
-  "enum.atlasOrg.tessera": "衛星データのモデル判読（TESSERA 特徴量）"
+  "enum.atlasOrg.tessera": "衛星データのモデル判読（TESSERA 特徴量）",
+  "enum.atlasNote.airfieldSurfaces": "民間機が就航する空港と軍民共用空港 17 か所の計 1,043 件。すべて OpenStreetMap によるもので、軍専用飛行場は含みません。滑走路は複数の区間に分かれる場合があり、表示の長さが全長とは限りません。航行には使用できません。",
+  "enum.atlasAirfield.runway": "滑走路",
+  "enum.atlasAirfield.taxiway": "誘導路",
+  "enum.atlasAirfield.apron": "駐機場",
+  "enum.atlasAirfield.terminal": "ターミナル",
+  "enum.atlasAirfield.jet_bridge": "搭乗橋",
+  "enum.atlasNote.helipads": "計 186 か所。台北市の 12 か所は消防局の 2023 年調査、玉山の 20 か所は国家公園管理処のデータです。残り 154 か所は OpenStreetMap によるもので、多くは名称がなく、廃止済みや未収録がありえます。航行には使用できません。",
+  "enum.atlasHelipad.emergency": "台北市の緊急離着陸場",
+  "enum.atlasHelipad.mountain": "玉山の離着陸・吊り下げ地点",
+  "enum.atlasHelipad.mapped": "OpenStreetMap 掲載",
+  "enum.atlasNote.airportPoints": "計 187 か所。OpenStreetMap によるもので、登録があるのは 8 空港だけ、多くは桃園です。搭乗口の番号は変わっている場合があります。搭乗時は空港の案内をご確認ください。",
+  "enum.atlasAirportPoint.gate": "搭乗口",
+  "enum.atlasAirportPoint.approach_light": "進入灯",
+  "enum.atlasAirportPoint.papi": "進入角指示灯",
+  "enum.atlasAirportPoint.windsock": "吹流し",
+  "enum.atlasOrg.helipadSources": "台北市政府消防局、玉山国家公園管理処、OpenStreetMap 貢献者"
 }
