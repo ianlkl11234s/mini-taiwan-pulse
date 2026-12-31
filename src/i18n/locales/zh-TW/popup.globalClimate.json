@@ -93,7 +93,7 @@
   "popup.globalClimate.segmentDetail": "航段詳情",
   "popup.globalClimate.segLoading": "正在驗證完整航段…",
   "popup.globalClimate.segError": "驗證失敗，未顯示部分詳情",
-  "popup.globalClimate.trackNote": "每個頂點代表該船每小時所在的 GFW HIGH 格網中心，不是原始 AIS 精確位置； 時間軸位置只在同一 segment 的相鄰觀測間做線性內插。 缺訊與不合理跳點已由上游切段，前端不跨段補線。",
+  "popup.globalClimate.trackNote": "每個點是船舶每小時的大約位置（GFW 網格中心），不是精確位置（AIS）。兩點之間的位置是推算的。訊號中斷或位置不合理時，線會斷開，不會硬連。",
   "popup.globalClimate.selectedUtcDay": "選定 UTC 日",
   "popup.globalClimate.fishingActivity": "捕撈活動",
   "popup.globalClimate.components": "彙整 components",

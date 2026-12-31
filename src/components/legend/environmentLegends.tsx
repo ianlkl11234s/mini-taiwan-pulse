@@ -46,7 +46,7 @@ function LiveStatus({ layerKey, timeLabel }: { layerKey: EnvLiveKey; timeLabel?:
   timeLabel ??= i18n.t("legend.environment.timeObserved");
   const status = useSyncExternalStore(subscribeEnvLiveStatus, () => getEnvLiveStatus(layerKey));
   if (status.state === "error") {
-    return <div role="alert" style={{ marginTop: 4, fontSize: FONT_SIZE.xs, color: ENV_ALERT_COLOR }}>{i18n.t("legend.environment.loadFailed", { message: status.message ?? "" })}</div>;
+    return <div role="alert" title={status.message ?? undefined} style={{ marginTop: 4, fontSize: FONT_SIZE.xs, color: ENV_ALERT_COLOR }}>{i18n.t("legend.environment.loadFailed")}</div>;
   }
   if (status.state === "idle" || (status.state === "loading" && status.loadedAt == null)) {
     return <div style={{ marginTop: 4, fontSize: FONT_SIZE.xs, color: t.textMuted }}>{i18n.t("legend.environment.loading")}</div>;

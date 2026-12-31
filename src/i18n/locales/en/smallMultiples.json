@@ -26,7 +26,7 @@
   "smallMultiples.current": "Current",
   "smallMultiples.boundaryDiffers": "Different boundary version",
   "smallMultiples.loading": "Loading…",
-  "smallMultiples.failed": "Failed to load: {error}",
+  "smallMultiples.failed": "This year didn't load. Press Retry.",
   "smallMultiples.retry": "Retry",
   "smallMultiples.missingCount": "{count} areas missing",
   "smallMultiples.suppressedCount": "{count} areas suppressed",

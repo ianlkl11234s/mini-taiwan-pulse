@@ -3,7 +3,7 @@
   "popup.publicLife.geometryRepresentativePoint": "由原始線／面取內部代表點（僅供點圖層顯示）",
   "popup.publicLife.unnamedType": "未命名{type}",
   "popup.publicLife.unnamedOsm": "未命名 OSM 設施",
-  "popup.publicLife.osmRole": "OSM 公共生活設施快照",
+  "popup.publicLife.osmRole": "OpenStreetMap 上的公共生活設施",
   "popup.publicLife.recyclingType": "據點型態",
   "popup.publicLife.accessibility": "無障礙",
   "popup.publicLife.accessibilityStatus": "無障礙狀態",

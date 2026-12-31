@@ -11,7 +11,7 @@
   "popup.japan.lodgingCount": "{count} 間",
   "popup.japan.perKm2": "每平方公里",
   "popup.japan.countContract": "計數契約",
-  "popup.japan.countContractValue": "只計可繪 canonical 實體；不叠加 OSM coverage，不補無 geometry 資料。",
+  "popup.japan.countContractValue": "只計算有座標的旅宿，不含 OpenStreetMap 的資料。",
   "popup.japan.waterDefault": "日本水資源資料",
   "popup.japan.classBySubtype": "來源資料子型 {match}",
   "popup.japan.classByName": "依設施名稱「{match}」推定",

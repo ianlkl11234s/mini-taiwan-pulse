@@ -1,7 +1,7 @@
 {
   "legend.freewayCms.title": "Freeway Message Signs Replay",
   "legend.freewayCms.loading": "Loading {date}…",
-  "legend.freewayCms.loadError": "Failed to load data: {message}",
+  "legend.freewayCms.loadError": "The sign data didn't load. Refresh the page to try again.",
   "legend.freewayCms.noData": "No sign data for {date}",
   "legend.freewayCms.kindTitle": "Message type shown on the sign",
   "legend.freewayCms.kind.event": "Incidents & roadworks",

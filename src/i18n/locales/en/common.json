@@ -117,7 +117,7 @@
   "layers.foundLimited": "Found {total} results, showing the first {shown}",
   "layers.otherPanelHits": "{count} more in {panel}",
   "layers.packLoading": "Loading {country} layers…",
-  "layers.packFailed": "Couldn't load {country} layers",
+  "layers.packFailed": "{country} layers didn't load. Press Retry.",
   "layers.packRetry": "Retry",
   "layers.favoriteAdd": "Add to favorites",
   "layers.favoriteRemove": "Remove from favorites",

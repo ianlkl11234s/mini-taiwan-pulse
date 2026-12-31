@@ -13,7 +13,7 @@
   "popup.jpMedical.purpose": "Purpose",
   "popup.jpMedical.purposeText": "Administrative planning boundaries; not facility service areas or real-time care-access zones",
   "popup.jpMedical.geometryGrain": "Geometry granularity",
-  "popup.jpMedical.geometryGrainText": "Source polygon parts; do not sum population, area or number of areas from them",
+  "popup.jpMedical.geometryGrainText": "One area may be split into several pieces; do not add up their population, size or count",
   "popup.jpMedical.secondaryArea": "Secondary medical area",
   "popup.jpMedical.areaMunicipalities": "Municipalities in the area",
   "popup.jpMedical.populationTotal": "Population of the area (resident register)",

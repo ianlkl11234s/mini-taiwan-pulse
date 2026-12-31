@@ -29,7 +29,7 @@
   "popup.water.levelUnit": "m water level",
   "popup.water.delta24h": "24-hour change",
   "popup.water.trend24h": "24-hour trend",
-  "popup.water.trendLoadFailed": "Failed to load the 24-hour trend",
+  "popup.water.trendLoadFailed": "The 24-hour trend didn't load. Close this and click the map again.",
   "popup.water.alertHint": "ⓘ Warning water level data (three-level alerts) will be added once the upstream seed is complete",
   "popup.water.groundwaterUnit": "m groundwater level (elevation)",
   "popup.water.floodUnit": "{unit} flood depth",
@@ -214,5 +214,5 @@
   "popup.water.taoyuanYellow": "Yellow alert value",
   "popup.water.taoyuanRed": "Red alert value",
   "popup.water.taoyuanTrend": "Water level that day",
-  "popup.water.taoyuanTrendFailed": "Could not load that day's water level"
+  "popup.water.taoyuanTrendFailed": "That day's water level didn't load. Close this and click the map again."
 }

@@ -1,7 +1,6 @@
 {
   "paramsPanel.loading": "Loading…",
-  "paramsPanel.loadFailed": "Failed to load",
-  "paramsPanel.loadFailedWith": "Failed to load: {error}",
+  "paramsPanel.loadFailed": "The options didn't load. Refresh the page to try again.",
   "paramsPanel.notLoaded": "Not loaded yet",
   "paramsPanel.flightStatus": "Live status",
   "paramsPanel.flightTrails": "Trails",
@@ -65,7 +64,7 @@
   "paramsPanel.hf.status.noTrack": "No tracks for this airport and date yet; pick another sample day.",
   "paramsPanel.hf.status.ready": "Partial data · original resolution",
   "paramsPanel.hf.status.mismatch": "Historical track sample does not match the catalog",
-  "paramsPanel.hf.status.loadFailed": "Failed to load historical tracks",
+  "paramsPanel.hf.status.loadFailed": "The past tracks didn't load. Refresh the page to try again.",
   "paramsPanel.hf.status.manifestFailed": "Could not read the airport catalog. Please retry.",
   "paramsPanel.presentationDemoted": "Switched “{names}” back to choropleth (only one proportional-circle or dot-density layer at a time)"
 }

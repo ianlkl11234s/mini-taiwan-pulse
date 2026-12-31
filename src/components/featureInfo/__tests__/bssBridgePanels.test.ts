@@ -14,7 +14,7 @@ describe("全臺橋梁研究（進行中）popup 語意", () => {
     expect(html).toContain("位置與無向局部方向有支持");
     expect(html).toContain("PHOTO2025 + EMAP");
     expect(html).toContain("完整形狀非必要");
-    expect(html).toContain("正式 300：103 支持、2 負向、195 未定");
+    expect(html).toContain("抽查 300 筆：103 筆相符、2 筆不符、195 筆無法判斷");
     expect(html).toContain("舊綜合 QA（非本期位置／方向門檻）");
     expect(html).toContain("曾通過來源點對應、局部方向與分類查核");
     expect(html).toContain("風險分層查核（不加入正式抽驗比例）");
@@ -108,7 +108,7 @@ describe("全臺橋梁研究（進行中）popup 語意", () => {
     expect(html).toContain("同一 OSM way 候選紀錄數");
     expect(html).toContain("不能據此當成不同橋座");
     expect(html).toContain("not_evaluated");
-    expect(html).toContain("不可據此計算橋座數、橋長、道路連通或可通行性");
+    expect(html).toContain("不可用來計算橋的數量、長度，或判斷道路是否相連、能否通行");
     const multi = renderToStaticMarkup(createElement(BssNationalBridgePreviewPanel, { props: {
       bss_name: "多線示例", geometry_role: "original_direction_line", line_source_kind: "osm_multi_consensus",
       selected_osm_way_shared: true, selected_osm_way_record_count: 50, representative_way_only: true,
@@ -190,7 +190,7 @@ describe("全臺橋梁研究（進行中）popup 語意", () => {
     } }));
     const visible = line.slice(0, line.indexOf("<details"));
     expect(visible.match(/class="fi-row"/g)?.length).toBe(6);
-    expect(visible).toContain("v5 分類");
+    expect(visible).toContain("位置分類");
     expect(visible).toContain("同實體多標段");
     expect(line).toContain("#60a5fa");
     for (const label of ["配對分數", "名稱相似度", "長度比（登錄÷實體）", "同實體紀錄數", "官方軸方向差"]) expect(line).toContain(label);
@@ -201,7 +201,7 @@ describe("全臺橋梁研究（進行中）popup 語意", () => {
     expect(line).toMatch(/名稱相似度<\/span><span[^>]*>未提供/);
     expect(line).toMatch(/官方軸方向差<\/span><span[^>]*>未提供/);
     expect(line).toContain("23,276");
-    expect(line).toContain("第一階段整體（v4 抽驗）");
+    expect(line).toContain("抽查結果（前一版資料）");
     expect(line).not.toContain("23,772");
     expect(line).not.toContain("2,416");
 

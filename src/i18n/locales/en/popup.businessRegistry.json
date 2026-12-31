@@ -77,7 +77,7 @@
   "popup.businessRegistry.observedCompanies": "Observed companies",
   "popup.businessRegistry.capitalValidRows": "Records with valid registered capital",
   "popup.businessRegistry.observationLimit": "Observation limit",
-  "popup.businessRegistry.observationLimitText": "A 0 only means no observed entity with valid coordinates was assigned to this polygon; it does not mean none actually exist.",
+  "popup.businessRegistry.observationLimitText": "0 only means no record with coordinates was found inside this area; it does not mean none exist.",
   "popup.businessRegistry.gbCoTitle": "Postcode district {d}",
   "popup.businessRegistry.gbCoTotal": "Companies",
   "popup.businessRegistry.gbCoActive": "Active",
