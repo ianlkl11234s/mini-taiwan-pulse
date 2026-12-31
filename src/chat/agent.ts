@@ -23,10 +23,10 @@ function genId(): string {
 
 /**
  * 把任意錯誤轉成使用者可讀、且不含機敏資訊的固定訊息。
- * 只有 401/403 判為金鑰問題；網路 / CORS 判為直連失敗；其餘為通用錯誤。
+ * 只有 401/403 判為金鑰問題；網路 / CORS 判為直連失敗；404 或訊息說型號不存在、已停用判為模型問題；其餘為通用錯誤。
  * 結果只顯示在畫面（不回給 AI），依目前介面語系。
  */
-function classifyError(err: unknown, i18n: LocaleSnapshot = localeStore.getSnapshot()): string {
+export function classifyError(err: unknown, i18n: LocaleSnapshot = localeStore.getSnapshot()): string {
   const e = err as { statusCode?: number; status?: number; name?: string; message?: string };
   const status = e?.statusCode ?? e?.status;
   const msg = String(e?.message ?? "");
@@ -44,6 +44,9 @@ function classifyError(err: unknown, i18n: LocaleSnapshot = localeStore.getSnaps
     /failed to fetch|load failed|network error|networkerror|fetch failed|\bcors\b|econnrefused|err_network/i.test(msg)
   ) {
     return i18n.t("chat.error.network");
+  }
+  if (status === 404 || /model.{0,80}(not[\s_]found|does not exist|no longer|deprecated|retired)/i.test(msg)) {
+    return i18n.t("chat.error.model");
   }
   return i18n.t("chat.error.generic");
 }
@@ -213,7 +216,8 @@ export async function testKey(
     await generateText({
       model: createChatModel(provider, model, apiKey),
       prompt: "ping",
-      maxOutputTokens: 1,
+      // 太小（例如 1）會被部分新型號以 400 拒絕，誤判成連線失敗（#1465）
+      maxOutputTokens: 64,
     });
     return { ok: true, message: localeStore.getSnapshot().t("chat.key.testOk") };
   } catch (err) {

@@ -86,6 +86,8 @@
   "help.sources.map.body": "Mapbox、OpenStreetMap",
   "help.sources.checkTitle": "引用する前に",
   "help.sources.check": "更新時期、対象範囲、ライセンスはデータごとに異なります。引用する前に、レイヤーを開いて説明と出典をご確認ください。",
+  "help.changelog.lead": "最近のバージョンです。内容は中国語で書かれています。",
+  "help.changelog.all": "すべてのバージョンを見る",
   "help.about.lead": "オープンデータで、台湾の鼓動を感じる。",
   "help.about.body": "飛行機が空を横切り、船が海を行き来し、列車が線路を走る。この島はいつも動いています。Mini Taiwan Pulse は、その動きを天気、災害、人口、環境のデータと一枚の地図に重ね、台湾の鼓動を見えるようにします。",
   "help.about.privacyBefore": "ログインなしで利用できます。ログイン、利用記録、外部サービスについては",

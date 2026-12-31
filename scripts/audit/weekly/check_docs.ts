@@ -54,6 +54,8 @@ const OUT_FILE = path.join(OUT_DIR, "docs.json");
 
 const FEATURES_DIR = path.join(ROOT, "docs/features");
 const README_PATH = path.join(ROOT, "README.md");
+/** 圖層規模等手寫數字所在（2026-12-31 自根目錄 README 移入） */
+const NUMBERS_DOC_PATH = path.join(ROOT, "docs/MAINTAINING.md");
 const GLOBAL_MEMORY_PATH = process.env.PULSE_AUDIT_MEMORY_PATH;
 const STALE_DAYS_D3 = 60;
 const STALE_DAYS_D4 = 60;
@@ -206,9 +208,9 @@ async function main() {
     const actualCustomLayers = countDir("src/map", "CustomLayer.ts");
     const actualScenes = countDir("src/three", "Scene.ts");
 
-    const readme = readFileSafe(README_PATH);
+    const readme = readFileSafe(NUMBERS_DOC_PATH);
     if (readme === null) {
-      errors.push({ step: "D1", message: `無法讀取 ${README_PATH}` });
+      errors.push({ step: "D1", message: `無法讀取 ${NUMBERS_DOC_PATH}` });
     } else {
       const d1Detail: Record<string, unknown> = {
         actual: {
@@ -494,6 +496,7 @@ async function main() {
     const linkScanSources: { label: string; path: string }[] = [
       { label: "CLAUDE.md", path: path.join(ROOT, "CLAUDE.md") },
       { label: "README.md", path: README_PATH },
+      { label: "docs/MAINTAINING.md", path: NUMBERS_DOC_PATH },
       { label: "docs/development-rules.md", path: path.join(ROOT, "docs/development-rules.md") },
       ...(GLOBAL_MEMORY_PATH ? [{ label: "全域 MEMORY.md", path: GLOBAL_MEMORY_PATH }] : []),
     ];

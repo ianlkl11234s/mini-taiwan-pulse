@@ -4,7 +4,7 @@
 //   2. 文件中的 MCP 工具數寫成 `24<!-- gen:mcp-core=24 -->`／`65<!-- gen:mcp-full=65 -->`，
 //      標記值必須等於 mcp-tool-count.json（scripts/research/count-mcp-tools.mjs 產生）；標記前緊鄰的數字也要一致（數字後可隔 Markdown 強調符號，如 `**core 24**<!-- … -->`）。
 //      ARCHITECTURE.md 至少要有 core 標記，避免有人改回手寫數字。
-//   3. README.md 的手寫數字：「manifest 登記的 layer key」列的總數與 L2 分子／分母必須等於 layer-status.csv／summary；
+//   3. docs/MAINTAINING.md 的手寫數字（2026-12-31 自根目錄 README 移入）：「manifest 登記的 layer key」列的總數與 L2 分子／分母必須等於 layer-status.csv／summary；
 //      「PULSE_TOOLSET=core 共 N 個」必須等於 mcp-tool-count.json 的 core。
 // 單獨執行：node scripts/dev/check-doc-numbers.mjs [--root <repo>]（npm run check:doc-numbers；有不一致 exit 1，印出「檔:行 文件寫 X 實際 Y」）。
 // 重產：npm run research:layer-status（需 PULSE_WAREHOUSE_DIR 等，見腳本檔頭）／node scripts/research/count-mcp-tools.mjs。
@@ -18,7 +18,7 @@ export const LAYER_STATUS_CSV = "docs/features/general-analysis/layer-status.csv
 export const TOOL_COUNT_PATH = "docs/features/agent-research-workbench/mcp-tool-count.json";
 export const TOOL_COUNT_REQUIRED_IN = ["docs/features/agent-research-workbench/ARCHITECTURE.md"];
 
-export const README_PATH = "README.md";
+export const README_PATH = "docs/MAINTAINING.md";
 
 export const NUMBER_RULES = { layerCount: "layer-count", toolCount: "tool-count", toolMarker: "tool-marker", readme: "readme-number" };
 

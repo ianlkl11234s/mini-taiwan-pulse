@@ -2,6 +2,12 @@
 
 > 逐 PR 變更紀錄。最新在上。
 
+## 2026-12-31 — 換掉已停用的模型（#1465）
+
+- OpenAI：`gpt-5-mini`→`gpt-6.1-terra`、`gpt-5`→`gpt-6.2-sol`（原型號 2026-12-11 停用）
+- Gemini：`gemini-2.5-flash`→`gemini-3.5-flash-lite`、`gemini-2.5-pro`→`gemini-3.8-flash`（原型號 2026-12-01 退役，請求會被轉到別的模型）
+- 替代型號依各家停用公告；金鑰測試的輸出上限 1 → 64；新增「模型不能用」的錯誤訊息
+
 ## 2026-07-03 — PR #52 `pending`（member P0）
 
 - 會員基礎：Google OAuth 登入（signInWithGoogle/signOut/useUser）+ UserAvatar（桌機+手機 header）

@@ -1,7 +1,7 @@
 # 專案追蹤總表
 
 > **現況入口（單一入口）**：開場用 `npm run resume -- <ID 或主題>` 定位，需要細節再查 BACKLOG 對應主題群。一列一專案，只放指標，不重抄細節。
-> 最後盤點：2026-12-31（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2026-12-31 v2.85.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
+> 最後盤點：2027-01-01（發版時更新；全面盤點為 2026-12-22，收尾計畫見「現在最該注意」）。最近發版：2027-01-01 v2.86.0。更早的紀錄在 [archive](archive/2026-12-22/projects-closed.md)。
 > 自動檢查：`npm run check:entry-docs`（規則與標記寫法見 [memory README](../.claude/memory/README.md)「入口文件自動檢查」）；期限過了要寫〔結果 YYYY-MM-DD：…〕或刪列（過期只警告、不讓 CI 紅；開場 hook 會提醒）。
 
 與其他文件的分工（mini-taiwan-pulse 是整個 Pulse 生態系的總 PM）：
@@ -157,7 +157,7 @@ Tier（與 BACKLOG 相同）：`底線:<資安|授權|資料正確|期限|花費
 | R2 獨有資料補回 S3 | 🟡 | 底線:備份 | warehouse packages 約 6 GB、pulse-staging `_detect` 約 1.09 GB、`sim/v1` 只在 R2；補傳進行中 | ST-2：補完後在產生流程尾端加上傳 S3；還原演練 BKP-1（Supabase 還原到新專案，需使用者操作）、BKP-2（pulse-host 從零重建）、BKP-3（`auth.users` 進 S3 備份） | BACKLOG ST-2／BKP-1～3 | 2026-11-10 |
 | 站主資料改存法（owner-data） | 🟡 | 底線:授權 | 第 1 批畜牧（v2.28.0）、第 2 批能源與石化（v2.29.0）上線並經使用者驗收；mig 514／515 撤 14 支 RPC | OWD-4 第 3 批（EA、Coillte、water1944；選舉活動改公開，排除）；舊 static RPC 已撤（mig 584，2026-12-02）；`public.data_catalog` 已於 11-30 撤除 | `../.gis-agent-system/projects/2026-10-zeabur-migration/owner-only-storage-plan.md`；BACKLOG F 群 | 2026-11-08 |
 | 開發系統與告警整併 | 🔵 | 北極星:開發系統 | 健檢完成（自動化清單 A1–A15）；11-09 branch protection、hook 修復；11-10：入口文件檢查（#997）、開場落後提示（#1003）、required `ci-ok`、7 repo Dependabot alerts、四個守門排程（#999）、pulse-data／MCP 補 CI、sql-lint L3（gp #238）、開場瘦身第一輪（52.9K→31.3K 字，模擬值） | `dependabot.yml` 已於 11-30 加入 5 個有 CI 的 repo；DEV-4 瘦身剩項；個人全域 CLAUDE.md（站主 11-30 決定維持現狀）；DEV-10～12（cwd 警告 hook 已於 11-30 關閉；CHANGELOG 凍結檢查 mini #1192 與 merge:develop 工具 #1195 已於 11-24 合 develop）；ASSET-1 215 檔補進 lock | BACKLOG G 群 | 2026-11-10 |
-| 任務看板試行 | 🔵 | 北極星:開發系統 | 私人 repo `pulse-board`＋GitHub Project 已建，領票指令 `~/.local/bin/ticket`；試行期 BACKLOG 仍是待辦正本，票上寫 BACKLOG ID | 試行一段時間再決定是否取代（2026-11-24 看板已有 117 張票，多為國家盤點票）；`ticket` 與看板狀態欄未同步見 BOARD-2 | BACKLOG BOARD-1／BOARD-2 | 2026-11-24 |
+| 任務看板與開發交接 | 🟡 | 北極星:開發系統 | 12-31 採用 pulse-board。Issue 記領票與交接，Project 由票同步。GIS 本機 Mini 開發指令會驗領票人與看板。 | 週檢複核缺票、重複與狀態差異。其他機器和舊工作樹接手時先確認入口版本。 | CLAUDE.md、scripts/dev/pulse.mjs | 2026-12-31 |
 | 資料來源追蹤一條龍（ADR-0018／0024） | 🟡 | 底線:資料正確 | 2026-11-19 步驟 1／2／3／5 上線：誤報修正與快照修復（pulse-data #126）、清單改比對我方基準 `_detect/baseline/`（#127；重發 11-18 清單：需要更新 0、待確認 200）、87 份補 runner（#128）、collector 執行收據（gp mig 558 已套正式 DB、collectors #210 已部署 pulse-host、pulse-data #129）；R2 舊紀錄金鑰已清。偵測維持雲端 routine＋HiCloud VM（不搬 Oracle） | 11-23 首輪確認（見有期限的事）→ 步驟 4 試點候選清單給站主挑（5–10 份可退版資料）→ 4b 靜態檔／Supabase 退版設計稿；後續 SRCT-1～4 | `../.gis-agent-system/projects/2026-11-18-source-tracking-phase2/PLAN.md`、`../.gis-agent-system/decisions/0024-source-tracking-and-change-log.md` | 2026-11-20 |
 | Urban Intelligence Lab（VM Agent 團隊重做） | 🟢 | 北極星:開發系統 | **2026-12-29**：Nami 在 delegate VM 運作中。12-26 研究功能上線、12-27 備份通知上線；對話與待辦每 15 分鐘備份到 S3，從真的 S3 還原到 Mac 過一次；重建用安裝包在私人 repo `ge-team-infra`；整體說明在地理發現網站的「整體結構」分頁。12-24 起已有：Slack 雙向、長期記憶、自己查／算／上網、改程式開 PR（合併要站主同意）、主機自己換新版 | 站主決定先不做：完整跑一輪研究、在另一台真主機接回 Nami（所以還不能說 VM 消失也接得回來）。還沒看過：備份通知真的發到 Slack、在 Slack 按按鈕合併、VM 重開後恢復 | 總交接 `ge-team-infra/docs/HANDOFF.md`；程式 `urban-intelligence-lab/HANDOFF.md`；BACKLOG UILAB-1 | 2026-12-29 |
 

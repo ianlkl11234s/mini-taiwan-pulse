@@ -15,19 +15,23 @@ import {
   SURFACE, COLORS, BORDER, RADIUS, FONT_SIZE, FONT_CJK, FONT_DATA, SPACING, WHITE_ALPHA,
 } from "../../styles/designTokens";
 
-/** 各家 2 檔：預設輕量 + 進階。id 為合理現役型號，之後可調整。 */
+/**
+ * 各家 2 檔：預設輕量 + 進階。只放供應商停用公告裡仍在服務的型號（2026-12-31 核對）：
+ * platform.claude.com/docs/en/about-claude/model-deprecations、developers.openai.com/api/docs/deprecations、
+ * ai.google.dev/gemini-api/docs/deprecations。換型號時 MODEL_NAMES 要一起改；存過舊型號的人由 ChatPanel 換回預設。
+ */
 export const MODEL_OPTIONS: Record<ChatProviderId, ChatModelOption[]> = {
   anthropic: [
     { id: "claude-haiku-4-5", label: "Claude Haiku 4.5（快速・預設）", tier: "default" },
     { id: "claude-sonnet-5", label: "Claude Sonnet 5（進階）", tier: "advanced" },
   ],
   openai: [
-    { id: "gpt-5-mini", label: "GPT-5 mini（快速・預設）", tier: "default" },
-    { id: "gpt-5", label: "GPT-5（進階）", tier: "advanced" },
+    { id: "gpt-6.1-terra", label: "GPT-6.1 Terra（快速・預設）", tier: "default" },
+    { id: "gpt-6.2-sol", label: "GPT-6.2 Sol（進階）", tier: "advanced" },
   ],
   google: [
-    { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash（快速・預設）", tier: "default" },
-    { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro（進階）", tier: "advanced" },
+    { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite（快速・預設）", tier: "default" },
+    { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash（進階）", tier: "advanced" },
   ],
 };
 
@@ -41,10 +45,10 @@ const PROVIDER_OPTIONS: { id: ChatProviderId; label: string }[] = [
 const MODEL_NAMES: Record<string, string> = {
   "claude-haiku-4-5": "Claude Haiku 4.5",
   "claude-sonnet-5": "Claude Sonnet 5",
-  "gpt-5-mini": "GPT-5 mini",
-  "gpt-5": "GPT-5",
-  "gemini-2.5-flash": "Gemini 2.5 Flash",
-  "gemini-2.5-pro": "Gemini 2.5 Pro",
+  "gpt-6.1-terra": "GPT-6.1 Terra",
+  "gpt-6.2-sol": "GPT-6.2 Sol",
+  "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
+  "gemini-3.8-flash": "Gemini 3.8 Flash",
 };
 
 const PERSIST_OPTIONS: { id: PersistChoice; labelKey: MessageKey; hintKey: MessageKey }[] = [
