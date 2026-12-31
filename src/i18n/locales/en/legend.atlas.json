@@ -97,5 +97,7 @@
   "legend.atlas.groundwaterRechargeZones": "Groundwater Recharge Sensitive Zones",
   "legend.atlas.geologicalHeritageZones": "Geological Heritage Zones",
   "legend.atlas.volcanoScenario": "Hazard: {scenario}",
-  "legend.atlas.legislativeDistricts11": "Legislative district"
+  "legend.atlas.legislativeDistricts11": "Legislative district",
+  "legend.atlas.exitApprox": "Hollow circle: approximate, up to 100 m off",
+  "legend.atlas.hsrLimit": "High-speed rail building limit zone"
 }

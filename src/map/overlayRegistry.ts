@@ -389,7 +389,7 @@ import {
   SECURITIES_TYPE_OPTIONS, INSURANCE_TYPE_OPTIONS, securitiesFuturesFilter,
   atlasMultiSelectFilter, atlasYearFilter, ecoLevelColorExpr, ecologyColorExpr, emergencyBayColorExpr, flaggedColorExpr,
   AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, petitionCountColorExpr, petitionPeriodFilter, airControlColorExpr,
-  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
+  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, territoryShowFilter, volcanoScenarioFilter,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, alishanRailColorExpr, mountainMobileColorExpr, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, airportSurfaceColorExpr, FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, freewayRoadkillPeriodFilter, freewayRoadkillPeriodWeight, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, B7_COUNTY_COVERAGE, welfareUncoveredCounties, STREETLIGHT_GRID_STEPS, streetlightLedColorExpr, ATLAS_OTHER_COLOR, type B7CoverageKey, GOV_HR_BRANCH_COLOR, GOV_HR_BRANCH_FILTER_INDEX, VIO_KIND_OPTIONS, VIO_ZONE_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, vegClassFilter, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   pollutionZoneColorExpr, pollutionZoneStatusFilter, landslideEventColorExpr, landslideEventFilter,
   DEBRIS_RISK_OPTIONS,
@@ -12902,6 +12902,32 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
       paint: (_dark, p) => ({ "line-color": matchColorExpr("status", DISUSED_RAILWAYS_OPTIONS), "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1.2, 10, 2.5, 14, 5], "line-opacity": p?.disusedRailwaysOpacity ?? 0.9 }),
     }],
   },
+  // 軌道設施（2026-12-31）
+  {
+    id: "hsrLimitZone", sourceUrl: "./geo/hsr_limit_zone_20261231.pmtiles", sourceId: "hsr-limit-zone", pmtiles: { sourceLayer: "hsr_limit_zone", minzoom: 5, maxzoom: 14 },
+    attribution: `交通部鐵道局 高速鐵路沿線毗鄰地區限建範圍圖（data.gov.tw 113916）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
+    layers: polygonLayers("hsrLimitZone", ATLAS_LAYER_COLORS.hsrLimitZone, 0.65),
+  },
+  {
+    id: "railStructures", sourceUrl: "./geo/rail_structures_20261231.pmtiles", sourceId: "rail-structures", pmtiles: { sourceLayer: "rail_structures", minzoom: 5, maxzoom: 14 },
+    attribution: `內政部國土測繪中心 通用電子地圖（data.gov.tw 73220、73221、73222、73229）；交通部鐵道局（97071）· ${OGDL_ATTR}`, rebuildOnParamChange: ["line"],
+    layers: [{
+      suffix: "line", type: "line", layout: { "line-join": "round", "line-cap": "round" },
+      paint: (_dark, p) => ({ "line-color": matchColorExpr("structure", RAIL_STRUCTURE_OPTIONS), "line-width": lineWidthExpr("emphasis", p?.railStructuresScale ?? 1), "line-opacity": p?.railStructuresOpacity ?? 0.9 }),
+    }],
+  },
+  {
+    // 同一個圖磚層有面（廠區）、線（股道）、點（廠區代表點，z12 以下用）
+    id: "railYards", sourceUrl: "./geo/rail_yards_20261231.pmtiles", sourceId: "rail-yards", pmtiles: { sourceLayer: "rail_yards", minzoom: 6, maxzoom: 14 },
+    attribution: "© OpenStreetMap contributors（ODbL）", rebuildOnParamChange: ["fill", "track", "site"],
+    layers: [
+      { suffix: "fill", type: "fill", minzoom: 10, filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", RAIL_YARD_OPTIONS), "fill-opacity": (p?.railYardsOpacity ?? 0.9) * 0.4 }) },
+      { suffix: "track", type: "line", minzoom: 9, filter: () => ["==", ["geometry-type"], "LineString"], layout: { "line-join": "round", "line-cap": "round" }, paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", RAIL_YARD_OPTIONS), "line-width": lineWidthExpr("standard", p?.railYardsScale ?? 1), "line-opacity": p?.railYardsOpacity ?? 0.9 }) },
+      { suffix: "site", type: "circle", maxzoom: 12, filter: () => ["==", ["geometry-type"], "Point"], paint: (dark, p) => ({ "circle-color": matchColorExpr("kind", RAIL_YARD_OPTIONS), "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 4 * (p?.railYardsScale ?? 1), 12, 9 * (p?.railYardsScale ?? 1)], "circle-opacity": p?.railYardsOpacity ?? 0.9, "circle-stroke-color": mapSeamColor(dark), "circle-stroke-width": 1, "circle-stroke-opacity": p?.railYardsOpacity ?? 0.9 }) },
+    ],
+  },
+  publicLifePointOverlay("railTrackPoints", "./geo/rail_track_points_20261231.pmtiles", "rail-track-points", matchColorExpr("kind", RAIL_POINT_OPTIONS), { sourceLayer: "rail_track_points", minzoom: 7, maxzoom: 14 }, `© OpenStreetMap contributors（ODbL）；高鐵里程：交通部鐵道局（data.gov.tw 96939）· ${OGDL_ATTR}`, [1.5, 4]),
+  publicLifePointOverlay("stationExits", "./geo/station_exits_20261231.pmtiles", "station-exits", matchColorExpr("category", STATION_EXIT_OPTIONS), { sourceLayer: "station_exits", minzoom: 7, maxzoom: 14 }, `臺北大眾捷運公司（data.gov.tw 128428、128414）；桃園捷運公司（128437）· ${OGDL_ATTR}；© OpenStreetMap contributors（ODbL）`, [3, 6.5], { hollow: ["==", ["get", "position"], "approx"] }),
   // 隧道系統（2026-12-30）
   {
     id: "tunnelSystem", sourceUrl: "./geo/tunnel_lines_20261230.pmtiles", sourceId: "tunnel-system",

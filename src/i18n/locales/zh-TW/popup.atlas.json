@@ -612,5 +612,13 @@
   "popup.atlas.tunDiameter": "內徑",
   "popup.atlas.tunMileage": "國道里程",
   "popup.atlas.tunConfidence": "位置把握度",
-  "popup.atlas.tunLicenseMixed": "政府資料開放授權條款第 1 版；OpenStreetMap 部分為 ODbL"
+  "popup.atlas.tunLicenseMixed": "政府資料開放授權條款第 1 版；OpenStreetMap 部分為 ODbL",
+  "popup.atlas.rfSystem": "系統",
+  "popup.atlas.rfLength": "圖上長度",
+  "popup.atlas.rfElev": "軌道高程",
+  "popup.atlas.rfPosition": "位置來源",
+  "popup.atlas.rfSite": "所在廠區",
+  "popup.atlas.rfTrack": "廠區內股道長度",
+  "popup.atlas.rfArea": "面積",
+  "popup.atlas.rfFileDate": "檔案日期"
 }

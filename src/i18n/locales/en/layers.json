@@ -1625,5 +1625,10 @@
   "layer.statsTelecomCountyWeekendDay": "Mobile-signal population: Weekend daytime presence (county)",
   "layer.statsTelecomCountyWeekdayDayNightRatio": "Mobile-signal population: Weekday day ÷ weekday night (county)",
   "layer.statsTelecomCountyWeekendDayRatio": "Mobile-signal population: Weekend day ÷ weekday day (county)",
-  "layer.statsTelecomCountyNightRegisteredRatio": "Mobile-signal population: Weekday night ÷ registered population (county)"
+  "layer.statsTelecomCountyNightRegisteredRatio": "Mobile-signal population: Weekday night ÷ registered population (county)",
+  "layer.railStructures": "Rail by Structure (Elevated, Surface, Underground)",
+  "layer.stationExits": "Station Exits & Elevators",
+  "layer.railYards": "Rail Depots & Yard Tracks",
+  "layer.railTrackPoints": "Switches, Buffer Stops & Kilometre Posts",
+  "layer.hsrLimitZone": "High-Speed Rail Building Limit Zone"
 }

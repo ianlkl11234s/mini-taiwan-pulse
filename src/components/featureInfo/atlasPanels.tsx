@@ -26,7 +26,7 @@ import {
   NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
   PUBLIC_ARTWORKS_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, COOLING_SPOTS_OPTIONS, AIR_CONTROL_CLASS_OPTIONS,
-  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, TUNNEL_CODE_LABELS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
+  trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, TUNNEL_CODE_LABELS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
   HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS,
   optionColor, type AtlasLayerKey,
@@ -2176,7 +2176,30 @@ function TunnelFooter({ props }: Props) {
 function TunnelSystemPanel({ props }: Props) { return <><TunnelBase props={props} /><TunnelFooter props={props} /></>; }
 function TunnelVentPanel({ props }: Props) { return <><VentBase props={props} /><TunnelFooter props={props} /></>; }
 
-type G53Key = Exclude<(typeof G53_SELF_FOOTER_KEYS)[number], "tunnelSystem" | "tunnelVents">; // 隧道系統逐筆來源不同，用自己的 TunnelFooter
+/** 軌道設施（2026-12-31）：逐筆來源不同；沒有名稱的物件以分類名稱當標題 */
+const optTitle = (domain: string, field: string, options: Parameters<typeof optionLabel>[0]) => (p: Record<string, unknown>, i18n: LocaleSnapshot) => str(p.name) || enumOf(domain, p[field], optionLabel(options, p[field]), i18n);
+const elevRow: FillRow = { label: "popup.atlas.rfElev", value: (p, i18n) => (p.elev_min_m == null ? "" : `${fmt(p.elev_min_m, 1, "", i18n)}～${fmt(p.elev_max_m, 1, "m", i18n)}`) };
+const RAIL_PANELS = {
+  railStructures: fillPanel("railStructures", (p) => str(p.name) || str(p.line_name), [raw("popup.atlas.tunLine", "line_name"), tunEnum("popup.atlas.rfSystem", "atlasRailSystem", "system"), amount("popup.atlas.rfLength", "length_m", "m"), elevRow, tunEnum("popup.atlas.tunStatus", "atlasTunnelStatus", "status")], { field: "structure", domain: "atlasRailStructure", options: RAIL_STRUCTURE_OPTIONS }),
+  stationExits: fillPanel("stationExits", (p) => str(p.name), [tunEnum("popup.atlas.rfSystem", "atlasExitSystem", "system"), tunEnum("popup.atlas.rfPosition", "atlasExitPosition", "position")], { field: "category", domain: "atlasStationExit", options: STATION_EXIT_OPTIONS }),
+  railYards: fillPanel("railYards", optTitle("atlasRailYard", "kind", RAIL_YARD_OPTIONS), [raw("popup.atlas.rfSite", "site"), area("area_ha", "popup.atlas.unitHectares"), amount("popup.atlas.rfTrack", "track_m", "m"), amount("popup.atlas.rfLength", "length_m", "m")], { field: "kind", domain: "atlasRailYard", options: RAIL_YARD_OPTIONS }),
+  railTrackPoints: fillPanel("railTrackPoints", (p, i18n) => str(p.ref) || enumOf("atlasRailPoint", p.kind, optionLabel(RAIL_POINT_OPTIONS, p.kind), i18n), [], { field: "kind", domain: "atlasRailPoint", options: RAIL_POINT_OPTIONS }),
+  hsrLimitZone: fillPanel("hsrLimitZone", (_p, i18n) => i18n.t("legend.atlas.hsrLimit"), [amount("popup.atlas.rfArea", "area_km2", "km²", 1), raw("popup.atlas.rfFileDate", "file_date")]),
+} as const;
+type RailKey = keyof typeof RAIL_PANELS;
+const RAIL_SOURCES: Record<string, { org: keyof typeof ATLAS_ORGS; dataset: string }> = { nlsc: { org: "nlsc", dataset: "73220" }, trtc: { org: "trtc", dataset: "128428" }, tymc: { org: "tymc", dataset: "128437" }, rb: { org: "railwayBureau", dataset: "96939" } };
+function railPanel(key: RailKey): FC<Props> {
+  const Base = RAIL_PANELS[key];
+  return function RailFacilityPanel({ props }: Props) {
+    const i18n = useLocale();
+    const source = RAIL_SOURCES[str(props.source_id)];
+    const org = source?.org ?? "osm";
+    const dataset = key === "hsrLimitZone" ? "113916" : source?.dataset;
+    return <><Base props={props} /><SourceFooter props={{ source_org: enumLabel("atlasOrg", org, ATLAS_ORGS[org], i18n), source_url: dataset ? `https://data.gov.tw/dataset/${dataset}` : "https://www.openstreetmap.org/copyright", license: i18n.t(dataset ? "popup.environmentLayer.licenseGov" : "popup.environmentLayer.licenseOsm") }} /></>;
+  };
+}
+
+type G53Key = Exclude<(typeof G53_SELF_FOOTER_KEYS)[number], "tunnelSystem" | "tunnelVents" | RailKey>; // 隧道系統逐筆來源不同，用自己的 TunnelFooter
 /** G53 批 1 出處（與圖例同一份機關＋data.gov.tw 資料集；土石流依圖徵種類指向溪流／集水區／影響範圍資料集）。 */
 type G53Org = keyof typeof ATLAS_ORGS;
 const G53_SOURCES: Record<G53Key, { org: G53Org | ((props: Record<string, unknown>) => G53Org); dataset: (props: Record<string, unknown>) => string; /** 不在 data.gov.tw 的來源頁與授權 */ url?: string; license?: StaticMessageKey }> = {
@@ -2302,6 +2325,11 @@ export const ATLAS_PANELS: Record<AtlasLayerKey, FC<Props>> = {
   droughtWells: withG53Footer("droughtWells", FILL2_PANELS.droughtWells),
   legislativeDistricts11: withG53Footer("legislativeDistricts11", FILL2_PANELS.legislativeDistricts11),
   eastScreenlineTraffic: withG53Footer("eastScreenlineTraffic", FILL2_PANELS.eastScreenlineTraffic),
+  railStructures: railPanel("railStructures"),
+  stationExits: railPanel("stationExits"),
+  railYards: railPanel("railYards"),
+  railTrackPoints: railPanel("railTrackPoints"),
+  hsrLimitZone: railPanel("hsrLimitZone"),
   tunnelSystem: TunnelSystemPanel,
   tunnelVents: TunnelVentPanel,
   disusedRailways: withG53Footer("disusedRailways", FILL2_PANELS.disusedRailways),
@@ -2457,6 +2485,11 @@ export const ATLAS_HEADER_LABELS: Record<AtlasLayerKey, string> = {
   legislativeDistricts11: manifestZh("legislativeDistricts11"),
   eastScreenlineTraffic: manifestZh("eastScreenlineTraffic"),
   disusedRailways: manifestZh("disusedRailways"),
+  railStructures: manifestZh("railStructures"),
+  stationExits: manifestZh("stationExits"),
+  railYards: manifestZh("railYards"),
+  railTrackPoints: manifestZh("railTrackPoints"),
+  hsrLimitZone: manifestZh("hsrLimitZone"),
   tunnelSystem: manifestZh("tunnelSystem"),
   tunnelVents: manifestZh("tunnelVents"),
   pollutionPetitionHotspots: manifestZh("pollutionPetitionHotspots"),
