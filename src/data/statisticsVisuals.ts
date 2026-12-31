@@ -306,7 +306,7 @@ const ATLAS_KEY_ICONS: ReadonlyArray<readonly [RegExp, ThemeName, LucideIcon]> =
   [/^statsNrc/, 'education', Baby],
   [/^statsSurname/, 'population', Users],
   // 電信信令人口（2026-12-30）：人口色系，不以紅綠暗示好壞。
-  [/^statsTelecom/, 'population', Smartphone],
+  [/^statsTelecom(?:Township|County)/, 'population', Smartphone], // 不可吃到下方 statsTelecomFraud（治安）
   // 台灣圖層延伸 B5（2026-11-21）：縣市間遷徙（由 OD 加總）＝人口色票，同既有遷徙 icon，不新增色票。
   [/^statsCountyOd/, 'population', ArrowLeftRight],
   [/^statsAbandonedPits/, 'environment', Mountain],
@@ -320,7 +320,7 @@ const ATLAS_KEY_ICONS: ReadonlyArray<readonly [RegExp, ThemeName, LucideIcon]> =
   [/^statsIndigenousTribe/, 'population', Feather],
   [/^statsResidentialKwh/, 'utilities', Zap],
   // 用電（2026-12-18）：部門、機關、營業、電力、契約容量、電動車、村里非營業用電＝公用事業 GnBu；教育程度（戶籍）＝教育 Purples，不新增色票。
-  [/^statsElec|^statsCommercialKwh|^statsPowerUseKwh|^statsContractCapacity|^statsEvTariffKwh/, 'utilities', Zap],
+  [/^statsElec(?!tion)|^statsCommercialKwh|^statsPowerUseKwh|^statsContractCapacity|^statsEvTariffKwh/, 'utilities', Zap],
   [/^statsDemographics(?:County|Township|Village)(?:Tertiary|IlliteracyRate)/, 'education', GraduationCap],
   // 學校與升學、終身學習（2026-12-19）：沿用教育 Purples，不新增色票。
   [/^statsEducation(?:TownshipElementaryStudents|CountySenior)/, 'education', School],
@@ -478,7 +478,8 @@ const DEMOGRAPHICS_ICONS: ReadonlyArray<readonly [RegExp, LucideIcon]> = [
 
 function demographicsVisual(key: string): StatisticsVisual | undefined {
   const metric = DEMOGRAPHICS_KEY.exec(key)?.[1];
-  if (!metric) return undefined;
+  // 教育程度（Tertiary／IlliteracyRate）歸教育，交給 ATLAS_KEY_ICONS
+  if (!metric || /^(?:Tertiary|IlliteracyRate)/.test(metric)) return undefined;
   return visual(THEMES.population, DEMOGRAPHICS_ICONS.find(([pattern]) => pattern.test(metric))?.[1] ?? Users);
 }
 

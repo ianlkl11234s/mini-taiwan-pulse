@@ -65,11 +65,24 @@ const notFound = (extra = SEC) => new Response('<html><head><title>404 Not Found
 const r2Miss = () => notFound({ 'X-Pulse-Src': 'r2-miss' });
 const redirect = (loc, status, extra = SEC) => new Response(null, { status, headers: { Location: loc, ...extra } });
 
+// br;q=0 是明確拒收（RFC 9110 §12.5.3）；* 也算，除非 br 自己另外寫了 q
+export function acceptsBrotli(header) {
+  let star = false;
+  for (const part of header.toLowerCase().split(',')) {
+    const [name, ...params] = part.split(';').map((x) => x.trim());
+    const q = params.find((x) => x.startsWith('q='));
+    const ok = !q || Number(q.slice(2)) > 0;
+    if (name === 'br') return ok;
+    if (name === '*') star = ok;
+  }
+  return star;
+}
+
 // 部署時預先壓好的 js／css（scripts/deploy/precompress-assets.mjs）；沒有 .br 檔或瀏覽器不收 br 就走原檔
 async function precompressed(env, req, path) {
   if (!/\.(js|css)$/.test(path) || req.headers.get('range')) return null;
   // Cloudflare 會改寫 Accept-Encoding，瀏覽器原本送的在 cf.clientAcceptEncoding
-  if (!/\bbr\b/.test(req.cf?.clientAcceptEncoding ?? req.headers.get('accept-encoding') ?? '')) return null;
+  if (!acceptsBrotli(req.cf?.clientAcceptEncoding ?? req.headers.get('accept-encoding') ?? '')) return null;
   const u = new URL(req.url); u.pathname = `${path}.br`; u.search = '';
   const r = await env.ASSETS.fetch(new Request(u, { method: req.method, headers: req.headers }));
   if (r.status !== 200 && r.status !== 304) { await r.body?.cancel(); return null; }

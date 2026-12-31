@@ -118,6 +118,18 @@ describe('getStatisticsVisual', () => {
     expect(getStatisticsVisual('statsDemographicsCountyBirths').icon).toBe(Baby);
   });
 
+  // 前面較寬的前綴不可吃掉後面較窄的規則（atlasVisual 取第一個命中）
+  it('keeps telecom fraud on security, elections on politics and education attainment on education', () => {
+    expect(getStatisticsVisual('statsTelecomTownshipPopulation').theme).toBe('人口');
+    expect(getStatisticsVisual('statsTelecomFraudCasesTownship').theme).toBe('治安');
+    expect(getStatisticsVisual('statsTelecomFraudPer100kCounty').theme).toBe('治安');
+    expect(getStatisticsVisual('statsElecIndustryKwhCounty').theme).toBe('公用事業');
+    expect(getStatisticsVisual('statsElectionPresidentTurnoutVillage').theme).toBe('選舉');
+    expect(getStatisticsVisual('statsDemographicsCountyTertiaryShare').theme).toBe('教育');
+    expect(getStatisticsVisual('statsDemographicsVillageIlliteracyRate').theme).toBe('教育');
+    expect(getStatisticsVisual('statsDemographicsCountyMedianAge').theme).toBe('人口');
+  });
+
   it('uses PuOr centred on 0 for signed demographics (natural increase, net migration and their rates)', () => {
     for (const [key, breaks] of [
       ['statsDemographicsCountyNaturalIncrease', [-5000, -2000, 0, 2000, 5000]],
