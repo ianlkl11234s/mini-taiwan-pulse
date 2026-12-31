@@ -7,6 +7,7 @@ import { COLORS, RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { type LayerVisibility } from "../../types";
 import { oneOfParam, paramBool, paramStr, useLayerParams } from "../../layers/layerParamsAccess";
 import { PLA_KIND_COLORS, PLA_KIND_LABELS } from "../../data/plaTracksLoader";
+import { AIS_GEAR_COLOR, AIS_UNKNOWN_COLOR } from "../../data/aisSignals";
 import { VESSEL_CLASSES } from "../../data/vesselWatchTypes";
 import { SHIP_TYPE_LEGEND, SHIP_TYPE_COLORS_DARK, SHIP_FISHING_GLOW_LEGEND } from "../../data/shipTrails";
 import { PELYR_ATTRIBUTION, PUBLIC_AIS_ATTRIBUTION, pelyrSnapshotStore } from "../../data/pelyrVesselsLoader";
@@ -52,6 +53,33 @@ export function ShipsLegend() {
         <LegendRow swatch={<SwatchDot color={t.isDark ? SHIP_FISHING_GLOW_LEGEND.dark : SHIP_FISHING_GLOW_LEGEND.light} glow={t.isDark ? SHIP_FISHING_GLOW_LEGEND.dark : SHIP_FISHING_GLOW_LEGEND.light} />}>{i18n.t("legend.maritime.fishingLightsRow")}</LegendRow>
         <LegendNote>{i18n.t("legend.maritime.fishingLightsNote")}</LegendNote>
       </>}
+    </div>
+  );
+}
+
+/** 漁網標：直接寫明的與推定的分兩階 */
+export function AisNetMarkersLegend() {
+  const t = useLegendTheme();
+  const i18n = useLocale();
+  const color = t.isDark ? AIS_GEAR_COLOR.dark : AIS_GEAR_COLOR.light;
+  return (
+    <div>
+      <LegendTitle zh={i18n.t("legend.maritime.gearTitle")} />
+      <LegendRow swatch={<SwatchDot color={color} />}>{i18n.t("legend.maritime.gearDirect")}</LegendRow>
+      <LegendRow swatch={<SwatchDot color={color} opacity={0.5} />}>{i18n.t("legend.maritime.gearInferred")}</LegendRow>
+      <LegendNote>{i18n.t("legend.maritime.gearNote")}</LegendNote>
+    </div>
+  );
+}
+
+export function AisUnknownSignalsLegend() {
+  const t = useLegendTheme();
+  const i18n = useLocale();
+  return (
+    <div>
+      <LegendTitle zh={i18n.t("legend.maritime.unknownTitle")} />
+      <LegendRow swatch={<SwatchDot color={t.isDark ? AIS_UNKNOWN_COLOR.dark : AIS_UNKNOWN_COLOR.light} />}>{i18n.t("legend.maritime.unknownRow")}</LegendRow>
+      <LegendNote>{i18n.t("legend.maritime.unknownNote")}</LegendNote>
     </div>
   );
 }

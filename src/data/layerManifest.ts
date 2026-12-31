@@ -70,6 +70,7 @@ import { statisticsManifestParams } from "./statisticsParamsSpec";
 //    而且 tsc 不會叫）。所以 manifest 的 color 欄寫 `RELIGION_LAYER_COLORS.religionTemples`。
 
 import type { LucideIcon } from "lucide-react";
+import { LifeBuoy, CircleHelp } from "lucide-react";
 import { US_DATA_SPECS } from "./usDataLayers";
 import type { UsDataKey } from "./usDataKeys";
 import { UST_DATA_SPECS, UST_NAME, ustSpecFiles, type UstCc } from "./ustDataLayers";

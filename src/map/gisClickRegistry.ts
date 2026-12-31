@@ -40,6 +40,7 @@ import type { FeatureInfo } from "../types";
 import { DISASTER_ALERT_CLICK_LAYERS } from "../hooks/useDisasterAlertLayer";
 import { PLA_ACTIVITY_CLICK_LAYERS } from "../hooks/usePlaActivityLayer";
 import { VESSEL_WATCH_CLICK_LAYERS } from "../hooks/useVesselWatchLayer";
+import { AIS_SIGNAL_CLICK_LAYERS } from "../hooks/useAisSignalsLayer";
 import { GFW_HOURLY_GRID_CLICK_LAYERS } from "../hooks/useGfwHourlyGridLayer";
 import { GFW_HOURLY_TRACKS_CLICK_LAYERS } from "../hooks/useGfwHourlyTracksLayer";
 import { GFW_V4_TRACK_CLICK_LAYERS } from "../hooks/useGfwV4TracksLayer";
@@ -702,6 +703,7 @@ export const GIS_LAYERS: GisLayerEntry[] = slottedList<GisLayerEntry>("gisClickL
   // ⚠️ 特殊船舶（點 + 線）必須排在 plaActivity **之前**：共機活動區是覆蓋整個
   //    海峽的大面積 polygon，first-hit-wins 之下船點若排在它後面就永遠點不到。
   { layers: VESSEL_WATCH_CLICK_LAYERS, type: "vesselWatch" },
+  { layers: AIS_SIGNAL_CLICK_LAYERS, type: "aisSignal" },
   { layers: ["firing-notice-areas-fill"], type: "firingNoticeAreas" },
   { layers: PLA_ACTIVITY_CLICK_LAYERS, type: "plaActivity" },
   // 即時 119：點與徽章（鄉鎮面量是大面積 fill，放面層段）；警廣點

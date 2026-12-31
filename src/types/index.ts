@@ -545,6 +545,8 @@ export interface MapStyle {
 
 export interface Ship {
   mmsi: string;
+  /** AIS 自報船名；舊資料來源沒有 */
+  name?: string;
   vessel_type: number;
   path: TrailPoint[]; // 復用 [lat, lng, 0, unix_ts]
   /** 最後一點之後仍停在原地顯示到這個時間（unix 秒）；沒給＝過了最後一點就消失 */
@@ -888,7 +890,7 @@ export interface FeatureInfo {
     | "drinkingWaterPoints" | "publicWasteBaskets" | "materialRecyclingPoints" | "disasterShelters"
     | "playgrounds" | "accessibleParkFacilities" | "bicycleSupport" | "nationalParks" | "visitorCentres" | "publicLifeOsmCoverage"
     | "weatherStation" | "bikeStation" | "busStation" | "lighthouse" | "railStation"
-    | "port" | "airport" | "ship" | "cctv" | "etcGantry" | "serviceArea" | "serviceAreaPolygon" | "taxiStand"
+    | "port" | "airport" | "ship" | "aisSignal" | "cctv" | "etcGantry" | "serviceArea" | "serviceAreaPolygon" | "taxiStand"
     | "historicalFlightTrails"
     | "activeFault" | "newsEvent" | "globalEvent" | "disasterAlert" | "plaActivity" | "vesselWatch"
     | "electionEvents2026" | "pollingStations2024" | "councilDistricts2026"
@@ -1312,6 +1314,8 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   flights: boolean;
   historicalFlightTrails: boolean;
   ships: boolean;
+  aisNetMarkers: boolean;
+  aisUnknownSignals: boolean;
   rail: boolean;
   railRoutes: boolean;
   stationsTHSR: boolean;

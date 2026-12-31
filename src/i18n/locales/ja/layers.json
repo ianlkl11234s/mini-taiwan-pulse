@@ -614,6 +614,8 @@
   "layer.bridgeResilienceTwinCity": "台北・新北の河川横断橋梁のレジリエンス",
   "layer.bridgeRainThresholds": "一級監視橋梁の基準雨量",
   "layer.plaActivity": "中国軍用機の活動エリア",
+  "layer.aisNetMarkers": "漁具発信器（AIS）",
+  "layer.aisUnknownSignals": "正体不明の AIS 信号",
   "layer.vesselWatch": "要注意船舶",
   "layer.submarineCables": "OSM 海底通信ケーブル",
   "layer.landingStations": "OSM 海底ケーブル陸揚げ局",

@@ -20,7 +20,7 @@ import type { FC } from "react";
 import type { FeatureInfo } from "../../types";
 import { SubmarineCablePanel, LandingStationPanel, InternetExchangePointPanel, OsmCommunicationSitePanel, RipeAtlasProbePanel, OoklaMobileGridPanel, OoklaFixedGridPanel, ConvenienceStorePanel, PostOfficePanel, IPostBoxPanel, CommunityCenterPanel, GovServiceOfficePanel, HouseholdRegistrationBranchPanel, PublicLibraryPanel, WelfareCenterPanel, RetailMarketPanel, PublicToiletPanel, LighthousePanel, PortPanel, AirportPanel, CctvPanel, EtcGantryPanel, ServiceAreaPanel, ServiceAreaPolygonPanel, TaxiStandPanel } from "./infraPanels";
 import {
-  WeatherStationPanel, BikeStationPanel, BusStationPanel, RailStationPanel, RailRoutesPanel, ShipPanel,
+  WeatherStationPanel, BikeStationPanel, BusStationPanel, RailStationPanel, RailRoutesPanel, ShipPanel, AisSignalPanel,
 } from "./transportPanels";
 import {
   WaterFacilityPanel, WaterMonitorPanel, WaterDetentionBasinPanel, WaterDamPanel,
@@ -265,6 +265,7 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   bikeStation: BikeStationPanel,
   busStation: BusStationPanel,
   ship: ShipPanel,
+  aisSignal: AisSignalPanel,
   historicalFlightTrails: HistoricalFlightTrailPanel,
   lighthouse: LighthousePanel,
   railStation: RailStationPanel,
@@ -752,6 +753,7 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   bikeStation: "公共自行車站",
   busStation: "公車站",
   ship: "船舶",
+  aisSignal: "AIS 訊號",
   lighthouse: "燈塔",
   railStation: "車站",
   railRoutes: "軌道路線",

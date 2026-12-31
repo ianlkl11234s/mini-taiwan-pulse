@@ -1,3 +1,4 @@
+import { AIS_GEAR_COLOR, AIS_REASONS, AIS_UNKNOWN_COLOR, parseGearName, type AisReason } from "../../data/aisSignals";
 import { RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { Row } from "./shared";
 import { useLocale } from "../../state/localeStore";
@@ -180,9 +181,10 @@ export function ShipPanel({ props }: { props: Record<string, unknown> }) {
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
         <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: info.color, flexShrink: 0 }} />
         <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: t.textStrong, letterSpacing: 0.5 }}>
-          MMSI {String(props.mmsi ?? "—")}
+          {props.ship_name ? String(props.ship_name) : `MMSI ${String(props.mmsi ?? "—")}`}
         </div>
       </div>
+      {props.ship_name ? <Row label="MMSI" value={String(props.mmsi ?? "—")} /> : null}
       <Row label={tr("popup.transport.vesselType")} value={tr(info.key)} color={info.color} />
       <Row label={tr("popup.transport.aisTypeCode")} value={Number.isFinite(vesselType) ? String(vesselType) : "—"} />
       <Row field="time" value={time} />
@@ -191,6 +193,51 @@ export function ShipPanel({ props }: { props: Record<string, unknown> }) {
       {fishingLights && (
         <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 6, lineHeight: 1.5 }}>{tr("popup.transport.fishingLightsNote")}</div>
       )}
+    </>
+  );
+}
+
+const AIS_REASON_KEY = {
+  battery: "popup.transport.aisReason.battery",
+  voltage: "popup.transport.aisReason.voltage",
+  word: "popup.transport.aisReason.word",
+  serial: "popup.transport.aisReason.serial",
+  typed: "popup.transport.aisReason.typed",
+  odd_id: "popup.transport.aisReason.odd_id",
+  named: "popup.transport.aisReason.named",
+  no_name: "popup.transport.aisReason.no_name",
+  garbled: "popup.transport.aisReason.garbled",
+  weak: "popup.transport.aisReason.weak",
+  distress: "popup.transport.aisReason.distress",
+  buoy: "popup.transport.aisReason.buoy",
+  test: "popup.transport.aisReason.test",
+} as const satisfies Record<AisReason, string>;
+
+/** 漁網標／身分未明訊號。船號是名稱自填，一律標「自稱」。 */
+export function AisSignalPanel({ props }: { props: Record<string, unknown> }) {
+  const t = useFeatureTheme();
+  const { t: tr, formatDateTime } = useLocale();
+  const isGear = props.kind === "gear";
+  const color = isGear ? AIS_GEAR_COLOR.dark : AIS_UNKNOWN_COLOR.dark;
+  const name = String(props.name ?? "").trim();
+  const gear = isGear ? parseGearName(name) : null;
+  const reason = AIS_REASONS.find((r) => r === props.reason);
+  const ts = Number(props.timestamp ?? 0);
+  return (
+    <>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
+        <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: color, flexShrink: 0 }} />
+        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: t.textStrong }}>{name || tr("popup.transport.aisNoName")}</div>
+      </div>
+      <Row label={tr("popup.transport.aisIdentity")} value={tr(isGear ? "popup.transport.aisKindGear" : "popup.transport.aisKindUnknown")} />
+      {reason && <Row label={tr("popup.transport.aisBasis")} value={tr(AIS_REASON_KEY[reason])} />}
+      {gear?.parent && <Row label={tr("popup.transport.aisParent")} value={gear.parent} />}
+      {gear?.serial && <Row label={tr("popup.transport.aisSerial")} value={gear.serial} />}
+      {gear?.battery != null && <Row label={tr("popup.transport.aisBattery")} value={`${gear.battery}%`} />}
+      {gear?.voltage != null && <Row label={tr("popup.transport.aisVoltage")} value={`${gear.voltage} V`} />}
+      <Row label="MMSI" value={String(props.mmsi ?? "—")} />
+      <Row field="time" value={ts > 0 ? formatDateTime(ts * 1000, { year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "—"} />
+      {isGear && <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginTop: 6, lineHeight: 1.5 }}>{tr("popup.transport.aisGearNote")}</div>}
     </>
   );
 }
