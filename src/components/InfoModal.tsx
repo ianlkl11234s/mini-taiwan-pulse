@@ -1,6 +1,5 @@
 import { createContext, useContext, useState } from "react";
 import { X } from "lucide-react";
-import { CHANGELOG } from "../data/changelog";
 import { localeStore, useLocale } from "../state/localeStore";
 import { LOCALES, SUPPORTED_LOCALES } from "../i18n/locales";
 import { privacyHref } from "../privacy/privacyLocale";
@@ -249,24 +248,29 @@ function DataSourcesPage() {
   );
 }
 
+/** 內容在打包時取自 CHANGELOG.md 的版本總覽（lib/parseReleases.ts），發版後不用另外更新。 */
 function ChangelogPage() {
-  // 更新紀錄的資料只有中英兩種；日文介面顯示英文
-  const L = useLocale().active === "zh-TW";
-  const sorted = [...CHANGELOG].sort((a, b) => b.date.localeCompare(a.date));
+  const { t } = useLocale();
+  const c = useC();
+  const dates = [...new Set(__RECENT_RELEASES__.map((r) => r.date))];
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      {sorted.map((entry) => (
-        <div key={entry.date}>
-          <SectionTitle>{entry.date}</SectionTitle>
-          <Card title={L ? entry.title.zh : entry.title.en}>
+      <Lead>{t("help.changelog.lead")}</Lead>
+      {dates.map((date) => (
+        <Section key={date} title={date}>
+          <Card>
             <ul style={{ margin: 0, paddingLeft: 18 }}>
-              {entry.items.map((item, i) => (
-                <li key={i}>{L ? item.zh : item.en}</li>
+              {__RECENT_RELEASES__.filter((r) => r.date === date).map((r) => (
+                <li key={r.version}>v{r.version}　{r.summary}</li>
               ))}
             </ul>
           </Card>
-        </div>
+        </Section>
       ))}
+      <a href="https://github.com/ianlkl11234s/mini-taiwan-pulse/releases" target="_blank" rel="noopener noreferrer"
+        style={{ fontSize: FONT_SIZE.lg, color: c.accentText }}>
+        {t("help.changelog.all")}
+      </a>
     </div>
   );
 }

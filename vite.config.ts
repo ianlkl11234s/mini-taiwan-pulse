@@ -7,6 +7,7 @@ import { resolve, dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import schoolsGridReceipt from "./src/research/contracts/schools-grid-receipt.json";
 import packageJson from "./package.json";
+import { parseReleases } from "./src/lib/parseReleases";
 import publicAssetsLock from "./deploy/public-assets.lock.json";
 import { parseSingleByteRange } from "./src/data/gfwV4Range";
 import { buildLayerSearchIndex } from "./src/lib/layerSearch";
@@ -1278,6 +1279,7 @@ export default defineConfig({
   // 版號唯一來源是 package.json（見 docs/RELEASING.md）；「資訊 → 關於」顯示。
   define: {
     __APP_VERSION__: JSON.stringify(packageJson.version),
+    __RECENT_RELEASES__: JSON.stringify(parseReleases(readFileSync(resolve(process.cwd(), "CHANGELOG.md"), "utf8"))),
     __APP_BUILD__: JSON.stringify(APP_BUILD_ID),
   },
   plugins: [
