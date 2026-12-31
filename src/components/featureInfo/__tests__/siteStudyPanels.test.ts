@@ -15,7 +15,7 @@ describe("設施研究 M popup", () => {
       _part: "sites", name: "甲地", names: "甲地|甲地舊名", kind_label: "類型甲", status_label: "狀態甲", geom_label: "面",
       sources_label: "來源甲、來源乙", area_m2: 12345, color: "#112233",
     });
-    for (const text of ["甲地", "類型", "類型甲", "狀態", "狀態甲", "幾何", "來源", "來源甲、來源乙", "其他名稱", "甲地舊名", "面積", "12,345 m²"]) expect(html, text).toContain(text);
+    for (const text of ["甲地", "類型", "類型甲", "狀態", "狀態甲", "圖形", "來源", "來源甲、來源乙", "其他名稱", "甲地舊名", "面積", "12,345 m²"]) expect(html, text).toContain(text);
     expect(html).not.toContain("popup.siteStudy.");
     expect(html).not.toContain("來源資訊待補");
   });
@@ -34,7 +34,7 @@ describe("設施研究 M popup", () => {
       _part: "ranges", name: null, overlay_label: "參考甲", geom_label: "點", source_label: "來源丙", source_date: "2026-01-01",
       note: "備註文字", link_site_ids: "S-1", color: "#445566",
     }, layerType);
-    for (const text of ["參考甲", "幾何", "點", "來源丙", "2026-01-01", "備註文字", "關聯編號", "S-1"]) expect(html, text).toContain(text);
+    for (const text of ["參考甲", "圖形", "點", "來源丙", "2026-01-01", "備註文字", "關聯編號", "S-1"]) expect(html, text).toContain(text);
     expect(html).not.toContain("popup.siteStudy.");
   });
 });

@@ -271,6 +271,262 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       { value: "停用（軌道仍在）", zh: "停用（軌道仍在）" },
     ],
   },
+  tunnelSystem: {
+    property: "category",
+    label: "種類",
+    options: [
+      { value: "road", zh: "公路隧道" },
+      { value: "rail", zh: "臺鐵與林鐵隧道" },
+      { value: "hsr", zh: "高鐵隧道" },
+      { value: "metro", zh: "捷運與輕軌地下段" },
+      { value: "gallery", zh: "明隧道（防落石棚）" },
+      { value: "slow", zh: "步道與自行車隧道" },
+      { value: "rail_disused", zh: "停用鐵道隧道" },
+    ],
+  },
+  railStructures: {
+    property: "structure",
+    label: "型式",
+    options: [
+      { value: "elevated", zh: "高架或橋梁" },
+      { value: "surface", zh: "平面" },
+      { value: "underground", zh: "地下化" },
+      { value: "tunnel", zh: "隧道" },
+    ],
+  },
+  stationExits: {
+    property: "category",
+    label: "種類",
+    options: [
+      { value: "exit_yes", zh: "無障礙出入口" },
+      { value: "exit_no", zh: "一般出入口（非無障礙）" },
+      { value: "exit_unknown", zh: "出入口（無障礙資訊不明）" },
+      { value: "elevator", zh: "出入口電梯" },
+      { value: "ramp", zh: "無障礙坡道" },
+    ],
+  },
+  railYards: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "depot", zh: "機廠與車輛基地" },
+      { value: "freight_yard", zh: "調車場與貨場" },
+      { value: "rail_land", zh: "車站與其他鐵路用地" },
+      { value: "track_yard", zh: "站場股道" },
+      { value: "track_siding", zh: "側線" },
+      { value: "track_spur", zh: "支線與專用線" },
+    ],
+  },
+  railTrackPoints: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "switch", zh: "道岔" },
+      { value: "buffer_stop", zh: "止衝擋" },
+      { value: "hsr_km", zh: "高鐵里程（每公里）" },
+      { value: "milestone", zh: "臺鐵里程標" },
+    ],
+  },
+  portStructures: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "breakwater", zh: "防波堤" },
+      { value: "pier", zh: "突堤與棧橋" },
+      { value: "quay", zh: "碼頭岸壁" },
+      { value: "groyne", zh: "海岸突堤" },
+    ],
+  },
+  fishingPortAreas: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "class1", zh: "第一類漁港" },
+      { value: "class2", zh: "第二類漁港" },
+      { value: "angling", zh: "開放垂釣區" },
+    ],
+  },
+  wharfPoints: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "commercial", zh: "商港" },
+      { value: "industrial", zh: "工業專用港" },
+      { value: "yacht", zh: "遊艇碼頭" },
+      { value: "ferry", zh: "渡輪與客運碼頭" },
+      { value: "river", zh: "藍色公路碼頭" },
+      { value: "mooring", zh: "繫船浮球" },
+      { value: "other", zh: "其他碼頭" },
+    ],
+  },
+  navAids: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "lighthouse", zh: "燈塔" },
+      { value: "harbour_light", zh: "港口燈桿" },
+      { value: "minor_light", zh: "其他燈號" },
+      { value: "beacon", zh: "立標" },
+      { value: "buoy", zh: "浮標" },
+      { value: "virtual", zh: "虛擬航標" },
+    ],
+  },
+  ferryRoutes: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "sea", zh: "離島與跨海航線（5 公里以上）" },
+      { value: "river", zh: "短程渡輪（未滿 5 公里）" },
+    ],
+  },
+  airfieldSurfaces: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "runway", zh: "跑道" },
+      { value: "taxiway", zh: "滑行道" },
+      { value: "apron", zh: "停機坪" },
+      { value: "terminal", zh: "航廈" },
+      { value: "jet_bridge", zh: "空橋" },
+    ],
+  },
+  helipads: {
+    property: "kind",
+    label: "來源與用途",
+    options: [
+      { value: "emergency", zh: "臺北市緊急起降點" },
+      { value: "mountain", zh: "玉山停機坪與吊掛點" },
+      { value: "rescue", zh: "空勤臨時起降場地" },
+      { value: "private", zh: "民營飛行場" },
+      { value: "mapped", zh: "OpenStreetMap 標示" },
+    ],
+  },
+  airportPoints: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "gate", zh: "登機門" },
+      { value: "approach_light", zh: "進場燈" },
+      { value: "papi", zh: "下滑角指示燈" },
+      { value: "windsock", zh: "風向袋" },
+    ],
+  },
+  sidewalks: {
+    property: "kind",
+    label: "淨寬",
+    options: [
+      { value: "w1", zh: "未滿 0.9 公尺" },
+      { value: "w2", zh: "0.9 到未滿 1.5 公尺" },
+      { value: "w3", zh: "1.5 到未滿 2.5 公尺" },
+      { value: "w4", zh: "2.5 公尺以上" },
+      { value: "unknown", zh: "未填寫" },
+    ],
+  },
+  pedestrianCrossings: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "signals", zh: "有號誌" },
+      { value: "marked", zh: "有標線" },
+      { value: "unmarked", zh: "沒有標線" },
+      { value: "unknown", zh: "未註明" },
+    ],
+  },
+  crosswalksTpe: {
+    property: "kind",
+    label: "標線樣式",
+    options: [
+      { value: "ladder40", zh: "枕木紋，間隔 40 公分" },
+      { value: "ladder80", zh: "枕木紋，間隔 80 公分" },
+      { value: "zebra", zh: "斑馬紋" },
+    ],
+  },
+  footbridges: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "overpass", zh: "天橋與橋梯" },
+      { value: "footbridge", zh: "步橋" },
+      { value: "trail", zh: "步道橋" },
+      { value: "cycle", zh: "自行車橋與涵洞" },
+      { value: "underpass", zh: "人行地下道" },
+    ],
+  },
+  curbRamps: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "tpe", zh: "臺北無障礙斜坡道" },
+      { value: "ok", zh: "臺中，通行無礙" },
+      { value: "steep", zh: "臺中，坡度過大" },
+      { value: "txg", zh: "臺中，未註明" },
+    ],
+  },
+  highwayBridges: {
+    property: "kind",
+    label: "道路等級",
+    options: [
+      { value: "freeway", zh: "國道" },
+      { value: "expressway", zh: "快速公路" },
+      { value: "provincial", zh: "省道" },
+    ],
+  },
+  cityTrafficDevices: {
+    property: "kind",
+    label: "設備",
+    options: [
+      { value: "vd", zh: "車輛偵測器" },
+      { value: "cms", zh: "資訊可變看板" },
+    ],
+  },
+  busTerminals: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "terminal", zh: "轉運站（市府資料）" },
+      { value: "osm_terminal", zh: "客運站（OpenStreetMap）" },
+      { value: "shelter", zh: "彰化縣候車亭" },
+    ],
+  },
+  busLanes: {
+    property: "kind",
+    label: "來源",
+    options: [
+      { value: "tpe", zh: "臺北市公布" },
+      { value: "osm", zh: "OpenStreetMap 標示" },
+    ],
+  },
+  ropeways: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "passenger", zh: "載客纜車" },
+      { value: "goods", zh: "貨運索道與流籠" },
+      { value: "station", zh: "車站" },
+      { value: "pylon", zh: "塔柱" },
+    ],
+  },
+  curbRampDensity: {
+    property: "kind",
+    label: "每公里斜坡數",
+    options: [
+      { value: "r1", zh: "未滿 10 個" },
+      { value: "r2", zh: "10 到未滿 20 個" },
+      { value: "r3", zh: "20 到未滿 30 個" },
+      { value: "r4", zh: "30 個以上" },
+      { value: "unknown", zh: "人行道不到 1 公里" },
+    ],
+  },
+  tunnelVents: {
+    property: "facility",
+    label: "設施種類",
+    options: [
+      { value: "road_tunnel", zh: "公路隧道豎井" },
+      { value: "rail_tunnel", zh: "地下軌道附近的通風口" },
+      { value: "power_tunnel", zh: "電力電纜隧道通風口" },
+      { value: "unknown", zh: "用途不明的通風口" },
+    ],
+  },
   hakkaLivingSchools: {
     property: "school_kind",
     label: "學制",

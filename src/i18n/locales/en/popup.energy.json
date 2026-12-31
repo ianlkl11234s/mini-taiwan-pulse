@@ -1,5 +1,5 @@
 {
-  "popup.energy.outputLoadFailed": "24h series failed to load",
+  "popup.energy.outputLoadFailed": "Output for the last 24 hours didn't load. Close this and click the map again.",
   "popup.energy.outputLoading": "Loading 24h series…",
   "popup.energy.outputNoData": "No unit data in the last 24h",
   "popup.energy.output24h": "24h output (MW)",

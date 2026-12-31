@@ -59,7 +59,7 @@
   "member.updateToCurrent": "現在の画面で更新",
   "member.delete": "削除",
   "member.placeHint": "自分で選んだ位置や範囲を保存します。レイヤーの代表点をイベントの発生地とはみなしません。",
-  "member.needGeometry": "先に位置を選択するか、有効な GeoJSON geometry を入力してください。",
+  "member.needGeometry": "先に地図で位置を選ぶか、有効な GeoJSON を入力してください。",
   "member.placeName": "地点・範囲の名前",
   "member.placeNamePlaceholder": "例：駅周辺",
   "member.mapCenter": "地図の中心",

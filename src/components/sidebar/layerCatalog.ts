@@ -1340,6 +1340,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("stationsMetro"),
           fromManifest("busStationsCity"),
           fromManifest("busStationsIntercity"),
+          fromManifest("busTerminals"), // 道路與其他交通設施（2026-12-31）
           fromManifest("bikeStations"),
         ],
       },
@@ -1359,18 +1360,33 @@ const THEME_CATALOG: ThemeDef[] = [
         layers: [
           fromManifest("railRoutes"),
           fromManifest("disusedRailways"), // 台灣圖層補洞第二批（2026-12-23）
+          fromManifest("railStructures"), // 軌道設施（2026-12-31）
+          fromManifest("stationExits"),
+          fromManifest("railYards"),
+          fromManifest("railTrackPoints"),
+          fromManifest("hsrLimitZone"),
+          fromManifest("ropeways"), // 道路與其他交通設施（2026-12-31）
           fromManifest("highways"),
           fromManifest("osmExpressway"),
           fromManifest("provincialRoads"),
           fromManifest("cyclingRoutes"),
+          fromManifest("busLanes"), // 道路與其他交通設施（2026-12-31）
         ],
       },
       {
         title: "樞紐節點",
         layers: [
           fromManifest("ports"),
+          fromManifest("portStructures"), // 港口設施（2026-12-31）
+          fromManifest("fishingPortAreas"),
+          fromManifest("wharfPoints"),
+          fromManifest("ferryRoutes"),
           fromManifest("airports"),
+          fromManifest("airfieldSurfaces"), // 航空設施（2026-12-31）
+          fromManifest("helipads"),
+          fromManifest("airportPoints"),
           fromManifest("lighthouses"),
+          fromManifest("navAids"), // 港口設施（2026-12-31）
           fromManifest("aviationControl"),
           fromManifest("aviationRestricted"),
           // Bloom 視覺實驗層（站主限定，manifest topics OWNER_ONLY；TWL-12 2026-11-08 從本機 DEV 改回正式目錄）
@@ -1389,6 +1405,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("bridgeComparisonNewTaipei"),
           fromManifest("tainanBridgeInspections"),
           fromManifest("officialBridgesHsinchu"),
+          fromManifest("highwayBridges"), // 道路與其他交通設施（2026-12-31）
           fromManifest("taipeiRoadTunnels"),
           fromManifest("tainanRoadTunnels"),
           fromManifest("changhuaTrafficSignals"),
@@ -1432,11 +1449,22 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("freewayHundredMeterStakes"),
           fromManifest("freewayInterchanges"),
           fromManifest("eastScreenlineTraffic"), // 台灣圖層補洞第二批（2026-12-23）
+          fromManifest("tunnelSystem"), // 隧道系統（2026-12-30）
+          fromManifest("tunnelVents"),
           fromManifest("freewaySpecialSections"), // 國道靜態批（2026-11-24）
           fromManifest("freewayRoadsideDevices"),
+          fromManifest("cityTrafficDevices"), // 道路與其他交通設施（2026-12-31）
           fromManifest("provincialRoadMonitored"),
           fromManifest("provincialRoadEmergencyBays"),
           fromManifest("traLevelCrossings"),
+          fromManifest("sidewalks"), // 行人設施（2026-12-31）
+          fromManifest("pedestrianCrossings"),
+          fromManifest("crosswalksTpe"),
+          fromManifest("paintedSidewalksTpe"),
+          fromManifest("footbridges"),
+          fromManifest("curbRamps"),
+          fromManifest("curbRampDensity"), // 行人設施補充（2026-12-31）
+          fromManifest("crosswalkJunctionsTnn"),
           fromManifest("towingYards"), // 台灣圖層延伸 B3（2026-11-20）
           fromManifest("cctv"),
           fromManifest("etcGantry"),
@@ -1738,6 +1766,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("geothermalWells"),
           fromManifest("renewablePermitsTaipei"),
           fromManifest("renewablePermitsNational"),
+          fromManifest("solarDetected"),
         ],
       },
       {

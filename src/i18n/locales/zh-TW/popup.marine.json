@@ -1,6 +1,6 @@
 {
-  "popup.marine.networkCwa": "中央氣象署海洋固定站（上游約每小時更新）",
-  "popup.marine.networkIsohe": "港區海氣象固定站（上游約每 10 分鐘更新）",
+  "popup.marine.networkCwa": "中央氣象署海洋固定站（約每小時更新）",
+  "popup.marine.networkIsohe": "港區海氣象固定站（約每 10 分鐘更新）",
   "popup.marine.networkUnlabeled": "來源網路未標示",
   "popup.marine.unknownNetwork": "未知來源",
   "popup.marine.stationFallback": "海洋觀測站",

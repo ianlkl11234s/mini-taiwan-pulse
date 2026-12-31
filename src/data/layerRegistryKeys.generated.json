@@ -119,10 +119,24 @@
   ]
  },
  {
+  "key": "airfieldSurfaces",
+  "country": "TW",
+  "datasets": [
+   "airport_facilities"
+  ]
+ },
+ {
   "key": "airportHeightSurfaces",
   "country": "TW",
   "datasets": [
    "airport_height_surfaces"
+  ]
+ },
+ {
+  "key": "airportPoints",
+  "country": "TW",
+  "datasets": [
+   "airport_facilities"
   ]
  },
  {
@@ -1191,6 +1205,13 @@
   ]
  },
  {
+  "key": "busLanes",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
+  ]
+ },
+ {
   "key": "busLive",
   "country": "TW",
   "datasets": [
@@ -1209,6 +1230,13 @@
   "country": "TW",
   "datasets": [
    "bus"
+  ]
+ },
+ {
+  "key": "busTerminals",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
   ]
  },
  {
@@ -2204,6 +2232,13 @@
   ]
  },
  {
+  "key": "cityTrafficDevices",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
+  ]
+ },
+ {
   "key": "civilDefenseShelter",
   "country": "TW",
   "datasets": [
@@ -2531,6 +2566,20 @@
   ]
  },
  {
+  "key": "crosswalkJunctionsTnn",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
+  "key": "crosswalksTpe",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "culturalFacilities",
   "country": "TW",
   "datasets": [
@@ -2563,6 +2612,20 @@
   "country": "TW",
   "datasets": [
    "cup_recycle_points"
+  ]
+ },
+ {
+  "key": "curbRampDensity",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
+  "key": "curbRamps",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {
@@ -3692,6 +3755,13 @@
   ]
  },
  {
+  "key": "ferryRoutes",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
+  ]
+ },
+ {
   "key": "fiAccommodationOsm",
   "country": "FI",
   "datasets": [
@@ -4225,6 +4295,13 @@
   "datasets": []
  },
  {
+  "key": "fishingPortAreas",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
+  ]
+ },
+ {
   "key": "flights",
   "country": "TW",
   "datasets": [
@@ -4257,6 +4334,13 @@
   "country": "TW",
   "datasets": [
    "water.uswg_measurements"
+  ]
+ },
+ {
+  "key": "footbridges",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {
@@ -6134,6 +6218,20 @@
   ]
  },
  {
+  "key": "helipads",
+  "country": "TW",
+  "datasets": [
+   "airport_facilities"
+  ]
+ },
+ {
+  "key": "highwayBridges",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
+  ]
+ },
+ {
   "key": "highwayDisasterHistory",
   "country": "TW",
   "datasets": [
@@ -6881,6 +6979,13 @@
   "country": "HK",
   "datasets": [
    "hk_woodland"
+  ]
+ },
+ {
+  "key": "hsrLimitZone",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
   ]
  },
  {
@@ -13328,6 +13433,13 @@
   ]
  },
  {
+  "key": "navAids",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
+  ]
+ },
+ {
   "key": "navNotices",
   "country": "TW",
   "datasets": [
@@ -14165,6 +14277,13 @@
   ]
  },
  {
+  "key": "paintedSidewalksTpe",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "parkingOffstreet",
   "country": "TW",
   "datasets": []
@@ -14185,6 +14304,13 @@
   "key": "pbsRoadEventsLive",
   "country": "TW",
   "datasets": []
+ },
+ {
+  "key": "pedestrianCrossings",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
  },
  {
   "key": "pelyrVessels",
@@ -14768,6 +14894,13 @@
   "country": "TW",
   "datasets": [
    "population"
+  ]
+ },
+ {
+  "key": "portStructures",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
   ]
  },
  {
@@ -15537,6 +15670,27 @@
   ]
  },
  {
+  "key": "railStructures",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
+ },
+ {
+  "key": "railTrackPoints",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
+ },
+ {
+  "key": "railYards",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
+  ]
+ },
+ {
   "key": "rainGauge",
   "country": "TW",
   "datasets": [
@@ -15717,6 +15871,13 @@
   "country": "TW",
   "datasets": [
    "road_excavation"
+  ]
+ },
+ {
+  "key": "ropeways",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
   ]
  },
  {
@@ -16602,6 +16763,13 @@
   ]
  },
  {
+  "key": "sidewalks",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "siteStudyM",
   "country": "TW",
   "datasets": []
@@ -16654,6 +16822,13 @@
   "country": "TW",
   "datasets": [
    "soil_liquefaction_potential"
+  ]
+ },
+ {
+  "key": "solarDetected",
+  "country": "TW",
+  "datasets": [
+   "tw_solar_detected"
   ]
  },
  {
@@ -16734,6 +16909,13 @@
   "country": "TW",
   "datasets": [
    "state_property_tender_listings"
+  ]
+ },
+ {
+  "key": "stationExits",
+  "country": "TW",
+  "datasets": [
+   "rail_facilities"
   ]
  },
  {
@@ -25104,6 +25286,20 @@
   "datasets": []
  },
  {
+  "key": "tunnelSystem",
+  "country": "TW",
+  "datasets": [
+   "tunnel_system"
+  ]
+ },
+ {
+  "key": "tunnelVents",
+  "country": "TW",
+  "datasets": [
+   "tunnel_system"
+  ]
+ },
+ {
   "key": "twAccidentHotspots",
   "country": "TW",
   "datasets": [
@@ -26592,6 +26788,13 @@
   "country": "TW",
   "datasets": [
    "waste_facilities"
+  ]
+ },
+ {
+  "key": "wharfPoints",
+  "country": "TW",
+  "datasets": [
+   "port_facilities"
   ]
  },
  {

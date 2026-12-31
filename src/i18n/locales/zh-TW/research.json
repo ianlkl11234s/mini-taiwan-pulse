@@ -64,7 +64,7 @@
   "research.done.cardDraftDetail": "預覽後按「發布連結」才會產生分享網址；Agent 無法代為發布。",
   "research.done.layerReadyTitle": "圖層說明已備妥",
   "research.done.stepDoneTitle": "這一步已完成",
-  "research.done.summarizeDetail": "符合 {total} 筆來源紀錄；範圍、粒度與缺值已一併回傳。",
+  "research.done.summarizeDetail": "找到 {total} 筆來源紀錄，並附上範圍、統計單位與缺值說明。",
   "research.done.stepDoneDetail": "符合 {total} 筆結果，Agent 正在整理下一步。",
   "research.done.cardHint": "請在對話中對 Agent 說「把「{label}」做成卡片」。Agent 會先檢查資料授權，可公開時草稿會出現在這個面板，由你按「發布連結」。",
   "research.done.thisResult": "這個結果",

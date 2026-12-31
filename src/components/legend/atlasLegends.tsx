@@ -9,7 +9,7 @@ import {
   GATE_KIND_OPTIONS, INTERCHANGE_TYPE_OPTIONS, ISOLATION_CAUSE_OPTIONS, MICROPLASTIC_STEPS, MONITOR_SERIES_OPTIONS, PLACE_CATEGORY_OPTIONS,
   POLLUTION_LEVEL_OPTIONS, ROAD_SIGN_SERIES_OPTIONS, RURAL_COMMUNITY_OPTIONS, STRUCTURE_CATEGORY_OPTIONS, SWCB_PHOTO_CATEGORY_OPTIONS,
   TRIANGULATION_GRADE_OPTIONS, TRIBE_LEGEND_OPTIONS, COASTAL_AREA_TYPE_OPTIONS, MARINE_WILDLIFE_AREA_OPTIONS, MARINE_PROTECTION_ORGS,
-  EXCLUSIVE_FISHERY_STATUS_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS, HISTORY_ORGS,
+  EXCLUSIVE_FISHERY_STATUS_OPTIONS, SOLAR_DETECTED_TYPE_OPTIONS, RENEWABLE_PERMIT_CLASS_OPTIONS, OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, WETLAND_LEVEL_OPTIONS, WETLAND_ZONE_OPTIONS, WATER_1944_STATUS_OPTIONS, HISTORY_ORGS,
   WATER_RECREATION_KIND_OPTIONS, BATTERY_SWAP_OPERATOR_OPTIONS, G37_ORGS, TRIBE_NOT_APPROVED_COLOR, TURTLE_SPECIES_OPTIONS,
   CULTURE_COIN_CATEGORY_OPTIONS, CULTURE_COIN_ORGS, CULTURAL_HEALTH_KIND_OPTIONS,
   TWC_OFFICE_TYPE_OPTIONS, TWC_FACILITY_TYPE_OPTIONS, STATE_TENDER_KIND_OPTIONS, STATE_ASSET_ORGS,
@@ -17,7 +17,7 @@ import {
   DIALECT_LEGEND_OPTIONS, HAKKA_ACCENT_OPTIONS, TOUR_SERVICE_SITE_OPTIONS, VISITOR_STEPS, G35_ORGS,
   FREEWAY_SPECIAL_KIND_OPTIONS, FREEWAY_ROADSIDE_KIND_OPTIONS, FREEWAY_ROADKILL_GROUP_OPTIONS, FREEWAY_ECO_FACILITY_OPTIONS, FREEWAY_FAUNA_GROUP_OPTIONS, FREEWAY_ROADKILL_PERIOD_OPTIONS,
   AIR_QUALITY_ZONES_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, PUBLIC_ARTWORKS_OPTIONS, COOLING_SPOTS_OPTIONS, PETITION_COUNT_STEPS, PETITION_PERIOD_OPTIONS, AIR_CONTROL_CLASS_OPTIONS, AIR_CONTROL_POLLUTANT_OPTIONS,
-  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_SHOW_OPTIONS, TERRITORY_STATUS, VOLCANO_SCENARIO_OPTIONS,
+  VOLCANO_HAZARD_POTENTIAL_OPTIONS, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, IRRIGATION_WATER_QUALITY_OPTIONS, DROUGHT_WELLS_OPTIONS, EAST_SCREENLINE_TRAFFIC_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, SIDEWALK_OPTIONS, CROSSING_OPTIONS, CROSSWALK_TPE_OPTIONS, FOOTBRIDGE_OPTIONS, CURB_RAMP_OPTIONS, HIGHWAY_BRIDGE_OPTIONS, CITY_DEVICE_OPTIONS, BUS_TERMINAL_OPTIONS, BUS_LANE_OPTIONS, ROPEWAY_OPTIONS, RAMP_DENSITY_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_SHOW_OPTIONS, TERRITORY_STATUS, VOLCANO_SCENARIO_OPTIONS,
   MAILBOX_SERVICE_OPTIONS, BROADCAST_KIND_OPTIONS, WRA_CCTV_KIND_OPTIONS, TRA_CROSSING_TYPE_OPTIONS, IOCEAN_GROUP_OPTIONS, FISHING_TYPE_OPTIONS, FIREWORKS_KIND_OPTIONS, ALISHAN_RAIL_KIND_OPTIONS, MOUNTAIN_MOBILE_GROUP_OPTIONS, ECO_HOTEL_LEVEL_OPTIONS, NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS, SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS, HAKKA_SCHOOL_KIND_OPTIONS, SAND_GRAVEL_REG_OPTIONS, WELFARE_POINT_KIND_OPTIONS, EV_MOTO_KIND_OPTIONS, STREETLIGHT_LED_OPTIONS, STREETLIGHT_LED_UNKNOWN_COLOR, STREETLIGHT_GRID_STEPS, VIO_KIND_OPTIONS, VIO_ZONE_PALETTE, VEG_DATASET_OPTIONS, VEG_CLASS_OPTIONS, FOREST_TYPE_OPTIONS, TEDS_VIEW_OPTIONS, TEDS_POLLUTANT_OPTIONS, TEDS_DENSITY_STEPS,
   POLLUTION_ZONE_GROUP_OPTIONS, POLLUTION_ZONE_RELEASED_COLOR, LANDSLIDE_EVENT_TYPE_OPTIONS,
   G53_ORGS,
@@ -37,7 +37,7 @@ import type { StaticMessageKey } from "../../i18n/keys";
 
 type Swatch = "dot" | "square" | "line";
 /** 色塊列：`label` 是中文正本（有 `domain` 時以 `value` 查 enums.atlas.json 翻譯）；`labelKey` 是不屬於類別表的專用字。 */
-type Row = { color: string; label?: string; /** 這一列自己的色票形狀（預設跟 AtlasLegend 的 kind） */ swatch?: Swatch; /** 缺值斜線（未涵蓋縣市） */ hatch?: boolean; value?: string; labelKey?: StaticMessageKey; /** 空心圈（文化健康站：只到鄉鎮中心） */ ring?: boolean };
+type Row = { color: string; label?: string; /** 這一列自己的色票形狀（預設跟 AtlasLegend 的 kind） */ swatch?: Swatch; /** 缺值斜線（未涵蓋縣市） */ hatch?: boolean; value?: string; labelKey?: StaticMessageKey; /** 空心圈（文化健康站：只到鄉鎮中心） */ ring?: boolean; /** 空心圓，外框不透明（推定位置） */ hollow?: boolean };
 
 function swatchOf(kind: Swatch, color: string): ReactNode {
   if (kind === "square") return <SwatchSquare color={color} />;
@@ -50,7 +50,7 @@ export const ATLAS_ORGS = {
   cip: "原住民族委員會", swcb: "農業部農村發展及水土保持署", thb: "交通部公路局", freeway: "交通部高速公路局",
   ncdr: "國家災害防救科技中心", taipeiHydraulic: "臺北市政府工務局水利工程處", marn: "海洋委員會海洋保育署 MARN",
   oca: "海洋委員會海洋保育署", moenv: "環境部", oac: "海洋委員會", namr: "國家海洋研究院",
-  landAdmin: "內政部地政司", nlsc: "內政部國土測繪中心", wra: "經濟部水利署",
+  landAdmin: "內政部地政司", nlsc: "內政部國土測繪中心", trtc: "臺北大眾捷運公司", tymc: "桃園捷運公司", railwayBureau: "交通部鐵道局", nasc: "內政部空中勤務總隊", footbridgeSources: "臺北市、臺南市、新竹市政府、OpenStreetMap 貢獻者", helipadSources: "內政部空中勤務總隊、交通部民用航空局、臺北市政府消防局、玉山國家公園管理處、OpenStreetMap 貢獻者", deviceCities: "臺北市、桃園市、臺中市、臺南市、基隆市政府", taipeiMarkings: "臺北市政府", rampCities: "臺北市政府、臺中市政府", mpb: "交通部航港局", wra: "經濟部水利署",
   ...HISTORY_ORGS,
   ...MARINE_PROTECTION_ORGS,
   ...G37_ORGS,
@@ -85,7 +85,7 @@ function AtlasLegend({ layer, en, rows, kind = "dot", source, domain, title, lic
   return <div>
     <LegendTitle zh={heading} en={en} />
     {subtitle ? <LegendNote>{subtitle}</LegendNote> : null}
-    {rows.map((row, index) => <LegendRow key={`${index}-${row.value ?? row.label ?? row.labelKey}`} swatch={row.hatch ? <SwatchHatch kind="missing" /> : row.ring ? <SwatchDot color={row.color} opacity={0.15} stroke={row.color} strokeWidth={2} /> : swatchOf(row.swatch ?? kind, row.color)}>{labelOf(row)}</LegendRow>)}
+    {rows.map((row, index) => <LegendRow key={`${index}-${row.value ?? row.label ?? row.labelKey}`} swatch={row.hatch ? <SwatchHatch kind="missing" /> : row.ring ? <SwatchDot color={row.color} opacity={0.15} stroke={row.color} strokeWidth={2} /> : row.hollow ? <SwatchDot color="transparent" opacity={1} stroke={row.color} strokeWidth={2} /> : swatchOf(row.swatch ?? kind, row.color)}>{labelOf(row)}</LegendRow>)}
     {dense && <DenseHeatmapLegendRow layers={[layer]} />}
     {/* 來源與授權（含特殊授權）已在圖層「說明・來源」（layerSourceInfo）的，圖例只留說明 */}
     {layerSourceCovered(layer)
@@ -390,6 +390,34 @@ export const ATLAS_LEGENDS: Record<AtlasLayerKey, () => ReactNode> = {
   droughtWells: () => <AtlasLegend layer="droughtWells" en="Public Drought Wells" source={src("wra")} license="popup.environmentLayer.licenseUnstated" domain="atlasWellDepth" rows={DROUGHT_WELLS_OPTIONS} />,
   legislativeDistricts11: () => <AtlasLegend layer="legislativeDistricts11" en="Legislative Districts (11th)" kind="square" source={src("cec", ["170247"])} rows={single("legislativeDistricts11", "legend.atlas.legislativeDistricts11")} />,
   eastScreenlineTraffic: () => <AtlasLegend layer="eastScreenlineTraffic" en="Eastern Highway Traffic Counts" source={src("iotMotc", ["167694"])} domain="atlasScreenline" rows={EAST_SCREENLINE_TRAFFIC_OPTIONS} />,
+  portStructures: () => <AtlasLegend layer="portStructures" en="Breakwaters, Piers & Quays" kind="line" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasPortStructure" rows={PORT_STRUCTURE_OPTIONS} />,
+  fishingPortAreas: () => <AtlasLegend layer="fishingPortAreas" en="Fishing Port Areas & Angling Zones" kind="square" source={src("fa", ["174140", "127578"])} domain="atlasFishingPortArea" rows={FISHING_PORT_AREA_OPTIONS} />,
+  wharfPoints: () => <AtlasLegend layer="wharfPoints" en="Wharves, Marinas & Ferry Terminals" source={src("nlsc", ["73227", "73228"])} license="popup.atlas.tunLicenseMixed" domain="atlasWharf" rows={WHARF_OPTIONS} />,
+  navAids: () => <AtlasLegend layer="navAids" en="Lights, Beacons & Buoys" source={src("mpb", ["28142"])} license="popup.atlas.tunLicenseMixed" domain="atlasNavAid" rows={NAV_AID_OPTIONS} />,
+  ferryRoutes: () => <AtlasLegend layer="ferryRoutes" en="Ferry Routes" kind="line" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasFerryRoute" rows={FERRY_ROUTE_OPTIONS} />,
+  airfieldSurfaces: () => <AtlasLegend layer="airfieldSurfaces" en="Airport Runways, Taxiways & Terminals" kind="line" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasAirfield" rows={AIRFIELD_OPTIONS} />,
+  helipads: () => <AtlasLegend layer="helipads" en="Helipads" source={src("helipadSources")} license="popup.atlas.tunLicenseMixed" domain="atlasHelipad" rows={HELIPAD_OPTIONS} />,
+  airportPoints: () => <AtlasLegend layer="airportPoints" en="Airport Gates & Approach Lights" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasAirportPoint" rows={AIRPORT_POINT_OPTIONS} />,
+  sidewalks: () => <AtlasLegend layer="sidewalks" en="Sidewalks by Clear Width" kind="square" source={src("nlma", ["58791"])} domain="atlasSidewalk" rows={SIDEWALK_OPTIONS} />,
+  pedestrianCrossings: () => <AtlasLegend layer="pedestrianCrossings" en="Pedestrian Crossings" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasCrossing" dense rows={CROSSING_OPTIONS} />,
+  crosswalksTpe: () => <AtlasLegend layer="crosswalksTpe" en="Taipei Crosswalk Markings" kind="square" source={src("taipeiMarkings", ["151593"])} domain="atlasCrosswalkTpe" rows={CROSSWALK_TPE_OPTIONS} />,
+  paintedSidewalksTpe: () => <AtlasLegend layer="paintedSidewalksTpe" en="Taipei Painted Sidewalks" kind="square" source={src("taipeiMarkings", ["145867"])} rows={single("paintedSidewalksTpe", "legend.atlas.pdPainted")} />,
+  footbridges: () => <AtlasLegend layer="footbridges" en="Footbridges & Underpasses" kind="line" source={src("footbridgeSources")} license="popup.atlas.tunLicenseMixed" domain="atlasFootbridge" rows={FOOTBRIDGE_OPTIONS} />,
+  curbRamps: () => <AtlasLegend layer="curbRamps" en="Curb Ramps (Taipei & Taichung)" source={src("rampCities", ["134909", "84493"])} domain="atlasCurbRamp" dense rows={CURB_RAMP_OPTIONS} />,
+  highwayBridges: () => <AtlasLegend layer="highwayBridges" en="Freeway & Provincial Highway Bridges" kind="line" source={src("nlsc", ["73232"])} domain="atlasHighwayBridge" rows={HIGHWAY_BRIDGE_OPTIONS} />,
+  cityTrafficDevices: () => <AtlasLegend layer="cityTrafficDevices" en="City Traffic Detectors & Message Signs" source={src("deviceCities", ["135705", "139410"])} domain="atlasCityDevice" rows={CITY_DEVICE_OPTIONS} />,
+  busTerminals: () => <AtlasLegend layer="busTerminals" en="Bus Terminals & Shelters" source={src("osm")} license="popup.atlas.tunLicenseMixed" domain="atlasBusTerminal" rows={BUS_TERMINAL_OPTIONS} />,
+  busLanes: () => <AtlasLegend layer="busLanes" en="Bus Lanes" kind="line" source={src("osm")} license="popup.atlas.tunLicenseMixed" domain="atlasBusLane" rows={BUS_LANE_OPTIONS} />,
+  ropeways: () => <AtlasLegend layer="ropeways" en="Ropeways & Cable Cars" kind="line" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasRopeway" rows={ROPEWAY_OPTIONS.map((o) => ({ ...o, swatch: ["passenger", "goods"].includes(o.value) ? "line" as const : "dot" as const }))} />,
+  curbRampDensity: () => <AtlasLegend layer="curbRampDensity" en="Curb Ramp Density" kind="square" source={src("nlma", ["58791"])} domain="atlasRampDensity" rows={RAMP_DENSITY_OPTIONS} />,
+  crosswalkJunctionsTnn: () => <AtlasLegend layer="crosswalkJunctionsTnn" en="Tainan Crosswalk Junctions" source={src("countyGov", ["176787"])} license="popup.atlas.tunLicenseMixed" rows={single("crosswalkJunctionsTnn", "legend.atlas.pdJunction")} />,
+  railStructures: () => <AtlasLegend layer="railStructures" en="Rail by Structure (Elevated, Surface, Underground)" kind="line" source={src("nlsc", ["73220", "73221", "73222", "73229"])} domain="atlasRailStructure" rows={RAIL_STRUCTURE_OPTIONS} />,
+  stationExits: () => <AtlasLegend layer="stationExits" en="Station Exits & Elevators" source={src("trtc", ["128428", "128414"])} license="popup.atlas.tunLicenseMixed" domain="atlasStationExit" rows={[...STATION_EXIT_OPTIONS, { labelKey: "legend.atlas.exitApprox", color: ATLAS_LAYER_COLORS.stationExits, hollow: true }]} />,
+  railYards: () => <AtlasLegend layer="railYards" en="Rail Depots & Yard Tracks" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasRailYard" rows={RAIL_YARD_OPTIONS.map((o) => ({ ...o, swatch: o.value.startsWith("track_") ? "line" as const : "square" as const }))} />,
+  railTrackPoints: () => <AtlasLegend layer="railTrackPoints" en="Switches, Buffer Stops & Kilometre Posts" source={src("osm")} license="popup.atlas.tunLicenseMixed" domain="atlasRailPoint" rows={RAIL_POINT_OPTIONS} />,
+  hsrLimitZone: () => <AtlasLegend layer="hsrLimitZone" en="High-Speed Rail Building Limit Zone" kind="square" source={src("railwayBureau", ["113916"])} rows={single("hsrLimitZone", "legend.atlas.hsrLimit")} />,
+  tunnelSystem: () => <AtlasLegend layer="tunnelSystem" en="Tunnels & Underground Sections" kind="line" source={src("nlsc", ["73232", "73220", "73221", "73222", "73229"])} license="popup.atlas.tunLicenseMixed" domain="atlasTunnelKind" rows={TUNNEL_KIND_OPTIONS} />,
+  tunnelVents: () => <AtlasLegend layer="tunnelVents" en="Tunnel & Underground Vents" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasVentFacility" rows={[...TUNNEL_VENT_OPTIONS, { labelKey: "legend.atlas.ventInferred", color: ATLAS_LAYER_COLORS.tunnelVents, hollow: true }]} />,
   disusedRailways: () => <AtlasLegend layer="disusedRailways" en="Disused & Abandoned Railways" kind="line" source={src("osm")} license="popup.environmentLayer.licenseOsm" domain="atlasRailDisused" rows={DISUSED_RAILWAYS_OPTIONS} />,
   // 台灣圖層補洞第一批（2026-12-23）
   pollutionPetitionHotspots: () => <PollutionPetitionLegend />,
@@ -472,6 +500,7 @@ export const ATLAS_LEGENDS: Record<AtlasLayerKey, () => ReactNode> = {
   majorOccupationalAccidents: () => <AtlasLegend layer="majorOccupationalAccidents" en="Major Occupational Accidents" source={src("osha", ["126835"])} domain="atlasOccAccident"
     rows={[...OCCUPATIONAL_ACCIDENT_TYPE_OPTIONS, { labelKey: "legend.atlas.otherAccidentType", color: ATLAS_OTHER_COLOR }]} />,
   renewablePermitsNational: () => <AtlasLegend layer="renewablePermitsNational" en="Solar Permits (land parcels)" source={src("moeaea", ["176025"])} domain="atlasRenewableClass" rows={RENEWABLE_PERMIT_CLASS_OPTIONS} />,
+  solarDetected: () => <AtlasLegend layer="solarDetected" en="Large Solar Sites (Satellite-Detected)" kind="square" source={{ org: "tessera" }} domain="atlasSolarType" rows={SOLAR_DETECTED_TYPE_OPTIONS} />,
   importantWetlands: () => <AtlasLegend layer="importantWetlands" en="Wetlands of Importance" kind="square" source={src("nps", ["25659"])} domain="atlasWetlandLevel" rows={WETLAND_LEVEL_OPTIONS} />,
   water1944Taipei: () => <AtlasLegend layer="water1944Taipei" en="1944 Waterbodies" kind="square" source={src("sinicaGis")} license="legend.atlas.licenseSinicaCcByNc" domain="atlasWater1944Status" rows={WATER_1944_STATUS_OPTIONS} />,
   importantWetlandZones: () => <AtlasLegend layer="importantWetlandZones" en="Wetland Conservation Zoning" kind="square" source={src("nps", ["25659"])} domain="atlasWetlandZone" rows={WETLAND_ZONE_OPTIONS} />,

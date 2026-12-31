@@ -30,6 +30,6 @@
   "popup.freewayCms.corridorPanel.order": "走行順。クリックでその地点へ移動",
   "popup.freewayCms.corridorPanel.dirUnknownOrder": "方向未記載のためキロポスト順",
   "popup.freewayCms.corridorPanel.loading": "読み込み中…",
-  "popup.freewayCms.corridorPanel.loadFailed": "データの読み込みに失敗しました",
+  "popup.freewayCms.corridorPanel.loadFailed": "情報板のデータを読み込めませんでした。ページを再読み込みしてください",
   "popup.freewayCms.corridorPanel.noData": "この日のデータはありません"
 }

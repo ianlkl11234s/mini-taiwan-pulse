@@ -84,7 +84,7 @@
   "legend.mapchallenge.day08.sitesTitle": "新公園選址與代價",
   "legend.mapchallenge.day08.sitesCost": "約 {base} 億元（{low}–{high}）",
   "legend.mapchallenge.day08.sitesNote": "A 效率、B 公平、B2 長幼優先各選 5 處，C 只用還沒開闢的公園用地選 5 處（貪婪法；用地上仍有住戶）。總代價含土地、建物、戶別給付與公園工程，低／基準／高三值。",
-  "legend.mapchallenge.day08.sitesNoteHist": "D／Dfull 是幾何反事實：假如 1955 都市計畫的公園（與綠地）都留著，今天要買回的代價；不是歷史重演。學校用地不上圖。",
+  "legend.mapchallenge.day08.sitesNoteHist": "D／Dfull 是假設：如果 1955 都市計畫的公園（與綠地）都留著，今天要買回的代價；不是歷史重演。學校用地不上圖。",
   "legend.mapchallenge.day08.planTitle": "1955 中和鄉都市計畫圖",
   "legend.mapchallenge.day08.planLicense": "1955 中和鄉都市計畫圖，CC BY-NC 3.0 TW，國家文化記憶庫（永和社區大學）",
   "legend.mapchallenge.day08.planOffset": "位置可能偏移約 30–55 m",

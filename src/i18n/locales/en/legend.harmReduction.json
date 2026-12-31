@@ -1,5 +1,5 @@
 {
-  "legend.harmReduction.precision": "Coordinates are located from addresses; a few are estimated positions (marked in the popup).",
+  "legend.harmReduction.precision": "Positions come from addresses. A few are estimated and are marked when you click them.",
   "legend.harmReduction.needleRow": "Health education station / needle vending machine / return bin",
   "legend.harmReduction.needleNote": "One site can offer several types of service; when filtering, it is shown if it matches any checked type. {precision} Source: Taiwan CDC (Ministry of Health and Welfare) clean-needle program site roster (2026-07-14), plus county/city health bureau lists.",
   "legend.harmReduction.treatmentNote": "130 sites include the number of patients on maintenance treatment (Ministry of Health and Welfare monthly report, 2026-01–08). {precision}",
@@ -16,7 +16,7 @@
   "legend.harmReduction.smokingNote": "{precision} Source: Health Promotion Administration, Ministry of Health and Welfare, contracted smoking cessation service providers (exported from the official website 2026-10-06).",
   "legend.harmReduction.pharmacyRow": "New Taipei anti-drug guardian stations / Kaohsiung community drug-prevention care stations",
   "legend.harmReduction.pharmacyNote": "New Taipei and Kaohsiung only (no open rosters for other counties/cities).",
-  "legend.harmReduction.condomNote": "Kaohsiung, Hsinchu City, Pingtung and Chiayi City only (no open rosters for other counties/cities); a few points have items to be confirmed (marked in the popup).",
+  "legend.harmReduction.condomNote": "Kaohsiung, Hsinchu City, Pingtung and Chiayi City only (no public lists elsewhere). Items at a few points are unconfirmed and are marked when you click them.",
   "legend.harmReduction.communityRow": "Ministry of Health and Welfare therapeutic communities / community rehabilitation program providers",
   "legend.harmReduction.communityNote": "Coordinates are the organization's office, not the placement site; 2 sites with no location found are not drawn.",
   "legend.harmReduction.duiNote": "A1 + A2 crashes for 2018–2025 (ROC 107–114); a crash is included if any party's cause is drunk driving (one point per crash); zoomed out, they appear as a heat zone. Can be compared with the alcohol-treatment / DUI-assessment facilities in the harm reduction group."

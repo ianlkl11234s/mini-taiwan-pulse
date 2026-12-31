@@ -67,7 +67,7 @@
   "researchResult.evidence.unknownSource": "出典不明",
   "researchResult.evidence.unknownVersion": "バージョン不明",
   "researchResult.evidence.dataScope": "データ：{id}；完全一致 {count} 件",
-  "researchResult.evidence.bbox": "クエリ bbox：{value}",
+  "researchResult.evidence.bbox": "検索範囲（経緯度）：{value}",
   "researchResult.evidence.period": "クエリ期間：{value}",
   "researchResult.evidence.filters": "フィルター：{value}",
   "researchResult.evidence.release": "公開バージョン：{value}",

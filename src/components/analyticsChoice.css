@@ -1,8 +1,9 @@
 .analytics-choice {
   position: fixed;
-  z-index: var(--z-toast);
+  /* 低於視窗層：說明頁、分享等視窗開著時不擋內容 */
+  z-index: var(--z-toolbar);
   left: 50%;
-  top: calc(env(safe-area-inset-top, 0px) + 72px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
   transform: translateX(-50%);
   width: min(380px, calc(100vw - 32px));
   box-sizing: border-box;
@@ -28,3 +29,7 @@
   cursor: pointer;
 }
 .analytics-choice button:hover { background: var(--control-bg-hover); }
+/* 手機：底部有收合的圖層面板，往上讓開 */
+@media (max-width: 768px) {
+  .analytics-choice { bottom: calc(env(safe-area-inset-bottom, 0px) + 52px); }
+}

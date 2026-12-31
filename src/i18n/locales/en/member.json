@@ -59,7 +59,7 @@
   "member.updateToCurrent": "Update to current view",
   "member.delete": "Delete",
   "member.placeHint": "Saves a location or area you pick yourself. A layer’s representative point is not treated as where an event happened.",
-  "member.needGeometry": "Select a location first, or enter a valid GeoJSON geometry.",
+  "member.needGeometry": "Pick a location on the map first, or enter valid GeoJSON.",
   "member.placeName": "Place / area name",
   "member.placeNamePlaceholder": "e.g. Around the station",
   "member.mapCenter": "Map center",

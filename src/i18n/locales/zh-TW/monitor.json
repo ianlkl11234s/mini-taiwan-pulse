@@ -129,7 +129,7 @@
   "monitor.wall.channelsAvailable": "{count} 家可看",
   "monitor.wall.emergencyBadge": "防災",
   "monitor.wall.inOther": "另一格播放中",
-  "monitor.wall.resolveFailed": "解析失敗",
+  "monitor.wall.resolveFailed": "找不到直播",
   "monitor.wall.resolving": "解析中…",
   "monitor.wall.liveBadge": "直播",
   "monitor.wall.waiting": "等待 {handle} 的直播解析",

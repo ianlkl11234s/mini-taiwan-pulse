@@ -55,7 +55,7 @@
   "intel.panel.noEvents": "目前無符合條件的事件",
   "intel.panel.noEventsHint": "調整分類 / 時間範圍 / 縣市，或回到即時",
   "intel.feed.loading": "正在載入全球情勢…",
-  "intel.feed.loadFailed": "全球情勢載入失敗",
+  "intel.feed.loadFailed": "全球情勢沒有載入，請重新整理網頁",
   "intel.feed.empty": "目前無符合條件的國際事件",
   "intel.feed.retryLater": "稍後重試",
   "intel.feed.noResearched": "近 24 小時尚無已研究或核心事件",

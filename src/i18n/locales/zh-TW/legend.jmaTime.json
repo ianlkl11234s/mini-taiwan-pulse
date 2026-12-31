@@ -4,7 +4,7 @@
   "legend.jmaTime.uncoveredNoRows": "未涵蓋：此時刻沒有資料（季外或收集中斷），不是 0",
   "legend.jmaTime.historyAt": "時間軸時刻",
   "legend.jmaTime.historyHourly": "往回拉時為整點觀測（落後最多 60 分）",
-  "legend.jmaTime.volcanoSnapshot": "火山只有當下快照：時間軸往回拉仍顯示現況。",
+  "legend.jmaTime.volcanoSnapshot": "火山只有目前的資料：時間軸往回拉，仍顯示現況。",
   "legend.jmaTime.quakesIncomplete": "此時刻的 7 天窗早於收集起點，窗內地震可能不全。",
   "legend.jmaTime.quakesHistory": "往回拉時顯示該時刻前 7 天內發生、且當時已發布的最新一報。",
   "legend.jmaTime.warningsHistory": "往回拉時顯示該時刻有效的警報・注意報（10 分鐘一桶）。",

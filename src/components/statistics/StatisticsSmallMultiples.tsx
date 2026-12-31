@@ -645,7 +645,7 @@ function BigMap({ level, index, period, state, prepared, mapWidth, aspect, activ
           </>
         ) : (
           <div className={`sm-state${state.status === 'error' ? ' sm-state--error' : ''}`} role={state.status === 'error' ? 'alert' : undefined}>
-            {state.status === 'error' ? t('smallMultiples.failed', { error: state.error }) : t('smallMultiples.loading')}
+            {state.status === 'error' ? <span title={state.error}>{t('smallMultiples.failed')}</span> : t('smallMultiples.loading')}
             {state.status === 'error' && <button type="button" className="sm-retry" onClick={() => onRetry(index)}>{t('smallMultiples.retry')}</button>}
           </div>
         )}

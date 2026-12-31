@@ -170,7 +170,7 @@ export type ExpandableLayerKey =
   // 海洋保育補接 G33（2026-10-29）
   | "marineWildlifeAreas" | "marineEcologicalMonitoringSites"
   // 環境、能源、海洋與職安 G37（2026-10-31）
-  | "exclusiveFisheryRightAreas" | "toxicChemicalFacilities" | "majorOccupationalAccidents" | "renewablePermitsNational" | "importantWetlands" | "importantWetlandZones" | "waterRecreationRestrictedAreas" | "batterySwapStations"
+  | "exclusiveFisheryRightAreas" | "toxicChemicalFacilities" | "majorOccupationalAccidents" | "renewablePermitsNational" | "solarDetected" | "importantWetlands" | "importantWetlandZones" | "waterRecreationRestrictedAreas" | "batterySwapStations"
   // 地層下陷＋海堤 G19（2026-10-17，4 層）
   | "landSubsidenceStations" | "landSubsidenceCumulative" | "landSubsidenceRate" | "seawallZones"
   // 文化幣藝文消費點 G23（2026-10-24）
@@ -205,6 +205,13 @@ export type ExpandableLayerKey =
   | "smokeFreePlaces" | "designatedSmokingAreas" | "cupRecyclePoints" | "laborInsuranceOffices" | "employmentServiceSites" | "taxOffices" // 菸害空間、空杯回收、便民據點（2026-12-01）
   | "pollutionPetitionHotspots" | "airQualityZones" | "airPollutionControlZones" | "nationalParkHazardSpots" | "publicArtworks" | "indigenousReservedLand" | "coolingSpots" | "hakkaSites" | "lifeJacketStations" | "groundwaterRechargeZones" | "geologicalHeritageZones" // 台灣圖層補洞第一批（2026-12-23）
   | "volcanoHazardPotential" | "nationalParkZoning" | "feederHostingCapacity" | "trafficSignalsMultiCity" | "coastOilSensitivity" | "irrigationWaterQuality" | "droughtWells" | "legislativeDistricts11" | "eastScreenlineTraffic" | "disusedRailways" // 台灣圖層補洞第二批（2026-12-23）
+  | "tunnelSystem" | "tunnelVents" // 隧道系統（2026-12-30）
+  | "curbRampDensity" | "crosswalkJunctionsTnn" // 行人設施補充（2026-12-31）
+  | "highwayBridges" | "cityTrafficDevices" | "busTerminals" | "busLanes" | "ropeways" // 道路與其他交通設施（2026-12-31）
+  | "sidewalks" | "pedestrianCrossings" | "crosswalksTpe" | "paintedSidewalksTpe" | "footbridges" | "curbRamps" // 行人設施（2026-12-31）
+  | "airfieldSurfaces" | "helipads" | "airportPoints" // 航空設施（2026-12-31）
+  | "portStructures" | "fishingPortAreas" | "wharfPoints" | "navAids" | "ferryRoutes" // 港口設施（2026-12-31）
+  | "railStructures" | "stationExits" | "railYards" | "railTrackPoints" | "hsrLimitZone" // 軌道設施（2026-12-31）
   | "indigenousTraditionalTerritory" // 原住民族傳統領域（2026-12-23）
   | "hakkaLivingSchools" | "sandGravelPlants" | "countyWelfarePoints" | "evMotorcycleCharging" | "countyStreetlights" // 台灣圖層延伸 B7（2026-11-21）
   | "freewaySpecialSections" | "freewayRoadsideDevices" | "freewayRoadkill" | "freewayEcoFacilities" | "freewayEcoSurveyFlora" // 國道靜態批（2026-11-24）
@@ -982,7 +989,7 @@ export interface FeatureInfo {
     | "indigenousTribes" | "indigenousIsolationRisk" | "agriRuralCommunityVillages" | "provincialRoadSigns" | "provincialRoadMileposts" | "freewayTrafficSigns" | "freewayInterchanges" | "freewayEcoSensitive" | "provincialRoadMonitored" | "provincialRoadEmergencyBays" | "floodDisasterPointsNcdr" | "taipeiWaterloggingHistory" | "swcbDisasterPhotoPoints" | "cetaceanStrandings" | "seaTurtleStrandings" | "beachWaterQuality" | "marineMicroplastics" | "marinePollutionIncidents" | "namrEdnaSurveySites" | "placeNames" | "triangulationPoints" | "wraFloodgatesCentral" | "wraCentralDrainage" | "iowStructureMonitoring" | "wraDredgingPoints" | "wraEcologySurveySites"
     | "natureReserves" | "wildlifeProtectedAreas" | "openFishingLocations" | "coastalAreaExtents" | "artificialReefCenters" | "protectedReefCenters" | "setNetFishingAreas"
     | "marineWildlifeAreas" | "marineEcologicalMonitoringSites"
-    | "exclusiveFisheryRightAreas" | "toxicChemicalFacilities" | "majorOccupationalAccidents" | "renewablePermitsNational" | "importantWetlands" | "importantWetlandZones" | "water1944Taipei" | "waterRecreationRestrictedAreas" | "batterySwapStations"
+    | "exclusiveFisheryRightAreas" | "toxicChemicalFacilities" | "majorOccupationalAccidents" | "renewablePermitsNational" | "solarDetected" | "importantWetlands" | "importantWetlandZones" | "water1944Taipei" | "waterRecreationRestrictedAreas" | "batterySwapStations"
     | "landSubsidenceStations" | "landSubsidenceCumulative" | "landSubsidenceRate" | "seawallZones"
     | "cultureCoinVenues"
     | "indigenousRegions" | "indigenousLanguageDialects" | "hakkaCulturalZones" | "tourServiceSites" | "tourVisitorStats"
@@ -1037,6 +1044,34 @@ export interface FeatureInfo {
     | "legislativeDistricts11"
     | "eastScreenlineTraffic"
     | "disusedRailways"
+    | "tunnelSystem"
+    | "tunnelVents"
+    | "curbRampDensity"
+    | "crosswalkJunctionsTnn"
+    | "highwayBridges"
+    | "cityTrafficDevices"
+    | "busTerminals"
+    | "busLanes"
+    | "ropeways"
+    | "sidewalks"
+    | "pedestrianCrossings"
+    | "crosswalksTpe"
+    | "paintedSidewalksTpe"
+    | "footbridges"
+    | "curbRamps"
+    | "airfieldSurfaces"
+    | "helipads"
+    | "airportPoints"
+    | "portStructures"
+    | "fishingPortAreas"
+    | "wharfPoints"
+    | "navAids"
+    | "ferryRoutes"
+    | "railStructures"
+    | "stationExits"
+    | "railYards"
+    | "railTrackPoints"
+    | "hsrLimitZone"
     | "pollutionPetitionHotspots"
     | "airQualityZones"
     | "airPollutionControlZones"
@@ -1612,6 +1647,7 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   toxicChemicalFacilities: boolean;
   majorOccupationalAccidents: boolean;
   renewablePermitsNational: boolean;
+  solarDetected: boolean;
   importantWetlands: boolean;
   importantWetlandZones: boolean;
   waterRecreationRestrictedAreas: boolean;
@@ -1714,6 +1750,62 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   eastScreenlineTraffic: boolean;
   /** 台灣圖層補洞第二批（2026-12-23）：廢棄與停用鐵道 */
   disusedRailways: boolean;
+  /** 隧道與地下路段（公路、鐵路、高鐵、捷運、明隧道） */
+  tunnelSystem: boolean;
+  /** 隧道與地下設施通風口 */
+  tunnelVents: boolean;
+  /** 人行道斜坡密度 */
+  curbRampDensity: boolean;
+  /** 臺南市行穿線路口 */
+  crosswalkJunctionsTnn: boolean;
+  /** 國道與省道橋梁路段 */
+  highwayBridges: boolean;
+  /** 市區車輛偵測器與看板 */
+  cityTrafficDevices: boolean;
+  /** 公車轉運站與候車亭 */
+  busTerminals: boolean;
+  /** 公車專用道 */
+  busLanes: boolean;
+  /** 纜車與索道 */
+  ropeways: boolean;
+  /** 人行道淨寬 */
+  sidewalks: boolean;
+  /** 行人穿越道 */
+  pedestrianCrossings: boolean;
+  /** 臺北市行穿線 */
+  crosswalksTpe: boolean;
+  /** 臺北市標線型人行道 */
+  paintedSidewalksTpe: boolean;
+  /** 人行天橋、步橋與地下道 */
+  footbridges: boolean;
+  /** 路緣斜坡（臺北、臺中） */
+  curbRamps: boolean;
+  /** 機場跑道、滑行道與航廈 */
+  airfieldSurfaces: boolean;
+  /** 直升機起降場 */
+  helipads: boolean;
+  /** 登機門與進場燈 */
+  airportPoints: boolean;
+  /** 防波堤、突堤與碼頭 */
+  portStructures: boolean;
+  /** 漁港範圍與開放垂釣區 */
+  fishingPortAreas: boolean;
+  /** 碼頭、遊艇港與渡輪站 */
+  wharfPoints: boolean;
+  /** 助航燈標與浮標 */
+  navAids: boolean;
+  /** 渡輪航線 */
+  ferryRoutes: boolean;
+  /** 軌道高架、平面與地下段 */
+  railStructures: boolean;
+  /** 車站出入口與電梯 */
+  stationExits: boolean;
+  /** 鐵道機廠與站場股道 */
+  railYards: boolean;
+  /** 道岔、止衝擋與里程標 */
+  railTrackPoints: boolean;
+  /** 高鐵沿線限建範圍 */
+  hsrLimitZone: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：公害陳情熱區 */
   pollutionPetitionHotspots: boolean;
   /** 台灣圖層補洞第一批（2026-12-23）：空氣品質區 */

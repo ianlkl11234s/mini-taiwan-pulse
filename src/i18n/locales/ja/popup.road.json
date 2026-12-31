@@ -14,7 +14,7 @@
   "popup.road.completionDate": "完成日",
   "popup.road.surveyMonthValue": "{year}年{month}月",
   "popup.road.provincialSection": "省道区間",
-  "popup.road.congestionNote": "v1は省道のみ。路線名・速度データはありません",
+  "popup.road.congestionNote": "現在は省道のみ。路線名と速度はありません",
   "popup.road.freewaySection": "国道区間",
   "popup.road.freewayNote": "データは10分間隔のスナップショットで、タイムラインに合わせて更新されます",
   "popup.road.freeway": "国道",

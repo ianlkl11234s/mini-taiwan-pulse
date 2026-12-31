@@ -3107,6 +3107,20 @@
    "s3_key": "deploy-assets/energy/renewable_permits_national.pmtiles"
   },
   {
+   "path": "public/energy/solar_detected_3c_20261231.pmtiles",
+   "bytes": 441203,
+   "sha256": "8018e51cbeeeac17e124c0ed1b9044ad74cfeec40b99505b6c00f20575c7a818",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/energy/solar_detected_3c_20261231.pmtiles"
+  },
+  {
+   "path": "public/energy/solar_detected_3c_20261231_points.pmtiles",
+   "bytes": 204882,
+   "sha256": "a36131f73c97af0a31ccf2f7853e2408f0aced2708e8d8714608fda04a79f1f7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/energy/solar_detected_3c_20261231_points.pmtiles"
+  },
+  {
    "path": "public/environment/air_pollution_control_zones_20261223.pmtiles",
    "bytes": 271372,
    "sha256": "55500cd9ed04ec62928694d8f3a7edfe75aa6454600cec967142d492a889f8ad",
@@ -3823,6 +3837,20 @@
    "s3_key": "deploy-assets/geo/_empty.geojson"
   },
   {
+   "path": "public/geo/airfield_surfaces_20261231.pmtiles",
+   "bytes": 252652,
+   "sha256": "f0aaf81a2603e1c718e6d2740ceaa74bbf2843cd20da351a30d4e8e5103a3bb9",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/airfield_surfaces_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/airport_points_20261231.pmtiles",
+   "bytes": 23689,
+   "sha256": "279084bcaf03a5b05d958624983d024d51a8cdd23ef2c5acb2b339a7958eaf4b",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/airport_points_20261231.pmtiles"
+  },
+  {
    "path": "public/geo/airports.geojson",
    "bytes": 51108,
    "sha256": "3b68ec72035281856ece48f4e564a75c591e0275d3627fbbc7890485ab931524",
@@ -3893,6 +3921,13 @@
    "s3_key": "deploy-assets/geo/etc_gantry.geojson"
   },
   {
+   "path": "public/geo/ferry_routes_20261231.pmtiles",
+   "bytes": 1176585,
+   "sha256": "2437b76a0189fb35f7c9543310d7c3dcca14a6f84c46df66120ff54ab58246c8",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/ferry_routes_20261231.pmtiles"
+  },
+  {
    "path": "public/geo/fire_hydrants_national_v3.pmtiles",
    "bytes": 12677784,
    "sha256": "ef34df5d6810b05b4f35f6e3fc393e4b91e71c86b862ec7c9e6e30debcbdbb8a",
@@ -3905,6 +3940,13 @@
    "sha256": "72bac27b8f08e6b0c17c3d313caf71a4116c46fc2e799d893d514c9db7806653",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/fireworks_sites_7070_v2.pmtiles"
+  },
+  {
+   "path": "public/geo/fishing_port_areas_20261231.pmtiles",
+   "bytes": 272312,
+   "sha256": "54fdec47cbd4a5a1c98c7b1152ecf13b1701b7f8e1ba60ef66c1ea02d0dcc518",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/fishing_port_areas_20261231.pmtiles"
   },
   {
    "path": "public/geo/freeway_eco_friendly_facilities_20261124.pmtiles",
@@ -4768,11 +4810,25 @@
    "s3_key": "deploy-assets/geo/h3_territory/tw_h3_grid_20261215.pmtiles"
   },
   {
+   "path": "public/geo/helipads_20261231b.pmtiles",
+   "bytes": 813444,
+   "sha256": "a13b7af239adb943a79e656bebd69b217993040c0c5e83cd56bbc1d06b2dcab6",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/helipads_20261231b.pmtiles"
+  },
+  {
    "path": "public/geo/historical_water_1944_taipei.geojson",
    "bytes": 847337,
    "sha256": "2ebffce9226c2643d17a1fbddd984d548a6eb3143eb2816be0df469ed40f9022",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/historical_water_1944_taipei.geojson"
+  },
+  {
+   "path": "public/geo/hsr_limit_zone_20261231.pmtiles",
+   "bytes": 163990,
+   "sha256": "4add4447964b924f0985c1848ad1da29338f28ca7bb5da2dbcdea8876f17b74a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/hsr_limit_zone_20261231.pmtiles"
   },
   {
    "path": "public/geo/internet_exchange_points.geojson",
@@ -4836,6 +4892,13 @@
    "sha256": "f0daf5866861647d83a082c3718820dd1ccc1594176c6e05c0aa7df5d330bc0e",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/national_park_zoning_20261223.pmtiles"
+  },
+  {
+   "path": "public/geo/nav_aids_20261231.pmtiles",
+   "bytes": 220803,
+   "sha256": "051654752bf78840fcdcad3c6c4340a2fadb941cadc07dd70851f2c1469c102f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/nav_aids_20261231.pmtiles"
   },
   {
    "path": "public/geo/news_events.geojson",
@@ -4910,6 +4973,13 @@
    "s3_key": "deploy-assets/geo/port_polygons.geojson"
   },
   {
+   "path": "public/geo/port_structures_20261231.pmtiles",
+   "bytes": 487836,
+   "sha256": "d39bc96016e4b773799a7c88a553cf7c7d9d42f1dbb1c3572d01371234efdd1a",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/port_structures_20261231.pmtiles"
+  },
+  {
    "path": "public/geo/provincial_road_emergency_bays.geojson",
    "bytes": 220494,
    "sha256": "a5ddfd654caa2b49559c15740e1a09ab38cae340c6c3f249647facb3afe1c78f",
@@ -4945,6 +5015,27 @@
    "s3_key": "deploy-assets/geo/provincial_road_signs_v2.pmtiles"
   },
   {
+   "path": "public/geo/rail_structures_20261231.pmtiles",
+   "bytes": 1251782,
+   "sha256": "7d66e553ebe9575803a8d812176e6803169d5efd79584adab8df5731708bbd46",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/rail_structures_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/rail_track_points_20261231.pmtiles",
+   "bytes": 732919,
+   "sha256": "6b925ffb7b5f1204e8518b9460ffffcde820f645173292ed3d0af68a77f77a5d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/rail_track_points_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/rail_yards_20261231.pmtiles",
+   "bytes": 861932,
+   "sha256": "74fafab106e4c77412e5a66f296ccb98e025a38134046f491bf65f250a39e16e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/rail_yards_20261231.pmtiles"
+  },
+  {
    "path": "public/geo/ripe_atlas_probes.geojson",
    "bytes": 4722594,
    "sha256": "651e62982ae970644016406296f200a677f03e1a2dffc680b3b27a9d8dd4230f",
@@ -4964,6 +5055,13 @@
    "sha256": "c9f2a462c30ecbfd99fec7f15cd55371112add6ece074a76a881db4186fd84a8",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/service_area_polygon.geojson"
+  },
+  {
+   "path": "public/geo/station_exits_20261231.pmtiles",
+   "bytes": 199563,
+   "sha256": "6689b2c82fe38d93212237301f57c00c2540117adcbd0185593ec1dd7020e748",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/station_exits_20261231.pmtiles"
   },
   {
    "path": "public/geo/station_points.geojson",
@@ -5041,6 +5139,111 @@
    "sha256": "7868998646c39146b2a372414a019f6a955ae7c2bfa5efcb535bb5addc70beba",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/triangulation_points_moi.geojson"
+  },
+  {
+   "path": "public/geo/crosswalks_tpe_20261231.pmtiles",
+   "bytes": 838777,
+   "sha256": "f7d32ca86bb4cfc5c5754f821fcb17356d99f75858d29cbc20ed423ef3a8d779",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/crosswalks_tpe_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/curb_ramps_20261231.pmtiles",
+   "bytes": 1547146,
+   "sha256": "d5377b9b986514ec6c9abd4d759b066d1e0a0490b38776abf22fa917d015e68e",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/curb_ramps_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/footbridges_20261231b.pmtiles",
+   "bytes": 1763423,
+   "sha256": "58d33d14362c897cb70b1c518bdc34c4ae3262ef9c383ed1e6b3e1ce3f8816ae",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/footbridges_20261231b.pmtiles"
+  },
+  {
+   "path": "public/geo/painted_sidewalks_tpe_20261231.pmtiles",
+   "bytes": 345147,
+   "sha256": "5d2c40740d5d3398583e558ac4732aef5072e24f86d61221c59fbaf41ebfaea1",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/painted_sidewalks_tpe_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/pedestrian_crossings_20261231.pmtiles",
+   "bytes": 2525746,
+   "sha256": "eccb231296b36f30fee68b95ad6c152e494b9dfb5302ec4a9b89962b3eae33be",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/pedestrian_crossings_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/sidewalks_20261231b.pmtiles",
+   "bytes": 14256438,
+   "sha256": "4a0e2601482d37d075f23c73cb58302260f6e27ce16369d584699679c02c41a7",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/sidewalks_20261231b.pmtiles"
+  },
+  {
+   "path": "public/geo/bus_lanes_20261231.pmtiles",
+   "bytes": 38010,
+   "sha256": "c5ab9a4b4e0c4d3ea195e07932d1c0a6d847a32bdbf25c4a2fd84c9412e1d7e5",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/bus_lanes_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/bus_terminals_20261231.pmtiles",
+   "bytes": 243494,
+   "sha256": "0258fb8b2d5f79bb04389b2868dde08da746c358482db1e53bccd7e2339ebf92",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/bus_terminals_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/city_traffic_devices_20261231.pmtiles",
+   "bytes": 360962,
+   "sha256": "42cb45c4987f54646f86876ec65a48df31022d8b6efc56fe8248f142a030eaaa",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/city_traffic_devices_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/highway_bridges_20261231.pmtiles",
+   "bytes": 1147138,
+   "sha256": "33d8568671cf6d6f9e3cdaada894e5049223992b086cf072967a9a740aec084c",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/highway_bridges_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/ropeways_20261231.pmtiles",
+   "bytes": 41781,
+   "sha256": "ef8b7940138c1946087aba16e1a1067482246ca4f4ff6e4e3242bc3a765ae62d",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/ropeways_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/crosswalk_junctions_tnn_20261231.pmtiles",
+   "bytes": 88827,
+   "sha256": "13f49571527d3da30a0874f9485c355e38f34f58a5fcac4bc02bc4082bacfb62",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/crosswalk_junctions_tnn_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/curb_ramp_density_20261231.pmtiles",
+   "bytes": 3333945,
+   "sha256": "5ede8bfa5797077efdf48a1d5ab0879d1ea6c4fcbc04e8c33bde1ad4b281fc36",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/curb_ramp_density_20261231.pmtiles"
+  },
+  {
+   "path": "public/geo/tunnel_lines_20261230.pmtiles",
+   "bytes": 738152,
+   "sha256": "7515372a7828fae5c1b370aa5c022c0408f4d6bc45ae6305b40aecac53690411",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/tunnel_lines_20261230.pmtiles"
+  },
+  {
+   "path": "public/geo/tunnel_vents_20261230b.pmtiles",
+   "bytes": 52352,
+   "sha256": "609e3173d22f1d902b8a53ffebf60f7a3f3134af5e0f6df95c9d614785f2b30f",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/tunnel_vents_20261230b.pmtiles"
   },
   {
    "path": "public/geo/vehicle_inspection_jurisdictions_1150421.pmtiles",
@@ -5217,6 +5420,13 @@
    "sha256": "14ad32f18358c67402957517761e519aca7fc2f3c40ceac88ec55c59bba1159a",
    "delivery": "r2",
    "s3_key": "deploy-assets/geo/water_flood_650mm_24hr_points.pmtiles"
+  },
+  {
+   "path": "public/geo/wharf_points_20261231.pmtiles",
+   "bytes": 112696,
+   "sha256": "619a19624c8a14839089416d65ae0db3235b15cf6744075b076168dd4519ae37",
+   "delivery": "r2",
+   "s3_key": "deploy-assets/geo/wharf_points_20261231.pmtiles"
   },
   {
    "path": "public/geo/wind_plan.geojson",

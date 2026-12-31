@@ -67,7 +67,7 @@
   "researchResult.evidence.unknownSource": "未知來源",
   "researchResult.evidence.unknownVersion": "未知版本",
   "researchResult.evidence.dataScope": "資料：{id}；完整符合 {count} 筆",
-  "researchResult.evidence.bbox": "查詢 bbox：{value}",
+  "researchResult.evidence.bbox": "查詢範圍（經緯度）：{value}",
   "researchResult.evidence.period": "查詢期間：{value}",
   "researchResult.evidence.filters": "篩選：{value}",
   "researchResult.evidence.release": "發布版本：{value}",
