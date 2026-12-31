@@ -463,6 +463,8 @@ export const HOOK_POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOr
   taipeiSewer: "M", // 北市下水道水位 Sewer (TP) · src/hooks/useTaipeiSewerLayer.ts
   typhoonAgencyForecasts: "S", // 各國颱風預報 Agency Forecasts · src/hooks/useTyphoonAgencyForecastsLayer.ts
   typhoonTracks: "M", // 颱風軌跡 Typhoon Track · src/hooks/useTyphoonTracksLayer.ts
+  aisNetMarkers: "S", // 漁網標 · src/hooks/useAisSignalsLayer.ts
+  aisUnknownSignals: "S", // 身分未明訊號 · src/hooks/useAisSignalsLayer.ts
   vesselWatch: "M", // 特殊船舶 Vessel Watch · src/hooks/useVesselWatchLayer.ts
   wasteCleaningSquads: "L", // 清潔隊 Squads · src/hooks/useWasteCleaningSquadLayer.ts
   wasteTruck: "L", // 垃圾車 GPS（R6 段 3 立體效果關的平面點；2026-10-10 升 L，停車／離線 M） Truck · src/map/flatMovingLayers.ts

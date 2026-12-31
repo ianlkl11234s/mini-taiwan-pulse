@@ -70,6 +70,7 @@ import { statisticsManifestParams } from "./statisticsParamsSpec";
 //    而且 tsc 不會叫）。所以 manifest 的 color 欄寫 `RELIGION_LAYER_COLORS.religionTemples`。
 
 import type { LucideIcon } from "lucide-react";
+import { LifeBuoy, CircleHelp } from "lucide-react";
 import { Cigarette, Wifi, Video, Radio, Network, LandPlot, TrainFront, TrainTrack, Factory, Church, Landmark, HeartHandshake, Sparkles, Camera, Cross, Briefcase, Flower, Grid3x3, Building2, CalendarDays, Theater, Library, Truck, Droplet, Flame, Timer, FlaskConical, Radiation, LayoutGrid, ShieldCheck, Trash2, PlaneTakeoff, Cable, Store, Mail, PackageCheck, Users, BookOpen, ShoppingBasket, Toilet, GraduationCap, Activity, Trees, Droplets, ThermometerSun, Mountain, Castle, PartyPopper, FerrisWheel, Tent, BedDouble, UtensilsCrossed, School, University, Accessibility, Map, Shapes, Baby, BarChart3, Shield, TreePine, Sprout, Ruler, Hammer, MapPin, Signal, Waves, Route, Footprints, PawPrint, Coins, Hospital, Stethoscope, Pill, HeartPulse, Clock, AlertCircle, ShieldAlert, AlertTriangle, Crosshair, Hexagon, Gavel, Scale, Lock, MapPinned, Search, Anchor, Bike, Tornado, Wind, Cloud, Lightbulb, CloudRain, Rewind, CloudLightning, Atom, Satellite, CloudSun, Thermometer, Moon, Sunset, MessageSquareWarning, CircleDot, Car, Biohazard, TreePalm, TreeDeciduous, Flower2, GitBranch, Dam, Gauge, Container, Brush, Recycle, Shirt, Battery, ShoppingCart, Warehouse, Fish, Layers, Plane, Ban, Bus, Ship, Receipt, Coffee, SquareParking, CircleParking, Zap, Power, Spline, TowerControl, Fuel, PlugZap, Sun, Radar, Volume2, Syringe, TestTube, ShieldPlus, Wine, MonitorSmartphone, Handshake, CigaretteOff, Package, House, CarFront, Siren, Construction, Leaf, Milestone, Shovel, Signpost, TrafficCone, Turtle, TrendingDown, BrickWall, Ticket, HousePlus, CreditCard, TrendingUp, Umbrella, Languages, Vote, Mailbox, Motorbike, ScanSearch, RadioTower, ArrowLeftRight, MountainSnow, Snowflake, CableCar } from "lucide-react";
 import type { LayerVisibility, FeatureInfo } from "../types";
 import type { UpstreamRef } from "./upstreamRegistry";
@@ -12564,6 +12565,54 @@ const STATIC_LAYER_MANIFEST = {
     params: { count: 3, kinds: ["slider", "slider", "toggle"] },
     description: "AIS 即時／回放船舶位置（依船種分色 ＋ 拖尾；可開「漁火模擬」：依 AIS 位置與太陽高度模擬的漁船燈光，不是衛星觀測）",
     topics: ["交通", "海運", "即時"],
+  },
+
+  aisNetMarkers: {
+    key: "aisNetMarkers",
+    country: "TW", section: { theme: "交通 Move", group: "即時運具" },
+    ...layerName({ zh: "漁網標", alt: "Fishing Gear Beacons" }),
+    expandable: true,
+    color: "#f472b6",
+    icon: LifeBuoy,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "ship", confidence: "HIGH" }],
+      note: "與 ships 同一份 AIS；依名稱、MMSI、自報船種分類，規則見 docs/features/ais-signals/README.md",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useAisSignalsLayer：get_ais_signals_day(日期, gear) → Mapbox circle（id ais-net-markers-circle），位置隨時間軸內插",
+    },
+    legend: "aisNetMarkers",
+    popup: "aisSignal",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "綁在漁網或浮標上的 AIS 發報器，不是船。依名稱帶的電量、電壓、網具字樣或「船號＋序號」判斷；所屬船號是名稱自填，未經查證",
+    topics: ["交通", "海運", "漁業", "即時"],
+  },
+
+  aisUnknownSignals: {
+    key: "aisUnknownSignals",
+    country: "TW", section: { theme: "交通 Move", group: "即時運具" },
+    ...layerName({ zh: "身分未明訊號", alt: "Unidentified AIS Signals" }),
+    expandable: true,
+    color: "#cbd5e1",
+    icon: CircleHelp,
+    upstream: {
+      status: "verified",
+      datasets: [{ datasetId: "ship", confidence: "HIGH" }],
+      note: "與 ships 同一份 AIS；依名稱、MMSI、自報船種分類，規則見 docs/features/ais-signals/README.md",
+    },
+    dataClass: "D",
+    source: {
+      kind: "custom",
+      note: "useAisSignalsLayer：get_ais_signals_day(日期, unknown) → Mapbox circle（id ais-unknown-signals-circle）",
+    },
+    legend: "aisUnknownSignals",
+    popup: "aisSignal",
+    params: { count: 2, kinds: ["slider", "slider"] },
+    description: "AIS 收到但分不出是船還是漁網標的訊號：沒有名稱、名稱是亂碼或資訊不足，也包含落水求救器與氣象浮標",
+    topics: ["交通", "海運", "漁業", "即時"],
   },
 
   busLive: {
