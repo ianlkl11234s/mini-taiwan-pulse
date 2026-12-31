@@ -1,0 +1,27 @@
+name: Report a problem（回報問題）
+description: Wrong data, a broken layer, or something that doesn't work
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?（發生什麼事？）
+      description: Tell us what you saw and what you expected. 請寫你看到什麼，以及原本以為會看到什麼。
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Share link（分享連結）
+      description: Press Share on the map and paste the link here. 在地圖上按「分享」，把連結貼上來。
+      placeholder: https://mini-taiwan-pulse.itsmigu.com/?v=1&...
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser（裝置與瀏覽器）
+      placeholder: iPhone 17, Safari
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else（截圖或其他補充）
+      description: Please don't include personal data or API keys. 請不要放個人資料或金鑰。

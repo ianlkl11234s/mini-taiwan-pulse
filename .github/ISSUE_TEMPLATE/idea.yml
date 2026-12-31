@@ -1,0 +1,21 @@
+name: Suggest a layer or feature（建議圖層或功能）
+description: Share a data source or an idea
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?（你想看到什麼？）
+      description: Tell us what question it would help you answer. 請說明它能幫你回答什麼問題。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Data source（資料來源網址）
+      placeholder: https://
+  - type: input
+    id: license
+    attributes:
+      label: License, if you know it（授權，知道再填）
+      placeholder: CC BY 4.0
