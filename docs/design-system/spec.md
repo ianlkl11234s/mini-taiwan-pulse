@@ -553,7 +553,7 @@
 - **左右比較**（2026-11-11，§5.45；2026-11-24 改成選單）：lucide `Columns2` 13px 一般圖示按鈕，開啟時 accentFaint 底（`ToolbarButton` `pressed`、`aria-pressed`）；title「左右比較」／「結束左右比較」。點了打開模式選單（§5.45.1「入口」），不直接開關。窄螢幕（手機）不放這顆按鈕，改由標頭「⋯」選單的「兩國切換」進入（§5.45.1）。
 - **語言**（2026-10-12）：lucide `Languages` 13px 圖示按鈕，點開 popover 列出「中文／EN／日本語」，目前語系用 accentFaint 底、accent 字標示；popover 樣式同底圖選單（§5.19）。手機不放工具列，收在 ⋯ 選單（§5.29）。實作 `src/components/toolbar/LanguageMenu.tsx`。`｜` 為 1px×16 直線，色 `palette.controlBorder`（暗 `CONTROL.border`／淡 `LIGHT.controlBorder`）。
 - **項目**：高 26、圓角 4、icon 13px（§5.7）。
-- **拿掉的東西**：Monitor BETA 按鈕（左側 rail「監測模式」保留）、第二排、計數列「flights · ships · 台灣好行」；操作提示移進「說明」。
+- **拿掉的東西**：Monitor BETA 按鈕（左側 rail「監看模式」保留）、第二排、計數列「flights · ships · 台灣好行」；操作提示移進「說明」。
 - **禁止**：在工具列加新的一排或浮動按鈕；把新功能塞成第二個主要按鈕。
 - **例外**：§5.43 地圖導航控制（指北針、縮放、定位、比例尺）是工具列外的正式地圖控制項，不受上一條限制（使用者 2026-11-03 拍板）；其他浮動按鈕仍禁止。
 - **實作**：`src/App.tsx`（組成）、`src/components/toolbar/{ToolbarButton.tsx,toolbarTheme.ts,LanguageMenu.tsx}`、`src/components/ModeToggle.tsx`、`src/components/auth/UserAvatar.tsx`。
@@ -690,7 +690,7 @@
 
 - **層級**：`Z_INDEX.modal`；遮罩 `inset: 0`、半透明黑底，點遮罩關閉。
 - **標頭**：H2（§5.1）——padding `10px 14px`、eyebrow（「說明」「分享」）＋13px bold 標題、下方 `1px --border-panel`；關閉鈕 lucide `<X size={14}/>`、24×24、`RADIUS.md`。
-- **語言切換**（說明視窗）：分段控制「中文／EN」（§5.8），高 24、padding 2、gap 2、`1px` 框；選中底 `COLORS.accentFaint`（淡 `LIGHT.accentFaint`）。不用「ZH／EN」英文縮寫。
+- **語言切換**（說明視窗）：分段控制「中文／EN／日本語」（§5.8，選項讀 `LOCALES`），高 24、padding 2、gap 2、`1px` 框；選中底 `COLORS.accentFaint`（淡 `LIGHT.accentFaint`）。不用「ZH／EN」英文縮寫。
 - **卡片**：底 `CONTROL.bg`、框 `BORDER.soft`、`RADIUS.lg`、padding `12px 14px`；需要強調時左側 3px 色條。
 - **按鍵標籤 `kbd`**：`FONT_DATA` 9.5px 600、透明底、1px 框、圓角 3、padding `1px 4px`。
 - **內文**：`FONT_CJK`；容器不得設 monospace；不用 `uppercase` 與 `▶` 說明文字。

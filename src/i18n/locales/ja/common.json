@@ -15,7 +15,7 @@
   "basemap.showLabels": "地名を表示",
   "toolbar.share": "現在の画面を共有",
   "toolbar.help": "ヘルプと操作のヒント",
-  "toolbar.ai": "AIアシスタント（BYOKチャット）",
+  "toolbar.ai": "AIアシスタント（キーはご自身で用意）",
   "toolbar.aiShort": "AIアシスタント",
   "toolbar.capture": "撮影モード",
   "toolbar.captureTitle": "UIを隠して地図だけ表示（Escで終了）",
