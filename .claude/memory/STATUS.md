@@ -1,9 +1,17 @@
 # Status
 
-**最後更新**：2026-12-31 v2.83.2（前一版 v2.83.1 於同日）。
+**最後更新**：2026-12-31 v2.84.0（前一版 v2.83.2 於同日）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-12-22/STATUS-history.md`](../../docs/archive/2026-12-22/STATUS-history.md)（v2.80.0 以前）、[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2026-12-31：v2.84.0
+
+- 船舶圖層拆成船、漁網標、身分未明三層；12-30 的船由約 4,700 艘補到 14,340 艘。正式站三層、切日期、點漁網標都看過。
+- 資料庫：gis-platform mig 602（公開查詢上限 15／30 秒）、603、604（分類表與查詢）已套用並合併；pulse-data #280 已合併。
+- 一起上線：美國、波多黎各、關島圖層設定延後載入，正式站各抽看一層正常。
+- 從 master 開發版分支（#1754），develop 上的隧道、軌道、港口設施、光電、白話文案與冷空氣文章都**未發版**。
+- 未測：手機、Safari／Firefox。
 
 ## 2026-12-30：v2.81.2（hotfix）訪客暴增壓垮資料庫
 
