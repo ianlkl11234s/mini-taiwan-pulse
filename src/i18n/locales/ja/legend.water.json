@@ -1,6 +1,6 @@
 {
   "legend.water.jpHistorical": "過去のスナップショットであり、現況の観測ではありません。",
-  "legend.water.jpMetadata": "出典のメタデータに従い、不明な値は補完しません。",
+  "legend.water.jpMetadata": "内容は出典の記載どおりです。記載のないものは補いません。",
   "legend.water.jpSupplyNote": "P21には一貫した細分類がありません。2010年の施設名から保守的に推定し、該当しないものは未分類のままとします。",
   "legend.water.jpSewerNote": "P22のポンプ場・処理場は、出典の細区分P22a／P22bで区別しています。",
   "legend.water.jpGroundwaterNote": "出典1,293件を検証済み。実際の対象は24県で、表示範囲が空白でも全国にデータがないとは限りません。",

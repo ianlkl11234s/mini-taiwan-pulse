@@ -167,7 +167,7 @@
   "popup.atlas.setNetLicense": "農業部漁業署。ウェブサイトの著作権表示のみで、オープンライセンスは確認できません",
   "popup.atlas.setNetCaution": "2025-08-05版。現行の許可、立入可否や航行の安全を示すものではありません。座標系は当サイトで経緯度に変換したもので、機関の原成果ではありません",
   "popup.atlas.lsNationwide": "台湾全域",
-  "popup.atlas.lsLoadFailed": "推移の読み込みに失敗しました",
+  "popup.atlas.lsLoadFailed": "推移グラフを読み込めませんでした。閉じてから、もう一度クリックしてください",
   "popup.atlas.lsNoData": "観測データなし",
   "popup.atlas.lsChartTitle": "月平均の推移（直近10年）",
   "popup.atlas.lsChartGnss": "標高変化（初月 {start} 比、mm）",

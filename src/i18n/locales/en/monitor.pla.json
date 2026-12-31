@@ -24,7 +24,7 @@
   "monitor.pla.trendTitle": "Chart shows the last {w} days (levels still based on the last {days} days)",
   "monitor.pla.trendRecent": "Last {win} days",
   "monitor.pla.trendCaption": "Sorties (bar) / median-line crossings (overlay) · grey = parse failed",
-  "monitor.pla.parseFail": "Parse failed",
+  "monitor.pla.parseFail": "That day's data couldn't be read",
   "monitor.pla.rowSorties": "Sorties",
   "monitor.pla.rowCrossed": "Median-line crossings",
   "monitor.pla.trendStats": "This range: median {p50} · max {max} sorties (bar height scale)",

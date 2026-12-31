@@ -19,7 +19,7 @@
  * ── 中文標籤 / 單位的出處 ────────────────────────────────────────────
  * `layerParamsSpec` 的 select options 只有極簡英文（"Med" / "IQR" / "Sal%"），
  * 中文名與單位散在兩處既有 SSOT，本檔逐字對齊、不另立第二套說法：
- *   - 中文名：`src/components/InfoModal.tsx` 的三段說明（indicators / socio / spatial）
+ *   - 中文名：原說明視窗的指標說明；綜合指標算法現在在 `locales/<語系>/help.json` 的 `help.metrics.*`
  *   - 單位：`src/data/h3Loader.ts` 各 CellData 介面的欄位註解
  *     （im 萬元 · hp 萬元 · hu 萬元/坪 · ad per 1000 people · vs/vl/lm 0~1）
  * 查無 key 時 fallback 到 spec 的英文 label（`getParamsSpec` +
@@ -55,7 +55,7 @@ const GLOSS: Record<string, Record<string, Gloss>> = {
   popCount: {
     p: { label: "總人口", unit: "人", fmt: "int" },
   },
-  // DemographicH3CellData 欄位註解 + InfoModal 的 indicators 說明段
+  // DemographicH3CellData 欄位註解
   indicators: {
     hh: { label: "戶數", unit: "戶", fmt: "int" },
     m: { label: "男性人口", unit: "人", fmt: "int" },
@@ -67,7 +67,7 @@ const GLOSS: Record<string, Record<string, Gloss>> = {
     ed: { label: "扶老比", fmt: "num2" },
     ai: { label: "老化指數", fmt: "num2" },
   },
-  // SocioeconomicH3CellData 欄位註解 + InfoModal 的 socio 說明段
+  // SocioeconomicH3CellData 欄位註解
   socioeconomic: {
     im: { label: "所得中位數", unit: "萬元", fmt: "num2" },
     iq: { label: "所得四分位距比", fmt: "num2" },
@@ -75,7 +75,7 @@ const GLOSS: Record<string, Record<string, Gloss>> = {
     vs: { label: "人口活力分數", fmt: "num2" },
     vl: { label: "脆弱度指數", fmt: "num2" },
   },
-  // SpatialEconomyH3CellData 欄位註解 + InfoModal 的 spatial 說明段
+  // SpatialEconomyH3CellData 欄位註解
   spatialEconomy: {
     hp: { label: "房價中位數", unit: "萬元", fmt: "num2" },
     hu: { label: "每坪單價", unit: "萬元/坪", fmt: "num2" },

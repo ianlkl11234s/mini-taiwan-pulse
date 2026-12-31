@@ -1,6 +1,6 @@
 {
-  "legend.water.jpHistorical": "歷史快照；不是現況觀測。",
-  "legend.water.jpMetadata": "以來源 metadata 為準；未知不補值。",
+  "legend.water.jpHistorical": "歷史資料，不是目前的觀測。",
+  "legend.water.jpMetadata": "內容依來源所寫；來源沒寫的，不自行補上。",
   "legend.water.jpSupplyNote": "P21 未提供一致細類；依 2010 年設施名稱保守推定，未命中者保留未分類。",
   "legend.water.jpSewerNote": "P22 泵場／處理場依來源子型 P22a／P22b 區分。",
   "legend.water.jpGroundwaterNote": "已驗證 source 1,293 筆；實際24縣，當前視窗空白不代表全國無資料。",
@@ -54,7 +54,7 @@
   "legend.water.rainExtreme": "40–80 mm 豪雨",
   "legend.water.rainTorrential": "80–200 mm 大豪雨",
   "legend.water.rainExtraTorrential": "≥ 200 mm 超大豪雨",
-  "legend.water.rainNote": "圈大小 = 10 分鐘雨量｜z<12 改用同色系熱區",
+  "legend.water.rainNote": "圓圈大小＝10 分鐘雨量｜縮小地圖時改用同色系的熱區",
   "legend.water.precipSub": "累積雨量柵格（水利署 IoT）",
   "legend.water.precipObserved": "目前畫面觀測時間",
   "legend.water.precipBeforeStart": "這天無資料（雨量自 2026-06-05 起收）",

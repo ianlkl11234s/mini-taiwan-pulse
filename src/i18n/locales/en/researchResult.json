@@ -67,7 +67,7 @@
   "researchResult.evidence.unknownSource": "Unknown source",
   "researchResult.evidence.unknownVersion": "Unknown version",
   "researchResult.evidence.dataScope": "Data: {id}; {count} records fully matched",
-  "researchResult.evidence.bbox": "Query bbox: {value}",
+  "researchResult.evidence.bbox": "Search area (coordinates): {value}",
   "researchResult.evidence.period": "Query period: {value}",
   "researchResult.evidence.filters": "Filters: {value}",
   "researchResult.evidence.release": "Release version: {value}",

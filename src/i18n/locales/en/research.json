@@ -64,7 +64,7 @@
   "research.done.cardDraftDetail": "Preview it, then press “Publish link” to create a share link. The Agent cannot publish for you.",
   "research.done.layerReadyTitle": "Layer description is ready",
   "research.done.stepDoneTitle": "This step is done",
-  "research.done.summarizeDetail": "{total} source records matched; scope, granularity and missing values were returned too.",
+  "research.done.summarizeDetail": "Found {total} source records, with notes on area, unit and missing values.",
   "research.done.stepDoneDetail": "{total} results matched; the Agent is planning the next step.",
   "research.done.cardHint": "In the chat, tell the Agent: “Make ‘{label}’ into a card.” It checks the data license first; if sharing is allowed, a draft appears here and you press “Publish link”.",
   "research.done.thisResult": "this result",

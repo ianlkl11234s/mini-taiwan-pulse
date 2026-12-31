@@ -134,7 +134,7 @@ describe("Global Events Intel tab", () => {
     expect(renderToStaticMarkup(panel())).toContain("正在載入全球情勢");
     globalSituationFeedStore.set({ entries: [], status: "error", message: "RPC 掛了", dateKey: "today" });
     const failed = renderToStaticMarkup(panel());
-    expect(failed).toContain("全球情勢載入失敗");
+    expect(failed).toContain("全球情勢沒有載入");
     expect(failed).toContain("RPC 掛了");
     globalSituationFeedStore.set({ entries: [publishedEvent], status: "error", message: "RPC 掛了", dateKey: "today" });
     // 重抓失敗不清空舊資料

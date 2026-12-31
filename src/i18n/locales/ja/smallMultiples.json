@@ -26,7 +26,7 @@
   "smallMultiples.current": "現在",
   "smallMultiples.boundaryDiffers": "境界のバージョンが異なる",
   "smallMultiples.loading": "読み込み中…",
-  "smallMultiples.failed": "読み込み失敗：{error}",
+  "smallMultiples.failed": "この年を読み込めませんでした。再試行を押してください",
   "smallMultiples.retry": "再試行",
   "smallMultiples.missingCount": "欠損 {count} 地区",
   "smallMultiples.suppressedCount": "秘匿 {count} 地区",
