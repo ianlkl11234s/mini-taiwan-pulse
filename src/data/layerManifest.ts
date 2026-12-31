@@ -15381,13 +15381,13 @@ const STATIC_LAYER_MANIFEST = {
   solarDetected: {
     key: "solarDetected", country: "TW", section: { theme: "能源 Energy", group: "再生能源" }, ...layerName({ zh: "大面積光電（衛星判讀，彰化、雲林、臺南）", alt: "Large Solar Sites (Satellite-Detected; Changhua, Yunlin, Tainan)" }), expandable: true,
     color: ATLAS_LAYER_COLORS.solarDetected, icon: Sun,
-    upstream: { status: "verified", datasets: [{ datasetId: "tw_solar_detected", confidence: "HIGH" }], processing: "analytics pipelines/analysis/solar_embeddings：TESSERA 2021／2025 年度特徵（10 m）＋5 個小模型平均 → 0.3 公頃以上、每處一筆，臺南 588、彰化 267、雲林 388 處（彰化、雲林用補過教材的第三輪模型）；類型逐處看航照標註，施工許可（176025）與 OSM 以 50 公尺內對應", note: "模型判讀，非官方統計。與 renewablePermitsNational（許可名冊的地號點）互補：該層有案名與容量、沒有範圍；本層有範圍與出現時期、沒有容量。" },
+    upstream: { status: "verified", datasets: [{ datasetId: "tw_solar_detected", confidence: "HIGH" }], processing: "analytics pipelines/analysis/solar_embeddings：TESSERA 2021／2025 年度特徵（10 m）＋5 個小模型平均 → 0.3 公頃以上、每處一筆，臺南 584、彰化 267、雲林 388 處（彰化、雲林用補過教材的第三輪模型）；類型逐處看航照標註，施工許可（176025）與 OSM 以 50 公尺內對應", note: "模型判讀，非官方統計。與 renewablePermitsNational（許可名冊的地號點）互補：該層有案名與容量、沒有範圍；本層有範圍與出現時期、沒有容量。" },
     dataClass: "B", source: [
-      { kind: "pmtiles", sourceId: "solar-detected", url: "./energy/solar_detected_3c_20261231.pmtiles", sourceLayer: "solar_detected", minzoom: 6, maxzoom: 13 },
-      { kind: "pmtiles", sourceId: "solar-detected-points", url: "./energy/solar_detected_3c_20261231_points.pmtiles", sourceLayer: "solar_detected_points", minzoom: 4, maxzoom: 12 },
+      { kind: "pmtiles", sourceId: "solar-detected", url: "./energy/solar_detected_3c_20261231b.pmtiles", sourceLayer: "solar_detected", minzoom: 6, maxzoom: 13 },
+      { kind: "pmtiles", sourceId: "solar-detected-points", url: "./energy/solar_detected_3c_20261231b_points.pmtiles", sourceLayer: "solar_detected_points", minzoom: 4, maxzoom: 12 },
     ],
     legend: "solarDetected", popup: "solarDetected", params: { count: 5, kinds: ["select", "multiSelect", "multiSelect", "slider", "slider"] },
-    description: "臺南市 0.3 公頃以上光電的實際範圍 588 處約 1,400 公頃，由衛星特徵模型判讀；分陸地、魚塭埤塘水面、屋頂棚架，並標出 2021 年初已有或之後新增。",
+    description: "臺南市 0.3 公頃以上光電的實際範圍 584 處約 1,400 公頃，由衛星特徵模型判讀；分陸地、魚塭埤塘水面、屋頂棚架，並標出 2021 年初已有或之後新增。",
     topics: ["能源", "再生能源", "太陽光電", "漁電共生", "臺南"],
   },
 

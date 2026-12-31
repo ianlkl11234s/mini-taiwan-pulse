@@ -22,7 +22,7 @@ export interface CoverageArea {
 }
 
 export const COVERAGE_AREAS = {
-  // solar_detected_3c_20261231.pmtiles：彰化、雲林、臺南三縣市（嘉義還沒做，框內嘉義沒有資料）
+  // solar_detected_3c_20261231b.pmtiles：彰化、雲林、臺南三縣市（嘉義還沒做，框內嘉義沒有資料）
   changhuaYunlinTainan: { label: { zh: "彰化、雲林、臺南", en: "Changhua, Yunlin and Tainan", ja: "彰化・雲林・台南" }, bbox: [120.02, 22.88, 120.75, 24.21] },
   // gb_london_rail 西到 Reading（伊莉莎白線），其餘四檔都在大倫敦內
   london: { label: { zh: "倫敦", en: "London", ja: "ロンドン" }, bbox: [-0.98, 51.28, 0.34, 51.71], center: [-0.12, 51.51] },
