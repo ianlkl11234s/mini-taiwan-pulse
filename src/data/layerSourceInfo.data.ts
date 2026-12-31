@@ -500,6 +500,8 @@ export const LAYER_SOURCE_INFO_DATA: Record<string, LayerSourceInfo> = extensibl
   serviceAreaPolygon: { org: "OpenStreetMap（範圍幾何）+ 交通部高速公路局", license: "ODbL（OSM 幾何）", url: "https://data.gov.tw/dataset/8161", from: "catalog" },
   setNetFishingAreas: { org: { "zh-TW": "農業部漁業署", en: { key: "enum.atlasOrg.fa" }, ja: { key: "enum.atlasOrg.fa" } }, license: { key: "legend.atlas.licenseFaCopyright" }, from: "legend" },
   sewageTreatmentPlants: { org: { key: "popup.environmentLayer.srcSewage" }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/26496", from: "popup" },
+  aisNetMarkers: { org: "交通部航港局（MPB） / TDX", license: "政府資料開放（部分端點需設 Referer）", url: "https://mpbais.motcmpb.gov.tw/aismpb/tools/geojsonais.ashx", from: "catalog" },
+  aisUnknownSignals: { org: "交通部航港局（MPB） / TDX", license: "政府資料開放（部分端點需設 Referer）", url: "https://mpbais.motcmpb.gov.tw/aismpb/tools/geojsonais.ashx", from: "catalog" },
   ships: { org: "交通部航港局（MPB） / TDX", license: "政府資料開放（部分端點需設 Referer）", url: "https://mpbais.motcmpb.gov.tw/aismpb/tools/geojsonais.ashx", from: "catalog" },
   landslideSensitiveZones: { org: { "zh-TW": "經濟部地質調查及礦業管理中心", en: { key: "enum.atlasOrg.gsmb" }, ja: { key: "enum.atlasOrg.gsmb" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/27744", asOf: "2022-12-26", from: "popup" },
   slopelandSwcAct: { org: { "zh-TW": "農業部農村發展及水土保持署", en: { key: "enum.atlasOrg.swcb" }, ja: { key: "enum.atlasOrg.swcb" } }, license: { key: "popup.environmentLayer.licenseGov" }, url: "https://data.gov.tw/dataset/178645", from: "popup" },

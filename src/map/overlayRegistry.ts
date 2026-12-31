@@ -12907,7 +12907,7 @@ const ATLAS_OVERLAYS: OverlayConfig[] = [
     id: "fishingPortAreas", sourceUrl: "./geo/fishing_port_areas_20261231.pmtiles", sourceId: "fishing-port-areas", pmtiles: { sourceLayer: "fishing_port_areas", minzoom: 6, maxzoom: 14 },
     attribution: `農業部漁業署 漁港區域電子圖資（data.gov.tw 174140、127578、41755）· ${OGDL_ATTR}`, rebuildOnParamChange: ["fill", "outline"],
     layers: [
-      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", FISHING_PORT_AREA_OPTIONS), "fill-opacity": (p?.fishingPortAreasOpacity ?? 0.9) * 0.55 }) },
+      { suffix: "fill", type: "fill", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "fill-color": matchColorExpr("kind", FISHING_PORT_AREA_OPTIONS), "fill-opacity": (p?.fishingPortAreasOpacity ?? 0.9) * 0.75 }) },
       { suffix: "outline", type: "line", filter: () => ["==", ["geometry-type"], "Polygon"], paint: (_dark, p) => ({ "line-color": matchColorExpr("kind", FISHING_PORT_AREA_OPTIONS), "line-width": lineWidthExpr("standard", p?.fishingPortAreasScale ?? 1), "line-opacity": p?.fishingPortAreasOpacity ?? 0.9 }) },
     ],
   },

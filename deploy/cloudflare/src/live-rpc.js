@@ -23,6 +23,7 @@ const PAST = { fresh: 60 * MIN, stale: 360 * MIN }; // 已經過完的日子，�
 const LIVE_RPC = {
   get_ship_dates: { ttl: TRAIL, params: {} },
   get_ship_trails: { ttl: TRAIL, params: { target_date: day } },
+  get_ais_signals_day: { ttl: TRAIL, params: { target_date: day, p_kind: is('ship', 'gear', 'unknown') } },
   get_flight_dates: { ttl: TRAIL, params: {} },
   get_flight_trails: { ttl: TRAIL, params: { target_date: day } },
   get_bus_trails: { ttl: TRAIL, params: { target_date: day, cities: re(/^\{[A-Za-z]{3,30}\}$/) } },

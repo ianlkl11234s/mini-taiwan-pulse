@@ -605,6 +605,8 @@
   "layer.gfwFishingEffort": "GFW Daily Fishing Effort",
   "layer.gfwDarkVessels": "GFW SAR Detections Unmatched to AIS",
   "layer.historicalFlightTrails": "Historical Flight Trails (Taiwan)",
+  "layer.aisNetMarkers": "Fishing Gear Beacons (AIS)",
+  "layer.aisUnknownSignals": "Unidentified AIS Signals",
   "layer.vesselWatch": "Vessels of Interest",
   "layer.submarineCables": "Submarine Cables (OSM)",
   "layer.landingStations": "Cable Landing Stations (OSM)",
