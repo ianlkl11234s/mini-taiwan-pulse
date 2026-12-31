@@ -1,5 +1,5 @@
 {
-  "popup.energy.outputLoadFailed": "24時間の時系列を読み込めませんでした",
+  "popup.energy.outputLoadFailed": "直近24時間の発電量を読み込めませんでした。閉じてから、もう一度クリックしてください",
   "popup.energy.outputLoading": "24時間の時系列を読み込み中…",
   "popup.energy.outputNoData": "24時間以内の発電ユニットデータなし",
   "popup.energy.output24h": "24時間出力（MW）",

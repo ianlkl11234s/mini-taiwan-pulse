@@ -167,7 +167,7 @@
   "popup.atlas.setNetLicense": "Fisheries Agency, MOA; website copyright notice, no open license found",
   "popup.atlas.setNetCaution": "Edition 2025-08-05; does not indicate a current permit, access or navigational safety; reprojected to lon/lat by this site, not the agency's original product",
   "popup.atlas.lsNationwide": "Nationwide",
-  "popup.atlas.lsLoadFailed": "Failed to load trend",
+  "popup.atlas.lsLoadFailed": "The trend chart didn't load. Close this and click the map again.",
   "popup.atlas.lsNoData": "No monitoring data",
   "popup.atlas.lsChartTitle": "Monthly mean trend (last 10 years)",
   "popup.atlas.lsChartGnss": "Elevation change vs. first month {start} (mm)",

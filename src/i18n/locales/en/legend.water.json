@@ -1,6 +1,6 @@
 {
   "legend.water.jpHistorical": "Historical snapshot; not current observations.",
-  "legend.water.jpMetadata": "Follows the source metadata; unknown values are not filled in.",
+  "legend.water.jpMetadata": "Shown as the source states; anything the source leaves out is not filled in.",
   "legend.water.jpSupplyNote": "P21 has no consistent subcategories; types are conservatively inferred from 2010 facility names, and unmatched ones stay unclassified.",
   "legend.water.jpSewerNote": "P22 pump stations and treatment plants are distinguished by the source subtypes P22a / P22b.",
   "legend.water.jpGroundwaterNote": "1,293 source records verified; they cover 24 prefectures, so an empty view does not mean there is no data nationwide.",

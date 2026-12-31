@@ -27,5 +27,5 @@
   "popup.medical.emergencyHospital": "急救責任醫院",
   "popup.medical.emergencyLevel": "分級",
   "popup.medical.emergencyUnratedNote": "來源未標分級，不代表非急救責任醫院。",
-  "popup.medical.emergencyDataNote": "資料快照 {asOf}；分級依縣市開放資料與衛福部名冊，之後可能已變動。"
+  "popup.medical.emergencyDataNote": "資料日期 {asOf}；分級依縣市開放資料與衛福部名冊，之後可能已變動。"
 }

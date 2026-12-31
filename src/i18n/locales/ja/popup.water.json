@@ -29,7 +29,7 @@
   "popup.water.levelUnit": "m 水位",
   "popup.water.delta24h": "24時間の変化",
   "popup.water.trend24h": "24時間の推移",
-  "popup.water.trendLoadFailed": "24時間の推移を読み込めませんでした",
+  "popup.water.trendLoadFailed": "直近24時間の推移を読み込めませんでした。閉じてから、もう一度クリックしてください",
   "popup.water.alertHint": "ⓘ 警戒水位データ（3段階警戒）は上流のシード完了後に追加予定",
   "popup.water.groundwaterUnit": "m 地下水位（標高）",
   "popup.water.floodUnit": "{unit} 浸水深",
@@ -214,5 +214,5 @@
   "popup.water.taoyuanYellow": "黄色警戒値",
   "popup.water.taoyuanRed": "赤色警戒値",
   "popup.water.taoyuanTrend": "当日の水位",
-  "popup.water.taoyuanTrendFailed": "当日の水位を読み込めませんでした"
+  "popup.water.taoyuanTrendFailed": "当日の水位を読み込めませんでした。閉じてから、もう一度クリックしてください"
 }

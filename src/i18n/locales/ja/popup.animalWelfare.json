@@ -22,7 +22,7 @@
   "popup.animalWelfare.utilization": "収容率",
   "popup.animalWelfare.inShelter": "収容頭数",
   "popup.animalWelfare.approvedCapacity": "認可収容数",
-  "popup.animalWelfare.asOfNote": "{period} 時点のデータ。月単位であり、リアルタイムの状態ではありません。公式の合計は同一出典の月報のみを採用し、出典をまたいで合算しません。",
+  "popup.animalWelfare.asOfNote": "{period} 時点のデータ。月に1件で、リアルタイムの状態ではありません。公式の合計は同じ出典の月報だけを使い、異なる出典を合算しません。",
   "popup.animalWelfare.officialMonthFallback": "公式発表の月",
   "popup.animalWelfare.serviceSite": "動物サービス拠点",
   "popup.animalWelfare.service": "サービス",

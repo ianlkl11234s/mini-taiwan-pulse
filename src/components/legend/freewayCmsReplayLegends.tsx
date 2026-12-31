@@ -26,7 +26,7 @@ export function FreewayCmsReplayLegend() {
 
   return <div>
     <LegendTitle zh={t("legend.freewayCms.title")} en="Freeway Message Signs" />
-    {status.state === "error" && <LegendNote>{t("legend.freewayCms.loadError", { message: status.message })}</LegendNote>}
+    {status.state === "error" && <LegendNote title={status.message}>{t("legend.freewayCms.loadError")}</LegendNote>}
     {status.state === "loading" && <LegendNote>{t("legend.freewayCms.loading", { date: status.date })}</LegendNote>}
     {status.state === "noData" && <LegendNote>{t("legend.freewayCms.noData", { date: status.date })}</LegendNote>}
     {day && <div style={{ fontFamily: FONT_DATA, fontSize: FONT_SIZE.sm, color: theme.textStrong, fontVariantNumeric: "tabular-nums", marginTop: 2 }}>

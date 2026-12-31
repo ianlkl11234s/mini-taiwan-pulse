@@ -8,7 +8,7 @@ import {
   Radio, Globe,
   FlaskConical, // 模擬 Simulation rail 按鈕（站主限定）
   Satellite,   // 衛星情報 Console 的 rail 按鈕
-  PanelRight,  // 監測模式 Monitor split（右半邊）rail 按鈕
+  PanelRight,  // 監看模式 Monitor split（右半邊）rail 按鈕
   Database,    // 資料來源 rail 按鈕
   BookOpen,    // Pulse 筆記（/blog）rail 連結
   Hexagon,     // 領土格原型（proto/h3-territory）rail 按鈕
@@ -78,7 +78,7 @@ interface IconRailSidebarProps {
   externalCloseEpoch?: number;
   /** 掛載時已有外部左側面板開著（例如手機開了地震回放後 resize 到桌機）→ rail 不預設展開 Layers，維持互斥 */
   startClosed?: boolean;
-  /** 監測模式 Monitor split（右半邊）toggle */
+  /** 監看模式 Monitor split（右半邊）toggle */
   onMonitorSplitToggle?: () => void;
   monitorSplitActive?: boolean;
   /** split 開啟時把 Layers 浮動面板縮短，避免擋住台灣本島 */
@@ -414,7 +414,7 @@ export function IconRailSidebar({
           />
         )}
 
-        {/* 監測模式 Monitor split（右半邊） */}
+        {/* 監看模式 Monitor split（右半邊） */}
         {onMonitorSplitToggle && (
           <RailIcon
             icon={PanelRight}

@@ -129,7 +129,7 @@
   "monitor.wall.channelsAvailable": "{count} チャンネル視聴可",
   "monitor.wall.emergencyBadge": "防災",
   "monitor.wall.inOther": "別の枠で再生中",
-  "monitor.wall.resolveFailed": "解析に失敗",
+  "monitor.wall.resolveFailed": "配信が見つかりません",
   "monitor.wall.resolving": "解析中…",
   "monitor.wall.liveBadge": "ライブ",
   "monitor.wall.waiting": "{handle} のライブ配信の解析を待機中",

@@ -22,7 +22,7 @@ const render = (values: Record<string, unknown> = props) => renderToStaticMarkup
 describe("Global Events concise popup", () => {
   it("shows only the requested fields in order, with 18px title and unchanged event content", () => {
     const markup = render();
-    const labels = ["事件", "查證狀態", "摘要", "分類／嚴重度", "臺灣影響", "判斷理由", "地點", "落點語意", "來源收集時間", "位置來源"];
+    const labels = ["事件", "查證狀態", "摘要", "分類／嚴重度", "臺灣影響", "判斷理由", "地點", "位置代表什麼", "來源收集時間", "位置來源"];
     const positions = labels.map((label) => markup.indexOf(`>${label}<`));
     expect(positions.every((position) => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);

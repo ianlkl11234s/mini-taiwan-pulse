@@ -72,7 +72,7 @@
   "popup.policeJustice.ceiling": "Ceiling",
   "popup.policeJustice.airspaceClass": "Airspace class",
   "popup.policeJustice.layerWithName": "{layer} ({name})",
-  "popup.policeJustice.droneDefault": "Airspace reference surface",
+  "popup.policeJustice.droneDefault": "Airspace reference area",
   "popup.policeJustice.droneColor": "Airspace color",
   "popup.policeJustice.droneCategory": "Airspace category",
   "popup.policeJustice.penalty": "Penalty",

@@ -26,7 +26,7 @@
   "popup.education.coveredCounties": "Counties/cities covered",
   "popup.education.countiesWithCount": "{counties} ({count} counties/cities)",
   "popup.education.crossDistrictRules": "Cross-district enrollment rules",
-  "popup.education.seniorNote": "This layer shows <b>county/city-level</b> districts (15 nationwide), a different granularity from the <b>village-level</b> elementary and junior high school districts.",
+  "popup.education.seniorNote": "This layer shows <b>county/city-level</b> districts (15 nationwide). Elementary and junior high school districts are divided by <b>village</b>.",
   "popup.education.kindergartenDefault": "Kindergarten",
   "popup.education.ownership": "Public/private",
   "popup.education.academicYear": "Academic year",

@@ -24,7 +24,7 @@
   "monitor.pla.trendTitle": "趨勢圖看近 {w} 天（分級仍以近 {days} 天為基準）",
   "monitor.pla.trendRecent": "近 {win} 天",
   "monitor.pla.trendCaption": "架次（柱）／越中線（疊色）· 灰=解析失敗",
-  "monitor.pla.parseFail": "解析失敗",
+  "monitor.pla.parseFail": "當天資料無法判讀",
   "monitor.pla.rowSorties": "架次",
   "monitor.pla.rowCrossed": "越中線",
   "monitor.pla.trendStats": "本區間 中位 {p50} · 最高 {max} 架次（柱高比例）",
