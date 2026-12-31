@@ -110,5 +110,12 @@
   "legend.maritime.gbMpaSacSpa": "含海域的 SAC／SPA 見「保護區」圖層",
   "legend.maritime.gbMpaNav": "不可用於航行",
   "legend.maritime.fishingLightsRow": "漁火模擬（漁船，夜間才亮）",
-  "legend.maritime.fishingLightsNote": "依 AIS 位置與太陽高度模擬的燈光，不是衛星觀測；許多小漁船沒有 AIS，實際漁火更多。"
+  "legend.maritime.fishingLightsNote": "依 AIS 位置與太陽高度模擬的燈光，不是衛星觀測；許多小漁船沒有 AIS，實際漁火更多。",
+  "legend.maritime.gearTitle": "漁網標（AIS 發報器）",
+  "legend.maritime.gearDirect": "名稱寫明電量、電壓或網具",
+  "legend.maritime.gearInferred": "推定：只有船號加序號",
+  "legend.maritime.gearNote": "綁在漁網或浮標上，不是船；名稱是自填，不代表查證過的船籍。",
+  "legend.maritime.unknownTitle": "身分未明訊號",
+  "legend.maritime.unknownRow": "分不出是船還是漁網標",
+  "legend.maritime.unknownNote": "多半沒有名稱或資訊不足；也包含落水求救器與氣象浮標。"
 }

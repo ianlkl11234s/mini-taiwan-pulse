@@ -12,6 +12,7 @@ import { useDustForecastLayer } from "../../hooks/useDustForecastLayer";
 import { useDisasterAlertLayer } from "../../hooks/useDisasterAlertLayer";
 import { usePlaActivityLayer } from "../../hooks/usePlaActivityLayer";
 import { useVesselWatchLayer } from "../../hooks/useVesselWatchLayer";
+import { useAisSignalsLayer } from "../../hooks/useAisSignalsLayer";
 // 色帶集中在 climateRamps（module-level 常數，避免每次 render 新 object 觸發 hook re-mount）；
 // LegendPanel 圖例吃同一份，改色階兩邊自動同步。
 import {
@@ -245,5 +246,23 @@ export const VesselWatchHost: LayerHostComponent = ({ deps }) => {
     deps.isDarkTheme,
     pOverlay.vesselWatchCatMask,
   );
+  return null;
+};
+
+/** 漁網標（AIS 漁具發報器） */
+export const AisNetMarkersHost: LayerHostComponent = ({ deps }) => {
+  bumpHostRender("useAisNetMarkersLayer");
+  const v = useLayerParams("aisNetMarkers");
+  useAisSignalsLayer(deps.mapRef, "gear", deps.layerVisibility.aisNetMarkers,
+    paramNum(v, "aisNetMarkers", "aisNetMarkersOpacity"), paramNum(v, "aisNetMarkers", "aisNetMarkersScale"), deps.isDarkTheme);
+  return null;
+};
+
+/** 身分未明的 AIS 訊號 */
+export const AisUnknownSignalsHost: LayerHostComponent = ({ deps }) => {
+  bumpHostRender("useAisUnknownSignalsLayer");
+  const v = useLayerParams("aisUnknownSignals");
+  useAisSignalsLayer(deps.mapRef, "unknown", deps.layerVisibility.aisUnknownSignals,
+    paramNum(v, "aisUnknownSignals", "aisUnknownSignalsOpacity"), paramNum(v, "aisUnknownSignals", "aisUnknownSignalsScale"), deps.isDarkTheme);
   return null;
 };

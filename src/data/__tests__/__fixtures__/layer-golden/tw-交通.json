@@ -1,5 +1,5 @@
 {
-  "count": 76,
+  "count": 78,
   "gisLayers": {
     "airport": {
       "layers": [
@@ -23,6 +23,13 @@
         "airport-height-surfaces-outline"
       ],
       "type": "airportHeightSurfaces"
+    },
+    "aisSignal": {
+      "layers": [
+        "ais-net-markers-circle",
+        "ais-unknown-signals-circle"
+      ],
+      "type": "aisSignal"
     },
     "aviationControl": {
       "layers": [
@@ -10904,6 +10911,46 @@
         "step": 0.1,
         "value": 0.6,
         "valueText": "0.6"
+      }
+    ],
+    "aisNetMarkers": [
+      {
+        "label": "透明度 0.70",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.7,
+        "valueText": "0.70"
+      },
+      {
+        "label": "大小 0.7",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 0.7,
+        "valueText": "0.7"
+      }
+    ],
+    "aisUnknownSignals": [
+      {
+        "label": "透明度 0.80",
+        "max": 1,
+        "min": 0.1,
+        "name": "透明度",
+        "step": 0.05,
+        "value": 0.8,
+        "valueText": "0.80"
+      },
+      {
+        "label": "大小 0.7",
+        "max": 3,
+        "min": 0.3,
+        "name": "大小",
+        "step": 0.1,
+        "value": 0.7,
+        "valueText": "0.7"
       }
     ],
     "aviationControl": [
