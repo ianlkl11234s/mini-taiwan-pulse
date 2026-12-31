@@ -642,5 +642,18 @@
   "popup.atlas.afRef": "番号",
   "popup.atlas.afSize": "面の大きさ",
   "popup.atlas.afTypes": "対応機種",
-  "popup.atlas.afGround": "地面"
+  "popup.atlas.afGround": "地面",
+  "popup.atlas.pdClear": "有効幅員",
+  "popup.atlas.pdWidth": "全幅",
+  "popup.atlas.pdFrom": "起点",
+  "popup.atlas.pdTo": "終点",
+  "popup.atlas.pdSide": "位置",
+  "popup.atlas.pdLength": "長さ",
+  "popup.atlas.pdDate": "設置日",
+  "popup.atlas.rdDevice": "機器番号",
+  "popup.atlas.rdUpdated": "図面更新年月",
+  "popup.atlas.rdAddress": "住所",
+  "popup.atlas.rdLayout": "設置位置",
+  "popup.atlas.rdDirection": "走行方向",
+  "popup.atlas.rdOpened": "開始（民国暦）"
 }

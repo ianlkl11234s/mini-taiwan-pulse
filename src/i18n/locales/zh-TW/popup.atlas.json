@@ -642,5 +642,18 @@
   "popup.atlas.afRef": "編號",
   "popup.atlas.afSize": "場地尺寸",
   "popup.atlas.afTypes": "適合機種",
-  "popup.atlas.afGround": "地面"
+  "popup.atlas.afGround": "地面",
+  "popup.atlas.pdClear": "淨寬",
+  "popup.atlas.pdWidth": "總寬",
+  "popup.atlas.pdFrom": "起點",
+  "popup.atlas.pdTo": "迄點",
+  "popup.atlas.pdSide": "位置",
+  "popup.atlas.pdLength": "長度",
+  "popup.atlas.pdDate": "設置日期",
+  "popup.atlas.rdDevice": "設備編號",
+  "popup.atlas.rdUpdated": "圖資更新年月",
+  "popup.atlas.rdAddress": "地址",
+  "popup.atlas.rdLayout": "布設位置",
+  "popup.atlas.rdDirection": "行駛方向",
+  "popup.atlas.rdOpened": "啟用（民國）"
 }

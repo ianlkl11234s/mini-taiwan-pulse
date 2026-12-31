@@ -1340,6 +1340,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("stationsMetro"),
           fromManifest("busStationsCity"),
           fromManifest("busStationsIntercity"),
+          fromManifest("busTerminals"), // 道路與其他交通設施（2026-12-31）
           fromManifest("bikeStations"),
         ],
       },
@@ -1364,10 +1365,12 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("railYards"),
           fromManifest("railTrackPoints"),
           fromManifest("hsrLimitZone"),
+          fromManifest("ropeways"), // 道路與其他交通設施（2026-12-31）
           fromManifest("highways"),
           fromManifest("osmExpressway"),
           fromManifest("provincialRoads"),
           fromManifest("cyclingRoutes"),
+          fromManifest("busLanes"), // 道路與其他交通設施（2026-12-31）
         ],
       },
       {
@@ -1402,6 +1405,7 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("bridgeComparisonNewTaipei"),
           fromManifest("tainanBridgeInspections"),
           fromManifest("officialBridgesHsinchu"),
+          fromManifest("highwayBridges"), // 道路與其他交通設施（2026-12-31）
           fromManifest("taipeiRoadTunnels"),
           fromManifest("tainanRoadTunnels"),
           fromManifest("changhuaTrafficSignals"),
@@ -1449,9 +1453,16 @@ const THEME_CATALOG: ThemeDef[] = [
           fromManifest("tunnelVents"),
           fromManifest("freewaySpecialSections"), // 國道靜態批（2026-11-24）
           fromManifest("freewayRoadsideDevices"),
+          fromManifest("cityTrafficDevices"), // 道路與其他交通設施（2026-12-31）
           fromManifest("provincialRoadMonitored"),
           fromManifest("provincialRoadEmergencyBays"),
           fromManifest("traLevelCrossings"),
+          fromManifest("sidewalks"), // 行人設施（2026-12-31）
+          fromManifest("pedestrianCrossings"),
+          fromManifest("crosswalksTpe"),
+          fromManifest("paintedSidewalksTpe"),
+          fromManifest("footbridges"),
+          fromManifest("curbRamps"),
           fromManifest("towingYards"), // 台灣圖層延伸 B3（2026-11-20）
           fromManifest("cctv"),
           fromManifest("etcGantry"),

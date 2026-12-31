@@ -1205,6 +1205,13 @@
   ]
  },
  {
+  "key": "busLanes",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
+  ]
+ },
+ {
   "key": "busLive",
   "country": "TW",
   "datasets": [
@@ -1223,6 +1230,13 @@
   "country": "TW",
   "datasets": [
    "bus"
+  ]
+ },
+ {
+  "key": "busTerminals",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
   ]
  },
  {
@@ -2218,6 +2232,13 @@
   ]
  },
  {
+  "key": "cityTrafficDevices",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
+  ]
+ },
+ {
   "key": "civilDefenseShelter",
   "country": "TW",
   "datasets": [
@@ -2545,6 +2566,13 @@
   ]
  },
  {
+  "key": "crosswalksTpe",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "culturalFacilities",
   "country": "TW",
   "datasets": [
@@ -2577,6 +2605,13 @@
   "country": "TW",
   "datasets": [
    "cup_recycle_points"
+  ]
+ },
+ {
+  "key": "curbRamps",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {
@@ -4285,6 +4320,13 @@
   "country": "TW",
   "datasets": [
    "water.uswg_measurements"
+  ]
+ },
+ {
+  "key": "footbridges",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {
@@ -6166,6 +6208,13 @@
   "country": "TW",
   "datasets": [
    "airport_facilities"
+  ]
+ },
+ {
+  "key": "highwayBridges",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
   ]
  },
  {
@@ -14214,6 +14263,13 @@
   ]
  },
  {
+  "key": "paintedSidewalksTpe",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
+ },
+ {
   "key": "parkingOffstreet",
   "country": "TW",
   "datasets": []
@@ -14234,6 +14290,13 @@
   "key": "pbsRoadEventsLive",
   "country": "TW",
   "datasets": []
+ },
+ {
+  "key": "pedestrianCrossings",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
+  ]
  },
  {
   "key": "pelyrVessels",
@@ -15797,6 +15860,13 @@
   ]
  },
  {
+  "key": "ropeways",
+  "country": "TW",
+  "datasets": [
+   "road_facilities_misc"
+  ]
+ },
+ {
   "key": "safetyAlerts",
   "country": "TW",
   "datasets": [
@@ -16676,6 +16746,13 @@
   "country": "TW",
   "datasets": [
    "ship"
+  ]
+ },
+ {
+  "key": "sidewalks",
+  "country": "TW",
+  "datasets": [
+   "pedestrian_facilities"
   ]
  },
  {

@@ -642,5 +642,18 @@
   "popup.atlas.afRef": "Number",
   "popup.atlas.afSize": "Pad size",
   "popup.atlas.afTypes": "Suitable aircraft",
-  "popup.atlas.afGround": "Ground"
+  "popup.atlas.afGround": "Ground",
+  "popup.atlas.pdClear": "Clear width",
+  "popup.atlas.pdWidth": "Total width",
+  "popup.atlas.pdFrom": "From",
+  "popup.atlas.pdTo": "To",
+  "popup.atlas.pdSide": "Side",
+  "popup.atlas.pdLength": "Length",
+  "popup.atlas.pdDate": "Marked on",
+  "popup.atlas.rdDevice": "Device ID",
+  "popup.atlas.rdUpdated": "Map updated",
+  "popup.atlas.rdAddress": "Address",
+  "popup.atlas.rdLayout": "Lane position",
+  "popup.atlas.rdDirection": "Direction",
+  "popup.atlas.rdOpened": "Opened (ROC year)"
 }

@@ -3748,6 +3748,17 @@ ferryRoutes,渡輪航線 Ferry Routes,TW,臺灣圖層,交通 Move,pmtiles,verifi
 airfieldSurfaces,"機場跑道、滑行道與航廈 Airport Runways, Taxiways & Terminals",TW,臺灣圖層,交通 Move,pmtiles,verified,airport_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"17 座民用機場的跑道、滑行道、停機坪、航廈與空橋，共 1,043 筆。"
 helipads,直升機起降場 Helipads,TW,臺灣圖層,交通 Move,pmtiles,verified,airport_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,臺北市緊急起降點、玉山停機坪與吊掛點，以及其他直升機坪，共 186 處。
 airportPoints,登機門與進場燈 Airport Gates & Approach Lights,TW,臺灣圖層,交通 Move,pmtiles,verified,airport_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,8 座機場的登機門、進場燈、下滑角指示燈與風向袋，共 187 處。
+sidewalks,人行道淨寬 Sidewalks by Clear Width,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"22 縣市人行道 92,321 段，依能走的淨寬分色。"
+pedestrianCrossings,行人穿越道 Pedestrian Crossings,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"全臺行人穿越道 56,628 處，分有號誌、有標線與沒有標線。"
+crosswalksTpe,臺北市行穿線 Taipei Crosswalk Markings,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"臺北市 19,643 塊行穿線的實際範圍與標線樣式。"
+paintedSidewalksTpe,臺北市標線型人行道 Taipei Painted Sidewalks,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"臺北市 4,513 塊漆在路面上的綠色人行道。"
+footbridges,人行天橋、步橋與地下道 Footbridges & Underpasses,TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"行人天橋、步橋、步道橋、自行車橋與人行地下道 9,266 段。"
+curbRamps,路緣斜坡（臺北、臺中） Curb Ramps (Taipei & Taichung),TW,臺灣圖層,交通 Move,pmtiles,verified,pedestrian_facilities,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"臺北市與臺中市人行道的路緣斜坡 38,986 處。"
+highwayBridges,國道與省道橋梁路段 Freeway & Provincial Highway Bridges,TW,臺灣圖層,交通 Move,pmtiles,verified,road_facilities_misc,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"國道、快速公路與省道上有名稱的橋梁路段 2,093 座。"
+cityTrafficDevices,市區車輛偵測器與看板 City Traffic Detectors & Message Signs,TW,臺灣圖層,交通 Move,pmtiles,verified,road_facilities_misc,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,"臺北、桃園、臺中、臺南、基隆的車輛偵測器與資訊可變看板位置 1,480 處。"
+busTerminals,公車轉運站與候車亭 Bus Terminals & Shelters,TW,臺灣圖層,交通 Move,pmtiles,verified,road_facilities_misc,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,轉運站、客運站與彰化縣候車亭，共 362 處。
+busLanes,公車專用道 Bus Lanes,TW,臺灣圖層,交通 Move,pmtiles,verified,road_facilities_misc,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,臺北市公車專用道 15 條，加上其他縣市 102 段。
+ropeways,纜車與索道 Ropeways & Cable Cars,TW,臺灣圖層,交通 Move,pmtiles,verified,road_facilities_misc,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,貓空、日月潭等載客纜車，以及水泥廠與礦場的貨運索道。
 tunnelSystem,隧道與地下路段 Tunnels & Underground Sections,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,全臺公路、臺鐵、高鐵、捷運的隧道與地下路段，加上明隧道、步道與停用鐵道隧道共 640 座。
 tunnelVents,隧道與地下設施通風口 Tunnel & Underground Vents,TW,臺灣圖層,交通 Move,pmtiles,verified,tunnel_system,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,雪山、八卦山等隧道的通風豎井，以及都會區地下軌道附近的通風口，共 84 處（含推定）。
 hkAdminBoundaries,18 區界線 District Boundaries,HK,香港,底圖,custom,verified,hk_admin_boundaries,,,,,,yes,none,,display_only,,,dataset_not_in_warehouse,,,,香港 18 區界線與 2021 普查人口

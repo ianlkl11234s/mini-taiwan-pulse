@@ -133,6 +133,17 @@ public/geo/wharf_points_20261231.pmtiles
 public/geo/airfield_surfaces_20261231.pmtiles
 public/geo/airport_points_20261231.pmtiles
 public/geo/helipads_20261231.pmtiles
+public/geo/crosswalks_tpe_20261231.pmtiles
+public/geo/curb_ramps_20261231.pmtiles
+public/geo/footbridges_20261231.pmtiles
+public/geo/painted_sidewalks_tpe_20261231.pmtiles
+public/geo/pedestrian_crossings_20261231.pmtiles
+public/geo/sidewalks_20261231.pmtiles
+public/geo/bus_lanes_20261231.pmtiles
+public/geo/bus_terminals_20261231.pmtiles
+public/geo/city_traffic_devices_20261231.pmtiles
+public/geo/highway_bridges_20261231.pmtiles
+public/geo/ropeways_20261231.pmtiles
 public/geo/tunnel_lines_20261230.pmtiles
 public/geo/tunnel_vents_20261230b.pmtiles
 public/geo/freeway_traffic_signs_v2.pmtiles

@@ -409,6 +409,101 @@ export const CATEGORY_FILTERS_B: Record<string, CategoryFilterDef | readonly Cat
       { value: "windsock", zh: "風向袋" },
     ],
   },
+  sidewalks: {
+    property: "kind",
+    label: "淨寬",
+    options: [
+      { value: "w1", zh: "未滿 0.9 公尺" },
+      { value: "w2", zh: "0.9 到未滿 1.5 公尺" },
+      { value: "w3", zh: "1.5 到未滿 2.5 公尺" },
+      { value: "w4", zh: "2.5 公尺以上" },
+      { value: "unknown", zh: "未填寫" },
+    ],
+  },
+  pedestrianCrossings: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "signals", zh: "有號誌" },
+      { value: "marked", zh: "有標線" },
+      { value: "unmarked", zh: "沒有標線" },
+      { value: "unknown", zh: "未註明" },
+    ],
+  },
+  crosswalksTpe: {
+    property: "kind",
+    label: "標線樣式",
+    options: [
+      { value: "ladder40", zh: "枕木紋，間隔 40 公分" },
+      { value: "ladder80", zh: "枕木紋，間隔 80 公分" },
+      { value: "zebra", zh: "斑馬紋" },
+    ],
+  },
+  footbridges: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "overpass", zh: "天橋與橋梯" },
+      { value: "footbridge", zh: "步橋" },
+      { value: "trail", zh: "步道橋" },
+      { value: "cycle", zh: "自行車橋與涵洞" },
+      { value: "underpass", zh: "人行地下道" },
+    ],
+  },
+  curbRamps: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "tpe", zh: "臺北無障礙斜坡道" },
+      { value: "ok", zh: "臺中，通行無礙" },
+      { value: "steep", zh: "臺中，坡度過大" },
+      { value: "txg", zh: "臺中，未註明" },
+    ],
+  },
+  highwayBridges: {
+    property: "kind",
+    label: "道路等級",
+    options: [
+      { value: "freeway", zh: "國道" },
+      { value: "expressway", zh: "快速公路" },
+      { value: "provincial", zh: "省道" },
+    ],
+  },
+  cityTrafficDevices: {
+    property: "kind",
+    label: "設備",
+    options: [
+      { value: "vd", zh: "車輛偵測器" },
+      { value: "cms", zh: "資訊可變看板" },
+    ],
+  },
+  busTerminals: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "terminal", zh: "轉運站（市府資料）" },
+      { value: "osm_terminal", zh: "客運站（OpenStreetMap）" },
+      { value: "shelter", zh: "彰化縣候車亭" },
+    ],
+  },
+  busLanes: {
+    property: "kind",
+    label: "來源",
+    options: [
+      { value: "tpe", zh: "臺北市公布" },
+      { value: "osm", zh: "OpenStreetMap 標示" },
+    ],
+  },
+  ropeways: {
+    property: "kind",
+    label: "種類",
+    options: [
+      { value: "passenger", zh: "載客纜車" },
+      { value: "goods", zh: "貨運索道與流籠" },
+      { value: "station", zh: "車站" },
+      { value: "pylon", zh: "塔柱" },
+    ],
+  },
   tunnelVents: {
     property: "facility",
     label: "設施種類",

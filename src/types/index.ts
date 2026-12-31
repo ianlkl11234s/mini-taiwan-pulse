@@ -206,6 +206,8 @@ export type ExpandableLayerKey =
   | "pollutionPetitionHotspots" | "airQualityZones" | "airPollutionControlZones" | "nationalParkHazardSpots" | "publicArtworks" | "indigenousReservedLand" | "coolingSpots" | "hakkaSites" | "lifeJacketStations" | "groundwaterRechargeZones" | "geologicalHeritageZones" // 台灣圖層補洞第一批（2026-12-23）
   | "volcanoHazardPotential" | "nationalParkZoning" | "feederHostingCapacity" | "trafficSignalsMultiCity" | "coastOilSensitivity" | "irrigationWaterQuality" | "droughtWells" | "legislativeDistricts11" | "eastScreenlineTraffic" | "disusedRailways" // 台灣圖層補洞第二批（2026-12-23）
   | "tunnelSystem" | "tunnelVents" // 隧道系統（2026-12-30）
+  | "highwayBridges" | "cityTrafficDevices" | "busTerminals" | "busLanes" | "ropeways" // 道路與其他交通設施（2026-12-31）
+  | "sidewalks" | "pedestrianCrossings" | "crosswalksTpe" | "paintedSidewalksTpe" | "footbridges" | "curbRamps" // 行人設施（2026-12-31）
   | "airfieldSurfaces" | "helipads" | "airportPoints" // 航空設施（2026-12-31）
   | "portStructures" | "fishingPortAreas" | "wharfPoints" | "navAids" | "ferryRoutes" // 港口設施（2026-12-31）
   | "railStructures" | "stationExits" | "railYards" | "railTrackPoints" | "hsrLimitZone" // 軌道設施（2026-12-31）
@@ -1043,6 +1045,17 @@ export interface FeatureInfo {
     | "disusedRailways"
     | "tunnelSystem"
     | "tunnelVents"
+    | "highwayBridges"
+    | "cityTrafficDevices"
+    | "busTerminals"
+    | "busLanes"
+    | "ropeways"
+    | "sidewalks"
+    | "pedestrianCrossings"
+    | "crosswalksTpe"
+    | "paintedSidewalksTpe"
+    | "footbridges"
+    | "curbRamps"
     | "airfieldSurfaces"
     | "helipads"
     | "airportPoints"
@@ -1738,6 +1751,28 @@ export interface LayerVisibility extends Record<UsDataKey | NoDataKey | EeDataKe
   tunnelSystem: boolean;
   /** 隧道與地下設施通風口 */
   tunnelVents: boolean;
+  /** 國道與省道橋梁路段 */
+  highwayBridges: boolean;
+  /** 市區車輛偵測器與看板 */
+  cityTrafficDevices: boolean;
+  /** 公車轉運站與候車亭 */
+  busTerminals: boolean;
+  /** 公車專用道 */
+  busLanes: boolean;
+  /** 纜車與索道 */
+  ropeways: boolean;
+  /** 人行道淨寬 */
+  sidewalks: boolean;
+  /** 行人穿越道 */
+  pedestrianCrossings: boolean;
+  /** 臺北市行穿線 */
+  crosswalksTpe: boolean;
+  /** 臺北市標線型人行道 */
+  paintedSidewalksTpe: boolean;
+  /** 人行天橋、步橋與地下道 */
+  footbridges: boolean;
+  /** 路緣斜坡（臺北、臺中） */
+  curbRamps: boolean;
   /** 機場跑道、滑行道與航廈 */
   airfieldSurfaces: boolean;
   /** 直升機起降場 */
