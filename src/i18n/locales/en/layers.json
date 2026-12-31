@@ -1630,5 +1630,10 @@
   "layer.stationExits": "Station Exits & Elevators",
   "layer.railYards": "Rail Depots & Yard Tracks",
   "layer.railTrackPoints": "Switches, Buffer Stops & Kilometre Posts",
-  "layer.hsrLimitZone": "High-Speed Rail Building Limit Zone"
+  "layer.hsrLimitZone": "High-Speed Rail Building Limit Zone",
+  "layer.portStructures": "Breakwaters, Piers & Quays",
+  "layer.fishingPortAreas": "Fishing Port Areas & Angling Zones",
+  "layer.wharfPoints": "Wharves, Marinas & Ferry Terminals",
+  "layer.navAids": "Lights, Beacons & Buoys",
+  "layer.ferryRoutes": "Ferry Routes"
 }
