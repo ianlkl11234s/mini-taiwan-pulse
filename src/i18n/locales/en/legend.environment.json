@@ -100,7 +100,7 @@
   "legend.environment.lightningCwaNote2": "Time to the minute only; no current intensity",
   "legend.environment.lightningCwaNote3": "Runs alongside the Taipower source so the two can be compared",
   "legend.environment.noiseOfficialTitle": "Official stations · sample LAeq",
-  "legend.environment.noiseOfficialNote": "The energy average of levels actually reported in each source's latest 30-day window. Click to see how many of those days have data. This is not a full monthly average or a compliance judgment. Stations without a usable level are kept; a hollow dot does not mean quiet or 0 dB.",
+  "legend.environment.noiseOfficialNote": "The energy average of levels actually reported in each source's latest available 30-day window, which may not be recent. Click to see how many of those days have data. This is not a full monthly average or a compliance judgment. Stations without a usable level are kept; a hollow dot does not mean quiet or 0 dB.",
   "legend.environment.noiseCaptureTitle": "NoiseCapture · rolling last 365 days",
   "legend.environment.provisional": "All provisional",
   "legend.environment.noiseCaptureNote": "Citizen-science observations, not statutory noise measurements. 1 km cells (1 cell) when zoomed out, switching to 500 m (1 cell) and then 250 m (3 cells) as you zoom in; the three scales are mutually exclusive and highly sparse. Blank does not mean quiet or 0 dB; the quality threshold has not been relaxed.",

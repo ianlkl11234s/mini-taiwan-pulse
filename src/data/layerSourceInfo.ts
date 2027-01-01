@@ -144,6 +144,12 @@ export const POPUP_PER_FEATURE_SOURCE = new Set<string>([
   "gbForestRecreation", "gbOpenAccessLand", "gbTreeProtection", "gbTrails", "gbArtsVenues", "gbCulturalFacilities", "gbVisitorExperience",
   "gbCareHomes", "gbCareServices", "gbCourts", "gbFireStations", "gbHealthFacilities", "gbSchools",
   "gbPlanningConstraints", "gbAquaculture", "gbWastePermits", "gbNoise",
+  // 台灣原子圖層（港口／航空／行人／道路／鐵道設施）：依 source_id 指到各自資料集，表外為 OpenStreetMap（atlasPanels 的 sourcedPanel／railPanel）
+  "portStructures", "fishingPortAreas", "wharfPoints", "navAids", "ferryRoutes",
+  "airfieldSurfaces", "helipads", "airportPoints",
+  "sidewalks", "pedestrianCrossings", "crosswalksTpe", "paintedSidewalksTpe", "footbridges", "curbRamps",
+  "highwayBridges", "cityTrafficDevices", "busTerminals", "busLanes", "ropeways", "curbRampDensity", "crosswalkJunctionsTnn",
+  "railStructures", "stationExits", "railYards", "railTrackPoints",
   // 越南：依來源欄切換署名
   ...VN_SOURCE_SWITCH,
 ]);

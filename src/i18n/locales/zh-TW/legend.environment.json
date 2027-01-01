@@ -100,7 +100,7 @@
   "legend.environment.lightningCwaNote2": "時間僅到分鐘、無電流強度",
   "legend.environment.lightningCwaNote3": "與台電源並行，可互相對照",
   "legend.environment.noiseOfficialTitle": "官方測站 · 樣本 LAeq",
-  "legend.environment.noiseOfficialNote": "各來源最近 30 日內「實際回報」的音量平均（聲能平均）。30 日內有幾天有資料，點開可看。這不是完整的月平均，也不能判定是否符合法規。沒有可用音量的測站仍保留；空心點不代表安靜或 0 dB。",
+  "legend.environment.noiseOfficialNote": "各來源最後有資料的 30 天內「實際回報」的音量平均（聲能平均），可能不是最近。這 30 天內有幾天有資料，點開可看。這不是完整的月平均，也不能判定是否符合法規。沒有可用音量的測站仍保留；空心點不代表安靜或 0 dB。",
   "legend.environment.noiseCaptureTitle": "NoiseCapture · 近 365 天滾動",
   "legend.environment.provisional": "全部 provisional",
   "legend.environment.noiseCaptureNote": "公民科學觀測，非法定噪音量測。拉遠為 1 km（1 格）、放大後依序換成 500 m（1 格）、250 m（3 格），三種尺度互斥且高度稀疏。留白不代表安靜或 0 dB；品質門檻未放寬。",

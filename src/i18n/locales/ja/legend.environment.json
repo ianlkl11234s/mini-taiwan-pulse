@@ -100,7 +100,7 @@
   "legend.environment.lightningCwaNote2": "時刻は分単位まで、電流強度なし",
   "legend.environment.lightningCwaNote3": "台湾電力のデータと並行して表示され、相互に照合できます",
   "legend.environment.noiseOfficialTitle": "公式観測局・サンプルLAeq",
-  "legend.environment.noiseOfficialNote": "各出典の直近30日間に実際に報告された音量の平均（エネルギー平均）です。データがある日数はクリックで表示します。完全な月平均ではなく、法規への適合も判定できません。使える音量がない観測局も残しています。中抜きの点は、静か、または0 dBという意味ではありません。",
+  "legend.environment.noiseOfficialNote": "各出典でデータのある最後の30日間（直近とは限りません）に実際に報告された音量の平均（エネルギー平均）です。データがある日数はクリックで表示します。完全な月平均ではなく、法規への適合も判定できません。使える音量がない観測局も残しています。中抜きの点は、静か、または0 dBという意味ではありません。",
   "legend.environment.noiseCaptureTitle": "NoiseCapture・直近365日のローリング",
   "legend.environment.provisional": "すべて暫定値",
   "legend.environment.noiseCaptureNote": "市民科学による観測であり、法定の騒音測定ではありません。縮小時は1 km（1セル）、拡大につれて500 m（1セル）、250 m（3セル）に切り替わり、3つのスケールは排他的かつ非常に疎です。空白は静かであることや0 dBを意味せず、品質のしきい値は緩めていません。",

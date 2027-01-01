@@ -1,7 +1,7 @@
 {
   "popup.animalWelfare.noSnapshots": "トレンドを描くのに十分な日次スナップショットがまだありません。",
-  "popup.animalWelfare.snapshotCount_one": "直近 {count} 回の日次スナップショット（欠測は 0 で補完しません）",
-  "popup.animalWelfare.snapshotCount_other": "直近 {count} 回の日次スナップショット（欠測は 0 で補完しません）",
+  "popup.animalWelfare.snapshotCount_one": "日次スナップショット計 {count} 件（欠測は 0 で補完しません）",
+  "popup.animalWelfare.snapshotCount_other": "日次スナップショット計 {count} 件（欠測は 0 で補完しません）",
   "popup.animalWelfare.adoptionTrendAria": "譲渡待ち頭数の推移",
   "popup.animalWelfare.publicShelter": "公立保護施設",
   "popup.animalWelfare.listed": "譲渡待ち",
