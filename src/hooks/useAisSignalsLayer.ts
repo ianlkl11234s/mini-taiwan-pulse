@@ -7,7 +7,7 @@ import { todayTaiwan } from "../lib/supabase";
 import { pointRadius, pointStrokePaint } from "../map/mapStyleScale";
 import { timeStore } from "../state/timeStore";
 import { fetchAisSignals } from "../data/aisSignalsLoader";
-import { AIS_GEAR_COLOR, AIS_UNKNOWN_COLOR, signalsAt, type AisSignal, type AisSignalKind } from "../data/aisSignals";
+import { AIS_GEAR_COLOR, AIS_UNKNOWN_COLOR, AIS_HOLD_SEC, signalsAt, type AisSignal, type AisSignalKind } from "../data/aisSignals";
 
 /**
  * 漁網標／身分未明訊號：Mapbox 圓點，跟時間軸走。
@@ -58,7 +58,7 @@ export function useAisSignalsLayer(
     const t = timeStore.getTime();
     if (!force && Math.abs(t - drawnAtRef.current) < MIN_STEP_SEC) return;
     drawnAtRef.current = t;
-    const data = signalsAt(signalsRef.current, kind, t);
+    const data = signalsAt(signalsRef.current, kind, t, timeStore.getDateKey() === todayTaiwan() ? AIS_HOLD_SEC : 0);
     const src = map.getSource(id) as GeoJSONSource | undefined;
     if (src) src.setData(data);
     else map.addSource(id, { type: "geojson", data });
@@ -83,19 +83,19 @@ export function useAisSignalsLayer(
     const map = mapRef.current;
     if (!visible || !map) return;
     let alive = true;
-    let wanted = "";
+    let seq = 0; // 單調遞增請求序號：A→B→A 時舊的 A 不能蓋掉新的
     const load = (date: string) => {
-      wanted = date;
+      const mine = ++seq;
       const isToday = date === todayTaiwan();
       fetchAisSignals(date, kind, isToday)
         .then((signals) => {
-          if (!alive || wanted !== date) return;
+          if (!alive || mine !== seq) return;
           signalsRef.current = signals;
           draw(true);
           keepLoadingUntilMapIdle(map, `ais:${kind}:render`, label, id);
         })
         .catch((err: unknown) => {
-          if (!alive || wanted !== date) return;
+          if (!alive || mine !== seq) return;
           console.warn(`[AisSignals] ${kind} ${date} failed:`, err);
           signalsRef.current = []; // 不留前一天的點冒充這一天
           draw(true);
