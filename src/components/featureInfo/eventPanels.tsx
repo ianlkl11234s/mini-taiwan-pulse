@@ -3,7 +3,7 @@ import { getNewsCategoryDef } from "../../data/newsEventTypes";
 import { confidenceLabel } from "../../data/vesselWatchTypes";
 import type { ClusterEvent } from "../../data/newsEventsLoader";
 import { FONT_DATA, RADIUS, FONT_SIZE } from "../../styles/designTokens";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
 import { placeName } from "../../i18n/placeText";
 import { enumLabel } from "../../i18n/dataText";
@@ -56,7 +56,7 @@ export function NewsEventPanel({ props }: { props: Record<string, unknown> }) {
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: cat.color, fontSize: FONT_SIZE.base, fontFamily: FONT_DATA, textDecoration: "underline" }}
+              style={{ color: dataTextColor(cat.color, t), fontSize: FONT_SIZE.base, fontFamily: FONT_DATA, textDecoration: "underline" }}
             >
               {tr("popup.event.originalLink")}
             </a>
@@ -112,7 +112,7 @@ export function NewsEventPanel({ props }: { props: Record<string, unknown> }) {
                   fontSize: FONT_SIZE.sm, color: t.textDim, marginTop: 2,
                   display: "flex", gap: 6, flexWrap: "wrap",
                 }}>
-                  <span style={{ color: cat.color }}>{enumLabel("eventNewsCategory", cat.key, cat.label, i18n)}</span>
+                  <span style={{ color: dataTextColor(cat.color, t)}}>{enumLabel("eventNewsCategory", cat.key, cat.label, i18n)}</span>
                   <span>·</span>
                   <span>{formatTs(e.published_ts, formatDateTime)}</span>
                   {e.source && <span>· {e.source.toUpperCase()}</span>}
@@ -306,7 +306,7 @@ export function PlaActivityPanel({ props }: { props: Record<string, unknown> }) 
             href={chartUrl}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color, textDecoration: "underline" }}
+            style={{ color: dataTextColor(color, t), textDecoration: "underline" }}
           >
             {tr("popup.event.chartLink")}
           </a>

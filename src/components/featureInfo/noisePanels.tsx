@@ -2,6 +2,7 @@
 // 這些資料分別是觀測、法定區、裁處與設備清單，不共用「噪音分數」語意。
 import type { PanelProps } from "./registry";
 import { Badge, Row } from "./shared";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 import { placeName, placeTown } from "../../i18n/placeText";
@@ -83,6 +84,7 @@ const PRECISION_LABELS: Record<string, string> = {
 };
 
 export function OfficialNoiseMonitoringPanel({ props }: PanelProps) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t } = i18n;
   const { text, db, count, dateRange } = makeFmt(i18n);
@@ -118,7 +120,7 @@ export function OfficialNoiseMonitoringPanel({ props }: PanelProps) {
       <Row label={t("popup.noise.sinceNow")} value={freshnessDays == null ? t("popup.noise.noVerified") : t("popup.noise.daysAgo", { days: freshnessDays })} />
       <Row label={t("popup.noise.spatialPrecision")} value={precisionLabel(text(props.spatial_precision, "unknown"))} />
       <Row label={t("popup.noise.sourceUpdated")} value={text(props.source_updated_at)} />
-      <div style={{ marginTop: 8, fontSize: 11, color: "#94a3b8", lineHeight: 1.45 }}>
+      <div style={{ marginTop: 8, fontSize: 11, color: dataTextColor("#94a3b8", theme), lineHeight: 1.45 }}>
         {t("popup.noise.monitoringNote")}
       </div>
     </div>
@@ -126,6 +128,7 @@ export function OfficialNoiseMonitoringPanel({ props }: PanelProps) {
 }
 
 export function NoiseCaptureGridPanel({ props }: PanelProps) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t } = i18n;
   const { text, db, count, dateRange } = makeFmt(i18n);
@@ -153,10 +156,10 @@ export function NoiseCaptureGridPanel({ props }: PanelProps) {
       <div style={{ marginTop: 7 }}>
         <Badge label={provisional ? t("popup.noise.provisional") : t("popup.noise.passedThreshold")} on={provisional} color="#f59e0b" />
       </div>
-      <div style={{ marginTop: 8, fontSize: 11, color: "#94a3b8", lineHeight: 1.45 }}>
+      <div style={{ marginTop: 8, fontSize: 11, color: dataTextColor("#94a3b8", theme), lineHeight: 1.45 }}>
         {t("popup.noise.captureNote")}
       </div>
-      <div style={{ marginTop: 5, fontSize: 10, color: "#64748b", lineHeight: 1.4 }}>
+      <div style={{ marginTop: 5, fontSize: 10, color: dataTextColor("#64748b", theme), lineHeight: 1.4 }}>
         NoiseCapture / Noise-Planet contributors · ODbL-1.0 / DbCL-1.0
       </div>
     </div>
@@ -164,6 +167,7 @@ export function NoiseCaptureGridPanel({ props }: PanelProps) {
 }
 
 export function NoiseControlZonesPanel({ props }: PanelProps) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t } = i18n;
   const { text } = makeFmt(i18n);
@@ -186,7 +190,7 @@ export function NoiseControlZonesPanel({ props }: PanelProps) {
       <Row field="area" value={area == null ? t("popup.common.notProvided") : `${area.toFixed(2)} km²`} />
       <Row label={t("popup.noise.geometryRepaired")} value={repaired ? t("popup.noise.repairedYes") : t("popup.common.no")} />
       <SourceRows props={props} />
-      <div style={{ marginTop: 8, fontSize: 11, color: "#94a3b8", lineHeight: 1.45 }}>
+      <div style={{ marginTop: 8, fontSize: 11, color: dataTextColor("#94a3b8", theme), lineHeight: 1.45 }}>
         {t("popup.noise.zoneNote")}
       </div>
     </div>
@@ -194,6 +198,7 @@ export function NoiseControlZonesPanel({ props }: PanelProps) {
 }
 
 export function AviationNoiseZonesPanel({ props }: PanelProps) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t } = i18n;
   const { text, count } = makeFmt(i18n);
@@ -214,7 +219,7 @@ export function AviationNoiseZonesPanel({ props }: PanelProps) {
       <Row label={t("popup.noise.measuredContour")} value={measured ? t("popup.common.yes") : t("popup.common.no")} />
       <Row field="area" value={area == null ? t("popup.common.notProvided") : `${area.toFixed(2)} km²`} />
       <SourceRows props={props} />
-      <div style={{ marginTop: 8, fontSize: 11, color: "#94a3b8", lineHeight: 1.45 }}>
+      <div style={{ marginTop: 8, fontSize: 11, color: dataTextColor("#94a3b8", theme), lineHeight: 1.45 }}>
         {t("popup.noise.aviationNote")}
       </div>
     </div>
@@ -222,6 +227,7 @@ export function AviationNoiseZonesPanel({ props }: PanelProps) {
 }
 
 export function NoiseEnforcementEventsPanel({ props }: PanelProps) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t } = i18n;
   const { text } = makeFmt(i18n);
@@ -243,7 +249,7 @@ export function NoiseEnforcementEventsPanel({ props }: PanelProps) {
       <Row field="positionAccuracy" value={precisionLabel(precision)} />
       <Row label={t("popup.noise.documentNo")} value={text(props.document_no)} />
       <Row label={t("popup.noise.dataKind")} value={text(props.source_kind)} />
-      <div style={{ marginTop: 8, fontSize: 11, color: "#94a3b8", lineHeight: 1.45 }}>
+      <div style={{ marginTop: 8, fontSize: 11, color: dataTextColor("#94a3b8", theme), lineHeight: 1.45 }}>
         {t("popup.noise.enforcementNote")}
       </div>
     </div>
@@ -251,6 +257,7 @@ export function NoiseEnforcementEventsPanel({ props }: PanelProps) {
 }
 
 export function SoundCameraLocationsPanel({ props }: PanelProps) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t } = i18n;
   const { text } = makeFmt(i18n);
@@ -274,7 +281,7 @@ export function SoundCameraLocationsPanel({ props }: PanelProps) {
       <Row label={t("popup.noise.renderable")} value={renderable ? t("popup.common.yes") : t("popup.noise.renderableNo")} />
       <Row label={t("popup.noise.listMeaning")} value={props.represents ? t("popup.noise.listMeaningValue") : t("popup.common.notProvided")} />
       <SourceRows props={props} />
-      <div style={{ marginTop: 8, fontSize: 11, color: "#94a3b8", lineHeight: 1.45 }}>
+      <div style={{ marginTop: 8, fontSize: 11, color: dataTextColor("#94a3b8", theme), lineHeight: 1.45 }}>
         {t("popup.noise.cameraNote")}
       </div>
     </div>

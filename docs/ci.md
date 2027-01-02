@@ -16,7 +16,7 @@ CI 只回答一個問題：**這次合併會不會讓 develop 壞掉**。由此�
 
 ```
 entry-docs（Harness 回歸＋PROJECTS ↔ BACKLOG 一致性＋已發布 CHANGELOG 段落凍結；不看 changes，永遠跑）
-changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監測腳本測試 → 入倉守門 → lock 外引用；sparse-checkout 跳過 public/）
+changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監測腳本測試 → 其他腳本測試 → 入倉守門 → lock 外引用；sparse-checkout 跳過 public/）
           ├─ build（tsc -b ＋ vite build）
           ├─ test ×4 片（vitest --shard；sparse-checkout 只取 public/ 的網站素材）
           └─ assets（先依 lock 從 R2 下載（還沒發版的新檔改從 S3）、比對 sha256；再到斷網的容器裡跑資產測試）
@@ -24,7 +24,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 ```
 
 - **四個 job 平行跑**，牆鐘時間等於最慢的那一個。每個 job 自己付 checkout 與 `npm ci` 的成本，`npm ci` 有 setup-node 的 npm 快取，約 5 秒。
-- **檢查的順序以 package.json 的 `check` 為準**：harness → entry-docs → changelog → lint → inventory → coral → worker → monitor → warehouse-gate → asset-refs → build → test → assets，快的放前面，本機可以早點失敗。ci.yml 由上而下出現的 `npm run check:*` 必須是同一順序，`src/test/ciCheckParity.test.ts` 會檢查。
+- **檢查的順序以 package.json 的 `check` 為準**：harness → entry-docs → changelog → lint → inventory → coral → worker → monitor → scripts → warehouse-gate → asset-refs → build → test → assets，快的放前面，本機可以早點失敗。ci.yml 由上而下出現的 `npm run check:*` 必須是同一順序，`src/test/ciCheckParity.test.ts` 會檢查。
 - **`ci-ok`** 用 `if: always()` 接住所有 job，只要有任何一個不是 success 或 skipped 就紅。之後如果要設 required status check，只設這一個。
 - **每個 job 都有 `timeout-minutes`**。沒設的話，卡住會跑滿 6 小時。
 
@@ -130,6 +130,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 | `workers-usage` | 每 2 小時 | Cloudflare Workers 當日（UTC）請求 > 33 萬（付費版含量的每日平均） → 自己發 Telegram（另有 Slack 步驟雙發）、每 UTC 日一次；查詢失敗才走 schedule-watch（`scripts/monitor/workers-usage.mjs`，需 `CF_ANALYTICS_API_TOKEN`） | 連續 2 次 |
 
 - 監測腳本的單元測試在 `npm run check:monitor`（含 `notify-schedule-failure/test-decide.sh`）。
+- 發布、前處理、統計與研究腳本的測試在 `npm run check:scripts`（pulse-board #410；本機要有 pytest、boto3、pyarrow）。src 以外的測試檔沒有接進任何 `check:*` 或 workflow 時，`src/test/scriptTestsRun.test.ts` 會失敗；真的不能跑的寫進該檔的 `NOT_RUN` 並附原因。
 - **限制**：GitHub 排程常延遲或略過（sync-rotating 實測 99 小時只跑 17 次），「多久內收到通知」沒有保證；要準時就把同一支腳本搬到 pulse-host cron。
 
 ## 10. 開站下載量上限（B1 P0，2026-11-24；2026-12-22 起會擋）
