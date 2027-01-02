@@ -43,7 +43,7 @@ export const mapReadyTickDeps = {
         const deps = hookDeps(node);
         if (!deps) return;
         const names = identifiersIn(deps);
-        if (names.has("mapRef") && !names.has("mapTick") && !names.has("mapRetry")) context.report({ node: deps, messageId: "missing" });
+        if (names.has("mapRef") && !names.has("mapTick") && !names.has("tick") && !names.has("mountRevision") && !names.has("mapRetry")) context.report({ node: deps, messageId: "missing" });
       },
     };
   },

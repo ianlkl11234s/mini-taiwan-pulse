@@ -21,7 +21,7 @@ function sevLabel(sev: number, i18n: I18nContext): string {
 }
 
 const PRECISION_LABELS: Record<string, string> = {
-  facility_join: "設施座標（ems_no join）",
+  facility_join: "設施座標（依管制編號對應）",
   address_exact: "地址精確定位",
   address_osm: "地址（OSM）",
   parcel: "地號補點",
