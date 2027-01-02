@@ -1,11 +1,13 @@
 import { RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import {
-  parkingAvailabilityColor, AVAILABILITY_NULL_COLOR, SOURCE_CATEGORY_META,
+  parkingAvailabilityColor, SOURCE_CATEGORY_META,
 } from "../../data/parkingLoader";
 import { Row } from "./shared";
 import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
+
+const num = (v: unknown): number | null => (v == null || v === "" ? null : Number(v));
 
 interface SpaceRow { code: number; total: number | null; available: number | null; }
 
@@ -54,17 +56,41 @@ function SpaceTypeRows({ rows }: { rows: SpaceRow[] }) {
   );
 }
 
-/** 路邊停車 popup — 台北 polygon（僅容量）/ 新北台中 點（空位率） */
+function Note({ children }: { children: string }) {
+  const theme = useFeatureTheme();
+  return (
+    <div style={{ fontSize: FONT_SIZE.xs, color: dataTextColor("rgba(255,180,80,0.75)", theme), marginTop: 6, lineHeight: 1.4 }}>
+      {children}
+    </div>
+  );
+}
+
+/** 總數、剩餘、空位率與說明（路邊、場外共用）；數字先經 normalizeParkingCounts，來源的錯誤值不當正常值顯示 */
+function CountRows({ props, totalLabel, noRealtime, color }: { props: Record<string, unknown>; totalLabel: string; noRealtime: string; color: string }) {
+  const { t, formatNumber } = useLocale();
+  const total = num(props.total_spaces);
+  const available = num(props.available_spaces);
+  const rate = num(props.availability_rate);
+  const issue = props.count_issue;
+  return (
+    <>
+      <Row label={totalLabel} value={total == null ? t("popup.parking.notProvided") : formatNumber(total)} />
+      {issue === "negative" ? <Row label={t("popup.parking.available")} value={t("popup.parking.invalidValue")} />
+        : available != null && <Row label={t("popup.parking.available")} value={formatNumber(available)} color={rate == null ? undefined : color} />}
+      {rate != null && <Row label={t("popup.parking.availabilityRate")} value={ratePct(rate)} color={color} />}
+      {issue === "overCapacity" ? <Note>{t("popup.parking.overCapacity")}</Note>
+        : issue == null && rate == null && <Note>{total == null ? t("popup.parking.totalUnknown") : noRealtime}</Note>}
+    </>
+  );
+}
+
+/** 路邊停車 popup — 三市都可能有空位率；來源有些時段整批不給（台北尤其在假日），缺值只說這個時間沒有 */
 export function ParkingOnstreetPanel({ props }: { props: Record<string, unknown> }) {
   const theme = useFeatureTheme();
-  const { t, formatNumber } = useLocale();
+  const { t } = useLocale();
   const title = String(props.segment_name || props.segment_id || t("popup.parking.onstreetFallback"));
-  const rate = props.availability_rate == null ? null : Number(props.availability_rate);
-  const total = props.total_spaces == null ? null : Number(props.total_spaces);
-  const available = props.available_spaces == null ? null : Number(props.available_spaces);
-  const color = parkingAvailabilityColor(rate);
+  const color = parkingAvailabilityColor(num(props.availability_rate));
   const spaceRows = parseSpaceTypes(props.space_types);
-  const taipeiCapacityOnly = rate == null; // 台北：無即時空位
 
   return (
     <>
@@ -73,17 +99,7 @@ export function ParkingOnstreetPanel({ props }: { props: Record<string, unknown>
         <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: theme.textStrong, letterSpacing: 0.5 }}>{title}</div>
       </div>
       <Row field="type" value={t("popup.parking.onstreetType")} />
-      <Row label={t("popup.parking.totalSpaces")} value={fmt(total, formatNumber)} />
-      {taipeiCapacityOnly ? (
-        <div style={{ fontSize: FONT_SIZE.xs, color: dataTextColor("rgba(255,180,80,0.75)", theme), marginTop: 6, lineHeight: 1.4 }}>
-          {t("popup.parking.taipeiCapacityOnly")}
-        </div>
-      ) : (
-        <>
-          <Row label={t("popup.parking.available")} value={fmt(available, formatNumber)} color={color} />
-          <Row label={t("popup.parking.availabilityRate")} value={ratePct(rate)} color={color} />
-        </>
-      )}
+      <CountRows props={props} totalLabel={t("popup.parking.totalSpaces")} noRealtime={t("popup.parking.onstreetNoRealtime")} color={color} />
       <SpaceTypeRows rows={spaceRows} />
     </>
   );
@@ -93,12 +109,9 @@ export function ParkingOnstreetPanel({ props }: { props: Record<string, unknown>
 export function ParkingOffstreetPanel({ props }: { props: Record<string, unknown> }) {
   const theme = useFeatureTheme();
   const i18n = useLocale();
-  const { t, formatNumber } = i18n;
+  const { t } = i18n;
   const title = String(props.car_park_name || props.car_park_uid || t("popup.parking.lotFallback"));
-  const rate = props.availability_rate == null ? null : Number(props.availability_rate);
-  const total = props.total_spaces == null ? null : Number(props.total_spaces);
-  const available = props.available_spaces == null ? null : Number(props.available_spaces);
-  const color = rate == null ? AVAILABILITY_NULL_COLOR : parkingAvailabilityColor(rate);
+  const color = parkingAvailabilityColor(num(props.availability_rate));
   const cat = String(props.source_category ?? "");
   const catLabel = enumLabel("parkingSourceCategory", cat, SOURCE_CATEGORY_META[cat]?.label ?? cat, i18n);
   const subCat = String(props.sub_category ?? "");
@@ -114,19 +127,7 @@ export function ParkingOffstreetPanel({ props }: { props: Record<string, unknown
         <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: theme.textStrong, letterSpacing: 0.5 }}>{title}</div>
       </div>
       <Row field="classification" value={subCat && subCat !== catLabel ? t("popup.parking.categoryWithSub", { category: catLabel, sub: subCat }) : catLabel} />
-      {rate == null ? (
-        <>
-          <Row label={t("popup.parking.totalLotSpaces")} value={fmt(total, formatNumber)} />
-          <div style={{ fontSize: FONT_SIZE.xs, color: dataTextColor("rgba(255,180,80,0.75)", theme), marginTop: 6, lineHeight: 1.4 }}>
-            {t("popup.parking.noRealtime")}
-          </div>
-        </>
-      ) : (
-        <>
-          <Row label={t("popup.parking.available")} value={`${fmt(available, formatNumber)} / ${fmt(total, formatNumber)}`} color={color} />
-          <Row label={t("popup.parking.availabilityRate")} value={ratePct(rate)} color={color} />
-        </>
-      )}
+      <CountRows props={props} totalLabel={t("popup.parking.totalLotSpaces")} noRealtime={t("popup.parking.noRealtime")} color={color} />
       <SpaceTypeRows rows={spaceRows} />
       {carParkType && <Row label={t("popup.parking.lotType")} value={carParkType} />}
       {ev && <Row label={t("popup.parking.charging")} value={t("popup.parking.evCharging")} color="#22c55e" />}

@@ -30,10 +30,10 @@ export const AVAILABILITY_COLOR_STOPS: [number, string][] = [
   [0.6, "#91cf60"],
   [1.0, "#1a9850"],  // 空位多，綠
 ];
-/** 無即時空位資料（含台北路邊）→ 中性灰 */
+/** 沒有空位率 → 中性灰 */
 export const AVAILABILITY_NULL_COLOR = "#9ca3af";
 
-// ── 台北路邊：無即時空位 → 依 total_spaces 深淺表容量（中性藍灰）──────────
+// ── 台北路邊 polygon：依 total_spaces 深淺表容量（中性藍灰），空位看資訊卡──────────
 export const PARKING_NEUTRAL_STOPS: [number, string][] = [
   [5, "#cbd5e1"],   // 容量少，淺藍灰
   [100, "#475569"], // 容量多，深藍灰
@@ -67,11 +67,12 @@ function lerpHex(a: string, b: string, t: number): string {
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 
-/** Mapbox 表達式：依 availability_rate 內插；null/缺值 → 中性灰 */
+/** Mapbox 表達式：依 availability_rate 內插；null/缺值 → 中性灰。to-number 會把 null 變 0（＝滿位紅），所以先看型別 */
 export function availabilityColorExpr(): unknown[] {
   return [
     "case",
-    ["<", ["to-number", ["get", "availability_rate"], -1], 0], AVAILABILITY_NULL_COLOR,
+    ["!=", ["typeof", ["get", "availability_rate"]], "number"], AVAILABILITY_NULL_COLOR,
+    ["<", ["get", "availability_rate"], 0], AVAILABILITY_NULL_COLOR,
     ["interpolate", ["linear"], ["to-number", ["get", "availability_rate"], -1],
       ...AVAILABILITY_COLOR_STOPS.flatMap(([v, c]) => [v, c])],
   ];
@@ -93,6 +94,44 @@ export function sourceCategoryRingExpr(): unknown[] {
     "freeway_service_area", SOURCE_CATEGORY_META.freeway_service_area!.ring,
     SOURCE_CATEGORY_META.city!.ring,
   ];
+}
+
+// ── 來源車位數整理（pulse-board #415）──────────────────────────────────
+/** 來源數值有問題的原因：negative＝剩餘是 -1 以外的負數；overCapacity＝剩餘比總車位多 */
+export type ParkingCountIssue = "negative" | "overCapacity";
+
+export interface ParkingCounts {
+  total_spaces: number | null;
+  available_spaces: number | null;
+  availability_rate: number | null;
+  count_issue: ParkingCountIssue | null;
+}
+
+/**
+ * 把來源的填充值與錯誤值分開，地圖顏色與資訊卡都吃這份結果：
+ *   總車位 0／負數 → null（來源沒填，不是「0 格」）；總車位與剩餘都是 0 → 兩者都當沒填
+ *   剩餘 -1 → null（TDX 的「無即時資料」代號）；其他負數 → null ＋ negative
+ *   剩餘 > 總車位 → 保留兩個原始數字、不算空位率 ＋ overCapacity
+ */
+export function normalizeParkingCounts(row: {
+  total_spaces?: number | null; available_spaces?: number | null; availability_rate?: number | null;
+}): ParkingCounts {
+  const total = row.total_spaces != null && row.total_spaces > 0 ? row.total_spaces : null;
+  const raw = row.available_spaces ?? null;
+  const available = raw == null || raw < 0 || (raw === 0 && total == null) ? null : raw;
+  const issue = raw != null && raw < -1 ? "negative" : total != null && available != null && available > total ? "overCapacity" : null;
+  const rate = row.availability_rate ?? null;
+  return {
+    total_spaces: total,
+    available_spaces: available,
+    availability_rate: issue || total == null || available == null || rate == null || rate < 0 || rate > 1 ? null : rate,
+    count_issue: issue,
+  };
+}
+
+/** 來源在名稱裡自己註明「(非停車場)」的充電站（臺中），不畫進停車場圖層 */
+export function isDeclaredNotParking(name: string | null | undefined): boolean {
+  return /[（(]非停車場[)）]/.test(name ?? "");
 }
 
 // ── RPC row 型別 ─────────────────────────────────────────────────────
@@ -146,9 +185,7 @@ async function fetchSegmentsUncached(): Promise<GeoJSON.FeatureCollection> {
       segment_id: r.segment_id,
       city: r.city,
       segment_name: r.segment_name,
-      total_spaces: r.total_spaces,
-      available_spaces: r.available_spaces,
-      availability_rate: r.availability_rate,
+      ...normalizeParkingCounts(r),
       full_status: r.full_status,
       charge_status: r.charge_status,
       space_types: r.space_types,
@@ -189,7 +226,7 @@ async function fetchLotsUncached(): Promise<GeoJSON.FeatureCollection<GeoJSON.Po
 
   const features: GeoJSON.Feature<GeoJSON.Point>[] = [];
   for (const r of rows) {
-    if (r.lon == null || r.lat == null) continue;
+    if (r.lon == null || r.lat == null || isDeclaredNotParking(r.car_park_name)) continue;
     features.push({
       type: "Feature",
       geometry: { type: "Point", coordinates: [r.lon, r.lat] },
@@ -201,9 +238,7 @@ async function fetchLotsUncached(): Promise<GeoJSON.FeatureCollection<GeoJSON.Po
         address: r.address,
         car_park_type: r.car_park_type,
         ev_charging: r.ev_charging,
-        total_spaces: r.total_spaces,
-        available_spaces: r.available_spaces,
-        availability_rate: r.availability_rate,
+        ...normalizeParkingCounts(r),
         full_status: r.full_status,
         charge_status: r.charge_status,
         space_types: r.space_types,
@@ -342,7 +377,7 @@ async function fetchLotsDayUncached(date: string): Promise<ParkingDayData> {
   const timelines: string[] = [];
   let lastPopulatedSlot = 0;
   for (const r of rows) {
-    if (r.lon == null || r.lat == null) continue;
+    if (r.lon == null || r.lat == null || isDeclaredNotParking(r.car_park_name)) continue;
     features.push({
       type: "Feature",
       geometry: { type: "Point", coordinates: [r.lon, r.lat] },
@@ -350,7 +385,7 @@ async function fetchLotsDayUncached(date: string): Promise<ParkingDayData> {
         car_park_uid: r.car_park_uid,
         car_park_name: r.car_park_name,
         source_category: r.source_category,
-        total_spaces: r.total_spaces,
+        total_spaces: normalizeParkingCounts(r).total_spaces,
         availability_rate: null,
       },
     });

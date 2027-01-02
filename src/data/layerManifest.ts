@@ -14338,7 +14338,7 @@ const STATIC_LAYER_MANIFEST = {
     upstream: {
       status: "pulse_only",
       datasets: [],
-      note: "停車 hybrid v1 路邊 RPC（get_parking_segments_current）已 apply 到 production；台北 POLYGON 有 geom 無即時空位、新北/台中點有空位率。catalog dataset 條目待補（handoff pending）",
+      note: "停車 hybrid v1 路邊 RPC（get_parking_segments_current）已 apply 到 production；台北 POLYGON 有 geom、新北/台中為點，三市都有空位率（台北部分時段整批 -1，2027-01-02 查）。catalog dataset 條目待補（handoff pending）",
     },
     dataClass: "C",
     source: {
@@ -14349,7 +14349,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "parkingOnstreet",
     popup: "parkingOnstreet",
     params: { count: 2, kinds: ["slider", "slider"] },
-    description: "路邊停車格（台北面／新北・台中點含空位率）",
+    description: "路邊停車格與空位率（台北畫車格範圍，新北、台中畫點）",
     topics: ["交通", "停車", "即時"],
   },
 
