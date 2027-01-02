@@ -1,7 +1,8 @@
-import importlib.util
+import hashlib,importlib.util,io
 from pathlib import Path
 import json
 import pytest
+import comparison_inputs as inputs
 p=Path(__file__).with_name('build_population_comparisons.py'); s=importlib.util.spec_from_file_location('b',p); b=importlib.util.module_from_spec(s); s.loader.exec_module(b)
 def test_observed_never_interprets_missing_as_zero():
  assert b.observed({'status':'observed','value':0})
@@ -9,6 +10,17 @@ def test_observed_never_interprets_missing_as_zero():
  assert not b.observed({'status':'observed','value':None})
 def test_population_input_paths_are_immutable_processed_sources():
  assert str(b.ROOT).endswith('data/processed/demographics')
+
+def test_read_artifact_downloads_with_browser_agent_and_rejects_other_content(tmp_path,monkeypatch):
+ raw=b'{"values":{}}';ref={'path':'artifacts/a.json','sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)};seen=[]
+ def cdn(request,timeout):
+  seen.append((request.full_url,request.get_header('User-agent')));return io.BytesIO(raw)
+ monkeypatch.setattr(inputs,'urlopen',cdn)
+ assert b.read_artifact({'artifact':ref},tmp_path)==({'values':{}},ref['sha256'])
+ assert seen==[(inputs.CDN+'artifacts/a.json','Mozilla/5.0')] # Python 預設的連線名稱會被 CDN 擋成 403
+ b.read_artifact({'artifact':ref},tmp_path);assert len(seen)==1
+ (tmp_path/'artifacts/a.json').write_text('{}')
+ with pytest.raises(ValueError,match='integrity mismatch'):b.read_artifact({'artifact':ref},tmp_path)
 
 def test_comparison_dimensions_preserve_numerator_scope_with_denominator_period():
  dimensions=b.comparison_dimensions(

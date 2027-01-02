@@ -14,8 +14,9 @@ python3 scripts/statistics/build_education_transport_comparisons.py
 ```
 
 - 產出在 `scripts/statistics/.cache/`（不進版控），`--data-root` 可換位置；只寫本機，不會上傳。
-- 行政區邊界與人口檔在 taipei-gis-analytics。前者可用 `--crosswalk` 或環境變數 `GIS_ANALYTICS_ROOT` 指定。
-- 另外幾支（土地、人口、一級產業、住宅）用 `--manifest` 與 cache 參數，清單與分子檔可共用同一個 `.cache/`。
+- 行政區邊界與人口檔在 taipei-gis-analytics，位置用環境變數 `GIS_ANALYTICS_ROOT` 指定；邊界檔也可用 `--crosswalk`。
+- 另外幾支（土地、一級產業、住宅）用 `--manifest` 與 cache 參數，清單與分子檔可共用同一個 `.cache/`。
+- 人口比較：`python3 scripts/statistics/build_population_comparisons.py --out <產出資料夾>`，清單與分子檔缺了會自己從公開網址補（pulse-board #420）。
 
 2027-01-02 重產結果：全部 244 組、33,172 列的數值與狀態和線上相同，其中 221 組整檔位元相同。其餘 23 組只有附帶欄位不同：
 - A2 事故 3 組與由它算出的 6 組：線上的來源欄寫著本機路徑，現在改寫官方網址；後 6 組的 release_id 因此不同。
