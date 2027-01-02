@@ -9,8 +9,8 @@ import {
 import { getEnvLiveStatus, subscribeEnvLiveStatus, type EnvLiveKey } from "../../data/environmentLiveLoaders";
 import { useKeyOverlayParams } from "../../layers/layerParamsAccess";
 import { GIBS_NIGHT_LIGHTS_GRADIENT } from "../../data/gibsNightLightsTypes";
-import { formatTaiwanTime } from "../featureInfo/shared";
-import { FONT_SIZE } from "../../styles/designTokens";
+import { formatTaiwanDate, formatTaiwanShort, formatTaiwanTime } from "../featureInfo/shared";
+import { COLORS, FONT_SIZE, LIGHT } from "../../styles/designTokens";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 import { localizeLayerName } from "../../i18n/layerText";
@@ -122,6 +122,28 @@ export function NuscGammaRadiationLegend() {
   </div>;
 }
 
+const DAY_MS = 86_400_000;
+
+/** 停更縣市、未來時間與沒有資料（精簡模式也顯示）；讀取失敗由 LiveStatus 說明。 */
+function EffluentFreshnessNotice() {
+  const t = useLegendTheme();
+  const i18n = useLocale();
+  const status = useSyncExternalStore(subscribeEnvLiveStatus, () => getEnvLiveStatus("waterEffluentLive"));
+  const f = status.state === "error" ? undefined : status.effluent;
+  if (!f) return null;
+  const now = status.loadedAt ?? 0;
+  // 停一天以上只寫日期（含年），當天的寫到時分
+  const last = (iso: string) => (now - Date.parse(iso) >= DAY_MS ? formatTaiwanDate(iso) : formatTaiwanShort(iso));
+  const areas = f.paused.map((p) => `${enumLabel("place", p.county, p.county, i18n)} ${last(p.lastIso)}`).join(i18n.active === "en" ? ", " : "、");
+  const lines = [
+    f.empty && i18n.t("legend.environment.effluentEmpty"),
+    f.allPaused && i18n.t("legend.environment.effluentAllPaused"),
+    !f.allPaused && f.paused.length > 0 && i18n.t("legend.environment.effluentPaused", { count: i18n.formatNumber(f.paused.length), areas }),
+    f.futureCount > 0 && i18n.t("legend.environment.effluentFuture", { count: i18n.formatNumber(f.futureCount) }),
+  ].filter((line): line is string => typeof line === "string");
+  return <>{lines.map((line) => <div key={line} role="status" style={{ marginTop: 4, fontSize: FONT_SIZE.xs, color: t.isDark ? COLORS.statusWarn : LIGHT.statusWarn, lineHeight: 1.4, overflowWrap: "anywhere" }}>{line}</div>)}</>;
+}
+
 export function WaterEffluentLiveLegend() {
   const i18n = useLocale();
   return <div>
@@ -129,6 +151,7 @@ export function WaterEffluentLiveLegend() {
     {WATER_EFFLUENT_STATUSES.map((row) => <LegendRow key={row.value} swatch={<SwatchDot color={row.color} />}>{enumLabel("envEffluentStatus", row.value, row.label, i18n)}</LegendRow>)}
     <Hollow label={i18n.t("legend.environment.hollowEffluent")} />
     <LiveStatus layerKey="waterEffluentLive" />
+    <EffluentFreshnessNotice />
     <LegendNote>{i18n.t("legend.environment.effluentNote")}</LegendNote>
   </div>;
 }
