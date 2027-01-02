@@ -28,7 +28,7 @@ def source_rows() -> dict[str, dict[str, object]]:
         return BUILDER.source_county_rows(csv_path)
 
 
-def main() -> None:
+def test_rejects_tampered_source_rows_and_groups() -> None:
     source = source_rows()
     exact_gate = {code: dict(row) for code, row in source.items()}
     BUILDER.require_gate_rows_match_source(exact_gate, source)
@@ -72,4 +72,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    test_rejects_tampered_source_rows_and_groups()

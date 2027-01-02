@@ -9,7 +9,7 @@ import { useLocale } from "../../state/localeStore";
 import { FREEWAY_TDCS_VT_KEYS } from "../legend/freewayTdcsSimLegends";
 import { freewayTdcsFollowTrip, setFreewayTdcsFollow, subscribeFreewayTdcsFollow } from "../../data/freewayTdcsSimStore";
 import { Row, SourceFooter, Title } from "./shared";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 
 export function FreewayTdcsSimPanel({ props }: { props: Record<string, unknown> }) {
   const t = useFeatureTheme();
@@ -36,7 +36,7 @@ export function FreewayTdcsSimPanel({ props }: { props: Record<string, unknown> 
           style={{
             height: 24, padding: "0 8px", borderRadius: RADIUS.md, cursor: "pointer",
             border: `1px solid ${isFollowing ? color : t.border}`, background: t.bgSubtle,
-            color: isFollowing ? color : t.textDefault, fontSize: FONT_SIZE.sm, fontWeight: isFollowing ? 600 : 500,
+            color: isFollowing ? dataTextColor(color, t, t.bgSubtle) : t.textDefault, fontSize: FONT_SIZE.sm, fontWeight: isFollowing ? 600 : 500,
           }}
         >
           {tr(isFollowing ? "popup.freewayTdcsSim.unfollow" : "popup.freewayTdcsSim.follow")}

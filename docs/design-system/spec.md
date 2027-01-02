@@ -356,8 +356,8 @@
 - **Title**：13px bold `textStrong`；前置 9px 分類色點（`RADIUS.full`、`flexShrink 0`）、gap 6；底線 `1px palette.border`、paddingBottom 5、marginBottom 4。
 - **Row**：11px、line-height 1.3、padding `3px 0`、gap 8；標籤 10px `textMuted`、minWidth 56；值 `textStrong`，純數字加 `mono`（`FONT_DATA`＋tabular-nums）；相鄰兩列之間 `1px --fi-border-soft` 細線（最後一列不畫，由 `.fi-row + .fi-row` 實現）。列高約 21px。
 - **暗／淡**：`DARK_FEATURE`／`LIGHT_FEATURE`（`featureTheme.tsx`），子面板用 `useFeatureTheme()` 讀，不自行判斷主題。
-- **Row 的資料色文字**（2027-01-02）：面板把地圖圓點的資料色直接傳給 `Row` 的 `color`，不要自己加深。暗色原樣；淡色由 `rowValueColor()` → `lightPanelTextColor()`（`src/map/colorContrast.ts`）自動加深：色相不變，明度整段壓縮到對比 ≥ 4.5（以 95% 白面板疊黑底的最差情況量），同一欄位不同狀態仍分得出來。已是淡色文字 token 的（`textDim`、`statusWarn`…）不動。Title 圓點、圖例色塊、地圖點維持原色。各國資料包用同一個 `Row`，一併適用。不沿用情報牆的 `chipText()`（§5.21）：它固定混 55% 深色，很淺的顏色到不了 4.5。
-- **Row 以外的文字**（面板自己畫的大數字、註解）不會自動加深，淡色要用主題文字色或自行確認對比。
+- **Row 的資料色文字**（2027-01-02）：面板把地圖圓點的資料色直接傳給 `Row` 的 `color`，不要自己加深。暗色原樣；淡色由 `dataTextColor()` → `lightPanelTextColor()`（`src/map/colorContrast.ts`）自動加深：色相不變，明度整段壓縮到對比 ≥ 4.5（以 95% 白面板疊黑底的最差情況量），同一欄位不同狀態仍分得出來。已是淡色文字 token 的（`textDim`、`statusWarn`…）不動。Title 圓點、圖例色塊、地圖點維持原色。各國資料包用同一個 `Row`，一併適用。不沿用情報牆的 `chipText()`（§5.21）：它固定混 55% 深色，很淺的顏色到不了 4.5。
+- **Row 以外的文字**（面板自己畫的標題、大數字、註解、連結；2027-01-02）：標題與內文用主題文字色；資料色或固定提示色一律包 `dataTextColor(色, 主題)`，放在半透明底塊上時第三個參數傳底塊的 `background`，對比改以疊上底塊後的底色量。實色底標籤上的白字不在此限。ESLint `pulse/design-popup-text-color` 會擋寫死色碼與直接用資料色。
 - **狀態**：值為 null／空字串／"null" → Row 不渲染（不顯示 0 或「—」冒充）。
 - **禁止**：整個 popup 容器套 `FONT_DATA`；各 domain 檔自己複製 Title；印內部 id（§6.3）；在 popup 內另開圖例色塊（圖例走 `LEGEND_REGISTRY`）。
 - **實作**：`src/components/FeatureInfoPanel.tsx`、`src/components/featureInfo/{shared.tsx,featureTheme.tsx,featureInfo.css}`。

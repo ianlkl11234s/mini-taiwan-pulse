@@ -2,7 +2,7 @@ import { Row } from "./shared";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 import { FONT_SIZE } from "../../styles/designTokens";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { mountainHutTypeColor, mountainHutTypeLabel } from "../../data/mountainSafetyTypes";
 
 const HIKING_TRAIL_SOURCE_INFO: Record<string, { color: string; label: string }> = {
@@ -38,7 +38,7 @@ export function HikingTrailsPanel({ props }: { props: Record<string, unknown> })
       {dup ? <Row field="remarks" value={t("popup.forestry.overlapA")} /> : null}
       {url ? (
         <div style={{ marginTop: 4 }}>
-          <a href={url} target="_blank" rel="noreferrer" style={{ color: "#7ec4ff", textDecoration: "underline", fontSize: FONT_SIZE.base }}>
+          <a href={url} target="_blank" rel="noreferrer" style={{ color: dataTextColor("#7ec4ff", theme), textDecoration: "underline", fontSize: FONT_SIZE.base }}>
             {t("popup.forestry.originalLink")}
           </a>
         </div>

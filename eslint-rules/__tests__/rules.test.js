@@ -35,6 +35,30 @@ tester.run("design-web-font", rule("design-web-font"), {
   ]),
 });
 
+tester.run("design-popup-text-color", rule("design-popup-text-color"), {
+  valid: ok(
+    'const a = <div style={{ fontSize: 11, color: t.textStrong }} />;',
+    'const a = <div style={{ color: dataTextColor("#94a3b8", t) }} />;',
+    'const a = <div style={{ background: color, color: "#fff" }} />;',
+    'const a = <span style={{ background: on ? color : t.bgStrong, color: on ? "#fff" : t.textDim }} />;',
+    'const a = <div style={{ color: isDark ? "#fde68a" : "#92400e" }} />;',
+    'const c = dataTextColor(level.color, t); const a = <b style={{ color: c }} />;',
+    'const KIND = { lake: { color: "#1e88e5", label: "湖泊" } };',
+    'const a = <Row color={level.color} />;',
+  ),
+  invalid: bad([
+    ['const a = <div style={{ fontWeight: 700, color: "#fff" }} />;', 1],
+    ['const a = <div style={{ color: "rgba(150,200,255,0.6)" }} />;', 1],
+    ['const a = <div style={{ background: "rgba(239,68,68,0.12)", color: "#fca5a5" }} />;', 1],
+    ['const a = <b style={{ background: on ? `${accent}22` : "transparent", color: on ? accent : t.textMuted }} />;', 1],
+    ['const c = delta > 0 ? "#ef4444" : t.textMuted; const a = <b style={{ color: c }} />;', 1],
+    ['const P = ({ color }) => <b style={{ fontSize: 24, color }} />;', 1],
+    ['const a = <b style={{ color: level.color }} />;', 1],
+    ['const a = <b style={{ color: TOXIC_COLORS.air }} />;', 1],
+    ['const note = { fontSize: 11, color: "#94a3b8" };', 1],
+  ]),
+});
+
 tester.run("design-native-range", rule("design-native-range"), {
   valid: ok('<input type="checkbox" />', 'const t = { type: "rangeStart" };'),
   invalid: bad([

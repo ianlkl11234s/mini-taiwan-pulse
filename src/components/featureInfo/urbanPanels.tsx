@@ -3,7 +3,7 @@ import { useLocale } from "../../state/localeStore";
 import { placeName, placeTown } from "../../i18n/placeText";
 import { enumLabel } from "../../i18n/dataText";
 import { Row, Title } from "./shared";
-import { DARK_FEATURE, useFeatureTheme } from "./featureTheme";
+import { DARK_FEATURE, dataTextColor, useFeatureTheme } from "./featureTheme";
 import { usePaletteRamp } from "../../state/layerPalette";
 import {
   STREET_TREE_3EPOCH_TRAJ,
@@ -46,6 +46,7 @@ const STATUS_TIER: Record<string, { label: string; color: string }> = {
 };
 
 export function StreetTreesTaipeiDiffPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t, formatNumber } = i18n;
   const status = typeof props.status === "string" ? props.status : "";
@@ -70,7 +71,7 @@ export function StreetTreesTaipeiDiffPanel({ props }: { props: Record<string, un
       {renumberSuspect && (
         <Row label={t("popup.urban.hint")} value={t("popup.urban.renumberSuspectDiff")} color="#fbbf24" />
       )}
-      <div style={{ fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5, marginTop: 6 }}>
+      <div style={{ fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", theme), lineHeight: 1.5, marginTop: 6 }}>
         {t("popup.urban.diffNote")}
       </div>
     </>
@@ -141,6 +142,7 @@ export function ParksTaipeiPanel({ props }: { props: Record<string, unknown> }) 
 
 /** traj badge：2022→2024→2026 三格存在/消失視覺（1=存在 綠框、0=無 灰框） */
 function TrajBadge({ traj }: { traj: string }) {
+  const theme = useFeatureTheme();
   const { t } = useLocale();
   if (traj.length !== 3) return null;
   const years = ["2022", "2024", "2026"];
@@ -155,7 +157,7 @@ function TrajBadge({ traj }: { traj: string }) {
               padding: "2px 6px", borderRadius: 4, fontSize: FONT_SIZE.xs,
               background: present ? "rgba(46,125,50,0.22)" : "rgba(158,158,158,0.10)",
               border: `1px solid ${present ? "#2e7d32" : "rgba(158,158,158,0.5)"}`,
-              color: present ? "#7cc47f" : "#9e9e9e",
+              color: dataTextColor(present ? "#7cc47f" : "#9e9e9e", theme, present ? "rgba(46,125,50,0.22)" : "rgba(158,158,158,0.10)"),
             }}
           >
             {y} {present ? t("popup.urban.trajPresent") : t("popup.urban.trajGone")}
@@ -274,6 +276,7 @@ export function TreePitsTaipeiPanel({ props }: { props: Record<string, unknown> 
  * ps=t/c 代表該棟所在網格無實價成交、是用鄉鎮/縣市中位價推的，必須讓使用者看到。
  */
 export function BuildingsGbaPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t } = i18n;
   const height = Number(props.h);
@@ -303,11 +306,11 @@ export function BuildingsGbaPanel({ props }: { props: Record<string, unknown> })
         <Row label={t("popup.urban.priceSource")} value={enumLabel("propertyPriceSource", String(props.ps ?? ""), priceSourceLabel(props.ps), i18n)} />
       )}
       <Row label={t("popup.common.sourceLabel")} value={sourceLabel} />
-      <div style={{ fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5, marginTop: 6 }}>
+      <div style={{ fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", theme), lineHeight: 1.5, marginTop: 6 }}>
         {t("popup.urban.heightNote")}
       </div>
       {!nonMarket && hasValue && (
-        <div style={{ fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5, marginTop: 4 }}>
+        <div style={{ fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", theme), lineHeight: 1.5, marginTop: 4 }}>
           ⓘ {PROPERTY_VALUE_APPROX_NOTE}
         </div>
       )}
@@ -370,6 +373,7 @@ export function JpBuildingHeightPanel({ props }: { props: Record<string, unknown
  *    相減沒有意義（上游 admin_value.json meta.field_notes 明文警告）。
  */
 export function PropertyValueAdminPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t, formatNumber } = i18n;
   const level = props.admin_level === "township" ? t("popup.urban.levelTownship") : t("popup.urban.levelCounty");
@@ -382,7 +386,7 @@ export function PropertyValueAdminPanel({ props }: { props: Record<string, unkno
       <Row label={t("popup.urban.totalMarketValue")} value={formatPropertyValueTwd(value)} color="#ec7014" />
       <Row label={t("popup.urban.valuedBuildings")} value={numUnit(props.n_buildings, t("popup.urban.unitBuilding"), formatNumber)} />
       <Row label={t("popup.urban.totalFloorArea")} value={numUnit(props.gfa_m2, "m²", formatNumber)} />
-      <div style={{ fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5, marginTop: 6 }}>
+      <div style={{ fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", theme), lineHeight: 1.5, marginTop: 6 }}>
         {t("popup.urban.adminNote")}
       </div>
     </>
@@ -390,6 +394,7 @@ export function PropertyValueAdminPanel({ props }: { props: Record<string, unkno
 }
 
 export function PropertyValueGridPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t, formatNumber } = i18n;
   const vMkt = Number(props.v_mkt);
@@ -416,10 +421,10 @@ export function PropertyValueGridPanel({ props }: { props: Record<string, unknow
       <Row label={t("popup.urban.buildingCount")} value={numUnit(props.n_bld, t("popup.urban.unitBuilding"), formatNumber)} />
       <Row label={t("popup.urban.totalFloorArea")} value={numUnit(props.gfa, "m²", formatNumber)} />
       <Row label={t("popup.urban.mainPriceSource")} value={enumLabel("propertyPriceSource", String(props.ps_dom ?? ""), priceSourceLabel(props.ps_dom), i18n)} />
-      <div style={{ fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5, marginTop: 6 }}>
+      <div style={{ fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", theme), lineHeight: 1.5, marginTop: 6 }}>
         {t("popup.urban.gridNote", { scale: scale.shortLabel })}
       </div>
-      <div style={{ fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5, marginTop: 4 }}>
+      <div style={{ fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", theme), lineHeight: 1.5, marginTop: 4 }}>
         ⓘ {PROPERTY_VALUE_APPROX_NOTE}
       </div>
     </>
@@ -430,6 +435,7 @@ export function PropertyValueGridPanel({ props }: { props: Record<string, unknow
 
 /** 都市紋理：棟數/平均高度/總量體/建蔽率/樹冠覆蓋/灰綠指數 六值全列；Title 依 gg_index 上色。 */
 export function UrbanFormGridPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const { t, formatNumber } = useLocale();
   const ggIndex = Number(props.gg_index);
   const color = Number.isFinite(ggIndex) ? gridBandColor(GG_INDEX_BANDS, ggIndex) : "#8d9c6b";
@@ -442,7 +448,7 @@ export function UrbanFormGridPanel({ props }: { props: Record<string, unknown> }
       <Row label={t("popup.urban.builtRatio")} value={numUnit(props.built_pct, "%", formatNumber)} />
       <Row label={t("popup.urban.canopyCover")} value={numUnit(props.canopy_pct, "%", formatNumber)} />
       <Row label={t("popup.urban.ggIndex")} value={Number.isFinite(ggIndex) ? ggIndex.toFixed(1) : ""} />
-      <div style={{ fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5, marginTop: 6 }}>
+      <div style={{ fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", theme), lineHeight: 1.5, marginTop: 6 }}>
         ⓘ {URBAN_FORM_GRID_APPROX_NOTE}
       </div>
     </>

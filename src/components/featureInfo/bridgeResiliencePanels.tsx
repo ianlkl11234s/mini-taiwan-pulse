@@ -17,7 +17,7 @@ import { layerParamsStore, useLayerParams } from "../../state/layerParamsStore";
 import { localeStore, useLocale, type LocaleSnapshot } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 import { PopupDetails, PopupScroll, Row, Title } from "./shared";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 
 const KEY = BRIDGE_RESILIENCE_KEY;
 const TOP_N = 3;
@@ -256,7 +256,7 @@ export function DestinationSection({ view, status, originCode, modeLabel: modeTe
       </div>)}
     </div>}
     {view && view.unreachable.length > 0 && <div style={{ padding: "4px 0" }}>
-      {view.unreachable.map((row) => <div key={row.district} style={{ color: BRIDGE_RESILIENCE_COLORS.destUnreachable, fontSize: FONT_SIZE.sm }}>
+      {view.unreachable.map((row) => <div key={row.district} style={{ color: dataTextColor(BRIDGE_RESILIENCE_COLORS.destUnreachable, t), fontSize: FONT_SIZE.sm }}>
         {tr("popup.bridgeResilience.unreachable", { label: row.label, villages: row.villages, pop: f.people(row.pop) })}
       </div>)}
     </div>}

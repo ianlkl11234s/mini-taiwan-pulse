@@ -2,6 +2,7 @@
 
 Run: ../../../.venv-cctv/bin/python3 -m unittest test_score_annotations  (also covers score_boxes)
 """
+import importlib.util
 import unittest
 
 from score_annotations import score
@@ -55,6 +56,8 @@ if __name__ == "__main__":
     unittest.main()
 
 
+# score_boxes 會載入 ultralytics（影像辨識整套，數 GB）：CI 不裝，只在 .venv-cctv 裡跑
+@unittest.skipUnless(importlib.util.find_spec("ultralytics"), "沒有安裝 ultralytics")
 class BoxScoreTest(unittest.TestCase):
     def test_recall_precision_and_confusion(self):
         from score_boxes import score as box_score
