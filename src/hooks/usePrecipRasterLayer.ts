@@ -4,6 +4,7 @@ import { fetchPrecipLastFrameIso, fetchPrecipRasterFrames, type PrecipRasterFram
 import { createCwaImageryLayer, type CwaImageryLayerHandle } from "../map/cwaImageryLayer";
 import { timeStore } from "../state/timeStore";
 import { PRECIP_RASTER_ERROR, resolvePrecipRasterStatus, PRECIP_RASTER_START_DATE, setPrecipRasterStatus } from "../data/precipRasterStatus";
+import { reapplyOnStyleLoad } from "../lib/styleLoadReapply";
 import { useMapReadyTick } from "./useMapReadyTick";
 
 /**
@@ -74,6 +75,11 @@ export function usePrecipRasterLayer(
     }
     const map = mapRef.current;
     if (!map) return;
+    // 關著的時候換過底圖：圖層已被清掉，舊 handle 不能再用
+    if (!map.getLayer(LAYER_ID)) {
+      handleRef.current = null;
+      currentIsoRef.current = null;
+    }
 
     let cancelled = false;
     let loadSeq = 0;
@@ -198,8 +204,16 @@ export function usePrecipRasterLayer(
       if (dk === todayKey()) void load(dk);
     }, REFRESH_MS);
 
+    // 換底圖會清掉自建 source／layer：丟掉舊 handle，用已載入的影格重建（不重抓）
+    const offStyleLoad = reapplyOnStyleLoad(map, () => {
+      handleRef.current = null;
+      currentIsoRef.current = null;
+      pick(timeStore.getTime());
+    });
+
     return () => {
       cancelled = true;
+      offStyleLoad();
       unsubDate();
       unsubTime();
       if (refreshTimer) clearInterval(refreshTimer);

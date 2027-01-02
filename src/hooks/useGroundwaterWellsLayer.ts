@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type { Map as MapboxMap, CircleLayer, GeoJSONSource } from "mapbox-gl";
 import { fetchGroundwaterLatest, type GroundwaterLatestRow } from "../data/groundwaterLoader";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
+import { mountOnStyle } from "../lib/styleLoadReapply";
 import { useMapReadyTick } from "./useMapReadyTick";
 import { pointRadius, pointStrokePaint } from "../map/mapStyleScale";
 import { paramDefault } from "../data/layerParamsSpec";
@@ -89,10 +90,10 @@ export function useGroundwaterWellsLayer(
   scale = 1,
   opacity = 1,
 ) {
-  /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
+  /** map 就緒通知（見 useMapReadyTick）；換底圖由 mountOnStyle 重掛 */
   const mapTick = useMapReadyTick(mapRef, visible);
 
-  const dataLoadedRef = useRef(false);
+  const rowsRef = useRef<Parameters<typeof buildFC>[0] | null>(null);
   // 樣式值走 ref：拖透明度／切主題只更新 paint，不取消進行中的抓資料
   const styleRef = useRef({ isDark, scale, opacity });
   styleRef.current = { isDark, scale, opacity };
@@ -103,30 +104,25 @@ export function useGroundwaterWellsLayer(
     if (!map) return;
 
     let cancelled = false;
-    let pollTimer: ReturnType<typeof setInterval> | null = null;
 
     const attach = () => {
       if (cancelled) return;
-      if (!map.isStyleLoaded()) return;
       const st = styleRef.current;
+      const isNewSource = !map.getSource(SOURCE_ID); // 首次或換底圖後：source 是空的，要重灌
       ensureLayers(map, st.isDark, st.scale, st.opacity);
+      if (isNewSource && rowsRef.current) (map.getSource(SOURCE_ID) as GeoJSONSource).setData(buildFC(rowsRef.current));
       updatePaint(map, st.isDark, st.scale, st.opacity);
       setLayerVisibility(map, true);
-      if (pollTimer) {
-        clearInterval(pollTimer);
-        pollTimer = null;
-      }
     };
 
-    if (map.isStyleLoaded()) attach();
-    else pollTimer = setInterval(attach, 200);
+    const unmount = mountOnStyle(map, attach);
 
     // 資料只抓一次（靜態 backdrop；collector 60 min 更新頻率，session 內夠用）
-    if (!dataLoadedRef.current) {
+    if (!rowsRef.current) {
       fetchGroundwaterLatest()
         .then((rows) => {
           if (cancelled) return;
-          dataLoadedRef.current = true;
+          rowsRef.current = rows;
           const src = map.getSource(SOURCE_ID) as GeoJSONSource | undefined;
           if (!src) return;
           src.setData(buildFC(rows));
@@ -138,7 +134,7 @@ export function useGroundwaterWellsLayer(
 
     return () => {
       cancelled = true;
-      if (pollTimer) clearInterval(pollTimer);
+      unmount();
       try { if (map.getLayer(LAYER_CIRCLE)) setLayerVisibility(map, false); } catch { /* map 可能已銷毀 */ }
     };
   }, [mapRef, visible, mapTick]);

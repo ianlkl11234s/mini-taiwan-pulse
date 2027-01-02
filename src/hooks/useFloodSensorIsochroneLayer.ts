@@ -4,6 +4,7 @@ import type { Map as MapboxMap, FilterSpecification } from "mapbox-gl";
 // @ts-expect-error 套件未提供 ESM build 的型別宣告
 import { PmTilesSource } from "mapbox-pmtiles/dist/mapbox-pmtiles.js";
 import { fetchFloodSensorLatest, type FloodSensorRow } from "../data/floodSensorLoader";
+import { mountOnStyle } from "../lib/styleLoadReapply";
 import { useMapReadyTick } from "./useMapReadyTick";
 import { hookFillOpacity, hookFillPaint, hookLineLayout, hookLineOpacity, hookLinePaint } from "../map/lineFillSpec";
 
@@ -79,7 +80,7 @@ export function useFloodSensorIsochroneLayer(
   visible: boolean,
   opacity: number,
 ) {
-  /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
+  /** map 就緒通知（見 useMapReadyTick）；換底圖由 mountOnStyle 重掛 */
   const mapTick = useMapReadyTick(mapRef, visible);
 
   const latestRowsRef = useRef<FloodSensorRow[]>([]);
@@ -97,12 +98,10 @@ export function useFloodSensorIsochroneLayer(
     if (!map) return;
 
     let cancelled = false;
-    let pollTimer: ReturnType<typeof setInterval> | null = null;
     let refreshTimer: ReturnType<typeof setInterval> | null = null;
 
     const ensureLayer = () => {
       if (cancelled) return;
-      if (!map.isStyleLoaded()) return;
       registerSourceTypeOnce();
       if (!map.getSource(SOURCE_ID)) {
         map.addSource(SOURCE_ID, {
@@ -145,11 +144,9 @@ export function useFloodSensorIsochroneLayer(
       }
       map.setLayoutProperty(FILL_ID, "visibility", "visible");
       map.setLayoutProperty(LINE_ID, "visibility", "visible");
-      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     };
 
-    if (map.isStyleLoaded()) ensureLayer();
-    else pollTimer = setInterval(ensureLayer, 200);
+    const unmount = mountOnStyle(map, ensureLayer);
 
     const refreshColors = async () => {
       try {
@@ -170,7 +167,7 @@ export function useFloodSensorIsochroneLayer(
 
     return () => {
       cancelled = true;
-      if (pollTimer) clearInterval(pollTimer);
+      unmount();
       if (refreshTimer) clearInterval(refreshTimer);
       try {
         if (map.getLayer(FILL_ID)) map.setLayoutProperty(FILL_ID, "visibility", "none");

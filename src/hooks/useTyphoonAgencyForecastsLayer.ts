@@ -8,7 +8,7 @@ import type {
   ExpressionSpecification,
   FilterSpecification,
 } from "mapbox-gl";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { hookLineLayout, hookLineOpacity, hookLinePaint } from "../map/lineFillSpec";
 import { timeStore } from "../state/timeStore";
 import {
@@ -55,7 +55,7 @@ export function useTyphoonAgencyForecastsLayer(
   opacity: number = 0.9,
   isDark: boolean = true,
 ) {
-  const mapTick = useMapReadyTick(mapRef, visible);
+  const mapTick = useMapStyleTick(mapRef, visible);
   const isDarkRef = useRef(isDark);
   isDarkRef.current = isDark;
   const tracksRef = useRef<AgencyForecastTrack[]>([]);

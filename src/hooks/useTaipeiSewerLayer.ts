@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { Map as MapboxMap, GeoJSONSource, ExpressionSpecification } from "mapbox-gl";
 import { fetchTaipeiSewerLatest, type SewerLatestRow } from "../data/wicTaipeiLoader";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { pointRadius, pointStrokePaint } from "../map/mapStyleScale";
 import { paramDefault } from "../data/layerParamsSpec";
 
@@ -98,8 +98,8 @@ export function useTaipeiSewerLayer(
   opacity: number,
   isDark: boolean = true,
 ) {
-  /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
-  const mapTick = useMapReadyTick(mapRef, visible);
+  /** map 就緒與換底圖通知（見 useMapStyleTick） */
+  const mapTick = useMapStyleTick(mapRef, visible);
 
   const dataRef = useRef<SewerLatestRow[]>([]);
   // 樣式值走 ref：拖透明度／切主題只更新 paint，不重建抓資料的 effect 與輪詢

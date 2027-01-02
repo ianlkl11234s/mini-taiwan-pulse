@@ -7,6 +7,7 @@ import { pointRadius, pointStrokePaint } from "../map/mapStyleScale";
 import { paramDefault } from "../data/layerParamsSpec";
 import { hookCategoryFilter } from "../data/categoryFilters";
 import { HOOK_POINT_TIERS } from "../map/pointTiers";
+import { mountOnStyle } from "../lib/styleLoadReapply";
 import { useMapReadyTick } from "./useMapReadyTick";
 
 /**
@@ -77,7 +78,7 @@ export function usePowerPolesLayer(
   z5Reveal: number,
   catMask?: number,
 ) {
-  /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
+  /** map 就緒通知（見 useMapReadyTick）；換底圖由 mountOnStyle 重掛 */
   const mapTick = useMapReadyTick(mapRef, visible);
 
   useEffect(() => {
@@ -90,11 +91,9 @@ export function usePowerPolesLayer(
     }
 
     let cancelled = false;
-    let pollTimer: ReturnType<typeof setInterval> | null = null;
 
     const ensureLayer = () => {
       if (cancelled) return;
-      if (!map.isStyleLoaded()) return;
       registerSourceTypeOnce();
       if (!map.getSource(SOURCE_ID)) {
         map.addSource(SOURCE_ID, {
@@ -208,15 +207,13 @@ export function usePowerPolesLayer(
       }
       map.setLayoutProperty(HEAT_ID, "visibility", "visible");
       map.setLayoutProperty(CIRCLE_ID, "visibility", "visible");
-      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     };
 
-    if (map.isStyleLoaded()) ensureLayer();
-    else pollTimer = setInterval(ensureLayer, 200);
+    const unmount = mountOnStyle(map, ensureLayer);
 
     return () => {
       cancelled = true;
-      if (pollTimer) clearInterval(pollTimer);
+      unmount();
       try {
         if (map.getLayer(HEAT_ID)) map.setLayoutProperty(HEAT_ID, "visibility", "none");
         if (map.getLayer(CIRCLE_ID)) map.setLayoutProperty(CIRCLE_ID, "visibility", "none");

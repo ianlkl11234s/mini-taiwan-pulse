@@ -10,7 +10,7 @@ import {
 } from "../data/propertyValueAdminTypes";
 import { registerPmtilesSourceTypeOnce } from "../map/pmtilesSourceType";
 import { PMTILES_SOURCE_TYPE } from "../map/pmtilesConstants";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { hookFillOpacity, hookFillPaint, hookLineLayout, hookLineOpacity, hookLinePaint } from "../map/lineFillSpec";
 
 function firstSymbolLayerId(map: MapboxMap): string | undefined {
@@ -42,7 +42,7 @@ function applyLevelState(map: MapboxMap, data: PropertyValueAdmin, level: Proper
 export function usePropertyValueAdminLayer(
   mapRef: React.RefObject<MapboxMap | null>, visible: boolean, levelIdx: number, opacity: number, isDark = true,
 ) {
-  const mapTick = useMapReadyTick(mapRef, visible);
+  const mapTick = useMapStyleTick(mapRef, visible);
   const dataRef = useRef<PropertyValueAdmin | null>(null);
   const [dataTick, setDataTick] = useState(0);
   const level = resolvePropertyValueAdminLevel(levelIdx);

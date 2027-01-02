@@ -6,6 +6,7 @@ import {
   mountLazyCustomLayer,
 } from "../map/lazyThreeLayers";
 import type { PowerDashboard } from "../data/energyLoader";
+import { mountOnStyle } from "../lib/styleLoadReapply";
 import { useMapReadyTick } from "./useMapReadyTick";
 
 /**
@@ -40,11 +41,7 @@ export function usePowerRegionBarsLayer(
       }), () => visibleRef.current);
     };
 
-    if (map.isStyleLoaded()) mount();
-    map.on("style.load", mount);
-    return () => {
-      map.off("style.load", mount);
-      // toggle 切 OFF 不 removeLayer，只靠 scene.setVisible 控制
-    };
+    // toggle 切 OFF 不 removeLayer，只靠 scene.setVisible 控制
+    return mountOnStyle(map, mount);
   }, [mapRef, visible, dashboardRef, mapTick]);
 }

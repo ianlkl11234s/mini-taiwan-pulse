@@ -431,6 +431,8 @@ R8 面板統一（#509／#511／#513／#514）後，桌機四個入口（台灣�
    - map `load` 前的狀態變更（mapRef 尚未設定）必須在 load handler 用 ref 重放（見 MapView.tsx load handler 的補發區塊）
    - 線上排障：網址加 `?debug` → `window.__map`；access log 看 pmtiles 只有 16384 header 讀取、無後續 range＝圖層沒真的在畫
 
+   - 建層寫在 effect 裡的 hook：用 `useMapStyleTick`（就緒＋換底圖都會重跑），或 `mountOnStyle(map, mount)`（失敗等 idle、換底圖重掛）。「資料沒變就不重畫」的 ref 在新建 source 時要清掉，否則換底圖後是空圖層。實測切底圖看圖層數與筆數，測試見 `src/hooks/__tests__/basemapRemount.test.ts`（pulse-board #413）
+
 3. **觸發詞**：看到「3D 圖層／Three.js／CustomLayer／addLayer」先讀上面的 pitfall 再寫。Debug 信號：toggle ON 但畫面沒東西、console 沒 setData log → 先看 mount log 有沒有到 `mounted ✓`。
 
 ## `git add -A` 危險（2026-06-13 教訓）

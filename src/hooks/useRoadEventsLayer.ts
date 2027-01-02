@@ -16,7 +16,7 @@ import {
 } from "../data/roadEventsLoader";
 import { timeStore } from "../state/timeStore";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { pointRadius, pointStrokePaint } from "../map/mapStyleScale";
 import { paramDefault } from "../data/layerParamsSpec";
 import { hookCategoryFilter } from "../data/categoryFilters";
@@ -165,8 +165,8 @@ export function useRoadEventsLayer(
   isDark: boolean = true,
   catMask?: number,
 ) {
-  /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
-  const mapTick = useMapReadyTick(mapRef, visible);
+  /** map 就緒與換底圖通知（見 useMapStyleTick） */
+  const mapTick = useMapStyleTick(mapRef, visible);
 
   const cacheRef = useRef<Map<string, CachedDay>>(new Map());
   const activeDayRef = useRef<RoadEvent[] | null>(null);
@@ -207,6 +207,7 @@ export function useRoadEventsLayer(
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
       });
+      lastActiveSetRef.current = ""; // 新建的 source 是空的（首次或換底圖後）→ 下一個 tick 一定要重畫
     }
     if (!layersReadyRef.current || !map.getLayer(LAYER_FILL)) {
       layersReadyRef.current = buildLayers(map, isDarkRef.current, catMaskRef.current);

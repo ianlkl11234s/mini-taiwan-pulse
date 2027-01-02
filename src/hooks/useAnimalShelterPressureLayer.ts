@@ -3,7 +3,7 @@ import type { ExpressionSpecification, FillLayer, LineLayer, Map as MapboxMap } 
 import { fetchAnimalShelterPressureLatest, type AnimalShelterPressureRow } from "../data/animalShelterOutcomesLoader";
 import { registerPmtilesSourceTypeOnce } from "../map/pmtilesSourceType";
 import { PMTILES_SOURCE_TYPE } from "../map/pmtilesConstants";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { hookFillOpacity, hookFillPaint, hookLineLayout, hookLineOpacity, hookLinePaint } from "../map/lineFillSpec";
 
 /**
@@ -77,7 +77,7 @@ function applyPressureState(map: MapboxMap, rows: AnimalShelterPressureRow[]) {
 export function useAnimalShelterPressureLayer(
   mapRef: React.RefObject<MapboxMap | null>, visible: boolean, opacity: number,
 ) {
-  const mapTick = useMapReadyTick(mapRef, visible);
+  const mapTick = useMapStyleTick(mapRef, visible);
   const rowsRef = useRef<AnimalShelterPressureRow[] | null>(null);
   const [dataTick, setDataTick] = useState(0);
 

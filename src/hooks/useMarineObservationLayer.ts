@@ -11,6 +11,7 @@ import {
   type MarineSourceNetwork,
 } from "../data/marineObservationLoader";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
+import { mountOnStyle } from "../lib/styleLoadReapply";
 import { useMapReadyTick } from "./useMapReadyTick";
 import { pointRadius, pointStrokePaint } from "../map/mapStyleScale";
 import { paramDefault } from "../data/layerParamsSpec";
@@ -334,7 +335,6 @@ export function useMarineObservationLayer(
     }
 
     const mount = () => {
-      if (!map.isStyleLoaded()) return;
       const st = styleRef.current;
       ensureLayers(map, sourceNetwork, st.opacity, dataRef.current ?? EMPTY, st.isDarkTheme);
       const source = map.getSource(config.sourceId) as GeoJSONSource | undefined;
@@ -343,15 +343,13 @@ export function useMarineObservationLayer(
       setLayerVisibility(map, sourceNetwork, true);
     };
 
-    mount();
-    map.on("style.load", mount);
-    return () => { map.off("style.load", mount); };
+    return mountOnStyle(map, mount);
   }, [config.sourceId, mapRef, mapTick, sourceNetwork, visible]);
 
   // 透明度／主題：只改 paint
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !visible || !map.isStyleLoaded()) return;
+    if (!map || !visible) return;
     updatePaint(map, sourceNetwork, opacity, isDarkTheme);
   }, [isDarkTheme, mapRef, mapTick, opacity, sourceNetwork, visible]);
 }

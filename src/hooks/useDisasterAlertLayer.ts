@@ -15,7 +15,7 @@ import {
 import { ALERT_GROUP_KEYS, type AlertGroupKey } from "../data/disasterAlertTypes";
 import { timeStore } from "../state/timeStore";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { pointRadius, pointStrokePaint } from "../map/mapStyleScale";
 import { paramDefault } from "../data/layerParamsSpec";
 import { hookCategoryFilter } from "../data/categoryFilters";
@@ -219,8 +219,8 @@ export function useDisasterAlertLayer(
   /** V-4 類別篩選：各群組的 event_term bitmask（對應 `${group}CatMask`） */
   catMasks?: AlertCatMasks,
 ) {
-  /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
-  const mapTick = useMapReadyTick(mapRef);
+  /** map 就緒與換底圖通知（見 useMapStyleTick） */
+  const mapTick = useMapStyleTick(mapRef);
 
   const cacheRef = useRef<Map<string, CachedDay>>(new Map());
   const activeDayRef = useRef<DisasterAlert[] | null>(null);
@@ -270,6 +270,7 @@ export function useDisasterAlertLayer(
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
       });
+      lastActiveSetRef.current = ""; // 新建的 source 是空的（首次或換底圖後）→ 下一個 tick 一定要重畫
     }
     const probe = layerIds(ALERT_GROUP_KEYS[0]!).fill;
     if (!layersReadyRef.current || !map.getLayer(probe)) {
