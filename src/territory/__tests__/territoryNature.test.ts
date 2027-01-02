@@ -434,6 +434,10 @@ describe("20261201 狀態大類：鄉鎮值、固定級距、方向相反的等�
     expect(formatAttrValue(pir, 38.61, fmt)).toBe("38.6 年");
     expect(formatAttrValue(pir, 4.18, fmt, { lang: "en" })).toBe("4.2 years");
     expect(formatAttrValue(shelter, 1.23, fmt)).toBe("1.2 人／百人");
+    expect(formatAttrValue(shelter, 1.23, fmt, { lang: "en" })).toBe("1.2 people");
+    expect(formatAttrValue(shelter, 1.23, fmt, { lang: "ja" })).toBe("1.2 人");
+    const share = st("complaint_top_share", { unit: "%", unit_en: "%", unit_ja: "%", format: "number" });
+    for (const lang of ["zh-TW", "en", "ja"] as const) expect(formatAttrValue(share, 30.5, fmt, { lang })).toBe("30.5%");
     expect(formatAttrValue(power, 28.6755, fmt)).toBe("29 倍");
     expect(formatAttrValue(jobs, 1.563, fmt)).toBe("1.6 倍");
     expect(formatAttrValue(jobs, 1.563, fmt, { lang: "en" })).toBe("1.6×");
