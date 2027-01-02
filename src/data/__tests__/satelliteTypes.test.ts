@@ -86,6 +86,7 @@ describe("regex — 6 群名稱前綴", () => {
   it("TW regex 抓 FORMOSAT/TRITON/YUSHAN/IRIS-", () => {
     expect(TW_NAME_RE.test("FORMOSAT-7 #3")).toBe(true);
     expect(TW_NAME_RE.test("TRITON")).toBe(true);
+    expect(TW_NAME_RE.test("TRITON 1")).toBe(false); // 英國衛星，不是獵風者
     expect(TW_NAME_RE.test("YUSHAN")).toBe(true);
     expect(TW_NAME_RE.test("IRIS-C")).toBe(true);
     expect(TW_NAME_RE.test("YAOGAN 12")).toBe(false);

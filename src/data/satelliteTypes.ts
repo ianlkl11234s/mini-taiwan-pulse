@@ -148,8 +148,8 @@ export const CN_TJS_RE = /^TJS/i;
 export const CN_BEIDOU_RE = /^(BEIDOU|BD-)/i;
 export const CN_SHIYAN_RE = /^(SHIYAN|SHIJIAN|TIANTUO|TANSUO|LING\b)/i;
 
-/** 台灣衛星名稱保底（UCS country=null 的新衛星） */
-export const TW_NAME_RE = /^(FORMOSAT|TRITON\b|YUSHAN\b|IRIS-)/i;
+/** 台灣衛星名稱保底（UCS country=null 的新衛星）。TRITON 只認獵風者本名：TRITON-1 是英國衛星 */
+export const TW_NAME_RE = /^(FORMOSAT|TRITON$|YUSHAN\b|IRIS-)/i;
 
 /** 9 國軍事與地球觀測 — 名稱 regex 保底 */
 export const JP_NAME_RE = /^(IGS-OPTICAL|IGS-RADAR|IGS\b|ALOS)/i;
