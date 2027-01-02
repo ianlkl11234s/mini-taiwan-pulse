@@ -2,6 +2,7 @@ import { supabase } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { cachedOnce } from "../lib/loaderCache";
 import { cemsFacilityStatus, NUSC_GAMMA_HIGH_USVH } from "./environmentLayerTypes";
+import { isFutureTime, summarizeEffluentFreshness, type EffluentFreshness } from "./waterEffluentFreshness";
 
 /**
  * 環境即時 4 層 loader（gis-platform migration 419–422；前端一律走 public RPC，禁直打 live.*／realtime.*）。
@@ -28,8 +29,10 @@ export interface EnvLiveStatus {
   drawn?: number;
   /** RPC 有回但座標 NULL 未畫的筆數 */
   noCoord?: number;
-  /** 最新觀測時間（ISO），用來在圖例顯示資料時間 */
+  /** 最新觀測時間（ISO），用來在圖例顯示資料時間；未來時間的讀數不算 */
   latestObservedAt?: string | null;
+  /** 放流水：停更縣市與未來時間的處數 */
+  effluent?: EffluentFreshness;
 }
 
 // ── 狀態 store（圖例用 useSyncExternalStore 訂閱）────────────────────────
@@ -58,11 +61,11 @@ function finite(value: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-function maxIso(rows: Row[], field: string): string | null {
+function maxIso(rows: Row[], field: string, nowMs: number): string | null {
   let best: string | null = null;
   for (const row of rows) {
     const v = row[field];
-    if (typeof v === "string" && (best == null || v > best)) best = v;
+    if (typeof v === "string" && !isFutureTime(v, nowMs) && (best == null || v > best)) best = v;
   }
   return best;
 }
@@ -79,6 +82,7 @@ async function loadFC(
   fetchRows: () => Promise<Row[]>,
   toProps: (row: Row) => Record<string, unknown>,
   observedField: string,
+  extraStatus?: (rows: Row[], nowMs: number) => Partial<EnvLiveStatus>,
 ): Promise<PointFC> {
   const prev = getEnvLiveStatus(key);
   setStatus(key, { ...prev, state: "loading", message: undefined });
@@ -92,9 +96,10 @@ async function loadFC(
       if (lon == null || lat == null) { noCoord += 1; continue; }
       features.push({ type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] }, properties: toProps(row) });
     }
+    const now = Date.now();
     setStatus(key, {
-      state: "ok", loadedAt: Date.now(), drawn: features.length, noCoord,
-      latestObservedAt: maxIso(rows, observedField),
+      state: "ok", loadedAt: now, drawn: features.length, noCoord,
+      latestObservedAt: maxIso(rows, observedField, now), ...extraStatus?.(rows, now),
     });
     return { type: "FeatureCollection", features };
   } catch (err) {
@@ -120,9 +125,9 @@ const fetchGamma = cachedOnce(() => loadFC(
 ), 60_000);
 
 // ── 放流水連線監測 ─────────────────────────────────────────────────
-/** 顏色優先序：資料逾時 > 有超限 > 有異常 > 正常（逾時的超限仍在 popup 顯示）。 */
-export function waterEffluentStatus(row: { is_stale?: unknown; exceed_count?: unknown; abnormal_count?: unknown }): string {
-  if (row.is_stale === true) return "stale";
+/** 顏色優先序：資料逾時 > 有超限 > 有異常 > 正常（逾時的超限仍在 popup 顯示）。時間在未來的看不出新舊，比照逾時。 */
+export function waterEffluentStatus(row: { is_stale?: unknown; exceed_count?: unknown; abnormal_count?: unknown; observed_at?: unknown }): string {
+  if (row.is_stale === true || isFutureTime(row.observed_at, Date.now())) return "stale";
   if ((finite(row.exceed_count) ?? 0) > 0) return "exceed";
   if ((finite(row.abnormal_count) ?? 0) > 0) return "abnormal";
   return "normal";
@@ -135,9 +140,10 @@ const fetchEffluent = cachedOnce(() => loadFC(
     cno: row.cno, facility_name: row.facility_name, county: row.county,
     observed_at: row.observed_at, is_stale: row.is_stale === true,
     item_count: finite(row.item_count), exceed_count: finite(row.exceed_count), abnormal_count: finite(row.abnormal_count),
-    coord_source: row.coord_source, status: waterEffluentStatus(row),
+    coord_source: row.coord_source, status: waterEffluentStatus(row), future_time: isFutureTime(row.observed_at, Date.now()),
   }),
   "observed_at",
+  (rows, now) => ({ effluent: summarizeEffluentFreshness(rows, now) }),
 ), 60_000);
 
 // ── CEMS 煙道 ───────────────────────────────────────────────────

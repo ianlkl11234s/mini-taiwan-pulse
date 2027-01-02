@@ -606,88 +606,184 @@
           "paint": {
             "dark": {
               "circle-color": [
-                "match",
+                "case",
                 [
-                  "get",
-                  "level"
+                  "==",
+                  [
+                    "get",
+                    "stale"
+                  ],
+                  1
                 ],
-                "smooth",
-                "#22c55e",
-                "light",
-                "#facc15",
-                "congested",
-                "#f97316",
-                "severe",
-                "#ef4444",
-                "nodata",
                 "#7b8290",
-                "#7b8290"
+                [
+                  "match",
+                  [
+                    "get",
+                    "level"
+                  ],
+                  "smooth",
+                  "#22c55e",
+                  "light",
+                  "#facc15",
+                  "congested",
+                  "#f97316",
+                  "severe",
+                  "#ef4444",
+                  "nodata",
+                  "#7b8290",
+                  "#7b8290"
+                ]
               ],
-              "circle-opacity": 0.85,
+              "circle-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "stale"
+                  ],
+                  1
+                ],
+                0.102,
+                0.85
+              ],
               "circle-radius": 6.5,
               "circle-stroke-color": [
-                "match",
+                "case",
                 [
-                  "get",
-                  "has_icu"
+                  "==",
+                  [
+                    "get",
+                    "stale"
+                  ],
+                  1
                 ],
-                1,
-                "#ffffff",
-                "#0a0a14"
+                "#9ca3af",
+                [
+                  "match",
+                  [
+                    "get",
+                    "has_icu"
+                  ],
+                  1,
+                  "#ffffff",
+                  "#0a0a14"
+                ]
               ],
               "circle-stroke-opacity": 0.8,
               "circle-stroke-width": [
-                "match",
+                "case",
                 [
-                  "get",
-                  "has_icu"
+                  "==",
+                  [
+                    "get",
+                    "stale"
+                  ],
+                  1
                 ],
-                1,
-                2.2,
-                1
+                1.5,
+                [
+                  "match",
+                  [
+                    "get",
+                    "has_icu"
+                  ],
+                  1,
+                  2.2,
+                  1
+                ]
               ]
             },
             "light": {
               "circle-color": [
-                "match",
+                "case",
                 [
-                  "get",
-                  "level"
+                  "==",
+                  [
+                    "get",
+                    "stale"
+                  ],
+                  1
                 ],
-                "smooth",
-                "#22c55e",
-                "light",
-                "#facc15",
-                "congested",
-                "#f97316",
-                "severe",
-                "#ef4444",
-                "nodata",
                 "#6b7280",
-                "#6b7280"
+                [
+                  "match",
+                  [
+                    "get",
+                    "level"
+                  ],
+                  "smooth",
+                  "#22c55e",
+                  "light",
+                  "#facc15",
+                  "congested",
+                  "#f97316",
+                  "severe",
+                  "#ef4444",
+                  "nodata",
+                  "#6b7280",
+                  "#6b7280"
+                ]
               ],
-              "circle-opacity": 0.85,
+              "circle-opacity": [
+                "case",
+                [
+                  "==",
+                  [
+                    "get",
+                    "stale"
+                  ],
+                  1
+                ],
+                0.102,
+                0.85
+              ],
               "circle-radius": 6.5,
               "circle-stroke-color": [
-                "match",
+                "case",
                 [
-                  "get",
-                  "has_icu"
+                  "==",
+                  [
+                    "get",
+                    "stale"
+                  ],
+                  1
                 ],
-                1,
-                "#ffffff",
-                "#ffffff"
+                "#4b5563",
+                [
+                  "match",
+                  [
+                    "get",
+                    "has_icu"
+                  ],
+                  1,
+                  "#ffffff",
+                  "#ffffff"
+                ]
               ],
               "circle-stroke-opacity": 0.9,
               "circle-stroke-width": [
-                "match",
+                "case",
                 [
-                  "get",
-                  "has_icu"
+                  "==",
+                  [
+                    "get",
+                    "stale"
+                  ],
+                  1
                 ],
-                1,
-                2.2,
-                1
+                1.5,
+                [
+                  "match",
+                  [
+                    "get",
+                    "has_icu"
+                  ],
+                  1,
+                  2.2,
+                  1
+                ]
               ]
             }
           },

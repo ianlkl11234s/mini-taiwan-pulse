@@ -15,7 +15,7 @@ import { BRIDGE_RESILIENCE_COLORS, BRIDGE_RESILIENCE_LIMITS_TEXT, BRIDGE_RESILIE
 import { useBridgeResilienceOrigin } from "../../data/bridgeResilienceStore";
 import { BSS_BRIDGE_ACCESS_COLORS, BSS_BRIDGE_V5_LINE_COLORS } from "../../data/bssBridgeTypes";
 import { LIQUEFACTION_SITE_COLOR, SOIL_POTENTIAL_CLASSES, WEAK_SOIL_CLASS_UPPER_M, WEAK_SOIL_COLORS, WEAK_SOIL_MIN_ZOOM, WEAK_SOIL_SPT_THRESHOLD } from "../../data/soilLiquefactionTypes";
-import { COLORS, RADIUS, FONT_SIZE } from "../../styles/designTokens";
+import { COLORS, LIGHT, RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { type LayerVisibility } from "../../types";
 import { ALERT_GROUPS, ALERT_GROUP_KEYS } from "../../data/disasterAlertTypes";
 import { NEWS_CATEGORIES } from "../../data/newsEventTypes";
@@ -27,6 +27,8 @@ import { FIRE_STATION_CATS, FIRE_HYDRANT_CATS, FIRE_EVENT_CATS, FIRE_ISOCHRONE_B
 import { MOUNTAIN_RESCUE_CAUSES } from "../../data/mountainSafetyTypes";
 import { NUCLEAR_DOSE_THRESHOLDS, NUCLEAR_LEVEL_COLORS, type NuclearDoseLevel } from "../../data/nuclearLoader";
 import { ER_LEVEL_COLORS, ER_LEVEL_LABELS, ER_CONGESTION_THRESHOLDS, type ErCongestionLevel } from "../../data/erCongestionTypes";
+import { ER_STALE_MINUTES, useErHospitalStatus } from "../../data/erHospitalStatus";
+import { formatTaiwanMinute, formatTaiwanShort } from "../featureInfo/shared";
 import { DenseHeatmapLegendRow, FireCatRows } from "./legendShared";
 
 type LabelKeyCat = { color: string; key: MessageKey };
@@ -724,6 +726,40 @@ export function NuclearLegend() {
   );
 }
 
+/** 狀態列（精簡模式也顯示，過期與讀取失敗不能被收掉） */
+function ErStatusLine({ children, warn = false }: { children: React.ReactNode; warn?: boolean }) {
+  const t = useLegendTheme();
+  const warnColor = t.isDark ? COLORS.statusWarn : LIGHT.statusWarn;
+  return <div role="status" style={{ marginTop: 3, fontSize: FONT_SIZE.xs, fontWeight: warn ? 600 : 400, color: warn ? warnColor : t.textMuted, lineHeight: 1.4 }}>{children}</div>;
+}
+
+const ER_LAGGING_LISTED = 3;
+
+function ErFreshness() {
+  const i18n = useLocale();
+  const s = useErHospitalStatus();
+  if (s.kind === "loading") return null;
+  if (s.kind === "error") return <ErStatusLine warn>{i18n.t("legend.hazard.erLoadFailed")}</ErStatusLine>;
+  if (s.kind === "empty") return <ErStatusLine warn>{i18n.t("legend.hazard.erEmpty")}</ErStatusLine>;
+  const iso = (ms: number) => new Date(ms).toISOString();
+  const names = s.lagging.slice(0, ER_LAGGING_LISTED).map((h) => `${h.name} ${formatTaiwanShort(iso(h.observedMs))}`)
+    .join(i18n.active === "en" ? ", " : "、") + (s.lagging.length > ER_LAGGING_LISTED ? "…" : "");
+  return (
+    <>
+      {s.staleHours == null
+        ? <ErStatusLine>{i18n.t("legend.hazard.erObserved", { time: formatTaiwanMinute(iso(s.latestMs)) })}</ErStatusLine>
+        : <ErStatusLine warn>{i18n.t("legend.hazard.erStale", { time: formatTaiwanMinute(iso(s.latestMs)), hours: i18n.formatNumber(s.staleHours) })}</ErStatusLine>}
+      {s.lagging.length > 0 && <ErStatusLine warn>{i18n.t("legend.hazard.erLagging", { count: i18n.formatNumber(s.lagging.length), names })}</ErStatusLine>}
+      {s.refreshFailed && <ErStatusLine warn>{i18n.t("legend.hazard.erRefreshFailed")}</ErStatusLine>}
+      {s.hasStale && (
+        <LegendRow swatch={<SwatchDot color="transparent" opacity={1} stroke={ER_LEVEL_COLORS.nodata} strokeWidth={1.5} />}>
+          {i18n.t("legend.hazard.erStaleRow", { n: ER_STALE_MINUTES })}
+        </LegendRow>
+      )}
+    </>
+  );
+}
+
 export function ErCongestionLegend() {
   const i18n = useLocale();
   const rows: { key: ErCongestionLevel; label: string }[] = [
@@ -736,13 +772,11 @@ export function ErCongestionLegend() {
   return (
     <div>
       <LegendTitle zh={i18n.t("legend.hazard.erTitle")} />
+      <ErFreshness />
       {rows.map((row) => (
-        <div key={row.key} style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 3 }}>
-          <SwatchDot color={ER_LEVEL_COLORS[row.key]} />
-          <span style={{ fontSize: FONT_SIZE.sm, color: COLORS.textDefault }}>
-            {enumLabel("erLevel", row.key, ER_LEVEL_LABELS[row.key], i18n)} · {row.label}
-          </span>
-        </div>
+        <LegendRow key={row.key} swatch={<SwatchDot color={ER_LEVEL_COLORS[row.key]} />}>
+          {enumLabel("erLevel", row.key, ER_LEVEL_LABELS[row.key], i18n)} · {row.label}
+        </LegendRow>
       ))}
       <LegendNote style={{ marginTop: 6, lineHeight: 1.35 }}>
         {i18n.t("legend.hazard.erIcu")}<br />

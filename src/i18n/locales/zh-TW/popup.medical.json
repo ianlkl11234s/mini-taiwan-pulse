@@ -17,6 +17,7 @@
   "popup.medical.erHospital": "急診醫院",
   "popup.medical.erCongestion": "急診壅塞",
   "popup.medical.erCongestionValue": "{level}（等一般病床 {count}）",
+  "popup.medical.erStale": "這是 {hours} 小時前的舊資料，不是現況。",
   "popup.medical.waitSee": "等待看診",
   "popup.medical.waitBed": "等待住院",
   "popup.medical.waitIcu": "等待加護病房 (ICU)",
