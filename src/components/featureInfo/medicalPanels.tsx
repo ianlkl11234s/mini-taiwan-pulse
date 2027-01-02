@@ -7,6 +7,7 @@ import {
   classifyErCongestion, ER_LEVEL_COLORS, ER_LEVEL_LABELS, ER_CONGESTION_THRESHOLDS,
 } from "../../data/erCongestionTypes";
 import { fetchErHospital24h } from "../../data/erHospitalLoader";
+import { isErStale } from "../../data/erHospitalStatus";
 import { TimeseriesSparkline, type SparklinePoint } from "../TimeseriesSparkline";
 import { Row, SourceFooter } from "./shared";
 import { DARK_FEATURE, useFeatureTheme } from "./featureTheme";
@@ -223,6 +224,7 @@ export function MedicalIsochronePanel({ props }: { props: Record<string, unknown
 /** 急診壅塞 popup — 醫院量能 + 24h「等一般病床」折線（async 骨架比照 GroundwaterPanel） */
 export function EmergencyHospitalPanel({ props }: { props: Record<string, unknown> }) {
   const i18n = useLocale();
+  const theme = useFeatureTheme();
   const { t: tr, formatNumber, formatDateTime } = i18n;
   const hospId = String(props.hosp_id ?? "");
   const title = String(props.hosp_name ?? tr("popup.medical.erHospital"));
@@ -236,7 +238,8 @@ export function EmergencyHospitalPanel({ props }: { props: Record<string, unknow
   const obsTs = props.observed_ts == null ? null : Number(props.observed_ts);
 
   const level = classifyErCongestion(waitGeneral);
-  const levelColor = ER_LEVEL_COLORS[level];
+  const stale = obsTs != null && isErStale(obsTs * 1000, Date.now());
+  const levelColor = ER_LEVEL_COLORS[stale ? "nodata" : level];
 
   const [series, setSeries] = useState<SparklinePoint[]>([]);
   const [loadingTs, setLoadingTs] = useState(true);
@@ -263,8 +266,13 @@ export function EmergencyHospitalPanel({ props }: { props: Record<string, unknow
     <>
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
         <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: levelColor, flexShrink: 0, boxShadow: `0 0 6px ${levelColor}` }} />
-        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: "#fff", letterSpacing: 0.5 }}>{title}</div>
+        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: theme.textStrong, letterSpacing: 0.5 }}>{title}</div>
       </div>
+      {stale && (
+        <div role="status" style={{ marginBottom: 6, fontSize: FONT_SIZE.sm, color: theme.warn, lineHeight: 1.4 }}>
+          {tr("popup.medical.erStale", { hours: formatNumber(Math.floor((Date.now() / 1000 - obsTs) / 3600)) })}
+        </div>
+      )}
       <Row field="county" value={area} />
       <Row field="tier" value={levelName} />
       <Row label={tr("popup.medical.erCongestion")} value={tr("popup.medical.erCongestionValue", { level: enumLabel("erLevel", level, ER_LEVEL_LABELS[level], i18n), count: fmt(waitGeneral) })} color={levelColor} />
@@ -273,7 +281,7 @@ export function EmergencyHospitalPanel({ props }: { props: Record<string, unknow
       <Row label={tr("popup.medical.waitIcu")} value={fmt(waitIcu)} color={waitIcu != null && waitIcu > 0 ? "#ffffff" : undefined} />
       {inform ? <Row label={tr("popup.medical.informFlag")} value={inform} /> : null}
       {obsTs != null && (
-        <Row field="observedAt" value={(i18n.active === "zh-TW" ? formatDateTime(new Date(obsTs * 1000), DT_FULL).slice(5, 16) : formatDateTime(new Date(obsTs * 1000), { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }))} color="rgba(255,255,255,0.35)" />
+        <Row field="observedAt" value={(i18n.active === "zh-TW" ? formatDateTime(new Date(obsTs * 1000), DT_FULL).slice(5, 16) : formatDateTime(new Date(obsTs * 1000), { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }))} color={theme.textMuted} />
       )}
 
       <div style={{ marginTop: 8, fontSize: FONT_SIZE.xs, color: COLORS.textMuted, letterSpacing: 0.5 }}>
