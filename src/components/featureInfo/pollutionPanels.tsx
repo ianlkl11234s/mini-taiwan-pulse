@@ -13,7 +13,7 @@ import {
   type PollutionMedium, type PollutionPenaltySeverity,
 } from "../../data/pollutionTypes";
 import { fetchToxicPermits, normalizeEmsno, type ToxicPermitInfo } from "../../data/toxicPermitsLoader";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 
 function sevLabel(sev: number, i18n: I18nContext): string {
   const b = SEVERITY_BANDS.find((x) => x.sev === sev);
@@ -40,6 +40,7 @@ const REASON_LABELS: Record<string, string> = {
 };
 
 export function PollutionFacilityPanel({ props }: PanelProps) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t } = i18n;
   const maxSev = Number(props.max_sev ?? 0);
@@ -60,7 +61,7 @@ export function PollutionFacilityPanel({ props }: PanelProps) {
         })}
       </div>
       <ToxicPermitsBlock emsno={props.emsno} />
-      <div style={{ marginTop: 8, fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>
+      <div style={{ marginTop: 8, fontSize: 11, color: dataTextColor("#94a3b8", theme), lineHeight: 1.4 }}>
         {t("popup.pollution.facilityNote")}
       </div>
     </div>
@@ -107,7 +108,7 @@ export function ToxicPermitsBlock({ emsno }: { emsno: unknown }) {
   const acts = info.activities.map((a) => enumLabel("toxicActivity", a, a, i18n)).join(t("popup.common.listSeparator"));
   return (
     <div style={{ marginTop: 8, paddingTop: 6, borderTop: `1px solid ${theme.borderSoft}` }}>
-      <div style={{ fontSize: 12, fontWeight: 700, color: POLLUTION_MEDIUM_COLORS.toxic, marginBottom: 2 }}>{t("popup.pollution.toxicTitle")}</div>
+      <div style={{ fontSize: 12, fontWeight: 700, color: dataTextColor(POLLUTION_MEDIUM_COLORS.toxic, theme), marginBottom: 2 }}>{t("popup.pollution.toxicTitle")}</div>
       <Row label={t("popup.pollution.toxicChems")} value={chemText} />
       <Row label={t("popup.pollution.toxicActivities")} value={acts} />
       <Row label={t("popup.pollution.toxicPermits")} value={info.validPermits > 0 ? t("popup.pollution.toxicPermitCount", { n: formatNumber(info.validPermits) }) : t("popup.pollution.toxicPermitNone")} />
@@ -119,6 +120,7 @@ export function ToxicPermitsBlock({ emsno }: { emsno: unknown }) {
 }
 
 export function PollutionPenaltyPanel({ props }: PanelProps) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t, formatNumber } = i18n;
   const medium = String(props.event_medium ?? "other") as PollutionMedium;
@@ -154,7 +156,7 @@ export function PollutionPenaltyPanel({ props }: PanelProps) {
         </div>
       )}
       <Row label={t("popup.pollution.improveStatus")} value={String(props.is_improve ?? "")} />
-      <div style={{ marginTop: 8, fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>
+      <div style={{ marginTop: 8, fontSize: 11, color: dataTextColor("#94a3b8", theme), lineHeight: 1.4 }}>
         {t("popup.pollution.geocodeMethod", { value: enumLabel("pollutionPrecision", String(props.geocode_precision ?? "unknown"), PRECISION_LABELS[String(props.geocode_precision ?? "unknown")] ?? String(props.geocode_precision ?? ""), i18n) })}
       </div>
       <SourceFooter props={{ source_org: t("popup.pollution.penaltySourceOrg"), source_url: "https://data.moenv.gov.tw/dataset/detail/EMS_P_46" }} />
@@ -163,6 +165,7 @@ export function PollutionPenaltyPanel({ props }: PanelProps) {
 }
 
 export function PollutionSitePanel({ props }: PanelProps) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t } = i18n;
   const active = Number(props.is_active ?? 0) === 1;
@@ -178,7 +181,7 @@ export function PollutionSitePanel({ props }: PanelProps) {
       <div style={{ marginTop: 6 }}>
         <Badge label={active ? t("popup.pollution.stillControlled") : t("popup.pollution.released")} on={active} color="#dc2626" />
       </div>
-      <div style={{ marginTop: 8, fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>
+      <div style={{ marginTop: 8, fontSize: 11, color: dataTextColor("#94a3b8", theme), lineHeight: 1.4 }}>
         {t("popup.pollution.siteNote")}
       </div>
     </div>

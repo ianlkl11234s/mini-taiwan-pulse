@@ -13,7 +13,7 @@ import {
 } from "../../data/energyLoader";
 import { Sparkline } from "../intel/monitor/PressureRing";
 import { FONT_DATA, FONT_SIZE } from "../../styles/designTokens";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
 import { placeTown } from "../../i18n/placeText";
 import { enumLabel } from "../../i18n/dataText";
@@ -106,7 +106,7 @@ function PlantOutput24h({ plantName, color }: { plantName: string; color: string
         }}
       >
         <span>{tr("popup.energy.output24h")}</span>
-        <span style={{ color: deltaColor, fontFamily: FONT_DATA }}>
+        <span style={{ color: dataTextColor(deltaColor, t), fontFamily: FONT_DATA }}>
           {deltaSign} {Math.abs(delta).toFixed(0)}
         </span>
       </div>
@@ -183,7 +183,7 @@ function UnitDrillDownBlock({ facilityId }: { facilityId: string }) {
 
   if (!facilityId) return null;
   if (err) return (
-    <div style={{ marginTop: 8, fontSize: FONT_SIZE.xs, color: "#f87171" }}>{tr("popup.energy.unitError", { error: err })}</div>
+    <div style={{ marginTop: 8, fontSize: FONT_SIZE.xs, color: dataTextColor("#f87171", t)}}>{tr("popup.energy.unitError", { error: err })}</div>
   );
   if (!units || units.length === 0) return null;
 
@@ -225,7 +225,7 @@ function UnitDrillDownBlock({ facilityId }: { facilityId: string }) {
               <span style={{ color: hasOutput ? t.textDefault : t.textDim }}>
                 {u.net_gen_mw != null ? fmtMW(u.net_gen_mw) : "—"}
               </span>
-              <span style={{ color: rateColor, textAlign: "right" }}>
+              <span style={{ color: dataTextColor(rateColor, t), textAlign: "right" }}>
                 {rate != null ? `${rate.toFixed(0)}%` : "—"}
               </span>
             </div>
@@ -261,7 +261,7 @@ function FacilityProvenanceBlock({ facilityId }: { facilityId: string }) {
   }, [facilityId]);
 
   if (!facilityId) return null;
-  if (err) return <div style={{ marginTop: 8, fontSize: FONT_SIZE.xs, color: "#f87171" }}>provenance: {err}</div>;
+  if (err) return <div style={{ marginTop: 8, fontSize: FONT_SIZE.xs, color: dataTextColor("#f87171", t)}}>provenance: {err}</div>;
   if (!pv) return null;
 
   const tierColor = pv.source_priority != null ? (TIER_COLOR[pv.source_priority] ?? t.textDim) : t.textDim;
@@ -290,7 +290,7 @@ function FacilityProvenanceBlock({ facilityId }: { facilityId: string }) {
             href={pv.source_dataset_url}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "#67e8f9", textDecoration: "underline" }}
+            style={{ color: dataTextColor("#67e8f9", t), textDecoration: "underline" }}
           >
             {tr("popup.energy.openDataset")}
           </a>
@@ -309,7 +309,7 @@ function FacilityProvenanceBlock({ facilityId }: { facilityId: string }) {
             background: "rgba(167,139,250,0.15)",
             border: "1px solid rgba(167,139,250,0.5)",
             fontSize: FONT_SIZE.xs,
-            color: "#c4b5fd",
+            color: dataTextColor("#c4b5fd", t, "rgba(167,139,250,0.15)"),
           }}
           title={tr("popup.energy.agentBadgeTitle")}
         >
@@ -499,6 +499,7 @@ export function FossilFuelFacilityPanel({ props }: { props: Record<string, unkno
 }
 
 export function GeothermalWellPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const { t } = useLocale();
   const reportUrl = String(props.report_url || "");
   const figureUrl = String(props.figure_url || "");
@@ -511,12 +512,12 @@ export function GeothermalWellPanel({ props }: { props: Record<string, unknown> 
       {reportUrl && (
         <div style={{ marginTop: 6 }}>
           <a href={reportUrl} target="_blank" rel="noopener noreferrer"
-            style={{ color: "#22d3ee", fontSize: FONT_SIZE.sm, textDecoration: "underline" }}>
+            style={{ color: dataTextColor("#22d3ee", theme), fontSize: FONT_SIZE.sm, textDecoration: "underline" }}>
             {t("popup.energy.openReport")}
           </a>
           {figureUrl && (
             <a href={figureUrl} target="_blank" rel="noopener noreferrer"
-              style={{ marginLeft: 12, color: "#22d3ee", fontSize: FONT_SIZE.sm, textDecoration: "underline" }}>
+              style={{ marginLeft: 12, color: dataTextColor("#22d3ee", theme), fontSize: FONT_SIZE.sm, textDecoration: "underline" }}>
               {t("popup.energy.openFigure")}
             </a>
           )}
@@ -861,6 +862,7 @@ export function GasCoverageTaisugarPanel({ props }: { props: Record<string, unkn
 }
 
 export function EvIslandPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const { t } = useLocale();
   const distM = Number(props.dist_m);
   const isFar = Number.isFinite(distM) && distM >= 30000;
@@ -871,7 +873,7 @@ export function EvIslandPanel({ props }: { props: Record<string, unknown> }) {
         <div style={{
           marginTop: 8, padding: "6px 8px",
           background: "rgba(242,53,53,0.12)", border: "1px solid rgba(242,53,53,0.4)",
-          borderRadius: 4, color: "#F23535", fontSize: FONT_SIZE.sm, lineHeight: 1.4,
+          borderRadius: 4, color: dataTextColor("#F23535", theme, "rgba(242,53,53,0.12)"), fontSize: FONT_SIZE.sm, lineHeight: 1.4,
         }}>
           {t("popup.energy.chargingIsland")}
         </div>

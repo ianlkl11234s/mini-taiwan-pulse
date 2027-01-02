@@ -1,7 +1,7 @@
 import { Row } from "./shared";
 import { useLocale } from "../../state/localeStore";
 import { placeName, placeTown } from "../../i18n/placeText";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import {
   LIGHTNING_TYPE_LABELS,
   lightningTypeColor,
@@ -173,7 +173,7 @@ export function NuclearStationPanel({ props }: { props: Record<string, unknown> 
             marginTop: 8, padding: "6px 8px", borderRadius: 6,
             background: "rgba(239,68,68,0.12)",
             border: "1px solid rgba(239,68,68,0.4)",
-            fontSize: 11, lineHeight: 1.4, color: "#fca5a5",
+            fontSize: 11, lineHeight: 1.4, color: dataTextColor("#fca5a5", t, "rgba(239,68,68,0.12)"),
           }}
         >
           {tr("popup.hazard.alarmNote", { threshold: NUCLEAR_DOSE_THRESHOLDS.warning })}

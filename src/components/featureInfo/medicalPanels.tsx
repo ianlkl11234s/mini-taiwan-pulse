@@ -10,7 +10,7 @@ import { fetchErHospital24h } from "../../data/erHospitalLoader";
 import { isErStale } from "../../data/erHospitalStatus";
 import { TimeseriesSparkline, type SparklinePoint } from "../TimeseriesSparkline";
 import { Row, SourceFooter } from "./shared";
-import { DARK_FEATURE, useFeatureTheme } from "./featureTheme";
+import { DARK_FEATURE, dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
 import { placeName, placeTown } from "../../i18n/placeText";
 import { enumLabel } from "../../i18n/dataText";
@@ -214,7 +214,7 @@ export function MedicalIsochronePanel({ props }: { props: Record<string, unknown
       {minutes != null && <Row label={tr("popup.medical.driveToNearest")} value={tr("popup.medical.minutes", { value: minutes.toFixed(1) })} color={accentColor} />}
       {nearest && <Row label={tr("popup.medical.nearestHospital")} value={nearest} />}
       {nearestCat && <Row label={tr("popup.medical.hospitalTier")} value={nearestCat.replace("hospital_", "").replace("_", " ")} />}
-      <div style={{ fontSize: FONT_SIZE.xs, color: "rgba(255,180,80,0.7)", marginTop: 6, lineHeight: 1.4 }}>
+      <div style={{ fontSize: FONT_SIZE.xs, color: dataTextColor("rgba(255,180,80,0.7)", t), marginTop: 6, lineHeight: 1.4 }}>
         ⚠️ {enumLabel("medicalNote", "isochrone", MEDICAL_ISOCHRONE_NOTE, i18n)}
       </div>
     </>

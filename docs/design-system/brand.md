@@ -13,14 +13,14 @@
 | 手機標頭 | `MTP`。只用在放不下全名的地方，不用在對外文字 | `src/App.tsx` 手機標頭 |
 | 部落格 | **Pulse 筆記** | `src/blog/generator.ts` `BLOG_NAME` |
 | 一句話說明 | 台灣即時脈動地圖 | `index.html` `<title>` |
-| 標語 | 用開放資料，把台灣畫成一張會呼吸的地圖。／Taiwan as a living map, drawn from open data | `index.html`、`public/llms.txt` |
+| 標語 | 用開放資料，把台灣畫成一張會呼吸的地圖。／Taiwan as a living map, drawn from open data。說明文字較長時，後面接「也能看其他國家的開放資料。」 | `index.html`、`public/llms.txt` |
 | 作者署名 | Migu | `src/blog/generator.ts` `BLOG_AUTHOR` |
 
 ## 2. 圖示與字標
 
 | 項目 | 現況 | 正本 |
 |---|---|---|
-| 圖示 | 深色圓底、三道往上拱的弧線（藍、青、橘）、頂端一個黃點 | `index.html` 的 `rel="icon"`（內嵌 SVG；`card.html`、`embed.html`、`privacy.html` 同一份） |
+| 圖示 | 深色圓底、三道往上拱的弧線（藍、青、橘）、頂端一個黃點 | `public/favicon.svg`（所有頁面共用）；手機主畫面 `public/apple-touch-icon.png`（180×180，由同一份 SVG 輸出） |
 | 字標 | 等寬粗體文字，不是圖檔 | `spec.md` §4.2、§5.18 |
 | 開站主視覺 | 台灣與離島輪廓、九個城市點由北往南亮起 | `spec.md` §5.33、`src/components/boot/` |
 
@@ -49,26 +49,26 @@
 
 | 項目 | 現況 | 正本 |
 |---|---|---|
-| 網站分享預覽圖 | 1200×630，深色地圖、左下字標 | `public/screenshots/og-image.jpg` |
+| 網站分享預覽圖 | 1200×630，深色地圖、左下字標 | `public/screenshots/og-image.jpg`；版型 `scripts/design/brand/og-image.html`。用瀏覽器開 `?bg=<底圖網址>`，1200×630 截圖後存成 JPG |
 | 文章封面 | 深色、淺色各一張，只用正式站截圖 | `.claude/skills/blog-writing/SKILL.md` §6 |
 | 網站截圖 | 用拍攝模式 | `spec.md` §5.20 |
 | 地圖來源標示 | 對外圖片要看得到 Mapbox 與 OpenStreetMap 的標示 | `spec.md` §5.38 |
 | 海報與動畫 | 另一套視覺，標題用宋體、內文用黑體，不套用介面字型 | GIS 工作區 `map-atelier/STYLES.md`、`shared/lib/poster.py` |
 
-## 6. 待站主決定
+## 6. 已決定與待完成
 
-以下是核對時發現的不一致或缺項。定案前照「現行寫法」做，不要自行補。
+站主 2027-01-02 決定：
 
-| 代號 | 問題 | 目前狀況 |
+| 題目 | 決定 | 狀態 |
 |---|---|---|
-| B-1 | 一句話說明有兩套 | 網站標題「台灣即時脈動地圖」；分享預覽圖「台灣開放資料觀測平台」 |
-| B-2 | 標語有兩套 | 網站「把台灣畫成一張會呼吸的地圖」；分享預覽圖「看見台灣的形狀與脈動」 |
-| B-3 | 沒有獨立的圖示檔 | 只有內嵌在網頁裡的 SVG；沒有手機主畫面圖示與瀏覽器工具列顏色（`theme-color`）。部落格引用 `/favicon.svg`，但檔案不存在，文章頁沒有圖示 |
-| B-4 | 海報、影片沒有固定的署名方式 | 字標要不要放、放哪裡，沒有規則 |
-| B-5 | 網站已涵蓋多國，名稱與說明仍只講台灣 | 沒有寫過對外怎麼說明 |
+| 一句話說明 | 全部用「台灣即時脈動地圖」 | 已改分享預覽圖 |
+| 標語 | 全部用「把台灣畫成一張會呼吸的地圖」 | 已改分享預覽圖 |
+| 圖示檔 | 用現有圖案輸出成檔案，不重新設計 | 已補 `favicon.svg` 與手機主畫面圖示 |
+| 多國資料 | 名稱不變，說明補一句「也能看其他國家的開放資料。」 | 已改網站說明與 `llms.txt` |
+| 海報與影片署名 | 固定在角落放小字「Mini Taiwan Pulse」與資料來源 | 位置與大小等樣張定案 |
 
 ## 7. 怎麼保持最新
 
 1. 改名稱、標語、圖示、主色、字型或對外圖片時，同一個 PR 更新這一份。
 2. 改 `spec.md` 或 `map-layers.md` 時，同一個 PR 在 [`CHANGELOG.md`](./CHANGELOG.md) 記一筆。`npm run check:design-log` 會擋。
-3. 第 6 節有定案時，把結果移到對應章節，並在 `CHANGELOG.md` 記下日期。
+3. 第 6 節有新決定或完成時，把結果移到對應章節，並在 `CHANGELOG.md` 記下日期。
