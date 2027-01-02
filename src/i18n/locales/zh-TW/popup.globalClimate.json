@@ -41,8 +41,6 @@
   "popup.globalClimate.destination": "目的地（自報）",
   "popup.globalClimate.speedCourse": "航速 / 航向",
   "popup.globalClimate.mmsiFlag": "MMSI / 旗國",
-  "popup.globalClimate.hoursValue": "{value} 小時",
-  "popup.globalClimate.gfwDaily": "Global Fishing Watch（daily vessel presence；非即時）",
   "popup.globalClimate.utcHour": "UTC 小時",
   "popup.globalClimate.dominantHour": "點擊主導小時",
   "popup.globalClimate.vesselsInCell": "格內船數",

@@ -99,9 +99,9 @@ describe("parseUrlState — 圖層安全過濾", () => {
   });
 
   it("已下架的圖層：舊分享網址照常開，其他層與其參數不受影響", () => {
-    const s = parseUrlState(`?${V}&layers=aisstreamVessels,gfwVesselPresence&p.gfwVesselPresenceOpacity=0.5&p.aisstreamVesselsOpacity=0.3`);
-    expect(s.layers).toEqual(["gfwVesselPresence"]);
-    expect(s.params?.gfwVesselPresenceOpacity).toBe(0.5);
+    const s = parseUrlState(`?${V}&layers=aisstreamVessels,gfwVesselPresence,gfwHourlyGrid&p.gfwHourlyGridOpacity=0.5&p.aisstreamVesselsOpacity=0.3&p.gfwVesselPresenceOpacity=0.3`);
+    expect(s.layers).toEqual(["gfwHourlyGrid"]);
+    expect(s.params?.gfwHourlyGridOpacity).toBe(0.5);
     expect(() => parseUrlState(`?${V}&layers=aisstreamVessels&cmp=1&cmpl=aisstreamVessels&pm=aisstreamVessels:x`)).not.toThrow();
   });
 

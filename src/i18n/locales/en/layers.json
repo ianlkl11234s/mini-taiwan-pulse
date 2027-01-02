@@ -599,7 +599,6 @@
   "layer.fireIsochrone": "Fire Response Isochrones",
   "layer.urbanFormGrid": "Urban Form Grid",
   "layer.librarySeats": "Library Seat Availability",
-  "layer.gfwVesselPresence": "GFW Daily Vessel Presence (Legacy)",
   "layer.gfwHourlyGrid": "GFW Hourly Vessel Grid",
   "layer.gfwHourlyTracks": "GFW Approximate Hourly Vessel Tracks",
   "layer.gfwFishingEffort": "GFW Daily Fishing Effort",
