@@ -162,6 +162,7 @@
   "popup.environmentLayer.otherItems_other": "{count} other parameters",
   "popup.environmentLayer.effluentDefault": "Effluent monitoring facility",
   "popup.environmentLayer.effluentStale": "Data stale (not updated for over 3 hours)",
+  "popup.environmentLayer.effluentFuture": "The source time is in the future, so the age is unknown",
   "popup.environmentLayer.effluentSummary": "Parameters: {items}; over limit: {exceed}, abnormal: {abnormal}",
   "popup.environmentLayer.judge": "Determination",
   "popup.environmentLayer.effluentJudge": "Exceedance follows the upstream status \"over limit\"; it is not recalculated from standard values",

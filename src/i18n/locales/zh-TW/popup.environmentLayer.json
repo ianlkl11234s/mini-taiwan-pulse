@@ -162,6 +162,7 @@
   "popup.environmentLayer.otherItems_other": "其他 {count} 項",
   "popup.environmentLayer.effluentDefault": "放流水監測設施",
   "popup.environmentLayer.effluentStale": "資料逾時（超過 3 小時未更新）",
+  "popup.environmentLayer.effluentFuture": "來源的觀測時間在未來，看不出新舊",
   "popup.environmentLayer.effluentSummary": "{items} 項；超限 {exceed}、異常 {abnormal}",
   "popup.environmentLayer.judge": "判定",
   "popup.environmentLayer.effluentJudge": "是否超標，以來源標示的「超限值」為準，不自行用標準值推算",
