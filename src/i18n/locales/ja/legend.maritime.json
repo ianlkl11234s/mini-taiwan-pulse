@@ -78,7 +78,7 @@
   "legend.maritime.freshFuture": "{date} UTC（未来の日付）",
   "legend.maritime.darkTitle": "GFW SAR（AIS未照合）",
   "legend.maritime.darkRow": "点の大きさ＝同一セルのSAR検出数",
-  "legend.maritime.darkNote": "点はGFW HIGHグリッドの中心です。「AISと照合できない」ことは違法や暗船を意味せず、船が意図的にAISを切ったことの確認にもなりません。",
+  "legend.maritime.darkNote": "点はGFW HIGHグリッドの中心です。「AISと照合できない」ことは違法や暗船を意味せず、船が意図的にAISを切ったことの確認にもなりません。衛星は毎時通過するわけではなく、検出のない時間帯が多く、終日ない日もあります。点がないことは船がいないという意味ではありません。",
   "legend.maritime.moTitleCwa": "CWA 海洋観測所",
   "legend.maritime.moTitleIsohe": "ISOHE 港湾海気象",
   "legend.maritime.moNoteCwa": "気象署の固定観測所｜約1時間ごとに更新。freshness は CWA 専用の閾値を使用",
