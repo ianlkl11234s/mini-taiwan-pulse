@@ -87,6 +87,7 @@
   "legend.transport.parkHalf": "半分埋まり 50%",
   "legend.transport.parkNear": "ほぼ満車 15%",
   "legend.transport.parkFull": "満車 0%",
+  "legend.transport.parkNoRate": "空き率なし",
   "legend.transport.parkOnstreet": "台北の路上駐車：収容台数のみ（濃い=多い）。リアルタイムの空きはなし",
   "legend.transport.parkOffTitle": "路外の分類（外周リング）",
   "legend.transport.parkOffNote": "円が大きいほど駐車枠が多い",

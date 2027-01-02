@@ -577,6 +577,10 @@ export function ParkingLegend({ visibility }: { visibility: LayerVisibility }) {
           <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>{r.label}</span>
         </div>
       ))}
+      <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 3 }}>
+        <SwatchDot color={AVAILABILITY_NULL_COLOR} />
+        <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>{i18n.t("legend.transport.parkNoRate")}</span>
+      </div>
       {visibility.parkingOnstreet && (
         <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 5 }}>
           <SwatchSquare color={neutralMid} />
