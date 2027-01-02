@@ -10,6 +10,7 @@ import type { RefObject } from "react";
 
 vi.mock("react", async () => (await import("./hookHarness")).reactMock);
 vi.mock("../useMapReadyTick", () => ({ useMapReadyTick: () => 0 }));
+vi.mock("../useMapStyleTick", () => ({ useMapStyleTick: () => 0 }));
 vi.mock("../../lib/loadingRegistry", () => ({ keepLoadingUntilMapIdle: vi.fn(), withLoading: (_k: string, _l: string, p: unknown) => p }));
 vi.mock("../../utils/throttledRaf", () => ({ startThrottledRaf: () => () => {} }));
 

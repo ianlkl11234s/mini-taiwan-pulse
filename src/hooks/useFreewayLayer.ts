@@ -7,7 +7,7 @@ import {
 } from "../data/freewayLoader";
 import { timeStore } from "../state/timeStore";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { hookLineLayout, hookLineOpacity, hookLinePaint, hookLineWidth } from "../map/lineFillSpec";
 
 /**
@@ -102,8 +102,8 @@ export function useFreewayLayer(
   isDark: boolean,
   opacity: number,
 ) {
-  /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
-  const mapTick = useMapReadyTick(mapRef, visible);
+  /** map 就緒與換底圖通知（見 useMapStyleTick） */
+  const mapTick = useMapStyleTick(mapRef, visible);
 
   const cacheRef = useRef<Map<string, CachedDay>>(new Map());
   const activeDayRef = useRef<FreewayDayData | null>(null);
@@ -139,6 +139,7 @@ export function useFreewayLayer(
           type: "geojson",
           data: { type: "FeatureCollection", features: [] },
         });
+        lastSnapshotTsRef.current = -1; // 新建的 source 是空的（首次或換底圖後）→ 下一個 tick 一定要重畫
       }
       if (!layersReadyRef.current || !map.getLayer(LAYER_LINE)) {
         layersReadyRef.current = buildLayers(map, width, isDark, opacity);

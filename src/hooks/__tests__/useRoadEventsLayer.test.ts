@@ -40,7 +40,7 @@ vi.mock("react", async (importOriginal) => ({
   useEffect: harness.useEffect,
   useCallback: harness.useCallback,
 }));
-vi.mock("../useMapReadyTick", () => ({ useMapReadyTick: () => 0 }));
+vi.mock("../useMapStyleTick", () => ({ useMapStyleTick: () => 0 }));
 vi.mock("../../data/roadEventsLoader", async (importOriginal) => ({
   ...await importOriginal<typeof import("../../data/roadEventsLoader")>(),
   fetchRoadEventsDay: loader.day,

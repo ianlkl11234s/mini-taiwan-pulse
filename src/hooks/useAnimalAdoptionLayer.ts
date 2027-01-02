@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { GeoJSONSource, Map as MapboxMap } from "mapbox-gl";
 import { fetchAnimalAdoptionSummary, type AnimalAdoptionShelterRow } from "../data/animalAdoptionLoader";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { keepLoadingUntilMapIdle } from "../lib/loadingRegistry";
 import { paramDefault } from "../data/layerParamsSpec";
 import { pointStrokePaint } from "../map/mapStyleScale";
@@ -67,8 +67,8 @@ function setData(map: MapboxMap, rows: AnimalAdoptionShelterRow[]) {
 }
 
 export function useAnimalAdoptionLayer(mapRef: React.RefObject<MapboxMap | null>, visible: boolean, opacity = 0.85, scale = 1, isDark = true, catMask?: number) {
-  const mapTick = useMapReadyTick(mapRef, visible);
-  const loaded = useRef(false);
+  const mapTick = useMapStyleTick(mapRef, visible);
+  const rowsRef = useRef<AnimalAdoptionShelterRow[] | null>(null);
   const isDarkRef = useRef(isDark);
   isDarkRef.current = isDark;
   useEffect(() => {
@@ -76,13 +76,15 @@ export function useAnimalAdoptionLayer(mapRef: React.RefObject<MapboxMap | null>
     if (!map) return;
     let cancelled = false;
     const run = async () => {
+      const isNewSource = !map.getSource(SOURCE_ID); // 首次或換底圖後：source 是空的，要重灌
       ensureLayers(map, opacity, scale, isDarkRef.current);
+      if (isNewSource && rowsRef.current) setData(map, rowsRef.current);
       applyCategoryFilter(map, catMask);
       if (!visible) { setVisible(map, false); return; }
-      if (!loaded.current) {
+      if (!rowsRef.current) {
         const rows = await fetchAnimalAdoptionSummary();
         if (cancelled) return;
-        setData(map, rows); loaded.current = true;
+        setData(map, rows); rowsRef.current = rows;
         keepLoadingUntilMapIdle(map, "animal-adoption-render", "動物認領養圖層渲染中", SOURCE_ID);
       }
       // 光暈：靜態快照資料 → 透明度 0，子圖層保留（gisClickRegistry 引用它當點擊範圍）

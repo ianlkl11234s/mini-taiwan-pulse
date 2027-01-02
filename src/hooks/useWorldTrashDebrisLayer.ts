@@ -1,7 +1,7 @@
 import { useEffect, useRef, useCallback } from "react";
 import type { Map as MapboxMap, CircleLayer, HeatmapLayer } from "mapbox-gl";
 import { fetchWorldTrashDebris } from "../data/worldTrashDebrisLoader";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { densePointsFromZoom, heatmapMaxzoom, pointRadius, pointStrokePaint } from "../map/mapStyleScale";
 import { applyHeatmapStyle, heatmapLayerPaint, useHeatmapStyleSignature } from "../state/layerPalette";
 import { paramDefault } from "../data/layerParamsSpec";
@@ -28,8 +28,8 @@ export function useWorldTrashDebrisLayer(
   opacity: number = OPACITY_DEFAULT,
   isDarkTheme: boolean = true,
 ) {
-  /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
-  const mapTick = useMapReadyTick(mapRef, visible);
+  /** map 就緒與換底圖通知（見 useMapStyleTick） */
+  const mapTick = useMapStyleTick(mapRef, visible);
   const heatStyle = useHeatmapStyleSignature(HEAT_KEYS);
 
   const fcRef = useRef<GeoJSON.FeatureCollection | null>(null);
@@ -48,7 +48,7 @@ export function useWorldTrashDebrisLayer(
         fcRef.current = fc;
         dataReadyRef.current = true;
         const map = mapRef.current;
-        if (map && map.isStyleLoaded()) ensureSource(map);
+        if (map) ensureSource(map);
       })
       .catch((err) => console.warn("[WorldTrashDebris] load failed:", err));
     return () => { cancelled = true; };

@@ -7,7 +7,7 @@ import type {
   ExpressionSpecification,
   FilterSpecification,
 } from "mapbox-gl";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { hookFillOpacity, hookFillPaint, hookLineLayout, hookLineOpacity, hookLinePaint } from "../map/lineFillSpec";
 import { timeStore } from "../state/timeStore";
 import {
@@ -81,8 +81,8 @@ export function useTyphoonTracksLayer(
   sourceFilter: TyphoonSource = "all",
   isDark: boolean = true,
 ) {
-  /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
-  const mapTick = useMapReadyTick(mapRef, visible);
+  /** map 就緒與換底圖通知（見 useMapStyleTick） */
+  const mapTick = useMapStyleTick(mapRef, visible);
 
   // 建圖層時讀最新主題；主題／透明度變動只走下方 setPaintProperty，不重建 ensureSource／timeStore 訂閱
   const isDarkRef = useRef(isDark);

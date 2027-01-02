@@ -30,7 +30,7 @@ vi.mock("../../state/timeStore", () => ({
 import { getPrecipRasterStatus } from "../../data/precipRasterStatus";
 import { usePrecipRasterLayer } from "../usePrecipRasterLayer";
 
-const mapRef = { current: { isStyleLoaded: () => true } } as unknown as RefObject<MapboxMap | null>;
+const mapRef = { current: { isStyleLoaded: () => true, getLayer: () => undefined, on: () => {}, off: () => {} } } as unknown as RefObject<MapboxMap | null>;
 const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
 
 describe("usePrecipRasterLayer 停更說明（#204）", () => {

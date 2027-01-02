@@ -32,7 +32,7 @@ const harness = vi.hoisted(() => {
 
 const loader = vi.hoisted(() => ({ load: vi.fn() }));
 vi.mock("react", () => harness);
-vi.mock("../useMapReadyTick", () => ({ useMapReadyTick: () => 0 }));
+vi.mock("../useMapStyleTick", () => ({ useMapStyleTick: () => 0 }));
 vi.mock("../../map/pmtilesSourceType", () => ({ registerPmtilesSourceTypeOnce: vi.fn() }));
 vi.mock("../../data/propertyValueAdminLoader", () => ({ loadPropertyValueAdmin: loader.load }));
 

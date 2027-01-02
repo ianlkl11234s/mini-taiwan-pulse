@@ -27,12 +27,12 @@ const identifiersIn = (root) => {
 export const mapReadyTickDeps = {
   meta: {
     type: "problem",
-    docs: { description: "deps 含 mapRef 的 effect 必須同時含 mapTick（useMapReadyTick）" },
+    docs: { description: "deps 含 mapRef 的 effect 必須同時含 mapTick（useMapStyleTick／useMapReadyTick）" },
     schema: [],
     messages: {
       missing:
         "deps 含 mapRef 但沒有 mapTick：map 在首載後才就緒時 effect 不會重跑，圖層永遠建不出來。" +
-        "改成 `const mapTick = useMapReadyTick(mapRef, visible);` 並把 mapTick 放進 deps。",
+        "改成 `const mapTick = useMapStyleTick(mapRef, visible);`（換底圖後也會重跑；自己處理 style.load 的用 useMapReadyTick）並把 mapTick 放進 deps。",
     },
   },
   create(context) {

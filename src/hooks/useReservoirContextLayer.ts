@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useMapReadyTick } from "./useMapReadyTick";
+import { useMapStyleTick } from "./useMapStyleTick";
 import { setPaintPropertyGuarded } from "../map/overlayManager";
 import type {
   Map as MapboxMap,
@@ -257,8 +257,8 @@ export function useReservoirContextLayer(
   mapRef: React.RefObject<MapboxMap | null>,
   activeCompareId: number | null,
 ): ReservoirContext | null {
-  /** map 就緒通知：mapRef 是 ref，.current 變動不觸發 re-render（見 useMapReadyTick） */
-  const mapTick = useMapReadyTick(mapRef);
+  /** map 就緒與換底圖通知（見 useMapStyleTick） */
+  const mapTick = useMapStyleTick(mapRef);
 
   const [context, setContext] = useState<ReservoirContext | null>(null);
 

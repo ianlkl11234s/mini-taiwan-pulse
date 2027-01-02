@@ -167,8 +167,8 @@ export function useDustForecastLayer(
       }
     };
 
-    if (map.isStyleLoaded()) void ensureLayer();
-    else map.once("load", ensureLayer);
+    // 不看 isStyleLoaded()：圖磚載入中它就回 false，而 load 早已發生過，會永遠等不到
+    void ensureLayer();
     map.on("style.load", ensureLayer);
 
     // ── Time-aware 換幀（timeStore 訂閱；鐵則：currentTime 不進 React deps）──
