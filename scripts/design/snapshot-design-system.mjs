@@ -49,6 +49,8 @@ try {
     });
     doc.querySelectorAll("script, link[rel=modulepreload]").forEach((el) => el.remove());
     doc.querySelectorAll("[data-ds-live-only]").forEach((el) => el.remove());
+    // 開發伺服器在樣式標籤上留的是本機絕對路徑，快照會公開，不帶出去
+    doc.querySelectorAll("[data-vite-dev-id]").forEach((el) => el.removeAttribute("data-vite-dev-id"));
     const stamp = document.createComment(" 靜態快照：" + new Date().toISOString() + "，來源 tools/design-system.html。以活的元件頁為準。 ");
     doc.insertBefore(stamp, doc.firstChild);
     return "<!doctype html>\\n" + doc.outerHTML;
