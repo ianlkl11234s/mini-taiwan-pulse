@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { LegendNote, LegendRow, LegendTitle, SwatchDot, useLegendTheme } from "./legendKit";
 import { useLocale } from "../../state/localeStore";
+import { useIsMobile } from "../../hooks/useIsMobile";
 import { FONT_DATA, FONT_SIZE } from "../../styles/designTokens";
 import { readyFreewayCmsDay, useFreewayCmsSnapshot } from "../../data/freewayCmsReplayStore";
 import { useFreewayCmsSlot } from "../../data/freewayCmsLongTerm";
@@ -15,6 +16,7 @@ import { CMS_KIND_KEYS, cmsHm } from "../featureInfo/freewayCmsReplayPanels";
 export function FreewayCmsReplayLegend() {
   const theme = useLegendTheme();
   const { t } = useLocale();
+  const { isMobile } = useIsMobile(); // 長期時間條只有桌機版
   const snap = useFreewayCmsSnapshot();
   const [moreOpen, setMoreOpen] = useState(false);
   const day = readyFreewayCmsDay(snap);
@@ -40,7 +42,7 @@ export function FreewayCmsReplayLegend() {
         {t(CMS_KIND_KEYS[k])}
       </LegendRow>
     ))}
-    <LegendNote>{t("legend.freewayCms.useTimebar")}</LegendNote>
+    <LegendNote>{t(isMobile ? "longTerm.phoneLatestOnly" : "legend.freewayCms.useTimebar")}</LegendNote>
     <button type="button" aria-expanded={moreOpen} onClick={() => setMoreOpen((v) => !v)} style={{
       marginTop: 6, padding: 0, border: "none", background: "transparent", cursor: "pointer",
       fontSize: FONT_SIZE.sm, color: theme.textMuted, display: "inline-flex", alignItems: "center", gap: 2,

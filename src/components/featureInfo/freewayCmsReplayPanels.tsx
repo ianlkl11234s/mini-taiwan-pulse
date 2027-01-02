@@ -6,6 +6,7 @@
  */
 import { useEffect, useRef } from "react";
 import { useLocale, type LocaleSnapshot } from "../../state/localeStore";
+import { useIsMobile } from "../../hooks/useIsMobile";
 import { readyFreewayCmsDay, freewayCmsCorridorStore, useFreewayCmsSnapshot } from "../../data/freewayCmsReplayStore";
 import { useFreewayCmsSlot } from "../../data/freewayCmsLongTerm";
 import {
@@ -50,6 +51,7 @@ function compactText(cell: CmsCell, t: LocaleSnapshot["t"]): string {
 export function FreewayCmsReplayPanel({ props }: { props: Record<string, unknown> }) {
   const theme = useFeatureTheme();
   const { t } = useLocale();
+  const { isMobile } = useIsMobile();
   const snap = useFreewayCmsSnapshot();
   const day = readyFreewayCmsDay(snap);
   const slot = useFreewayCmsSlot(day);
@@ -108,7 +110,8 @@ export function FreewayCmsReplayPanel({ props }: { props: Record<string, unknown
     <Row label={t("popup.freewayCms.mile")} value={mile} mono />
     {cell && <Row label={t("popup.freewayCms.type")} value={typeText} color={CMS_KIND_COLORS[cell.kind]} />}
     <div style={{ fontSize: FONT_SIZE.sm, color: theme.textDim, marginTop: SPACING.xs, lineHeight: 1.4 }}>{t("popup.freewayCms.sampleNote")}</div>
-    {board && (
+    {/* 走廊面板只掛在桌機版面 */}
+    {board && !isMobile && (
       <button type="button" onClick={() => freewayCmsCorridorStore.open(cmsCorridorId(board.road, board.dir))} style={{
         marginTop: SPACING.sm, font: "inherit", fontFamily: FONT_CJK, fontSize: FONT_SIZE.base, cursor: "pointer",
         color: accent, background: isDark ? CONTROL.bg : LIGHT.controlBg,

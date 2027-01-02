@@ -9,6 +9,7 @@ import { ChevronRight } from "lucide-react";
 import { LegendNote, LegendRow, LegendTitle, SwatchDot, SwatchLine, useLegendTheme } from "./legendKit";
 import { oneOfParam, paramStr, useLayerParams } from "../../layers/layerParamsAccess";
 import { useLocale } from "../../state/localeStore";
+import { useIsMobile } from "../../hooks/useIsMobile";
 import { COLORS, FONT_DATA, FONT_SIZE, LIGHT, RADIUS } from "../../styles/designTokens";
 import { freewayGantrySnapshot, subscribeFreewayGantry } from "../../data/freewayGantryReplayStore";
 import { useFreewayGantryMoment } from "../../data/freewayGantryLongTerm";
@@ -29,6 +30,7 @@ function speedLabel(i: number): string {
 export function FreewayGantryReplayLegend() {
   const theme = useLegendTheme();
   const { t } = useLocale();
+  const { isMobile } = useIsMobile(); // 長期時間條只有桌機版
   const K = FREEWAY_GANTRY_REPLAY_KEY;
   const values = useLayerParams(K);
   const mode = oneOfParam(paramStr(values, K, "freewayGantryReplayMode"), FREEWAY_GANTRY_MODES, "speed");
@@ -53,7 +55,7 @@ export function FreewayGantryReplayLegend() {
         fontSize: FONT_SIZE.xs, padding: "0 6px", borderRadius: RADIUS.pill, border: `1px dashed ${accent}`, color: theme.textStrong,
       }}>{t("legend.freewayGantry.provisional")}</span>}
     </div>}
-    {index && <LegendNote>{t("legend.freewayGantry.useTimebar")}</LegendNote>}
+    {index && <LegendNote>{t(isMobile ? "longTerm.phoneLatestOnly" : "legend.freewayGantry.useTimebar")}</LegendNote>}
 
     <div style={{ marginTop: 6, fontSize: FONT_SIZE.sm, color: theme.textDefault }}>{t("legend.freewayGantry.speedTitle")}</div>
     {[...FREEWAY_GANTRY_SPEED_COLORS].map((c, i) => ({ c, i })).reverse().map(({ c, i }) => (

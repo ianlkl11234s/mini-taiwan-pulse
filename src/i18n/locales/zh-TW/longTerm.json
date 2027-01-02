@@ -48,6 +48,7 @@
   "longTerm.chip.bar": "{layer}・長期時間條",
   "longTerm.chip.live": "{layer}・即時時間軸",
   "longTerm.chip.liveGeneric": "即時時間軸",
+  "longTerm.phoneLatestOnly": "手機版顯示最新一天；選日期和播放請用電腦版。",
   "longTerm.intraday.play": "播放這一天（每 {minutes} 分鐘一格）",
   "longTerm.intraday.playNeedsDay": "先點一天展開，才能播放",
   "longTerm.intraday.speedTitle": "每秒 {minutes} 分鐘",
