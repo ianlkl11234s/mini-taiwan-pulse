@@ -69,6 +69,18 @@ jobs:
           git fetch --no-tags --depth=1 origin +refs/heads/master:refs/remotes/origin/master
           npm run check:changelog
 
+      # 設計規格有改、變更紀錄沒改就紅（docs/design-system/README.md「怎麼維護」）。和 PR base（push 時和 before）比。
+      - name: Design spec changes are logged
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "::notice::沒有可比較的 base（新分支的第一次 push），略過；PR 會再檢查"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          npm run check:design-log
+
   # 不需要 public/ 大檔的檢查集中在這裡，用 sparse-checkout 跳過 public/（約 1.75GB）
   quick:
     needs: changes
