@@ -12,7 +12,7 @@
  */
 import type { CaWaveKey } from "./keys";
 import { CA_FILL_SPECS } from "./caFillSpecs";
-import { phCatOptionIds, type L3, type PhCat, type PhCatGetter, type PhField, type PhLayerSpec, type PhNote, type PhPart } from "../../data/intlLayerShared";
+import { catLabelsWithoutCount, phCatOptionIds, type L3, type PhCat, type PhCatGetter, type PhField, type PhLayerSpec, type PhNote, type PhPart } from "../../data/intlLayerShared";
 
 export interface CaWaveSpec extends PhLayerSpec<CaWaveKey> {
   /** 類別多選預設勾選（省略＝全選；例：LODE 運動的步道 14 萬點預設關） */
@@ -353,7 +353,7 @@ const W4: CaWaveSpec[] = [
     parts: [fill("ca-marine-conservation-fill", "ca_marine_conservation", 2, propGetter("kind"), 1)],
     cats: MARINE_CATS,
     title: { props: ["name", "name_fr"], fallback: l3("海洋保護區", "Marine protected area", "海洋保護区") },
-    fields: [{ prop: "kind", label: l3("類型", "Type", "種別"), map: catMap(MARINE_CATS) }, { prop: "zone", label: l3("分區", "Zone", "区域") },
+    fields: [{ prop: "kind", label: l3("類型", "Type", "種別"), map: catLabelsWithoutCount(MARINE_CATS) }, { prop: "zone", label: l3("分區", "Zone", "区域") },
       { prop: "region", label: l3("海域", "Region", "海域") }, { prop: "km2", label: l3("面積", "Area", "面積"), kind: "num", digits: 2, unit: "km²" },
       { prop: "url", label: l3("說明頁", "Info page", "説明ページ"), kind: "code" }],
     legendNotes: [l3("聯邦海域，不依省區計；國家海洋保育區（Parks Canada）在保護區層", "Federal waters, not counted by province; national marine conservation areas (Parks Canada) are in the protected areas layer", "連邦管轄海域で州別には数えない。国立海洋保全区（Parks Canada）は保護区レイヤー")],
@@ -399,8 +399,8 @@ const W4: CaWaveSpec[] = [
     key: "caBridgesTunnels", file: "ca_bridges_tunnels.pmtiles", sourceId: "ca-bridges-tunnels", srcMinzoom: 4, srcMaxzoom: 12, color: "#f59e0b", count: 99209,
     parts: [pt("ca-bridges-tunnels-circle", "ca_bridges_tunnels", 4, propGetter("kind"), { small: true })],
     cats: BRIDGE_CATS,
-    title: { props: ["name"], fallback: l3("橋梁或隧道", "Bridge or tunnel", "橋・トンネル"), fallbackBy: { prop: "kind", map: catMap(BRIDGE_CATS) } },
-    fields: [{ prop: "kind", label: l3("類型", "Kind", "種別"), map: catMap(BRIDGE_CATS) }, { prop: "ccpi_class", label: l3("CCPI 分類", "CCPI class", "CCPI 区分") },
+    title: { props: ["name"], fallback: l3("橋梁或隧道", "Bridge or tunnel", "橋・トンネル"), fallbackBy: { prop: "kind", map: catLabelsWithoutCount(BRIDGE_CATS) } },
+    fields: [{ prop: "kind", label: l3("類型", "Kind", "種別"), map: catLabelsWithoutCount(BRIDGE_CATS) }, { prop: "ccpi_class", label: l3("CCPI 分類", "CCPI class", "CCPI 区分") },
       { prop: "source_class", label: l3("原始分類", "Source class", "元の区分") }, PROVIDER, { prop: "csdname", label: l3("市鎮", "Municipality", "市町村") }, PROV],
     legendNotes: [l3("StatCan ODI v2（2022）；線狀橋體取代表點；沒有材質、年份、狀況欄", "StatCan ODI v2 (2022); linear structures shown as representative points; no material, year or condition", "StatCan ODI v2（2022）。線状の橋は代表点。材質・年・状態の項目なし"), COVER_ALL],
     popupNotes: [],
