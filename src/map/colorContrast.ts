@@ -131,3 +131,34 @@ export function normalizeColor(color: string): string {
   if (!p) return color.trim().toLowerCase();
   return p.alpha >= 1 ? toHex(p.rgb) : `${toHex(p.rgb)}${Math.round(p.alpha * 255).toString(16).padStart(2, "0")}`;
 }
+
+/** 淡色面板最暗的實際底色：95% 白疊在黑色底圖上（`LIGHT.surfacePanel`）。 */
+const LIGHT_PANEL_WORST: Rgb = [0.95, 0.95, 0.95];
+const TEXT_CONTRAST = 4.5;
+/** 明度低於「合格上限 × 此值」的顏色不動，其上整段壓縮；0.6 是讓同組顏色不撞在一起的實測值（design-system spec §5.2）。 */
+const TEXT_KNEE = 0.6;
+const lightTextCache = new Map<string, string>();
+
+/**
+ * 資料色當淡色面板上的文字：色相不變、明度壓到對比 ≥ 4.5。
+ * 整段明度一起壓而不是只壓不合格的，深淺順序才會保留（只壓不合格的會讓 #ef4444 撞上 #b91c1c）。
+ * 半透明先疊白；解析不了（CSS 變數等）回原字串。
+ */
+export function lightPanelTextColor(color: string): string {
+  const cached = lightTextCache.get(color);
+  if (cached !== undefined) return cached;
+  const parsed = parseColor(color);
+  if (!parsed) return color;
+  const [L, C, h] = oklch(compositeOver(parsed.rgb, [1, 1, 1], parsed.alpha));
+  let max = 0;
+  let over = 1;
+  for (let i = 0; i < 20; i += 1) {
+    const mid = (max + over) / 2;
+    // 多留 0.06，吸收轉成 8 位元色碼的捨入
+    if (contrastRatio(fromOklch(mid, C, h), LIGHT_PANEL_WORST) >= TEXT_CONTRAST + 0.06) max = mid; else over = mid;
+  }
+  const knee = TEXT_KNEE * max;
+  const out = L <= knee ? color : toHex(fromOklch(knee + ((L - knee) * (max - knee)) / (1 - knee), C, h));
+  lightTextCache.set(color, out);
+  return out;
+}

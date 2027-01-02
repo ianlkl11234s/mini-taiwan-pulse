@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { PopupSourceMode } from "../../data/layerSourceInfo";
 import { RADIUS, FONT_SIZE, FONT_WEIGHT, FONT_DATA } from "../../styles/designTokens";
-import { useFeatureTheme } from "./featureTheme";
+import { rowValueColor, useFeatureTheme } from "./featureTheme";
 import { LOCALES } from "../../i18n/locales";
 import type { StaticMessageKey } from "../../i18n/keys";
 import { localeStore, useLocale } from "../../state/localeStore";
@@ -90,6 +90,8 @@ export function formatTaiwanShort(iso: string | null): string {
  * 欄位列。欄位名二擇一：
  * - `field="address"`：共用欄位（popup.field.*），Row 自己依語系翻譯，面板不必呼叫 useLocale
  * - `label`：面板自己給的字串（已翻譯或尚未搬遷的中文）
+ *
+ * `color` 直接傳資料色（與地圖圓點同色），淡色時 Row 自己加深到看得清楚，面板不要另外處理。
  */
 export function Row({ label, field, value, color, mono, title }: { label?: string; field?: PopupField; value: string; color?: string; mono?: boolean; title?: string }) {
   const t = useFeatureTheme();
@@ -105,7 +107,7 @@ export function Row({ label, field, value, color, mono, title }: { label?: strin
         title={title}
         lang={mono ? undefined : shown.lang}
         style={{
-          color: color ?? t.textStrong,
+          color: rowValueColor(color, t),
           flex: "1 1 auto",
           minWidth: 0,
           wordBreak: "break-word",
