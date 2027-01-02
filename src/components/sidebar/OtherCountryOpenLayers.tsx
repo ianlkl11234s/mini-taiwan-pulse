@@ -9,27 +9,28 @@ import { CountryChip } from "./CountryMenu";
 import { LAYER_COLORS, layerDisplayName } from "./layerCatalog";
 import { LAYER_ICONS } from "./layerIcons";
 import { LayerRow } from "./LayerRow";
-import type { PinnedOpenGroup } from "./pinnedOpenGroups";
+import type { OtherCountryOpenGroup } from "./otherCountryOpenGroups";
 import { useRailTheme } from "./railTheme";
 
-export const PINNED_OPEN_EXPANDED_KEY = "pulse.pinnedOpenExpanded.v1";
+/** 鍵名沿用舊的（原本只列釘選國家），使用者記住的展開狀態不會重設。 */
+export const OTHER_COUNTRY_OPEN_EXPANDED_KEY = "pulse.pinnedOpenExpanded.v1";
 
 function readExpanded(): boolean {
   try {
-    return typeof localStorage !== "undefined" && localStorage.getItem(PINNED_OPEN_EXPANDED_KEY) === "1";
+    return typeof localStorage !== "undefined" && localStorage.getItem(OTHER_COUNTRY_OPEN_EXPANDED_KEY) === "1";
   } catch {
     return false;
   }
 }
 
 /**
- * 「其他釘選國家已開的圖層」摺疊區（G1-b，spec §5.41）：圖層面板底部，依國家分組列出釘選、非目前國家、開著的圖層。
+ * 「其他國家仍開著的圖層」摺疊區（G1-b，spec §5.41）：圖層面板底部，依國家分組列出非目前國家、仍開著的圖層（不論有沒有釘選）。
  * 可逐層關閉、一鍵關該國全部；點國名切到該國（飛記住的鏡頭）。沒有分組時整區不畫。
  */
-export function PinnedOpenLayers({
+export function OtherCountryOpenLayers({
   groups, visibility, lockedKeys, getCount, onToggleVisibility, onBulkSetVisibility, onCountrySelect,
 }: {
-  groups: readonly PinnedOpenGroup[];
+  groups: readonly OtherCountryOpenGroup[];
   visibility: LayerVisibility;
   lockedKeys?: ReadonlySet<keyof LayerVisibility>;
   getCount: (key: keyof LayerVisibility) => number | undefined;
@@ -44,17 +45,17 @@ export function PinnedOpenLayers({
   const total = groups.reduce((sum, g) => sum + g.layers.length, 0);
   const toggle = () => {
     setExpanded((prev) => {
-      try { localStorage.setItem(PINNED_OPEN_EXPANDED_KEY, prev ? "0" : "1"); } catch { /* 無痕模式：只當這次不記住 */ }
+      try { localStorage.setItem(OTHER_COUNTRY_OPEN_EXPANDED_KEY, prev ? "0" : "1"); } catch { /* 無痕模式：只當這次不記住 */ }
       return !prev;
     });
   };
-  const closeAll = (group: PinnedOpenGroup) => {
+  const closeAll = (group: OtherCountryOpenGroup) => {
     const keys = group.layers.map((l) => l.key);
     if (onBulkSetVisibility) onBulkSetVisibility(keys, false);
     else for (const key of keys) onToggleVisibility(key);
   };
   return (
-    <section aria-label={t("layers.pinnedOpen.title")} style={{ flexShrink: 0, position: "sticky", bottom: 0, zIndex: 3, borderTop: `1px solid ${BORDER}`, background: BANNER_BG, backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", fontFamily: FONT_CJK }}>
+    <section aria-label={t("layers.otherCountryOpen.title")} style={{ flexShrink: 0, position: "sticky", bottom: 0, zIndex: 3, borderTop: `1px solid ${BORDER}`, background: BANNER_BG, backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", fontFamily: FONT_CJK }}>
       <button
         type="button"
         aria-expanded={expanded}
@@ -62,7 +63,7 @@ export function PinnedOpenLayers({
         style={{ display: "flex", alignItems: "center", gap: 6, width: "100%", padding: "8px 12px", border: 0, background: "transparent", cursor: "pointer", color: "inherit", textAlign: "left", fontFamily: FONT_CJK }}
       >
         <span style={{ color: DIM, display: "flex", flexShrink: 0 }}>{expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}</span>
-        <span style={{ flex: 1, minWidth: 0, fontSize: FONT_SIZE.md, fontWeight: FONT_WEIGHT.semibold, color: TEXT_STRONG }}>{t("layers.pinnedOpen.title")}</span>
+        <span style={{ flex: 1, minWidth: 0, fontSize: FONT_SIZE.md, fontWeight: FONT_WEIGHT.semibold, color: TEXT_STRONG }}>{t("layers.otherCountryOpen.title")}</span>
         <span style={{ fontFamily: FONT_DATA, fontSize: FONT_SIZE.sm, color: DIM }}>{total}</span>
       </button>
       {expanded && (
@@ -85,10 +86,10 @@ export function PinnedOpenLayers({
                   <button
                     type="button"
                     onClick={() => closeAll(group)}
-                    aria-label={t("layers.pinnedOpen.closeAllAria", { country: name })}
+                    aria-label={t("layers.otherCountryOpen.closeAllAria", { country: name })}
                     style={{ flexShrink: 0, padding: "2px 8px", background: "transparent", border: `1px solid ${ALLOFF_BORDER}`, borderRadius: RADIUS.lg, color: INACTIVE_TEXT, fontSize: FONT_SIZE.sm, fontFamily: FONT_CJK, cursor: "pointer", whiteSpace: "nowrap" }}
                   >
-                    {t("layers.pinnedOpen.closeAll")}
+                    {t("layers.otherCountryOpen.closeAll")}
                   </button>
                 </div>
                 {group.layers.map(({ key, label }) => (
