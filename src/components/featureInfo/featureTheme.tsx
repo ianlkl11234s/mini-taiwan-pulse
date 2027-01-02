@@ -65,10 +65,12 @@ const LIGHT_TEXT_TOKENS = new Set<string>([
   LIGHT.textStrong, LIGHT.textDefault, LIGHT.textMuted, LIGHT.textDim, LIGHT.link, LIGHT.accent, LIGHT.statusWarn, LIGHT.statusErr,
 ]);
 
-/** Row 的值顏色：暗色原樣；淡色把資料色加深到對比 ≥ 4.5，已是淡色文字 token 的不動（pulse-board #405）。 */
-export function rowValueColor(color: string | undefined, palette: FeaturePalette): string {
-  if (!color) return palette.textStrong;
-  return palette !== LIGHT_FEATURE || LIGHT_TEXT_TOKENS.has(color) ? color : lightPanelTextColor(color);
+/**
+ * 資料色（地圖圓點色、寫死的提示色）當資訊卡文字：暗色原樣；淡色加深到對比 ≥ 4.5，已是淡色文字 token 的不動（pulse-board #405、#409）。
+ * 文字放在半透明底塊上時傳 `tint`（該底塊的 background），對比改以疊上底塊後的底色量。
+ */
+export function dataTextColor(color: string, palette: FeaturePalette, tint?: string): string {
+  return palette !== LIGHT_FEATURE || LIGHT_TEXT_TOKENS.has(color) ? color : lightPanelTextColor(color, tint);
 }
 
 const FeatureThemeContext = createContext<FeaturePalette>(DARK_FEATURE);

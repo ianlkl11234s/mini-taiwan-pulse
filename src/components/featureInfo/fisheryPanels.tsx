@@ -1,6 +1,7 @@
 import { enumLabel } from "../../i18n/dataText";
 import { FONT_SIZE } from "../../styles/designTokens";
 import { Row, Title } from "./shared";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale, type LocaleSnapshot } from "../../state/localeStore";
 import { placeName, placeTown } from "../../i18n/placeText";
 
@@ -56,6 +57,7 @@ function nlscLandUse(props: Record<string, unknown>): string {
 }
 
 export function AquacultureWaterSatellitePanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t: tr } = i18n;
   const inOsm = props.in_osm === true;
@@ -77,7 +79,7 @@ export function AquacultureWaterSatellitePanel({ props }: { props: Record<string
       {solarSymbiotic && (
         <Row label={tr("popup.fishery.solarSymbiotic")} value={tr("popup.fishery.solarSymbioticValue")} color="#fbbf24" />
       )}
-      <div style={{ fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5, marginTop: 6 }}>
+      <div style={{ fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", theme), lineHeight: 1.5, marginTop: 6 }}>
         {tr("popup.fishery.satelliteNote")}
       </div>
     </>
@@ -116,6 +118,7 @@ function moaReasonText(props: Record<string, unknown>, tr: I18n["t"]): string {
 }
 
 export function AquacultureWaterSatelliteMoaPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const displayClass = typeof props.display_class === "string" ? props.display_class : "";
   const i18n = useLocale();
   const { t: tr } = i18n;
@@ -127,7 +130,7 @@ export function AquacultureWaterSatelliteMoaPanel({ props }: { props: Record<str
       <Title color={tier.color}>{tr("popup.fishery.moaTitle")}</Title>
       <Row field="classification" value={tier.label} color={tier.color} />
       {reason && (
-        <div style={{ fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5, marginTop: 4 }}>
+        <div style={{ fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", theme), lineHeight: 1.5, marginTop: 4 }}>
           ⓘ {reason}
         </div>
       )}
@@ -166,6 +169,7 @@ function unionReasonText(props: Record<string, unknown>, tr: I18n["t"]): string 
 }
 
 export function AquacultureWaterUnionPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const unionClass = typeof props.union_class === "string" ? props.union_class : "";
   const i18n = useLocale();
   const { t: tr } = i18n;
@@ -179,7 +183,7 @@ export function AquacultureWaterUnionPanel({ props }: { props: Record<string, un
       <Title color={tier.color}>{tr("popup.fishery.unionTitle")}</Title>
       <Row field="classification" value={tier.label} color={tier.color} />
       {reason && (
-        <div style={{ fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5, marginTop: 4 }}>
+        <div style={{ fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", theme), lineHeight: 1.5, marginTop: 4 }}>
           ⓘ {reason}
         </div>
       )}

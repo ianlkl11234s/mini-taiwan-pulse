@@ -149,3 +149,85 @@ export const internalIdDisplay = rule(
     },
   }),
 );
+
+// 資訊卡（pulse-board #409）：沒有實色底的文字不可直接寫死色碼或拿資料色，淡色面板上會看不見
+// （道路、停車場的標題曾寫死白字）。共用列 Row 自己會處理；其他文字用主題文字色或 dataTextColor()。
+const TEXT_STYLE_KEYS = new Set(["fontSize", "fontWeight", "lineHeight", "textAlign", "textDecoration"]);
+const RAW_COLOR = /^(#|rgba?\()/;
+const DATA_COLOR_NAME = /^(accent|color|\w+Color)$/;
+const COLOR_TABLE = /_COLORS?$/;
+const isThemeTest = (node) => someNode(node, (n) => n.type === "Identifier" && /^(is)?dark|^(DARK|LIGHT)_FEATURE$/i.test(n.name));
+
+/** 底色蓋不住面板：透明、半透明 rgba、`${色}22`、主題的中性淺底 */
+function isSeeThrough(node) {
+  if (node.type === "ConditionalExpression") return isSeeThrough(node.consequent) || isSeeThrough(node.alternate);
+  if (node.type === "Literal") {
+    const alpha = /^rgba\((?:[^,]+,){3}\s*([\d.]+)\)$/.exec(String(node.value));
+    return node.value === "transparent" || node.value === "none" || (alpha !== null && Number(alpha[1]) < 0.5);
+  }
+  if (node.type === "TemplateLiteral") return /^[0-7][0-9a-f]$/i.test(node.quasis[node.quasis.length - 1].value.raw);
+  return node.type === "MemberExpression" && /^(bg|fill)(Subtle|Strong)$/.test(node.property.name ?? "");
+}
+
+export const popupTextColor = {
+  meta: {
+    type: "problem",
+    docs: { description: "資訊卡沒有實色底的文字不寫死色碼、不直接用資料色" },
+    schema: [],
+    messages: {
+      banned:
+        "資訊卡的文字不要寫死色碼或直接用資料色，淡色面板上會看不見：標題與內文用主題文字色（useFeatureTheme），" +
+        "資料色包 dataTextColor(色, 主題, 底塊色?)（docs/design-system/spec.md §5.2）",
+    },
+  },
+  create(context) {
+    const variableOf = (node) => {
+      for (let scope = context.sourceCode.getScope(node); scope; scope = scope.upper) {
+        const found = scope.set.get(node.name);
+        if (found) return found;
+      }
+      return null;
+    };
+    const isRaw = (node, depth = 0) => {
+      if (!node || depth > 4) return false;
+      switch (node.type) {
+        case "Literal":
+          return typeof node.value === "string" && RAW_COLOR.test(node.value);
+        case "ConditionalExpression":
+          return !isThemeTest(node.test) && (isRaw(node.consequent, depth) || isRaw(node.alternate, depth));
+        case "LogicalExpression":
+          return isRaw(node.left, depth) || isRaw(node.right, depth);
+        case "TSAsExpression":
+        case "TSNonNullExpression":
+          return isRaw(node.expression, depth);
+        case "MemberExpression":
+          return (!node.computed && node.property.name === "color") || someNode(node, (n) => n.type === "Identifier" && COLOR_TABLE.test(n.name));
+        case "Identifier": {
+          const def = variableOf(node)?.defs[0];
+          const init = def?.type === "Variable" && def.node.id.type === "Identifier" ? def.node.init : null;
+          if (!init) return DATA_COLOR_NAME.test(node.name);
+          if (init.type === "CallExpression") return init.callee.name !== "dataTextColor" && DATA_COLOR_NAME.test(node.name);
+          return isRaw(init, depth + 1);
+        }
+        default:
+          return false;
+      }
+    };
+    return {
+      Property(node) {
+        if (propName(node) !== "color" || node.parent.type !== "ObjectExpression") return;
+        const holder = node.parent.parent;
+        const inStyle = holder?.type === "JSXExpressionContainer" && holder.parent.type === "JSXAttribute" && holder.parent.name.name === "style";
+        if (!inStyle && !node.parent.properties.some((p) => TEXT_STYLE_KEYS.has(propName(p)))) return;
+        const background = node.parent.properties.find((p) => /^background(Color)?$/.test(propName(p) ?? ""));
+        const text = node.value;
+        const same = (a, b) => context.sourceCode.getText(a) === context.sourceCode.getText(b);
+        // 底色與字色看同一個條件（例：on ? 色底白字 : 淺底灰字）→ 兩邊各自配對
+        const pairs = background?.value.type === "ConditionalExpression" && text.type === "ConditionalExpression" && same(background.value.test, text.test)
+          ? [[background.value.consequent, text.consequent], [background.value.alternate, text.alternate]]
+          : [[background?.value, text]];
+        if (pairs.some(([back, fore]) => (!back || isSeeThrough(back)) && isRaw(fore))) context.report({ node, messageId: "banned" });
+      },
+    };
+  },
+};

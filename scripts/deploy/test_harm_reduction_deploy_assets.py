@@ -1,9 +1,9 @@
 """減害服務 public 資產的交付契約（2026-10-06 第二批起含 PMTiles）。
 
-全部檔案 git 管理、由 dist 供檔；Worker（deploy/cloudflare/src/worker.js）先讀 R2 再 fallback dist，
-pull 端整夾 sync 保留同構。upload 腳本刻意不上傳（S3 前綴空），避免 /data 舊檔蓋過 dist 新版。
+資料檔已移出 git（CI-4），由 deploy/public-assets.lock.json 記錄、R2 供應；Worker（deploy/cloudflare/src/worker.js）
+先讀 R2 再 fallback dist，pull 端整夾 sync 保留同構。upload 腳本不逐檔列這個資料夾，由 lock 那一段統一上傳。
 """
-import subprocess
+import json
 from pathlib import Path
 
 
@@ -23,7 +23,8 @@ def test_harm_reduction_asset_transport_contract() -> None:
     assert "public/harm_reduction/" not in upload
 
 
-def test_harm_reduction_pmtiles_is_git_tracked() -> None:
-    ignored = subprocess.run(["git", "check-ignore", "-q", PMTILES], cwd=ROOT)
-    assert ignored.returncode == 1, f"{PMTILES} 被 .gitignore 擋住，dist 會缺檔"
-    assert (ROOT / PMTILES).stat().st_size < 20 * 1024 * 1024
+def test_harm_reduction_pmtiles_is_delivered_by_lock() -> None:
+    lock = json.loads((ROOT / "deploy/public-assets.lock.json").read_text(encoding="utf-8"))
+    entry = next((item for item in lock["entries"] if item["path"] == PMTILES), None)
+    assert entry and entry["delivery"] == "r2", f"{PMTILES} 不在 lock，正式站會缺檔"
+    assert entry["bytes"] < 20 * 1024 * 1024

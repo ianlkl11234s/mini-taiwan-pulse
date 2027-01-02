@@ -276,6 +276,7 @@ function head(opts: { title: string; description: string; canonical: string; ogT
     <link rel="canonical" href="${opts.canonical}" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="${BLOG_NAME}" href="/blog/feed.xml" />
     <meta property="og:site_name" content="Mini Taiwan Pulse" />
     <meta property="og:type" content="${opts.ogType}" />
