@@ -20,7 +20,9 @@ const load = async (rows: unknown[] | Error) => {
   rpc.mockResolvedValue(rows instanceof Error ? { data: null, error: rows } : { data: rows, error: null });
   invalidateEnvLive("waterEffluentLive");
   const fc = await fetchEnvLiveFC("waterEffluentLive").catch(() => null);
-  return { fc, html: renderToStaticMarkup(createElement(WaterEffluentLiveLegend)) };
+  return { fc, 
+    // 日期格式會帶特殊空白，統一成一般空白再比
+    html: renderToStaticMarkup(createElement(WaterEffluentLiveLegend)).replace(/\s/g, " ") };
 };
 
 describe("放流水新鮮度（pulse-board #402）", () => {

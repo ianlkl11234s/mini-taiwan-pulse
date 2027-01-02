@@ -44,7 +44,7 @@ function LiveStatus({ layerKey, timeLabel }: { layerKey: EnvLiveKey; timeLabel?:
   const t = useLegendTheme();
   const i18n = useLocale();
   timeLabel ??= i18n.t("legend.environment.timeObserved");
-  const status = useSyncExternalStore(subscribeEnvLiveStatus, () => getEnvLiveStatus(layerKey));
+  const status = useSyncExternalStore(subscribeEnvLiveStatus, () => getEnvLiveStatus(layerKey), () => getEnvLiveStatus(layerKey));
   if (status.state === "error") {
     return <div role="alert" title={status.message ?? undefined} style={{ marginTop: 4, fontSize: FONT_SIZE.xs, color: ENV_ALERT_COLOR }}>{i18n.t("legend.environment.loadFailed")}</div>;
   }
@@ -128,7 +128,7 @@ const DAY_MS = 86_400_000;
 function EffluentFreshnessNotice() {
   const t = useLegendTheme();
   const i18n = useLocale();
-  const status = useSyncExternalStore(subscribeEnvLiveStatus, () => getEnvLiveStatus("waterEffluentLive"));
+  const status = useSyncExternalStore(subscribeEnvLiveStatus, () => getEnvLiveStatus("waterEffluentLive"), () => getEnvLiveStatus("waterEffluentLive"));
   const f = status.state === "error" ? undefined : status.effluent;
   if (!f) return null;
   const now = status.loadedAt ?? 0;
