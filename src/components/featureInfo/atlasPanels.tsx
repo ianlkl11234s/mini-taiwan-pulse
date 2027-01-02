@@ -23,7 +23,7 @@ import {
   LAND_CHANGE_CLASS_OPTIONS, LAND_CHANGE_YEARS,
   SWC_ZONE_TYPE_OPTIONS,
   ALISHAN_RAIL_KIND_OPTIONS, ALISHAN_BRANCH_STATIONS, alishanRailKind, mountainMobileColor, mountainMobileGroupKey, ECO_HOTEL_LEVEL_OPTIONS,
-  NAMR_BUOY_KIND_OPTIONS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
+  NAMR_BUOY_KIND_OPTIONS, NAMR_BUOY_STATUS_LABELS, AIRPORT_SURFACE_OPTIONS, NP_PARK_OPTIONS, ITAIWAN_VENUE_OPTIONS,
   SMOKE_FREE_VENUE_OPTIONS, SMOKING_AREA_KIND_OPTIONS, EMPLOYMENT_SITE_KIND_OPTIONS, TAX_GROUP_OPTIONS,
   PUBLIC_ARTWORKS_OPTIONS, NATIONAL_PARK_HAZARD_SPOTS_OPTIONS, COOLING_SPOTS_OPTIONS, AIR_CONTROL_CLASS_OPTIONS,
   trafficSignalDataset, NATIONAL_PARK_ZONING_OPTIONS, FEEDER_HOSTING_CAPACITY_OPTIONS, TRAFFIC_SIGNALS_MULTI_CITY_OPTIONS, COAST_OIL_SENSITIVITY_OPTIONS, DISUSED_RAILWAYS_OPTIONS, RAIL_STRUCTURE_OPTIONS, STATION_EXIT_OPTIONS, RAIL_YARD_OPTIONS, RAIL_POINT_OPTIONS, PORT_STRUCTURE_OPTIONS, FISHING_PORT_AREA_OPTIONS, WHARF_OPTIONS, NAV_AID_OPTIONS, FERRY_ROUTE_OPTIONS, AIRFIELD_OPTIONS, HELIPAD_OPTIONS, AIRPORT_POINT_OPTIONS, SIDEWALK_OPTIONS, CROSSING_OPTIONS, CROSSWALK_TPE_OPTIONS, FOOTBRIDGE_OPTIONS, CURB_RAMP_OPTIONS, HIGHWAY_BRIDGE_OPTIONS, CITY_DEVICE_OPTIONS, BUS_TERMINAL_OPTIONS, BUS_LANE_OPTIONS, ROPEWAY_OPTIONS, RAMP_DENSITY_OPTIONS, TUNNEL_KIND_OPTIONS, TUNNEL_VENT_OPTIONS, TUNNEL_CODE_LABELS, INDIGENOUS_TRADITIONAL_TERRITORY_OPTIONS, TERRITORY_STATUS,
@@ -1463,8 +1463,8 @@ function NamrBuoyPanel({ props }: Props) {
   const ended = props.status === "ended";
   return <>
     <Title color={color}>{str(props.name)}</Title>
-    <Row field="type" value={enumOf("atlasNamrBuoyKind", props.buoy_kind, str(props.buoy_kind), i18n)} color={color} />
-    <Row field="status" value={enumOf("atlasNamrBuoyStatus", props.status, str(props.status), i18n)} />
+    <Row field="type" value={enumOf("atlasNamrBuoyKind", props.buoy_kind, optionLabel(NAMR_BUOY_KIND_OPTIONS, props.buoy_kind), i18n)} color={color} />
+    <Row field="status" value={enumOf("atlasNamrBuoyStatus", props.status, NAMR_BUOY_STATUS_LABELS[str(props.status)] ?? str(props.status), i18n)} />
     <Row label={t("popup.atlas.nbFirst")} value={str(props.first_data_date)} mono />
     <Row label={t("popup.atlas.nbLast")} value={str(props.last_data_date)} mono />
     {props.overlaps_cwa_station === true ? <Row field="caution" value={t("popup.atlas.nbOverlap")} /> : null}
@@ -1904,7 +1904,7 @@ function FreewayRoadsideDevicePanel({ props }: Props) {
   const i18n = useLocale();
   const { t } = i18n;
   const color = optionColor(FREEWAY_ROADSIDE_KIND_OPTIONS, props.kind);
-  const kindText = enumOf("atlasFreewayRoadsideKind", props.kind, str(props.kind), i18n);
+  const kindText = enumOf("atlasFreewayRoadsideKind", props.kind, optionLabel(FREEWAY_ROADSIDE_KIND_OPTIONS, props.kind), i18n);
   const section = [str(props.section_start), str(props.section_end)].filter(Boolean).join(" → ");
   return <>
     <Title color={color}>{str(props.device_id) || kindText}</Title>
@@ -1924,7 +1924,7 @@ function FreewayRoadkillPanel({ props }: Props) {
   const i18n = useLocale();
   const { t } = i18n;
   const color = optionColor(FREEWAY_ROADKILL_GROUP_OPTIONS, props.species_group);
-  const group = enumOf("atlasFreewayRoadkillGroup", props.species_group, str(props.species_group), i18n);
+  const group = enumOf("atlasFreewayRoadkillGroup", props.species_group, optionLabel(FREEWAY_ROADKILL_GROUP_OPTIONS, props.species_group), i18n);
   const guess = str(props.species_guess);
   const raw = str(props.species_raw);
   const km = fmt(props.km, 1, "km", i18n);

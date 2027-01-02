@@ -13,9 +13,10 @@ import { LayerControlArea, ParamControlList } from "../../components/sidebar/Lay
 import { LayerInfoLine } from "../../components/sidebar/LayerInfoLine";
 import { RailThemeContext, railPalette } from "../../components/sidebar/railTheme";
 import type { LinkedSelectConfig, ParamControl } from "../../state/layerParamsControls";
+import type { DEMO_LAYERS } from "../demoLayers";
 import { Kv, Pair, Section, Spec, Sub, type SectionDef } from "../kit";
 
-type DemoKey = "cctv" | "jpNaturalParksNational";
+type DemoKey = (typeof DEMO_LAYERS)[number];
 interface DemoEntry { name: LayerName; label: string; color: string; icon: LucideIcon }
 const entry = (key: DemoKey) => LAYER_MANIFEST[key] as unknown as DemoEntry;
 
