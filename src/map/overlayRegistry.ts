@@ -222,7 +222,7 @@ import { FOREST_RESERVE_PMTILES_URL, FOREST_RESERVE_TYPE_MATCH } from "../data/f
 import { NEWS_CATEGORY_COLOR_EXPR } from "../data/newsEventTypes";
 import {
   SEVERITY_COLOR_EXPR,
-  PENALTY_MEDIUM_COLOR_EXPR,
+  PENALTY_MEDIUM_COLOR_EXPR, PENALTY_REPEAT_OR_STOP,
   PENALTY_SEVERITY_COLORS,
   PENALTY_CRITICAL_FILTER,
   PENALTY_GENERAL_FILTER,
@@ -10669,7 +10669,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       type: "circle",
       minzoom: DENSE_FROM.pollutionPenaltyCritical,
       filter: PENALTY_CRITICAL_FILTER,
-      paint: (_isDark, p) => {
+      paint: (isDark, p) => {
         const s = p?.pollutionPenaltyScale ?? 1;
         const op = p?.pollutionPenaltyOpacity ?? 0.6;
         return {
@@ -10698,16 +10698,9 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
             ] as unknown as number;
           })(),
           "circle-opacity": op,
-          "circle-stroke-width": [
-            "case",
-            ["any",
-              ["==", ["coalesce", ["to-number", ["get", "is_continuous"]], 0], 1],
-              ["==", ["coalesce", ["to-number", ["get", "is_stop_order"]], 0], 1],
-            ],
-            1.2,
-            0.7,
-          ] as unknown as number,
-          "circle-stroke-color": "#fee2e2",
+          // 外框＝連續處罰／停工。顏色也要依資料變化，共用點樣式（pointSpec）才當成編碼保留，只變寬度會被標準細環蓋掉
+          "circle-stroke-width": ["case", PENALTY_REPEAT_OR_STOP, 2, POINT_STROKE.width] as unknown as number,
+          "circle-stroke-color": ["case", PENALTY_REPEAT_OR_STOP, isDark ? "#ffffff" : "#111827", mapSeamColor(isDark)] as unknown as string,
           "circle-blur": 0.08,
         };
       },

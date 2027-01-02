@@ -5283,8 +5283,45 @@
                   ]
                 ]
               ],
-              "circle-stroke-color": "#e5e7eb",
-              "circle-stroke-opacity": 0.45,
+              "circle-stroke-color": [
+                "case",
+                [
+                  "any",
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_continuous"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ],
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_stop_order"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ]
+                ],
+                "#ffffff",
+                "#0a0a14"
+              ],
+              "circle-stroke-opacity": 0.8,
               "circle-stroke-width": [
                 "case",
                 [
@@ -5320,7 +5357,7 @@
                     1
                   ]
                 ],
-                1.2,
+                2,
                 1
               ]
             },
@@ -5482,7 +5519,44 @@
                   ]
                 ]
               ],
-              "circle-stroke-color": "#ffffff",
+              "circle-stroke-color": [
+                "case",
+                [
+                  "any",
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_continuous"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ],
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_stop_order"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ]
+                ],
+                "#111827",
+                "#ffffff"
+              ],
               "circle-stroke-opacity": 0.9,
               "circle-stroke-width": [
                 "case",
@@ -5519,7 +5593,7 @@
                     1
                   ]
                 ],
-                1.2,
+                2,
                 1
               ]
             }

@@ -37,7 +37,7 @@
   "legend.environment.pollSeverityNote": "Regulated ≠ polluted | facility color = highest severity",
   "legend.environment.penaltyTierTitle": "Penalty tier",
   "legend.environment.mediumTitle": "Medium",
-  "legend.environment.penaltyNote": "Major-case dot size ∝ fine | white outline = repeated / suspension etc. | year playback available",
+  "legend.environment.penaltyNote": "Major-case dot size ∝ fine | white outline (dark on light basemaps) = repeated / suspension etc. | year playback available",
   "legend.environment.truckTitle": "Garbage trucks",
   "legend.environment.truckLabel": "Garbage truck (live GPS position)",
   "legend.environment.truckNote3d": "Parked / offline dots are smaller; trucks on collection give off music notes",

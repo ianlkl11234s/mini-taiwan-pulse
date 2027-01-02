@@ -37,7 +37,7 @@
   "legend.environment.pollSeverityNote": "列管 ≠ 污染｜設施色 = 最高嚴重度",
   "legend.environment.penaltyTierTitle": "裁處分層",
   "legend.environment.mediumTitle": "介質",
-  "legend.environment.penaltyNote": "重大點大小 ∝ 罰鍰｜白框 = 連續 / 停工等｜可年份播放",
+  "legend.environment.penaltyNote": "重大點大小 ∝ 罰鍰｜白框（淡色底圖為深色框）= 連續 / 停工等｜可年份播放",
   "legend.environment.truckTitle": "垃圾車",
   "legend.environment.truckLabel": "垃圾車（GPS 即時位置）",
   "legend.environment.truckNote3d": "停車／離線的點較小；收運中的車會飄出音符",

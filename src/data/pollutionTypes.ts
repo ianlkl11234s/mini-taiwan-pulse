@@ -89,6 +89,12 @@ export const PENALTY_SEVERITY_COLORS: Record<PollutionPenaltySeverity, string> =
 };
 
 export const PENALTY_CRITICAL_FILTER: unknown[] = ["==", ["get", "severity_event"], "critical"];
+/** 連續處罰或停工（重大裁處的外框編碼；圖例 legend.environment.penaltyNote）。 */
+export const PENALTY_REPEAT_OR_STOP: unknown[] = [
+  "any",
+  ["==", ["coalesce", ["to-number", ["get", "is_continuous"]], 0], 1],
+  ["==", ["coalesce", ["to-number", ["get", "is_stop_order"]], 0], 1],
+];
 export const PENALTY_GENERAL_FILTER: unknown[] = [
   "any",
   ["==", ["get", "severity_event"], "high"],

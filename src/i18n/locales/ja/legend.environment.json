@@ -37,7 +37,7 @@
   "legend.environment.pollSeverityNote": "管理対象 ≠ 汚染｜施設の色＝最も高い深刻度",
   "legend.environment.penaltyTierTitle": "処分区分",
   "legend.environment.mediumTitle": "媒体",
-  "legend.environment.penaltyNote": "重大事案の点の大きさ∝過料額｜白枠＝連続処分・操業停止など｜年ごとの再生が可能",
+  "legend.environment.penaltyNote": "重大事案の点の大きさ∝過料額｜白枠（淡色地図では濃色枠）＝連続処分・操業停止など｜年ごとの再生が可能",
   "legend.environment.truckTitle": "ごみ収集車",
   "legend.environment.truckLabel": "ごみ収集車（GPSのリアルタイム位置）",
   "legend.environment.truckNote3d": "停車中・オフラインの点は小さく表示。収集中の車は音符が舞い上がります",
