@@ -4,7 +4,7 @@ import { getTemperatureGridFrameTime } from "../../map/temperatureGridLayerFacto
 import { temperatureGridColor } from "../../data/temperatureGridTypes";
 import { RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { Row, numOrNull, formatNum } from "./shared";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 import { placeName } from "../../i18n/placeText";
@@ -42,7 +42,7 @@ export function AqiStationPanel({ props }: { props: Record<string, unknown> }) {
           borderRadius: RADIUS.md,
         }}
       >
-        <span style={{ fontSize: 24, fontWeight: 700, color }}>
+        <span style={{ fontSize: 24, fontWeight: 700, color: dataTextColor(color, t, t.bgSubtle) }}>
           {aqi ?? "—"}
         </span>
         <span style={{ fontSize: FONT_SIZE.base, color: t.textDefault }}>
@@ -102,7 +102,7 @@ export function MicroSensorPanel({ props }: { props: Record<string, unknown> }) 
           borderRadius: RADIUS.md,
         }}
       >
-        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color }}>
+        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: dataTextColor(color, t, t.bgSubtle) }}>
           {pm25 != null ? pm25.toFixed(1) : "—"}
         </span>
         <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>PM2.5 µg/m³</span>
@@ -153,7 +153,7 @@ export function TemperatureGridPanel({ props }: { props: Record<string, unknown>
           borderRadius: RADIUS.md,
         }}
       >
-        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color }}>
+        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: dataTextColor(color, t, t.bgSubtle) }}>
           {temp != null ? temp.toFixed(1) : "—"}
         </span>
         <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>°C</span>
