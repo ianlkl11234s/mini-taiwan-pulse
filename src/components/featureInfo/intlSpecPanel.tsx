@@ -12,7 +12,11 @@ type P = { props: Record<string, unknown> };
 export function fmtNum(v: unknown, digits = 0): string {
   const s = caText(v);
   const n = Number(s);
-  return s !== "" && Number.isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: digits }) : "";
+  if (s === "" || !Number.isFinite(n)) return "";
+  // 有值但小到會被四捨五入成 0（例：3 kW 太陽能＝0.003 MW）→ 寫「<0.01」
+  const min = 10 ** -digits;
+  if (n > 0 && n < min / 2) return `<${min.toLocaleString(undefined, { maximumFractionDigits: digits })}`;
+  return n.toLocaleString(undefined, { maximumFractionDigits: digits });
 }
 
 const HECTARE = { zh: "公頃", en: "ha", ja: "ha" } as const;
@@ -36,7 +40,7 @@ export function stripCodePrefix(s: string): string {
 }
 
 /** 上游的空值字樣（GFI 的 'nan'、'None'、NAMRIA 的 '..'）一律當空值，不顯示。 */
-const EMPTY_TOKENS = new Set(["nan", "NaN", "None", "null", "..", "…"]);
+const EMPTY_TOKENS = new Set(["nan", "NaN", "None", "null", "..", "…", "ไม่มีข้อมูล"]);
 
 /** 資料端把含個人稱謂／聯絡方式的欄位清空並標 `<欄>_redacted`（owner_th 標 owner_redacted）：顯示遮蔽字樣，不留空白。 */
 const REDACTED_TEXT = { zh: "（個人名義，已遮蔽）", en: "(personal name, redacted)", ja: "（個人名義、秘匿）" } as const;
@@ -45,6 +49,7 @@ function isRedactedField(f: PhField, props: Record<string, unknown>): boolean {
   return (flag === true || flag === "true") && !caText(props[f.prop]);
 }
 
+const ZERO_MISSING = { zh: "無資料（來源填 0）", en: "No data (source value is 0)", ja: "データなし（出典の値は 0）" } as const;
 const NO_DATA = { zh: "無資料", en: "No data", ja: "データなし" } as const;
 const LINK_TEXT = { zh: "開啟官方檔案 ↗", en: "Open official file ↗", ja: "公式ファイルを開く ↗" } as const;
 function mergedText(raw: unknown, locale: string): string {
@@ -61,6 +66,7 @@ function formatValue(f: PhField, props: Record<string, unknown>, locale: string)
   if (isRedactedField(f, props)) return locale === "en" ? REDACTED_TEXT.en : locale === "ja" ? REDACTED_TEXT.ja : REDACTED_TEXT.zh;
   const raw = EMPTY_TOKENS.has(caText(props[f.prop])) ? "" : props[f.prop];
   if (f.unlessSameAs && caText(raw) === caText(props[f.unlessSameAs])) return "";
+  if (f.zeroMissing && caText(raw) !== "" && Number(caText(raw)) === 0) return pickL3(ZERO_MISSING, locale);
   if (f.format) return caText(raw) ? f.format(caText(raw), locale) : "";
   if (f.kind === "year") {
     // GFI 數值欄是字串（'2004.0'）：轉數字後取整，不加千分位

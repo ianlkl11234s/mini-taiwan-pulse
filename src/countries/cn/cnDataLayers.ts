@@ -10,7 +10,7 @@
 import type { CnDataKey, CnRasterKey } from "./keys";
 import { CN_PREFECTURE_NAMES } from "./cnPrefectureNames";
 import type { L3, PhCat, PhCatGetter, PhField, PhLayerSpec, PhNote, PhPart, PhSizeBands } from "../../data/intlLayerShared";
-import { l3Option } from "../../data/intlLayerShared";
+import { catLabelsWithoutCount, l3Option } from "../../data/intlLayerShared";
 
 export type { L3 } from "../../data/intlLayerShared";
 export { pickL3 } from "../../data/intlLayerShared";
@@ -428,7 +428,7 @@ const CN_W25_SPECS: readonly CnLayerSpec[] = [
     title: { props: ["name_zh", "name_en"], fallback: l3("民族自治地方", "Ethnic autonomous area", "民族自治地方") },
     fields: [
       { prop: "name_en", label: l3("英文名", "English name", "英語名") },
-      { prop: "kind", label: l3("層級", "Level", "階層"), map: catMap(ETHNIC_CATS) },
+      { prop: "kind", label: l3("層級", "Level", "階層"), map: catLabelsWithoutCount(ETHNIC_CATS) },
       { prop: "ethnic_groups", label: l3("自治民族", "Autonomous ethnic groups", "自治民族") },
       PROVINCE_FIELD,
     ],

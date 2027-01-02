@@ -130,6 +130,15 @@ export function krSpecCatFilter(spec: KrLayerSpec, mask: number | undefined): un
 type Expr = unknown[];
 
 export interface PhCat { id: string; values: readonly string[]; color: string; label: L3; /** 屬於哪些子圖層；省略＝全部 */ parts?: readonly string[]; /** 依類別的點半徑（px，乘大小滑桿） */ radius?: number }
+/** 圖例標籤帶筆數（「水門（88）」），當屬性值顯示時要去掉。只給確定是筆數的欄位用：括號內也可能是代碼或單位。 */
+export function catLabelsWithoutCount(cats: readonly PhCat[]): Record<string, L3> {
+  const strip = (s: string) => s
+    .replace(/ ?[（(]\d{1,3}(?:,\d{3})*[）)]/g, "")
+    .replace(/([（(])\d{1,3}(?:,\d{3})*(?:，|、|, ?)/g, "$1")
+    .replace(/(?:，|、|, ?)\d{1,3}(?:,\d{3})*([）)])/g, "$1");
+  return Object.fromEntries(cats.flatMap((c) => c.values.map((v) => [v, { zh: strip(c.label.zh), en: strip(c.label.en), ja: strip(c.label.ja) }])));
+}
+
 export interface PhField {
   prop: string; label: L3;
   /** `area`：值為 km²，依大小換 km²／公頃／m²；0 或負值視為缺值不顯示（面要素的面積不會是 0） */
@@ -137,6 +146,8 @@ export interface PhField {
   kind?: "text" | "num" | "code" | "year" | "area" | "merged" | "link";
   /** 缺值時顯示「無資料」而不是整列隱藏（不寫 0） */
   showMissing?: boolean;
+  /** 來源把沒資料填成 0（例：市中心鄉鎮戶數 0）：顯示「無資料（來源填 0）」，不當成真的 0 */
+  zeroMissing?: boolean;
   unit?: string | L3; digits?: number; map?: Readonly<Record<string, L3>>;
   /** 自訂顯示格式（自由文字歸類、百分比等）；缺值時不呼叫 */
   format?: (value: string, locale: string) => string;

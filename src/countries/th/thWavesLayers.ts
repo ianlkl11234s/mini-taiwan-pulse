@@ -6,11 +6,16 @@
  */
 import type { ThRasterKey } from "./keys";
 import type { ThLayerSpec } from "./thDataLayers";
-import type { L3, PhCat, PhCatGetter, PhField, PhNote, PhPart } from "../../data/intlLayerShared";
+import { catLabelsWithoutCount, type L3, type PhCat, type PhCatGetter, type PhField, type PhNote, type PhPart } from "../../data/intlLayerShared";
 import { TH_SOIL_RASTER_SPECS } from "./thWaves8Layers";
 
 const l3 = (zh: string, en: string, ja: string): L3 => ({ zh, en, ja });
 const str = (v: unknown) => (v == null ? "" : String(v));
+/** 來源的 UTC 時間戳（2025-01-04T22:50:01.314Z）→ 曼谷當地日期；解析不了就照原文 */
+const bangkokDate = (v: string) => {
+  const d = new Date(v);
+  return Number.isNaN(d.getTime()) ? v : d.toLocaleDateString("sv-SE", { timeZone: "Asia/Bangkok" });
+};
 const propGetter = (prop: string): PhCatGetter => ({ expr: ["to-string", ["coalesce", ["get", prop], ""]], js: (p) => str(p[prop]) });
 const constGetter = (v: string): PhCatGetter => ({ expr: ["literal", v], js: () => v });
 const FETCHED = "2026-11-22";
@@ -232,11 +237,11 @@ export const TH_WAVE_SPECS: readonly ThLayerSpec[] = [
     fields: [
       { prop: "moo", label: l3("村號（moo）", "Village no. (moo)", "ムー番号"), kind: "code" },
       { prop: "ethnic_group_th", label: l3("族群（泰文原文）", "Ethnic group (Thai)", "民族（タイ語）") },
-      { prop: "population", label: l3("人口", "Population", "人口"), kind: "num" },
-      { prop: "houses", label: l3("戶數", "Houses", "世帯数"), kind: "num" },
-      { prop: "families", label: l3("家庭數", "Families", "家族数"), kind: "num" },
-      { prop: "male", label: l3("男", "Male", "男"), kind: "num" },
-      { prop: "female", label: l3("女", "Female", "女"), kind: "num" },
+      { prop: "population", label: l3("人口", "Population", "人口"), kind: "num", zeroMissing: true },
+      { prop: "houses", label: l3("戶數", "Houses", "世帯数"), kind: "num", zeroMissing: true },
+      { prop: "families", label: l3("家庭數", "Families", "家族数"), kind: "num", zeroMissing: true },
+      { prop: "male", label: l3("男", "Male", "男"), kind: "num", zeroMissing: true },
+      { prop: "female", label: l3("女", "Female", "女"), kind: "num", zeroMissing: true },
       { prop: "forest_type_th", label: l3("所在保護林類型", "Forest/protected-area type", "所在する保護林の種別") },
       { prop: "forest_name_th", label: l3("保護林名稱", "Forest/protected-area name", "保護林名") },
       { prop: "basin_th", label: l3("流域", "Basin", "流域") },
@@ -296,7 +301,7 @@ export const TH_WAVE_SPECS: readonly ThLayerSpec[] = [
       { prop: "height_m", label: l3("高度", "Height", "高さ"), kind: "num", unit: "m", digits: 1 },
       { prop: "span_num", label: l3("跨數", "Spans", "径間数"), kind: "num" },
       { prop: "district_th", label: l3("轄區（泰文）", "District (Thai)", "管轄（タイ語）") },
-      { prop: "update_date", label: l3("資料更新日", "Data updated", "データ更新日"), kind: "code" },
+      { prop: "update_date", label: l3("資料更新日", "Data updated", "データ更新日"), kind: "code", format: bangkokDate },
       ...PROVINCE_FIELDS,
     ],
     legendNotes: [
@@ -377,8 +382,8 @@ export const TH_WAVE_SPECS: readonly ThLayerSpec[] = [
       { prop: "tambon_th_src", label: l3("區（泰文，來源表）", "Sub-district (Thai, source)", "区（タイ語、出典表）") },
       { prop: "amphoe_th_src", label: l3("縣（泰文，來源表）", "District (Thai, source)", "郡（タイ語、出典表）") },
       { prop: "province_th_src", label: l3("府（泰文，來源表）", "Province (Thai, source)", "県（タイ語、出典表）") },
-      { prop: "households", label: l3("戶數", "Households", "世帯数"), kind: "num" },
-      { prop: "persons", label: l3("人數", "Persons", "人数"), kind: "num" },
+      { prop: "households", label: l3("戶數", "Households", "世帯数"), kind: "num", zeroMissing: true },
+      { prop: "persons", label: l3("人數", "Persons", "人数"), kind: "num", zeroMissing: true },
       { prop: "area_km2", label: l3("面積", "Area", "面積"), kind: "num", unit: "km²", digits: 1 },
     ],
     legendNotes: [
@@ -397,7 +402,7 @@ export const TH_WAVE_SPECS: readonly ThLayerSpec[] = [
     title: { props: [], fallback: l3("歷史淹水範圍（2005–2012）", "Historical flood extent (2005–2012)", "過去の浸水範囲（2005–2012）") },
     fields: [
       { prop: "freq", label: l3("淹水頻率（1–7，圖例分級依此）", "Flood frequency (1–7, used for the legend classes)", "浸水頻度（1–7、凡例の区分）"), kind: "num" },
-      { prop: "years_flooded", label: l3("淹水年份（逐年旗標，泰國曆西元年）", "Flooded years (per-year flags, CE)", "浸水年（年次フラグ、西暦）"), kind: "code" },
+      { prop: "years_flooded", label: l3("淹水年份（逐年旗標，西元）", "Flooded years (per-year flags, CE)", "浸水年（年次フラグ、西暦）"), kind: "code" },
       { prop: "first_year", label: l3("最早年", "First year", "最初の年"), kind: "year" },
       { prop: "last_year", label: l3("最近年", "Last year", "最後の年"), kind: "year" },
       ...PROVINCE_FIELDS,
@@ -443,13 +448,13 @@ export const TH_WAVE_SPECS: readonly ThLayerSpec[] = [
     cats: IRRIGATION_CATS,
     title: { props: ["name_th"], fallback: l3("灌溉專案", "Irrigation project", "灌漑プロジェクト") },
     fields: [
-      { prop: "facility_type", label: l3("設施類型（由名稱推導）", "Facility type (inferred from name)", "施設種別（名称から推定）"), map: Object.fromEntries(IRRIGATION_CATS.map((c) => [c.id, c.label])) },
+      { prop: "facility_type", label: l3("設施類型（由名稱推導）", "Facility type (inferred from name)", "施設種別（名称から推定）"), map: catLabelsWithoutCount(IRRIGATION_CATS) },
       { prop: "owner_th", label: l3("主管（泰文）", "Owner (Thai)", "管理者（タイ語）") },
       { prop: "tambon_th_src", label: l3("區（泰文）", "Sub-district (Thai)", "区（タイ語）") },
       { prop: "amphoe_th_src", label: l3("縣（泰文）", "District (Thai)", "郡（タイ語）") },
       { prop: "province_th_src", label: l3("府（來源表）", "Province (source)", "県（出典表）") },
       { prop: "landuse_year_ce", label: l3("土地利用調查年（西元）", "Land-use survey year (CE)", "土地利用調査年（西暦）"), kind: "year" },
-      { prop: "area_project_src", label: l3("專案面積（單位來源未標）", "Project area (unit not stated)", "プロジェクト面積（単位は出典に記載なし）"), kind: "num" },
+      { prop: "area_project_src", label: l3("專案面積（單位來源未標）", "Project area (unit not stated)", "プロジェクト面積（単位は出典に記載なし）"), kind: "num", zeroMissing: true },
       ...PROVINCE_FIELDS,
     ],
     legendNotes: [
