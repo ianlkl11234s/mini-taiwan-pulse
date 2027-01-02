@@ -3384,6 +3384,7 @@ export type GeneratedStaticKey =
   | "legend.water.precipNote"
   | "legend.water.precipObserved"
   | "legend.water.precipStale"
+  | "legend.water.precipStopped"
   | "legend.water.precipSub"
   | "legend.water.pumbNear"
   | "legend.water.pumbNormal"
