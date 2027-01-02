@@ -162,6 +162,7 @@
   "popup.environmentLayer.otherItems_other": "その他 {count} 項目",
   "popup.environmentLayer.effluentDefault": "放流水モニタリング施設",
   "popup.environmentLayer.effluentStale": "データが古い（3時間以上更新なし）",
+  "popup.environmentLayer.effluentFuture": "配信元の観測時刻が未来のため、新しさを判断できません",
   "popup.environmentLayer.effluentSummary": "{items} 項目；基準超過 {exceed}、異常 {abnormal}",
   "popup.environmentLayer.judge": "判定",
   "popup.environmentLayer.effluentJudge": "基準超過は上流データの状態「超限値」に従い、基準値から独自に算出はしません",

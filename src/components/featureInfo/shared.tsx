@@ -76,6 +76,11 @@ export function formatTaiwanMinute(iso: string | null): string {
   return formatTaiwanParts(iso, { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
 }
 
+/** 只有日期 */
+export function formatTaiwanDate(iso: string | null): string {
+  return formatTaiwanParts(iso, { year: "numeric", month: "2-digit", day: "2-digit" });
+}
+
 /** 月日＋時分（取代 `formatTaiwanTime(x).slice(5, 16)`） */
 export function formatTaiwanShort(iso: string | null): string {
   return formatTaiwanParts(iso, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
