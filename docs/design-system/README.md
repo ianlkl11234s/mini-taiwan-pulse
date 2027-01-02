@@ -4,7 +4,7 @@
 
 ## 目前進度
 
-> 最後更新：2026-10-04（master 至 #518；監看模式改版 P1–P5 完成，P6 擱置在 backlog）。**每一輪結束時更新這一節**；細節與理由寫在 [`CHANGELOG.md`](./CHANGELOG.md)。
+> 下表是 2026-10 改版的工作線，最後核對 2026-10-04；之後的變更不再逐列加在這裡，一律看 [`CHANGELOG.md`](./CHANGELOG.md)。目前在做的項目看 [`docs/PROJECTS.md`](../PROJECTS.md)。
 
 ### 各條工作線
 
@@ -44,6 +44,7 @@
 |---|---|---|
 | **活的元件頁** `tools/design-system.html`（`src/design-system/`） | 直接 import 真正的 React 元件與 token 畫出來，暗／淡並排，旁邊印出精確數值與規格章節。**數值永遠跟程式同步** | 要看「現在長怎樣、數值多少」時；本機 `npm run dev` 後開 `http://127.0.0.1:3721/tools/design-system.html` |
 | [`reference.html`](./reference.html) | 活的元件頁的**靜態快照**（單一 HTML，不需要 dev server，可發布分享） | 要分享給別人、或沒有開 dev server 時；會落後程式，以活頁為準 |
+| [`brand.md`](./brand.md) | 品牌識別入口：名稱、標語、圖示、主色、字型、語氣、對外圖片，各自的正本在哪 | 做分享圖、文章、貼文、海報前；改名稱或圖示時 |
 | [`spec.md`](./spec.md) | UI 元件規格（token、字型、元件、文案、禁止事項、PR checklist、guard、遷移狀態） | 新增或修改 UI 前必讀；PR 前照 §8 checklist |
 | [`map-layers.md`](./map-layers.md) | 地圖圖層視覺規格（點線面、光暈、熱區、標籤、圖例） | 改地圖圖層的畫法或圖例時 |
 | [`CHANGELOG.md`](./CHANGELOG.md) | 每一輪拍板了什麼、哪個 PR 做的 | 想知道「為什麼長這樣」時 |
@@ -64,7 +65,7 @@
 
 ## 怎麼維護
 
-1. **改數值**：改上表的程式檔 → 活的元件頁自動反映 → 在 `spec.md`／`map-layers.md` 對應章節更新文字 → `CHANGELOG.md` 記一筆。
+1. **改數值**：改上表的程式檔 → 活的元件頁自動反映 → 在 `spec.md`／`map-layers.md` 對應章節更新文字 → `CHANGELOG.md` 記一筆（規格有改、紀錄沒改，`npm run check:design-log` 會失敗）。
 2. **新元件**：先在 `spec.md` §5 寫規格 → 實作 → 在 `src/design-system/` 加一段展示（暗／淡並排、標出規格章節與實作檔）。
 3. **更新靜態快照**：開 dev server 後跑 `npm run design:snapshot`，會把活頁存成 `reference.html`。
 4. **自動檢查**：`npm run lint`（ESLint `pulse/design-*`／`pulse/design-css-*`，ratchet，只准違規變少）；紅燈要修程式，不可用改基準繞過。只有違規確實減少時才跑 `npm run lint:prune`。TS↔CSS token 同值測試在 `src/styles/__tests__/designSystemGuard.test.ts`。
