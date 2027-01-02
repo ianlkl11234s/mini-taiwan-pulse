@@ -64,7 +64,7 @@ export function TerritoryLegend({ attr, isDark, level, fixed, cardOpen }: { attr
     }
     if (meters && Math.abs(v) >= 1000) return `${formatNumber(v / 1000, { maximumFractionDigits: 1 })}k`;
     const abs = Math.abs(v);
-    return formatNumber(v, { maximumFractionDigits: abs >= 10 ? 0 : abs >= 1 ? 1 : 2 });
+    return `${formatNumber(v, { maximumFractionDigits: abs >= 10 ? 0 : abs >= 1 ? 1 : 2 })}${attr.unit?.trim() === "%" ? "%" : ""}`;
   };
   const hereAtAll = isGridLevel ? TERRITORY_RESOLUTIONS.some((r) => availableAtRes(attr, r)) : availableAtRes(attr, level);
   // 固定格子大小（WebGL）也在片段著色器畫同一種斜線，圖例沿用

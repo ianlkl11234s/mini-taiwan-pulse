@@ -981,6 +981,8 @@ export function formatAttrValue(
   const abs = Math.abs(v);
   const digits = attr.kind === "score" || (attr.kind === "count" && Number.isInteger(v)) ? 0 : abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
   const num = formatNumber(v, { maximumFractionDigits: digits });
+  // displayUnit 不把 % 當單位（面板單位欄不列），數字後面要自己接
+  if ((attr.unit ?? "").trim() === "%") return `${num}%`;
   return unit ? `${num} ${unit}` : num;
 }
 
@@ -1024,6 +1026,8 @@ export function formatStateValue(attr: TerritoryAttribute, v: number, fmt: (n: n
   if (unit === "千元" && lang === "en") return `NT$${fmt(v, { maximumFractionDigits: 0 })}k`;
   // 每百位老人的照顧床位：單位欄太長，值後只接「床」
   if (unit.startsWith("床／百位")) return `${fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${lang === "en" ? "beds" : "床"}`;
+  // 名稱已寫「每百人」；英日文的單位欄太長會把主值擠成兩行，值後只接「人」
+  if (unit === "人／百人" && lang !== "zh-TW") return `${fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${lang === "en" ? "people" : "人"}`;
   if (unit === "年" || unit === "人／百人") return withUnit(fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
   if (unit === "‰") return signed(v, `${fmt(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${lang === "zh-TW" ? "‰" : ` ${u}`}`);
   return null;
