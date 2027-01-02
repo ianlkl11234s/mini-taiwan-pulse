@@ -222,7 +222,7 @@ import { FOREST_RESERVE_PMTILES_URL, FOREST_RESERVE_TYPE_MATCH } from "../data/f
 import { NEWS_CATEGORY_COLOR_EXPR } from "../data/newsEventTypes";
 import {
   SEVERITY_COLOR_EXPR,
-  penaltyMediumColorExpr, PENALTY_REPEAT_OR_STOP,
+  penaltyMediumColorExpr, PENALTY_REPEAT_OR_STOP, PENALTY_CRITICAL_FRAME_FILTER, PENALTY_FRAME_GAP, penaltyCriticalRadius,
   PENALTY_SEVERITY_COLORS,
   PENALTY_CRITICAL_FILTER,
   PENALTY_GENERAL_FILTER,
@@ -10656,35 +10656,28 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
         const op = p?.pollutionPenaltyOpacity ?? 0.6;
         return {
           "circle-color": penaltyMediumColorExpr(isDark) as unknown as string,
-          // 大小 ∝ 罰鍰：以 log10(penalty_money) 為主軸，**全 zoom（含拉到全台 z5）都反映金額**。
-          // moneyR = 依 log10 罰鍰映射基礎半徑（1萬→~2px．．．4億→~11px），再乘 zoom 微幅放大 + 使用者 scale。
-          //   moneyLog: 4(1萬)→3(3萬)→…→8.65(4.4億)；clamp 於 [3,9] 對應 [2,11]px。
-          "circle-radius": (() => {
-            const moneyR: unknown[] = [
-              "interpolate", ["linear"],
-              ["log10", ["max", 10, ["coalesce", ["to-number", ["get", "penalty_money"]], 10]]],
-              3, 2,   // ≤1千
-              4, 3,   // 1萬
-              5, 4.5, // 10萬
-              6, 6.5, // 100萬
-              7, 8.5, // 1千萬
-              9, 11,  // ≥1億
-            ];
-            // Mapbox 規則：["zoom"] 必須是 paint property 的 top-level step/interpolate input；
-            // 因此不要把 zoom interpolate 包進 ["*", ...]，否則整層 addLayer 會失敗。
-            return [
-              "interpolate", ["linear"], ["zoom"],
-              5, ["*", s, 0.85, moneyR],
-              10, ["*", s, 1.1, moneyR],
-              14, ["*", s, 1.6, moneyR],
-            ] as unknown as number;
-          })(),
+          "circle-radius": penaltyCriticalRadius(s, 0) as unknown as number,
           "circle-opacity": Math.min(1, op * 1.4),
-          // 外框＝連續處罰／停工。顏色也要依資料變化，共用點樣式（pointSpec）才當成編碼保留，只變寬度會被標準細環蓋掉
-          "circle-stroke-width": ["case", PENALTY_REPEAT_OR_STOP, 2, POINT_STROKE.width] as unknown as number,
-          "circle-stroke-color": ["case", PENALTY_REPEAT_OR_STOP, isDark ? "#ffffff" : "#111827", mapSeamColor(isDark)] as unknown as string,
+          // 所有點只有底圖色細縫；明顯的框留給下面的 critical-frame
+          "circle-stroke-width": PENALTY_FRAME_GAP,
+          "circle-stroke-color": mapSeamColor(isDark),
+          "circle-stroke-opacity": Math.min(1, op * 1.4),
         };
       },
+    }, {
+      // 外框＝連續處罰／停工：獨立子圖層畫在所有點之上，和填色隔一道細縫。
+      // 同一設施常有多筆裁處疊在一起，框放在點上會被別筆蓋住；白框貼著空污的淺灰也分不出來。
+      suffix: "critical-frame",
+      type: "circle",
+      minzoom: DENSE_FROM.pollutionPenaltyCritical,
+      filter: PENALTY_CRITICAL_FRAME_FILTER,
+      paint: (isDark, p) => ({
+        "circle-radius": penaltyCriticalRadius(p?.pollutionPenaltyScale ?? 1, PENALTY_FRAME_GAP) as unknown as number,
+        "circle-opacity": 0,
+        "circle-stroke-width": 2,
+        "circle-stroke-color": isDark ? "#ffffff" : "#111827",
+        "circle-stroke-opacity": Math.min(1, (p?.pollutionPenaltyOpacity ?? 0.6) / 0.6),
+      }),
     }],
   },
 

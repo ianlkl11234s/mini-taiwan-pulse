@@ -20,7 +20,7 @@
  "summary": {
   "layerKeys": 3939,
   "overlayConfigs": 673,
-  "runtimeSublayers": 1324,
+  "runtimeSublayers": 1325,
   "byResolution": {
    "runtime": 559,
    "static-scan": 366,
@@ -108,7 +108,7 @@
  "stats": {
   "distributions": {
    "circle-radius@z10": {
-    "n": 457,
+    "n": 458,
     "min": 1.75,
     "p25": 4.5,
     "median": 4.5,
@@ -124,13 +124,13 @@
      "5.5×12",
      "4.143×9"
     ],
-    "dataDrivenCounted": 51,
+    "dataDrivenCounted": 52,
     "notSet": 0,
     "unresolved": 23,
     "decorationExcluded": 222
    },
    "circle-radius@z14": {
-    "n": 457,
+    "n": 458,
     "min": 2.6,
     "p25": 4.5,
     "median": 4.5,
@@ -146,35 +146,35 @@
      "5×14",
      "9×10"
     ],
-    "dataDrivenCounted": 51,
+    "dataDrivenCounted": 52,
     "notSet": 0,
     "unresolved": 23,
     "decorationExcluded": 222
    },
    "circle-stroke-width@z14": {
-    "n": 480,
+    "n": 481,
     "min": 0,
     "p25": 1,
     "median": 1,
     "p75": 1.2,
     "max": 2.5,
     "mostCommon": [
-     "1×320",
+     "1×321",
      "1.2×110",
      "1.4×12",
-     "1.5×7",
+     "1.5×6",
      "1.3×4",
      "1.25×3",
      "1.7×3",
-     "0.6×2"
+     "2×2"
     ],
-    "dataDrivenCounted": 42,
+    "dataDrivenCounted": 41,
     "notSet": 0,
     "unresolved": 0,
     "decorationExcluded": 222
    },
    "circle-opacity": {
-    "n": 476,
+    "n": 477,
     "min": 0,
     "p25": 0.75,
     "median": 0.85,
@@ -416,6 +416,7 @@
     "court/circle=11.475(資料驅動中點)",
     "prosecutorsOffice/gap=11.475(資料驅動中點)",
     "facPrimary/circle=11.463(資料驅動中點)",
+    "pollutionPenaltyCritical/critical-frame=11.4(資料驅動中點)",
     "eastScreenlineTraffic/circle=11",
     "pollutionPenaltyCritical/critical-circle=10.4(資料驅動中點)",
     "electionEvents2026/circle=10.313(資料驅動中點)",
@@ -441,6 +442,7 @@
     "stationsTRA/tra-pt-fill=0.08",
     "mapchallengeDay06Temples1921/same-mark=0",
     "mapchallengeDay23TastePlaces/origin=0",
+    "pollutionPenaltyCritical/critical-frame=0",
     "prosecutorsOffice/gap=0",
     "prosecutorsOffice/circle=0"
    ],
@@ -560,7 +562,7 @@
    "text-halo-width": []
   },
   "circleStroke": {
-   "隨底圖切換": 476,
+   "隨底圖切換": 477,
    "資料驅動": 2,
    "固定 #c2410c": 1,
    "無描邊（未設或寬 0）": 1
@@ -568,11 +570,12 @@
   "circleStrokeThemePairs": {
    "暗 #e5e7eb → 淡 #ffffff": 317,
    "暗 #0f172a → 淡 #ffffff": 114,
-   "暗 #0a0a14 → 淡 #ffffff": 4,
+   "暗 #0a0a14 → 淡 #ffffff": 5,
    "暗 #f8fafc → 淡 #0f172a": 1,
    "暗 #ffffff → 淡 #1a1a2e": 1,
    "暗 #0d1117 → 淡 #ffffff": 1,
-   "暗 #e5e7eb → 淡 #475569": 1
+   "暗 #e5e7eb → 淡 #475569": 1,
+   "暗 #ffffff → 淡 #111827": 1
   },
   "decorationSublayers": {
    "count": 254,
@@ -607,11 +610,11 @@
    "cap=(預設 butt) join=round": 2
   },
   "themeDiff": {
-   "sublayersWithDiff": 960,
-   "of": 1324,
+   "sublayersWithDiff": 961,
+   "of": 1325,
    "byProperty": {
-    "circle-stroke-color": 476,
-    "circle-stroke-opacity": 354,
+    "circle-stroke-color": 477,
+    "circle-stroke-opacity": 353,
     "circle-color": 290,
     "line-color": 180,
     "fill-opacity": 96,
@@ -6565,7 +6568,7 @@
   "pollingStations2024": {"label":"2024 投開票所 2024 Polling Stations","theme":"政治 Politics","dataClass":"C","color":"#8b5cf6","legend":"pollingStations2024","legendType":"dot-swatch+square-swatch+line-swatch","popup":"pollingStations2024","params":{"opacity":{"name":"pollingStations2024Opacity","default":0.9,"min":0.1,"max":1},"size":{"name":"pollingStations2024Scale","default":1,"min":0.3,"max":3},"controls":7},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"neutral","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.5,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0,"heatmap-intensity":1,"heatmap-weight":"unresolved:[\"get\",\"w_electors\"]"},"colors":{"heatmap-color":{"kind":"sequential","count":1,"dark":["#ffffff"]}}},{"suffix":"dpp","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.5,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0,"heatmap-intensity":1.6,"heatmap-weight":"unresolved:[\"get\",\"w_dpp\"]"},"colors":{"heatmap-color":{"kind":"sequential","count":7}}},{"suffix":"kmt","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.5,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0,"heatmap-intensity":1.6,"heatmap-weight":"unresolved:[\"get\",\"w_kmt\"]"},"colors":{"heatmap-color":{"kind":"sequential","count":7}}},{"suffix":"tpp","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.5,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0,"heatmap-intensity":1.6,"heatmap-weight":"unresolved:[\"get\",\"w_tpp\"]"},"colors":{"heatmap-color":{"kind":"sequential","count":7}}},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":12,"values":{"circle-radius":{"z10":3,"z14":3},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":{"min":0.405,"max":0.9},"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#ffffff"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#475569"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "pollutionControlZones": {"label":"土壤及地下水污染管制區 Soil & Groundwater Pollution Control Zones","theme":"環境氣候 Environment","dataClass":"B","color":"#b91c1c","legend":"pollutionControlZones","legendType":"square-swatch","popup":"pollutionControlZones","params":{"opacity":{"name":"pollutionControlZonesOpacity","default":0.6,"min":0.1,"max":1},"size":{"name":"pollutionControlZonesScale","default":1,"min":0.3,"max":3},"controls":6},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.6},"colors":{"fill-color":{"kind":"categorical","count":4}}},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.733,"z14":1.4},"line-opacity":0.9},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#e2e8f0"],"lightDiffers":true}},"themeDiff":["line-color"]},{"suffix":"circle-point","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.8,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":4,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]},{"suffix":"circle-polygon","type":"circle","role":"main","geometry":"point","render":"circle","maxzoom":8,"values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.8,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"categorical","count":4,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "pollutionFacility": {"label":"污染潛勢設施 Facility","theme":"環境氣候 Environment","dataClass":"B","color":"#f97316","legend":"pollution","legendType":"gradient+dot-swatch","popup":"pollutionFacility","params":{"opacity":{"name":"pollutionFacilityOpacity","default":0.6,"min":0.1,"max":1},"size":{"name":"pollutionFacilityScale","default":1,"min":0.3,"max":3},"controls":9},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.1,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":12,"values":{"circle-radius":{"z10":"unresolved:[\"get\",\"max_sev\"]","z14":"unresolved:[\"get\",\"max_sev\"]"},"circle-stroke-width":{"z10":{"min":0.8,"max":1},"z14":{"min":0.8,"max":1}},"circle-opacity":0.6,"circle-stroke-opacity":0.45,"circle-blur":0.15},"colors":{"circle-color":{"kind":"sequential-step","count":5,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
-  "pollutionPenaltyCritical": {"label":"重大裁處 Critical Penalty","theme":"環境氣候 Environment","dataClass":"B","color":"#ef4444","legend":"pollutionPenaltyCritical","legendType":"gradient+dot-swatch","popup":"pollutionPenalty","params":{"opacity":{"name":"pollutionPenaltyOpacity","default":0.6,"min":0.1,"max":1},"size":{"name":"pollutionPenaltyScale","default":1,"min":0.3,"max":3},"controls":7},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"critical-heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":10.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.3,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"critical-circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":{"min":2.2,"max":12.1},"z14":{"min":3.2,"max":17.6}},"circle-stroke-width":{"z10":{"min":1,"max":2},"z14":{"min":1,"max":2}},"circle-opacity":0.84,"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"categorical","count":7,"lightDiffers":true},"circle-stroke-color":{"kind":"categorical","count":2,"dark":["#ffffff","#0a0a14"],"lightDiffers":true,"light":["#111827","#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
+  "pollutionPenaltyCritical": {"label":"重大裁處 Critical Penalty","theme":"環境氣候 Environment","dataClass":"B","color":"#ef4444","legend":"pollutionPenaltyCritical","legendType":"gradient+dot-swatch","popup":"pollutionPenalty","params":{"opacity":{"name":"pollutionPenaltyOpacity","default":0.6,"min":0.1,"max":1},"size":{"name":"pollutionPenaltyScale","default":1,"min":0.3,"max":3},"controls":7},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"critical-heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":10.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.3,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"critical-circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":{"min":2.2,"max":12.1},"z14":{"min":3.2,"max":17.6}},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.84,"circle-stroke-opacity":0.84},"colors":{"circle-color":{"kind":"categorical","count":7,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#0a0a14"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color"]},{"suffix":"critical-frame","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":10,"values":{"circle-radius":{"z10":{"min":3.2,"max":13.1},"z14":{"min":4.2,"max":18.6}},"circle-stroke-width":{"z10":2,"z14":2},"circle-opacity":0,"circle-stroke-opacity":1},"colors":{"circle-stroke-color":{"kind":"constant","count":1,"dark":["#ffffff"],"lightDiffers":true,"light":["#111827"]}},"themeDiff":["circle-stroke-color"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "pollutionPenaltyGeneral": {"label":"一般裁處 General Penalty","theme":"環境氣候 Environment","dataClass":"B","color":"#94a3b8","legend":"pollutionPenaltyCritical","legendType":"gradient+dot-swatch","popup":"pollutionPenalty","params":{"opacity":{"name":"pollutionPenaltyOpacity","default":0.6,"min":0.1,"max":1},"size":{"name":"pollutionPenaltyScale","default":1,"min":0.3,"max":3},"controls":7},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"general-heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.1,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"general-circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":12,"values":{"circle-radius":{"z10":{"min":1.4,"max":2.6},"z14":{"min":2.2,"max":4}},"circle-stroke-width":{"z10":{"min":1,"max":2},"z14":{"min":1,"max":2}},"circle-opacity":{"min":0.6,"max":0.9},"circle-stroke-opacity":0.8},"colors":{"circle-color":{"kind":"categorical","count":7,"lightDiffers":true},"circle-stroke-color":{"kind":"categorical","count":2,"dark":["#ffffff","#0a0a14"],"lightDiffers":true,"light":["#111827","#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "pollutionPenaltyMobile": {"label":"移動污染 Mobile Penalty","theme":"環境氣候 Environment","dataClass":"B","color":"#22c55e","legend":"pollutionPenaltyCritical","legendType":"gradient+dot-swatch","popup":"pollutionPenalty","params":{"opacity":{"name":"pollutionPenaltyOpacity","default":0.6,"min":0.1,"max":1},"size":{"name":"pollutionPenaltyScale","default":1,"min":0.3,"max":3},"controls":7},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"mobile-heatmap","type":"heatmap","role":"main","geometry":"heatmap","render":"heatmap","maxzoom":12.01,"values":{"heatmap-radius":{"z10":12,"z14":20},"heatmap-opacity":0.8,"heatmap-intensity":0.15,"heatmap-weight":1},"colors":{"heatmap-color":{"kind":"sequential","count":7,"lightDiffers":true}},"themeDiff":["heatmap-color"]},{"suffix":"mobile-circle","type":"circle","role":"main","geometry":"point","render":"circle","minzoom":12,"values":{"circle-radius":{"z10":3,"z14":3},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.33,"circle-stroke-opacity":0.45,"circle-blur":0.18},"colors":{"circle-color":{"kind":"constant","count":1,"dark":["#22c55e"]},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-stroke-color","circle-stroke-opacity"]}],"geometry":["heatmap","point"],"render":["circle","heatmap"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},
   "pollutionPetitionHotspots": {"label":"公害陳情熱區 Pollution Complaint Hotspots","theme":"環境氣候 Environment","dataClass":"B","color":"#ea580c","legend":"pollutionPetitionHotspots","legendType":"square-swatch","popup":"pollutionPetitionHotspots","params":{"opacity":{"name":"pollutionPetitionHotspotsOpacity","default":0.7,"min":0.1,"max":1},"size":{"name":"pollutionPetitionHotspotsScale","default":1,"min":0.3,"max":3},"controls":4},"resolution":"runtime","evidence":["src/map/overlayRegistry.ts"],"sublayers":[{"suffix":"fill","type":"fill","role":"main","geometry":"polygon","render":"fill","values":{"fill-opacity":0.7},"colors":{"fill-color":{"kind":"sequential-step","count":5}}},{"suffix":"outline","type":"line","role":"main","geometry":"line","render":"line","values":{"line-width":{"z10":0.733,"z14":1.4},"line-opacity":1},"colors":{"line-color":{"kind":"constant","count":1,"dark":["#e2e8f0"],"lightDiffers":true}},"themeDiff":["line-color"]},{"suffix":"circle-point","type":"circle","role":"main","geometry":"point","render":"circle","values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.8,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"sequential-step","count":5,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]},{"suffix":"circle-polygon","type":"circle","role":"main","geometry":"point","render":"circle","maxzoom":6,"values":{"circle-radius":{"z10":4.5,"z14":4.5},"circle-stroke-width":{"z10":1,"z14":1},"circle-opacity":0.8,"circle-stroke-opacity":0.45},"colors":{"circle-color":{"kind":"sequential-step","count":5,"lightDiffers":true},"circle-stroke-color":{"kind":"constant","count":1,"dark":["#e5e7eb"],"lightDiffers":true,"light":["#ffffff"]}},"themeDiff":["circle-color","circle-stroke-color","circle-stroke-opacity"]}],"geometry":["line","point","polygon"],"render":["circle","fill","line"],"ironRules":{"opacity":true,"pointSize":true,"legend":true,"popup":true}},

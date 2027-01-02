@@ -126,7 +126,8 @@ describe("R5 registry 密集點全面套用", () => {
   it.each(REGISTRY_DENSE)("%s：熱區 filter 與點一致；函式 filter 會隨參數重建", (id) => {
     const config = OVERLAY_REGISTRY.find((c) => c.id === id)!;
     const heat = config.layers.find((l) => l.type === "heatmap")!;
-    const circles = config.layers.filter((l) => l.type === "circle");
+    // `*-frame` 是加在部分點上的外框（重大裁處的連續／停工），不是點本身
+    const circles = config.layers.filter((l) => l.type === "circle" && !l.suffix.endsWith("-frame"));
     const point = circles[circles.length - 1]!;
     const resolve = (f: typeof heat.filter, p: Record<string, number>) => (typeof f === "function" ? f(p) : f) ?? config.filter ?? null;
     const samples: Record<string, number>[] = [{}, { publicToiletsTypeMask: 1, tourHotelsClassMask: 1, religionTemplesRegistryIdx: 1, religionTemplesDeityMask: 1, accessibleParkFacilitiesTypeMask: 1, bicycleSupportServiceMask: 1, commonRegistrationAddressesMinCompanies: 20 }];

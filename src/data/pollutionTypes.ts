@@ -72,6 +72,29 @@ export const penaltyMediumColorExpr = (isDark: boolean): unknown[] => [
   pollutionMediumColor("other", isDark),
 ];
 
+/** 點與外框之間的細縫（px） */
+export const PENALTY_FRAME_GAP = 1;
+
+/**
+ * 重大裁處半徑：大小 ∝ log10(罰鍰)，全 zoom（含拉到全台 z5）都反映金額，再乘 zoom 微幅放大與使用者 scale。
+ * zoom 必須是最外層 interpolate 的輸入，不能再包進 ["*", ...]，否則整層 addLayer 會失敗。
+ * `extra`（px）不隨縮放變化，給外框留細縫用。
+ */
+export const penaltyCriticalRadius = (scale: number, extra: number): unknown[] => {
+  const moneyR: unknown[] = [
+    "interpolate", ["linear"],
+    ["log10", ["max", 10, ["coalesce", ["to-number", ["get", "penalty_money"]], 10]]],
+    3, 2,   // ≤1千
+    4, 3,   // 1萬
+    5, 4.5, // 10萬
+    6, 6.5, // 100萬
+    7, 8.5, // 1千萬
+    9, 11,  // ≥1億
+  ];
+  const at = (factor: number) => (extra ? ["+", ["*", scale, factor, moneyR], extra] : ["*", scale, factor, moneyR]);
+  return ["interpolate", ["linear"], ["zoom"], 5, at(0.85), 10, at(1.1), 14, at(1.6)];
+};
+
 export const PENALTY_SEVERITY_LABELS: Record<PollutionPenaltySeverity, string> = {
   critical: "重大裁處",
   high: "高額一般裁處",
@@ -93,6 +116,8 @@ export const PENALTY_REPEAT_OR_STOP: unknown[] = [
   ["==", ["coalesce", ["to-number", ["get", "is_continuous"]], 0], 1],
   ["==", ["coalesce", ["to-number", ["get", "is_stop_order"]], 0], 1],
 ];
+/** 重大裁處外框：只給連續處罰／停工。 */
+export const PENALTY_CRITICAL_FRAME_FILTER: unknown[] = ["all", PENALTY_CRITICAL_FILTER, PENALTY_REPEAT_OR_STOP];
 export const PENALTY_GENERAL_FILTER: unknown[] = [
   "any",
   ["==", ["get", "severity_event"], "high"],
