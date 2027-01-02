@@ -169,8 +169,7 @@ const NO_LEGEND_LEDGER = new Set([
   "agriRuralRegen", "farmRoads", "wasteSchedule", // wasteTruck：R6 段 3 補圖例，移出 ledger
   "wasteScheduleNote", "wasteCleaningSquads",
   // R6 段 2：焚化爐／掩埋場／濱海掩埋／轉運站／醫療已有類別圖例（WasteFacilityLegend），移出 ledger
-  "wfMonitoring",
-  "wfRecycling", "wfScrapYard", "wfOther", "wdClothes", "wdMixed",
+  "wdClothes", "wdMixed",
   "wdRecyclingContainer", "wdBattery",
   // Bloom 實驗層：單色光暈疊在既有 layer 上（發電廠/變電所/電線/航空管制），無分類
   "powerPlantGlow", "substationEhvGlow", "powerLinesGlow", "aviationRestrictedGlow",

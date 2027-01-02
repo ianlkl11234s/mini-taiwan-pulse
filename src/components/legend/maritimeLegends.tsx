@@ -148,6 +148,7 @@ export function AquacultureLegend({ visibility }: { visibility: LayerVisibility 
           </div>
         ))}
       </div>
+      {(visibility.aquaculturePonds || visibility.aquacultureWaterSatellite) && <DenseHeatmapLegendRow layers={["aquaculturePonds", "aquacultureWaterSatellite"]} />}
     </div>
   );
 }
@@ -171,6 +172,7 @@ export function AquacultureWaterSatelliteMoaLegend() {
           </div>
         ))}
       </div>
+      <DenseHeatmapLegendRow layers={["aquacultureWaterSatelliteMoa"]} />
     </div>
   );
 }
@@ -217,6 +219,7 @@ export function AquacultureIntegratedLegend() {
           </div>
         ))}
       </div>
+      <DenseHeatmapLegendRow layers={["aquacultureIntegrated"]} />
     </div>
   );
 }

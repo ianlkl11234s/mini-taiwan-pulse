@@ -269,6 +269,7 @@ export function TreePitsTaipeiLegend() {
       <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
         {TREE_PIT_TYPES.map((p) => <UrbanDotRow key={p.name} color={p.color} label={enumLabel("urbanPitType", p.name, p.name, i18n)} />)}
       </div>
+      <DenseHeatmapLegendRow layers={["treePitsTaipei"]} />
     </div>
   );
 }
