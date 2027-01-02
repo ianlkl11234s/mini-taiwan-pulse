@@ -17,6 +17,7 @@
   "popup.medical.erHospital": "救急病院",
   "popup.medical.erCongestion": "救急の混雑",
   "popup.medical.erCongestionValue": "{level}（一般病床待ち {count}）",
+  "popup.medical.erStale": "{hours} 時間前の古いデータで、現在の状況ではありません。",
   "popup.medical.waitSee": "診察待ち",
   "popup.medical.waitBed": "入院待ち",
   "popup.medical.waitIcu": "集中治療室 (ICU) 待ち",
