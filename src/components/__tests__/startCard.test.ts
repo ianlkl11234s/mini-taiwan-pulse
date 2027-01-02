@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StartCard } from "../StartCard";
-import { START_QUESTIONS, readStartCardDismissed, saveStartCardDismissed } from "../../lib/startCard";
+import { START_QUESTIONS, readStartCardDismissed, saveStartCardDismissed, startQuestionNeedsLive } from "../../lib/startCard";
 import { LAYER_MANIFEST } from "../../data/layerManifest";
 import { GATED_LAYERS } from "../sidebar/layerCatalog";
 
@@ -14,6 +14,9 @@ describe("首頁起點卡（§5.48）", () => {
       expect(LAYER_MANIFEST[layer].country).toBe("TW");
       expect(GATED_LAYERS.has(layer)).toBe(false);
     }
+  });
+  it("問「現在」的題目要把時間軸切回即時", () => {
+    for (const { layer } of START_QUESTIONS) expect(startQuestionNeedsLive(layer)).toBe(true);
   });
   it("畫出標題、三個問題與關閉鈕", () => {
     const html = renderToStaticMarkup(createElement(StartCard, { onPick: () => {}, onClose: () => {} }));

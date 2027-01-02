@@ -1,7 +1,7 @@
 {
   "popup.animalWelfare.noSnapshots": "每日資料還不夠多，無法畫趨勢。",
-  "popup.animalWelfare.snapshotCount_one": "近 {count} 天的資料（缺值不補 0）",
-  "popup.animalWelfare.snapshotCount_other": "近 {count} 天的資料（缺值不補 0）",
+  "popup.animalWelfare.snapshotCount_one": "共 {count} 筆每日資料（缺值不補 0）",
+  "popup.animalWelfare.snapshotCount_other": "共 {count} 筆每日資料（缺值不補 0）",
   "popup.animalWelfare.adoptionTrendAria": "待認領養數量趨勢",
   "popup.animalWelfare.publicShelter": "公立收容所",
   "popup.animalWelfare.listed": "待認領養",

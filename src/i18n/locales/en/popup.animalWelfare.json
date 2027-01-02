@@ -1,7 +1,7 @@
 {
   "popup.animalWelfare.noSnapshots": "Not enough daily snapshots yet to draw a trend.",
-  "popup.animalWelfare.snapshotCount_one": "Last {count} daily snapshot (missing values are not filled with 0)",
-  "popup.animalWelfare.snapshotCount_other": "Last {count} daily snapshots (missing values are not filled with 0)",
+  "popup.animalWelfare.snapshotCount_one": "{count} daily snapshot in total (missing values are not filled with 0)",
+  "popup.animalWelfare.snapshotCount_other": "{count} daily snapshots in total (missing values are not filled with 0)",
   "popup.animalWelfare.adoptionTrendAria": "Trend of animals awaiting adoption",
   "popup.animalWelfare.publicShelter": "Public shelter",
   "popup.animalWelfare.listed": "Awaiting adoption",

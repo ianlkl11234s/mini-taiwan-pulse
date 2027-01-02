@@ -124,3 +124,12 @@ describe("越南依來源欄切換署名的層", () => {
     expect([...VN_SOURCE_SWITCH]).toEqual(VN_DATA_SPECS.filter((spec) => "more" in spec && spec.more).map((spec) => spec.key));
   });
 });
+
+describe("逐筆來源的原子圖層 popup 保留來源列", () => {
+  it("atlasPanels 內 sourcedPanel／railPanel 註冊的 layerType（hsrLimitZone 為單一資料集除外）不得是 none", () => {
+    const src = readFileSync(join(__dirname, "../../components/featureInfo/atlasPanels.tsx"), "utf8");
+    const keys = [...src.matchAll(/^ {2}(\w+): (?:sourcedPanel|railPanel)\(/gm)].map((m) => m[1] as string).filter((k) => k !== "hsrLimitZone");
+    expect(keys.length).toBeGreaterThan(20);
+    expect(keys.filter((k) => popupSourceMode(k) === "none")).toEqual([]);
+  });
+});

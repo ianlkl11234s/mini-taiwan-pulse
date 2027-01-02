@@ -69,7 +69,7 @@ import { resolveStatisticsModeForUrl, statisticsDisplayModeStore } from "./state
 import { applyPresentationUrlEntries, presentationUrlEntries } from "./state/statisticsPresentationStore";
 import { AnalyticsPrompt } from "./components/AnalyticsChoice";
 import { StartCard } from "./components/StartCard";
-import { readStartCardDismissed, saveStartCardDismissed, type StartLayer } from "./lib/startCard";
+import { readStartCardDismissed, saveStartCardDismissed, startQuestionNeedsLive, type StartLayer } from "./lib/startCard";
 import { trackMapEvent } from "./lib/googleAnalytics";
 import { sessionTracker } from "./lib/sessionTracker";
 import { useDataRegistry } from "./hooks/useDataRegistry";
@@ -2201,9 +2201,11 @@ export default function App() {
   const handleStartPick = useCallback((layer: StartLayer) => {
     dismissStartCard();
     handleCountryFly("TW");
+    // 問「現在」的題目：時間軸切回即時，否則停在回放的訪客看到的是舊資料
+    if (startQuestionNeedsLive(layer)) timeline.setTimeMode("live");
     handleBulkSetVisibility([layer], true);
     if (!isMobile) requestLayerExploration([layer]);
-  }, [dismissStartCard, handleCountryFly, handleBulkSetVisibility, isMobile]);
+  }, [dismissStartCard, handleCountryFly, handleBulkSetVisibility, isMobile, timeline.setTimeMode]);
 
   // 撤權（登出／失去站主權限／後台改鎖，review F088）：lockedKeys 是唯一訊號（lib/ownerGateRevoke）。
   // 已上鎖仍開著的圖層一律關掉（popup、展開面板一併清；URL／場景由 visibility 派生）；
