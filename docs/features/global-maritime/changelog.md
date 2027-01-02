@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02 — 下架 GFW 舊版每日船舶圖層
+
+- 資料表自始 0 列；收集器用的 `VESSEL_ID`＋`spatial-aggregation=false` 查詢 GFW 2026-11-03 起不接受。前端移除 `gfwVesselPresence` 與它專用的 hook、loader；其他 GFW 圖層不變。
+- 資料表、RPC 與收集器程式保留（pulse-board #385）。
+
 ## 2027-01-02 — 下架 AISStream 船舶圖層
 
 - 來源 2026-12-31（UTC）停止服務，站主 2026-12-24 決定下架。前端移除 `aisstreamVessels`；GFW、日本周邊船舶與航港局船舶不變。

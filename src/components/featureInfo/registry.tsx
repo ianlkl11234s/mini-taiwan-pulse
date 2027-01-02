@@ -125,7 +125,7 @@ import { PowerPlantPanel, OsmSubstationPanel, OsmPowerLinePanel, OsmPowerTowerPa
 import { LightningStrikePanel, NuclearStationPanel, EarthquakePanel, EarthquakeReplayStationPanel, EarthquakeReplayTownPanel, MountainRescuePanel } from "./hazardPanels";
 import {
   EarthquakeGlobalPanel, TyphoonTrackPanel, TyphoonAgencyForecastPanel, ClimateFieldPanel, WorldTrashDebrisPanel, GlobalEventPanel,
-  PelyrVesselPanel, GfwVesselPresencePanel, GfwHourlyGridPanel, GfwHourlyTrackPanel, GfwFishingEffortPanel, GfwDarkVesselPanel,
+  PelyrVesselPanel, GfwHourlyGridPanel, GfwHourlyTrackPanel, GfwFishingEffortPanel, GfwDarkVesselPanel,
 } from "./globalClimatePanels";
 import {
   CountyBoundaryPanel, TownshipBoundaryPanel, VillageBoundaryPanel,
@@ -272,7 +272,6 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   plaActivity: PlaActivityPanel,
   vesselWatch: VesselWatchPanel,
   pelyrVessel: PelyrVesselPanel,
-  gfwVesselPresence: GfwVesselPresencePanel,
   gfwHourlyGrid: GfwHourlyGridPanel,
   gfwHourlyTrack: GfwHourlyTrackPanel,
   gfwFishingEffort: GfwFishingEffortPanel,
@@ -957,7 +956,6 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   ...WORLD_SKI_HEADER_LABELS,
   allenCoralAtlas: "珊瑚礁棲地分類 Allen Coral Atlas（私人研究）",
   pelyrVessel: "日本周邊即時船舶",
-  gfwVesselPresence: "GFW 舊版每日船舶（歷史）",
   gfwHourlyGrid: "GFW 小時船舶網格",
   gfwHourlyTrack: "GFW 抽樣近似航跡",
   gfwFishingEffort: "GFW 每日捕撈活動",

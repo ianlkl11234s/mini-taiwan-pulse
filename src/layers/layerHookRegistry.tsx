@@ -72,7 +72,7 @@ import {
   NuscGammaRadiationHost, WaterEffluentLiveHost, CemsStackLiveHost, CwaUvDailyHost,
 } from "./hosts/environmentHosts";
 import { EarthquakesGlobalHost, TyphoonTracksHost, TyphoonAgencyForecastsHost, WorldTrashDebrisHost, GlobalEventsHost, WindFieldHost, OceanCurrentsHost, DustForecastHost, DisasterAlertHost, PlaActivityHost, VesselWatchHost, AisNetMarkersHost, AisUnknownSignalsHost } from "./hosts/climateHosts";
-import { GlobalMaritimeHost, GfwDarkVesselsHost, GfwFishingEffortHost, GfwHourlyGridHost, GfwHourlyTracksHost, PelyrVesselsHost } from "./hosts/globalMaritimeHosts";
+import { GfwDarkVesselsHost, GfwFishingEffortHost, GfwHourlyGridHost, GfwHourlyTracksHost, PelyrVesselsHost } from "./hosts/globalMaritimeHosts";
 import {
   SatellitesHost, RoadEventsHost, RoadExcavationHost, FireEventsHost, FireLatestHost,
   WasteCleaningSquadHost, FreewayHost, RoadCongestionHost,
@@ -323,11 +323,6 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useAisNetMarkersLayer", keys: ["aisNetMarkers"], Host: AisNetMarkersHost },
   { id: "useAisUnknownSignalsLayer", keys: ["aisUnknownSignals"], Host: AisUnknownSignalsHost },
   { id: "useVesselWatchLayer", keys: ["vesselWatch"], Host: VesselWatchHost },
-  {
-    id: "useGlobalMaritimeLayers",
-    keys: ["gfwVesselPresence"],
-    Host: GlobalMaritimeHost,
-  },
   { id: "usePelyrVesselsLayer", keys: ["pelyrVessels"], Host: PelyrVesselsHost },
   { id: "useGfwHourlyGridLayer", keys: ["gfwHourlyGrid"], Host: GfwHourlyGridHost },
   { id: "useGfwHourlyTracksLayer", keys: ["gfwHourlyTracks"], Host: GfwHourlyTracksHost },

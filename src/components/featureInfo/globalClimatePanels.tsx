@@ -430,23 +430,6 @@ export function PelyrVesselPanel({ props }: { props: Record<string, unknown> }) 
   );
 }
 
-export function GfwVesselPresencePanel({ props }: { props: Record<string, unknown> }) {
-  const i18n = useLocale();
-  const { t } = i18n;
-  return (
-    <div>
-      <Row field="vesselName" value={String(props.ship_name ?? "—")} />
-      <Row label="Vessel ID" value={String(props.vessel_id ?? "—")} />
-      <Row label={t("popup.globalClimate.mmsiFlag")} value={`${props.mmsi ?? "—"} / ${props.flag ?? "—"}`} />
-      <Row label={t("popup.transport.vesselType")} value={String(props.vessel_type ?? "—")} />
-      <Row field="snapshotDate" value={String(props.source_snapshot_date ?? "—")} />
-      <Row field="observedAt" value={fmtMaritimeTime(props.observed_at, i18n)} />
-      <Row field="dataAge" value={props.age_hours == null ? "—" : t("popup.globalClimate.hoursValue", { value: Number(props.age_hours).toFixed(1) })} />
-      <Row field="dataSource" value={t("popup.globalClimate.gfwDaily")} />
-    </div>
-  );
-}
-
 export function GfwHourlyGridPanel({ props }: { props: Record<string, unknown> }) {
   const t = useFeatureTheme();
   const i18n = useLocale();
