@@ -49,7 +49,7 @@
     "check:worker": "node --test deploy/cloudflare/worker.test.mjs",
     "check:warehouse-gate": "node scripts/research/check-warehouse-gate.mjs",
     "check:asset-refs": "python3 -I scripts/monitor/audit_asset_lock.py --offline",
-    "check:scripts": "node --test scripts/deploy/*.test.mjs scripts/research/xinyi-cctv-poc/*.test.js && python3 -B -m pytest -q -p no:cacheprovider scripts/deploy/test_*.py scripts/preprocess/test_*.py scripts/research/test-*.py scripts/research/xinyi-cctv-poc/test_*.py scripts/statistics/test_[celp]*.py",
+    "check:scripts": "node --test scripts/deploy/*.test.mjs scripts/research/xinyi-cctv-poc/*.test.js && python3 -B -m pytest -q -p no:cacheprovider scripts/deploy/test_*.py scripts/preprocess/test_*.py scripts/research/test-*.py scripts/research/xinyi-cctv-poc/test_*.py scripts/statistics/test_*.py",
     "check:monitor": "node --test scripts/monitor/site-health.test.mjs scripts/monitor/workers-usage.test.mjs && python3 -I scripts/monitor/test_audit_asset_lock.py && bash .github/actions/notify-schedule-failure/test-decide.sh",
     "research:jev-shadow": "tsx scripts/research/jev-routing-shadow.ts",
     "fetch:flights": "tsx scripts/fetch/fetch-flights.ts",
