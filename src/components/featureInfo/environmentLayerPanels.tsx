@@ -432,7 +432,7 @@ export function WaterEffluentLivePanel({ props }: PanelProps) {
   const coordLabel = WATER_EFFLUENT_COORD_SOURCE_LABELS[text(props.coord_source)];
   return <>
     <Title color={status === "stale" ? ENV_STALE_COLOR : meta?.color ?? ENVIRONMENT_LAYER_COLORS.waterEffluentLive}>{text(props.facility_name, t("popup.environmentLayer.effluentDefault"))}</Title>
-    <Row field="status" value={status === "stale" ? t("popup.environmentLayer.effluentStale") : meta ? enumLabel("envEffluentStatus", meta.value, meta.label, i18n) : t("popup.common.unknown")} color={status === "stale" ? ENV_STALE_COLOR : meta?.color} />
+    <Row field="status" value={bool(props.future_time) === true ? t("popup.environmentLayer.effluentFuture") : status === "stale" ? t("popup.environmentLayer.effluentStale") : meta ? enumLabel("envEffluentStatus", meta.value, meta.label, i18n) : t("popup.common.unknown")} color={status === "stale" ? ENV_STALE_COLOR : meta?.color} />
     <Row field="observedAt" value={formatTaiwanTime(text(props.observed_at) || null) || t("popup.common.none")} mono />
     <Row field="measurement" value={t("popup.environmentLayer.effluentSummary", { items: fmt(i18n, number(props.item_count) ?? 0, 0), exceed: fmt(i18n, number(props.exceed_count) ?? 0, 0), abnormal: fmt(i18n, number(props.abnormal_count) ?? 0, 0) })} />
     <Row field="county" value={placeName(text(props.county), i18n)} />
