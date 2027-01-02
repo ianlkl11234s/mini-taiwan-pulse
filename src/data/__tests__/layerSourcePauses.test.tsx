@@ -16,7 +16,7 @@ describe("圖層沒有新資料的提示", () => {
     const html = renderToStaticMarkup(<SourcePauseText pauses={parseSourcePauses(rows)} />);
     expect(html).toContain("高雄市、雲林縣多數測站暫時沒有新資料，最後更新");
     expect(html).toContain("13:49");
-    const whole = renderToStaticMarkup(<SourcePauseText pauses={parseSourcePauses([{ layer_key: "aisstreamVessels", area: null, last_observed_at: "2026-12-22T06:34:22Z" }])} />);
+    const whole = renderToStaticMarkup(<SourcePauseText pauses={parseSourcePauses([{ layer_key: "aqiMicroSensors", area: null, last_observed_at: "2026-12-22T06:34:22Z" }])} />);
     expect(whole).toContain(">暫時沒有新資料，最後更新");
     expect(whole).toContain("14:34");
     expect(renderToStaticMarkup(<SourcePauseText pauses={[]} />)).toBe("");

@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { CircleLayer, Map as MapboxMap } from "mapbox-gl";
 import {
-  aisstreamToGeoJSON,
-  fetchAisstreamVessels,
   fetchGfwVesselPresence,
   gfwToGeoJSON,
   type MaritimeBounds,
@@ -12,12 +10,10 @@ import { useMapReadyTick } from "./useMapReadyTick";
 import { pointRadius, pointStrokePaint } from "../map/mapStyleScale";
 import { paramDefault } from "../data/layerParamsSpec";
 
-const AIS_SOURCE = "global-maritime-aisstream-current";
-const AIS_LAYER = "global-maritime-aisstream-circle";
 const GFW_SOURCE = "global-maritime-gfw-presence";
 const GFW_LAYER = "global-maritime-gfw-circle";
 
-export const GLOBAL_MARITIME_CLICK_LAYERS = [AIS_LAYER, GFW_LAYER] as const;
+export const GLOBAL_MARITIME_CLICK_LAYERS = [GFW_LAYER] as const;
 
 const EMPTY_FC: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
@@ -36,46 +32,23 @@ function safeBounds(map: MapboxMap): MaritimeBounds {
   };
 }
 
-const AIS_DEFAULT_OPACITY = Number(paramDefault("aisstreamVessels", "aisstreamVesselsOpacity") ?? 1);
 const GFW_DEFAULT_OPACITY = Number(paramDefault("gfwVesselPresence", "gfwVesselPresenceOpacity") ?? 1);
 
 /** 主題／透明度只走 setPaintProperty；不進抓資料的 effect。 */
 function applyPaint(
   map: MapboxMap,
-  aisOpacity: number,
   gfwOpacity: number,
   isDarkTheme: boolean,
 ): void {
-  const entries: [string, number, number][] = [
-    [AIS_LAYER, aisOpacity, AIS_DEFAULT_OPACITY],
-    [GFW_LAYER, gfwOpacity, GFW_DEFAULT_OPACITY],
-  ];
-  for (const [id, opacity, def] of entries) {
-    if (!map.getLayer(id)) continue;
-    const clamped = Math.max(0, Math.min(1, opacity));
-    map.setPaintProperty(id, "circle-opacity", clamped);
-    const stroke = pointStrokePaint(isDarkTheme, clamped / def);
-    for (const prop of ["circle-stroke-color", "circle-stroke-width", "circle-stroke-opacity"] as const) map.setPaintProperty(id, prop, stroke[prop]);
-  }
+  if (!map.getLayer(GFW_LAYER)) return;
+  const clamped = Math.max(0, Math.min(1, gfwOpacity));
+  map.setPaintProperty(GFW_LAYER, "circle-opacity", clamped);
+  const stroke = pointStrokePaint(isDarkTheme, clamped / GFW_DEFAULT_OPACITY);
+  for (const prop of ["circle-stroke-color", "circle-stroke-width", "circle-stroke-opacity"] as const) map.setPaintProperty(GFW_LAYER, prop, stroke[prop]);
 }
 
 function ensureSources(map: MapboxMap, isDarkTheme: boolean): void {
-  if (!map.getSource(AIS_SOURCE)) map.addSource(AIS_SOURCE, { type: "geojson", data: EMPTY_FC, attribution: "AISStream" });
   if (!map.getSource(GFW_SOURCE)) map.addSource(GFW_SOURCE, { type: "geojson", data: EMPTY_FC, attribution: "Global Fishing Watch" });
-  if (!map.getLayer(AIS_LAYER)) {
-    map.addLayer({
-      id: AIS_LAYER,
-      type: "circle",
-      source: AIS_SOURCE,
-      paint: {
-        "circle-radius": pointRadius("L"),
-        "circle-color": "#22d3ee",
-        "circle-opacity": 0.9,
-        ...pointStrokePaint(isDarkTheme),
-      },
-      layout: { visibility: "none" },
-    } as CircleLayer);
-  }
   if (!map.getLayer(GFW_LAYER)) {
     map.addLayer({
       id: GFW_LAYER,
@@ -94,38 +67,29 @@ function ensureSources(map: MapboxMap, isDarkTheme: boolean): void {
 
 export function useGlobalMaritimeLayers(
   mapRef: React.RefObject<MapboxMap | null>,
-  aisVisible: boolean,
   gfwVisible: boolean,
-  aisOpacity = AIS_DEFAULT_OPACITY,
   gfwOpacity = GFW_DEFAULT_OPACITY,
   isDarkTheme = true,
 ): void {
-  const styleRef = useRef({ aisOpacity, gfwOpacity, isDarkTheme });
-  styleRef.current = { aisOpacity, gfwOpacity, isDarkTheme };
-  const mapTick = useMapReadyTick(mapRef, aisVisible || gfwVisible);
-  const aisDataRef = useRef<GeoJSON.FeatureCollection>(EMPTY_FC);
+  const styleRef = useRef({ gfwOpacity, isDarkTheme });
+  styleRef.current = { gfwOpacity, isDarkTheme };
+  const mapTick = useMapReadyTick(mapRef, gfwVisible);
   const gfwDataRef = useRef<GeoJSON.FeatureCollection>(EMPTY_FC);
   const requestRef = useRef(0);
 
   const update = useCallback(async () => {
     const map = mapRef.current;
     // 不看 isStyleLoaded()：剛加完圖層時它是 false，會讓第一次載入拖到下次移動地圖或輪詢
-    if (!map || (!aisVisible && !gfwVisible)) return;
+    if (!map || !gfwVisible) return;
     const bounds = safeBounds(map);
     const requestId = ++requestRef.current;
-    const [ais, gfw] = await Promise.all([
-      aisVisible ? fetchAisstreamVessels(bounds) : Promise.resolve([]),
-      gfwVisible ? fetchGfwVesselPresence(bounds) : Promise.resolve([]),
-    ]);
+    const gfw = await fetchGfwVesselPresence(bounds);
     if (requestId !== requestRef.current) return;
-    aisDataRef.current = aisstreamToGeoJSON(ais);
     gfwDataRef.current = gfwToGeoJSON(gfw);
-    const aisSource = map.getSource(AIS_SOURCE) as { setData?: (fc: GeoJSON.FeatureCollection) => void } | undefined;
     const gfwSource = map.getSource(GFW_SOURCE) as { setData?: (fc: GeoJSON.FeatureCollection) => void } | undefined;
-    aisSource?.setData?.(aisDataRef.current);
     gfwSource?.setData?.(gfwDataRef.current);
     keepLoadingUntilMapIdle(map, "global-maritime:render", "全球海事圖層繪製", null);
-  }, [aisVisible, gfwVisible, mapRef]);
+  }, [gfwVisible, mapRef]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -144,28 +108,26 @@ export function useGlobalMaritimeLayers(
     const applyStyle = () => {
       try {
         // All Off / 單層關閉先處理既有 layer，不等待 style readiness。
-        if (map.getLayer(AIS_LAYER) && !aisVisible) map.setLayoutProperty(AIS_LAYER, "visibility", "none");
         if (map.getLayer(GFW_LAYER) && !gfwVisible) map.setLayoutProperty(GFW_LAYER, "visibility", "none");
-        if (!aisVisible && !gfwVisible) return;
+        if (!gfwVisible) return;
         if (!map.isStyleLoaded()) { scheduleRetry(); return; }
         const style = styleRef.current;
         ensureSources(map, style.isDarkTheme);
-        if (map.getLayer(AIS_LAYER)) map.setLayoutProperty(AIS_LAYER, "visibility", aisVisible ? "visible" : "none");
-        if (map.getLayer(GFW_LAYER)) map.setLayoutProperty(GFW_LAYER, "visibility", gfwVisible ? "visible" : "none");
-        applyPaint(map, style.aisOpacity, style.gfwOpacity, style.isDarkTheme);
+        if (map.getLayer(GFW_LAYER)) map.setLayoutProperty(GFW_LAYER, "visibility", "visible");
+        applyPaint(map, style.gfwOpacity, style.isDarkTheme);
       } catch {
         scheduleRetry();
         return;
       }
-      if (aisVisible || gfwVisible) void update();
+      void update();
     };
     map.on("style.load", applyStyle);
     applyStyle();
-    const onMoveEnd = () => { if (aisVisible || gfwVisible) void update(); };
+    const onMoveEnd = () => { if (gfwVisible) void update(); };
     map.on("moveend", onMoveEnd);
-    // 兩層都關時不排輪詢（關閉後不該繼續跑計時器）
-    const interval = aisVisible || gfwVisible
-      ? window.setInterval(() => { void update(); }, aisVisible ? 60_000 : 6 * 60 * 60_000)
+    // 關閉時不排輪詢（關閉後不該繼續跑計時器）
+    const interval = gfwVisible
+      ? window.setInterval(() => { void update(); }, 6 * 60 * 60_000)
       : undefined;
     return () => {
       disposed = true;
@@ -174,11 +136,11 @@ export function useGlobalMaritimeLayers(
       if (retryPending) map.off("idle", retry);
       window.clearInterval(interval);
     };
-  }, [aisVisible, gfwVisible, mapRef, mapTick, update]);
+  }, [gfwVisible, mapRef, mapTick, update]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || (!aisVisible && !gfwVisible)) return;
-    try { applyPaint(map, aisOpacity, gfwOpacity, isDarkTheme); } catch { /* style 切換中；style.load 會重套 */ }
-  }, [aisVisible, gfwVisible, aisOpacity, gfwOpacity, isDarkTheme, mapRef, mapTick]);
+    if (!map || !gfwVisible) return;
+    try { applyPaint(map, gfwOpacity, isDarkTheme); } catch { /* style 切換中；style.load 會重套 */ }
+  }, [gfwVisible, gfwOpacity, isDarkTheme, mapRef, mapTick]);
 }

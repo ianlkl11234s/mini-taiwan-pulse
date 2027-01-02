@@ -1,12 +1,6 @@
 {
-  "count": 28,
+  "count": 27,
   "gisLayers": {
-    "aisstreamVessel": {
-      "layers": [
-        "global-maritime-aisstream-circle"
-      ],
-      "type": "aisstreamVessel"
-    },
     "allenCoralAtlas": {
       "layers": [
         "allen-coral-atlas-benthic-fill",
@@ -1777,17 +1771,6 @@
     }
   },
   "params": {
-    "aisstreamVessels": [
-      {
-        "label": "透明度 0.90",
-        "max": 1,
-        "min": 0,
-        "name": "透明度",
-        "step": 0.05,
-        "value": 0.9,
-        "valueText": "0.90"
-      }
-    ],
     "allenCoralAtlas": [
       {
         "label": "主題",

@@ -13,7 +13,7 @@ const reactHarness = vi.hoisted(() => {
   };
 });
 
-const loader = vi.hoisted(() => ({ fetchAis: vi.fn(() => Promise.resolve([])) }));
+const loader = vi.hoisted(() => ({ fetchGfw: vi.fn(() => Promise.resolve([])) }));
 
 vi.mock("react", () => ({
   useRef: reactHarness.useRef,
@@ -22,9 +22,7 @@ vi.mock("react", () => ({
 }));
 vi.mock("../useMapReadyTick", () => ({ useMapReadyTick: () => 0 }));
 vi.mock("../../data/globalMaritimeLoader", () => ({
-  fetchAisstreamVessels: loader.fetchAis,
-  fetchGfwVesselPresence: () => Promise.resolve([]),
-  aisstreamToGeoJSON: () => ({ type: "FeatureCollection", features: [] }),
+  fetchGfwVesselPresence: loader.fetchGfw,
   gfwToGeoJSON: () => ({ type: "FeatureCollection", features: [] }),
 }));
 vi.mock("../../lib/loadingRegistry", () => ({ keepLoadingUntilMapIdle: vi.fn() }));
@@ -56,39 +54,31 @@ describe("useGlobalMaritimeLayers style lifecycle", () => {
     reactHarness.reset();
   });
 
-  it("底圖 style.load 後重建兩個 source/layer", () => {
+  it("底圖 style.load 後重建 source/layer", () => {
     vi.stubGlobal("window", { setInterval: () => 1, clearInterval: vi.fn() });
     const state = createMap();
     const mapRef = { current: state.map } as RefObject<MapboxMap | null>;
-    useGlobalMaritimeLayers(mapRef, true, true);
+    useGlobalMaritimeLayers(mapRef, true);
 
-    expect(state.sources.has("global-maritime-aisstream-current")).toBe(true);
     expect(state.sources.has("global-maritime-gfw-presence")).toBe(true);
-    expect(state.layers.has("global-maritime-aisstream-circle")).toBe(true);
     expect(state.layers.has("global-maritime-gfw-circle")).toBe(true);
 
     state.sources.clear();
     state.layers.clear();
     state.handlers.get("style.load")?.();
 
-    expect(state.sources.has("global-maritime-aisstream-current")).toBe(true);
     expect(state.sources.has("global-maritime-gfw-presence")).toBe(true);
-    expect(state.layers.has("global-maritime-aisstream-circle")).toBe(true);
     expect(state.layers.has("global-maritime-gfw-circle")).toBe(true);
   });
 
   it("style busy 時 All Off 仍立即隱藏既有海事圖層", () => {
     vi.stubGlobal("window", { setInterval: () => 1, clearInterval: vi.fn() });
     const state = createMap(false);
-    state.layers.set("global-maritime-aisstream-circle", {});
     state.layers.set("global-maritime-gfw-circle", {});
     const mapRef = { current: state.map } as RefObject<MapboxMap | null>;
 
-    useGlobalMaritimeLayers(mapRef, false, false);
+    useGlobalMaritimeLayers(mapRef, false);
 
-    expect(state.map.setLayoutProperty).toHaveBeenCalledWith(
-      "global-maritime-aisstream-circle", "visibility", "none",
-    );
     expect(state.map.setLayoutProperty).toHaveBeenCalledWith(
       "global-maritime-gfw-circle", "visibility", "none",
     );
@@ -96,7 +86,7 @@ describe("useGlobalMaritimeLayers style lifecycle", () => {
 
   it("剛加完圖層、地圖回報樣式未載入時，仍立刻抓第一次資料", () => {
     vi.stubGlobal("window", { setInterval: () => 1, clearInterval: vi.fn() });
-    loader.fetchAis.mockClear();
+    loader.fetchGfw.mockClear();
     const state = createMap();
     let loaded = true;
     const raw = state.map as unknown as { isStyleLoaded: () => boolean; addLayer: (layer: { id: string }) => void };
@@ -104,8 +94,8 @@ describe("useGlobalMaritimeLayers style lifecycle", () => {
     raw.isStyleLoaded = () => loaded;
     raw.addLayer = (layer) => { addLayer(layer); loaded = false; };
 
-    useGlobalMaritimeLayers({ current: state.map } as RefObject<MapboxMap | null>, true, false);
+    useGlobalMaritimeLayers({ current: state.map } as RefObject<MapboxMap | null>, true);
 
-    expect(loader.fetchAis).toHaveBeenCalledTimes(1);
+    expect(loader.fetchGfw).toHaveBeenCalledTimes(1);
   });
 });

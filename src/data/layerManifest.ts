@@ -2723,31 +2723,6 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["世界", "重要事件", "情報"],
   },
 
-  aisstreamVessels: {
-    key: "aisstreamVessels",
-    country: "WORLD", section: { theme: "全球海事 Global Maritime", group: "船舶" },
-    ...layerName({ zh: "AISStream 船舶", alt: "AISStream Vessels" }),
-    expandable: true,
-    color: "#22d3ee",
-    icon: Ship,
-    upstream: {
-      status: "verified",
-      datasets: [{ datasetId: "aisstream_vessels_current", confidence: "HIGH" }],
-      processing: "Supabase RPC get_aisstream_vessels_current；依目前 viewport 查詢最近 30 分鐘的 AIS 點位",
-      note: "AISStream API key 由 data-collectors 管理；前端只讀 gis-platform migration 371 的公開 RPC，不直接碰 live table",
-    },
-    dataClass: "D",
-    source: {
-      kind: "custom",
-      note: "useGlobalMaritimeLayers 自建 global-maritime-aisstream-current GeoJSON source/circle；目前是即時點位，尚未將逐船 trail 接入",
-    },
-    legend: "aisstreamVessels",
-    popup: "aisstreamVessel",
-    params: { count: 1, kinds: ["slider"] },
-    description: "AISStream 最近 30 分鐘回報的船舶位置（視窗查詢；非全量船舶）",
-    topics: ["世界", "海事", "船舶", "AISStream"],
-  },
-
   // 日本周邊即時船舶（owner-only RPC get_pelyr_vessels_live；gis-platform mig 597 登記 gated_layers）
   pelyrVessels: {
     key: "pelyrVessels",
@@ -2790,7 +2765,7 @@ const STATIC_LAYER_MANIFEST = {
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "useGlobalMaritimeLayers 自建 global-maritime-gfw-presence GeoJSON source/circle；每日/延遲資料，與 AISStream 完全分開",
+      note: "useGlobalMaritimeLayers 自建 global-maritime-gfw-presence GeoJSON source/circle；每日／延遲資料",
     },
     legend: "gfwVesselPresence",
     popup: "gfwVesselPresence",
