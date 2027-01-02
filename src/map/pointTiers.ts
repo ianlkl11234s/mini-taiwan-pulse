@@ -440,20 +440,20 @@ export const HOOK_POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOr
   riverLevel: "B", // 資料驅動半徑，2026-09-29 拍板 · 河川水位 River Level · src/hooks/useRiverLevelLayer.ts
   roadEvents: "M", // 即時路況 Road Events · src/hooks/useRoadEventsLayer.ts
   satellitesBeidou: "M", // 北斗 BD-3 PNT · src/hooks/useSatellitesLayer.ts
-  satellitesFrance: "M", // 🇫🇷 France · CSO / PLEIADES / ELISA · src/hooks/useSatellitesLayer.ts
+  satellitesFrance: "M", // 🇫🇷 France · PLEIADES / ELISA · src/hooks/useSatellitesLayer.ts
   satellitesGaofen: "M", // Gaofen 高分 · src/hooks/useSatellitesLayer.ts
-  satellitesGermany: "M", // 🇩🇪 Germany · SAR-Lupe / SARah · src/hooks/useSatellitesLayer.ts
+  satellitesGermany: "M", // 🇩🇪 Germany · SAR-Lupe / TerraSAR-X / EnMAP · src/hooks/useSatellitesLayer.ts
   satellitesIndia: "M", // 🇮🇳 India · CARTOSAT / RISAT / EOS · src/hooks/useSatellitesLayer.ts
-  satellitesIsrael: "M", // 🇮🇱 Israel · Ofeq / EROS · src/hooks/useSatellitesLayer.ts
+  satellitesIsrael: "M", // 🇮🇱 Israel · src/hooks/useSatellitesLayer.ts
   satellitesItaly: "M", // 🇮🇹 Italy · COSMO-SkyMed · src/hooks/useSatellitesLayer.ts
-  satellitesJapan: "M", // 🇯🇵 Japan · IGS / ALOS · src/hooks/useSatellitesLayer.ts
+  satellitesJapan: "M", // 🇯🇵 Japan · ALOS / GRUS / Himawari · src/hooks/useSatellitesLayer.ts
   satellitesJilin: "M", // Jilin 吉林 · src/hooks/useSatellitesLayer.ts
   satellitesKorea: "M", // 🇰🇷 Korea · KOMPSAT · src/hooks/useSatellitesLayer.ts
-  satellitesRussia: "M", // 🇷🇺 Russia · PERSONA / RESURS / COSMOS · src/hooks/useSatellitesLayer.ts
+  satellitesRussia: "M", // 🇷🇺 Russia · KANOPUS / METEOR / MERIDIAN · src/hooks/useSatellitesLayer.ts
   satellitesShiyan: "M", // Shiyan / Shijian 試驗 · src/hooks/useSatellitesLayer.ts
   satellitesTJS: "M", // TJS / TJSW GEO 情報 · src/hooks/useSatellitesLayer.ts
-  satellitesTaiwan: "M", // 台灣 FORMOSAT / TRITON / IRIS-C · src/hooks/useSatellitesLayer.ts
-  satellitesUSA: "M", // 🇺🇸 USA · KH / BlackSky / Planet · src/hooks/useSatellitesLayer.ts
+  satellitesTaiwan: "M", // 台灣 FORMOSAT / TRITON / IRIS-F · src/hooks/useSatellitesLayer.ts
+  satellitesUSA: "M", // 🇺🇸 USA · SkySat / HawkEye 360 / Landsat · src/hooks/useSatellitesLayer.ts
   satellitesYaogan: "M", // Yaogan 遙感 · src/hooks/useSatellitesLayer.ts
   taipeiEvacuate: "M", // 北市疏散門 Evacuate Gate (TP) · src/hooks/useTaipeiEvacuateLayer.ts
   taipeiPumb: "M", // 北市抽水站 Pump Station (TP) · src/hooks/useTaipeiPumbLayer.ts

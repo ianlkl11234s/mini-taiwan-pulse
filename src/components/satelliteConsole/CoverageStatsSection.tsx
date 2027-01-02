@@ -56,13 +56,13 @@ interface PassTick {
   startMinFromNow: number; // 相對 now 的分鐘
 }
 
-/** 遙測偵察類 — 主要會「拍照」的衛星群（CN 三大群 + TW + 9 國 LEO recon）*/
+/** 軍事與地球觀測類（CN 三大群 + TW + 9 國）；含氣象、科學、通訊衛星，顯示文字不可稱「偵察」 */
 const RECON_CATS = new Set([
   // CN（中國本來就有 6 群，但這三個是遙測核心）
   "china_yaogan", "china_jilin", "china_gaofen",
   // TW
   "taiwan",
-  // 9 國（loader 已用 purpose=earth_obs 篩過，全 recon）
+  // 9 國（loader 依 military／earth_obs 篩過）
   "usa", "japan", "russia", "india", "korea",
   "france", "germany", "italy", "israel",
 ]);
@@ -115,7 +115,7 @@ export function CoverageStatsSection({ maneuvers }: Props) {
   const passes = passesRaw ?? [];
   const [expanded, setExpanded] = useState(false);
   const [computingScan, setComputingScan] = useState(false);
-  // 預設只看「遙測偵察」（Yaogan/Jilin/Gaofen + TW）
+  // 預設只看「軍事與地球觀測」類（RECON_CATS）
   const [reconOnly, setReconOnly] = useState(true);
   // 訂閱時間軸 — 「現在覆蓋」與 6h scan 起點都跟著走
   const timelineSec = useTimeStoreTime(500);

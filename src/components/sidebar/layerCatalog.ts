@@ -3006,7 +3006,7 @@ const THEME_CATALOG: ThemeDef[] = [
         ],
       },
       {
-        title: "國際偵察",
+        title: "各國軍事與地球觀測",
         layers: [
           fromManifest("satellitesUSA"),
           fromManifest("satellitesJapan"),

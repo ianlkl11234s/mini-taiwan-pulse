@@ -52,16 +52,16 @@ export const CN_GROUPS_META = [
   { key: "china_shiyan", zh: "實踐與其他", alt: "Shiyan", layerKey: "satellitesShiyan",  tier: "C", color: SATELLITE_COLORS.china_shiyan,  defaultOn: false },
 ] as const;
 
-/** §B2 9 國 LEO 遙測 metadata（依 tier 排序） */
+/** §B2 9 國軍事與地球觀測 metadata（依 tier 排序） */
 export const INTL_GROUPS_META = [
   { key: "usa",     zh: "美國", alt: "USA", layerKey: "satellitesUSA",     tier: "S", color: SATELLITE_COLORS.usa,     defaultOn: false },
-  { key: "japan",   zh: "日本", alt: "IGS 情報採集衛星", layerKey: "satellitesJapan",   tier: "S", color: SATELLITE_COLORS.japan,   defaultOn: false },
+  { key: "japan",   zh: "日本", alt: "ALOS / GRUS", layerKey: "satellitesJapan",   tier: "S", color: SATELLITE_COLORS.japan,   defaultOn: false },
   { key: "russia",  zh: "俄羅斯", alt: "Russia", layerKey: "satellitesRussia",  tier: "S", color: SATELLITE_COLORS.russia,  defaultOn: false },
   { key: "korea",   zh: "南韓", alt: "KOMPSAT", layerKey: "satellitesKorea",   tier: "A", color: SATELLITE_COLORS.korea,   defaultOn: false },
-  { key: "france",  zh: "法國", alt: "CSO / Pléiades", layerKey: "satellitesFrance",  tier: "A", color: SATELLITE_COLORS.france,  defaultOn: false },
+  { key: "france",  zh: "法國", alt: "Pléiades / ELISA", layerKey: "satellitesFrance",  tier: "A", color: SATELLITE_COLORS.france,  defaultOn: false },
   { key: "germany", zh: "德國", alt: "SAR-Lupe", layerKey: "satellitesGermany", tier: "A", color: SATELLITE_COLORS.germany, defaultOn: false },
   { key: "italy",   zh: "義大利", alt: "COSMO-SkyMed", layerKey: "satellitesItaly",   tier: "A", color: SATELLITE_COLORS.italy,   defaultOn: false },
-  { key: "israel",  zh: "以色列", alt: "Ofeq", layerKey: "satellitesIsrael",  tier: "A", color: SATELLITE_COLORS.israel,  defaultOn: false },
+  { key: "israel",  zh: "以色列", alt: "Israel", layerKey: "satellitesIsrael",  tier: "A", color: SATELLITE_COLORS.israel,  defaultOn: false },
   { key: "india",   zh: "印度", alt: "CARTOSAT / RISAT", layerKey: "satellitesIndia",   tier: "B", color: SATELLITE_COLORS.india,   defaultOn: false },
 ] as const;
 

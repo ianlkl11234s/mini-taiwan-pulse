@@ -204,7 +204,7 @@ export function CNGroupSection({ maneuvers, layerVisibility, setLayerVisibility,
       <SubGroupLabel>{t("satelliteConsole.group.china")}</SubGroupLabel>
       {CN_GROUPS_META.map(renderGroup)}
 
-      {/* 國際偵察區 */}
+      {/* 各國軍事與地球觀測區 */}
       <div style={{ marginTop: 4, borderTop: `1px solid ${p.borderSoft}` }}>
         <SubGroupLabel>{t("satelliteConsole.group.intlRecon")}</SubGroupLabel>
       </div>
