@@ -127,6 +127,8 @@ export function MobileBottomSheet({ isLandscape, isDarkTheme = true, forceCollap
           overflowY: level === "full" ? "auto" : "hidden",
           overflowX: "hidden",
           padding: "0 16px",
+          // 半開只有 200px 又不能捲：面板裡貼底的區塊（其他國家仍開著的圖層）會蓋住國家選單，只在全開時貼底
+          ["--sheet-section-position" as string]: level === "full" ? "sticky" : "static",
         }}
       >
         {children(level)}

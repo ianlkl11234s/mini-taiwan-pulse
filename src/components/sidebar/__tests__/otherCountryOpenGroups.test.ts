@@ -6,6 +6,7 @@ import type { CountryCode } from "../../../constants/countries";
 import { countryLayerKeys, getThemeLayerKeys, PANEL_COUNTRIES, panelLayerKeys, resolveLayerPanel, SIMULATION_THEMES, STATISTICS_ALL_OFF_KEYS, WORLD_THEMES } from "../layerPanels";
 import { groupOtherCountryOpenLayers } from "../otherCountryOpenGroups";
 import { LayersPanel, type LayersPanelProps } from "../LayersPanel";
+import { MobileBottomSheet } from "../../MobileBottomSheet";
 
 const ALL = new Set<CountryCode>(PANEL_COUNTRIES);
 const vis = (...keys: string[]) => Object.fromEntries(keys.map((k) => [k, true])) as unknown as LayerVisibility;
@@ -70,5 +71,11 @@ describe("圖層面板底部", () => {
     expect(panel("TW", vis(firstKey("VN")))).toContain("其他國家仍開著的圖層");
     expect(panel("TW", vis())).not.toContain("其他國家仍開著的圖層");
     expect(panel("VN", vis(firstKey("VN")))).not.toContain("其他國家仍開著的圖層");
+  });
+
+  it("手機面板沒有全開時不貼底（會蓋住國家選單）；桌機貼底", () => {
+    expect(panel("TW", vis(firstKey("VN")))).toContain("position:var(--sheet-section-position, sticky)");
+    const sheet = renderToStaticMarkup(createElement(MobileBottomSheet, { isLandscape: false, children: () => null }));
+    expect(sheet).toContain("--sheet-section-position:static");
   });
 });

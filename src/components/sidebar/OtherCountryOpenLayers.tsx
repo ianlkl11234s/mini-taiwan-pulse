@@ -55,7 +55,7 @@ export function OtherCountryOpenLayers({
     else for (const key of keys) onToggleVisibility(key);
   };
   return (
-    <section aria-label={t("layers.otherCountryOpen.title")} style={{ flexShrink: 0, position: "sticky", bottom: 0, zIndex: 3, borderTop: `1px solid ${BORDER}`, background: BANNER_BG, backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", fontFamily: FONT_CJK }}>
+    <section aria-label={t("layers.otherCountryOpen.title")} style={{ flexShrink: 0, position: "var(--sheet-section-position, sticky)" as "sticky", bottom: 0, zIndex: 3, borderTop: `1px solid ${BORDER}`, background: BANNER_BG, backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", fontFamily: FONT_CJK }}>
       <button
         type="button"
         aria-expanded={expanded}
