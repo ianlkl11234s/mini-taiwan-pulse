@@ -5,6 +5,7 @@ import {
   parseGfwDarkVesselsManifest,
   resolveGfwDarkVesselsManifestUrl,
 } from "../gfwDarkVesselsLoader";
+import { GFW_HOURLY_V3_SHADOW_ROOT_PATH } from "../gfwHourlyReleaseManifest";
 
 const RELEASE = "2026-08-21";
 const HOUR = "2026-08-15T00:00:00Z";
@@ -110,6 +111,11 @@ describe("GFW SAR unmatched-to-AIS contract", () => {
       .toBe("https://cdn.example/global-maritime/gfw-hourly/manifest.json");
     expect(resolveGfwDarkVesselsManifestUrl("", true, false))
       .toBe("/global-maritime/gfw-hourly/manifest.json");
+  });
+
+  it("沒有另外設定時讀現行清單，不退回停在 2026-08 的舊清單", () => {
+    expect(resolveGfwDarkVesselsManifestUrl("", false)).toBe(`/${GFW_HOURLY_V3_SHADOW_ROOT_PATH}`);
+    expect(resolveGfwDarkVesselsManifestUrl("", true)).toBe(`/${GFW_HOURLY_V3_SHADOW_ROOT_PATH}`);
   });
 
   it("只接受連續 168 小時 dark_vessels 契約並使用獨立 latest date", () => {

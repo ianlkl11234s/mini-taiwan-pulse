@@ -2846,7 +2846,7 @@ const STATIC_LAYER_MANIFEST = {
     dataClass: "D",
     source: {
       kind: "custom",
-      note: "production 預設同域 /global-maritime/gfw-hourly/manifest.json（env 僅在 production 可選 override），unified v2 dark_vessels.hours exact-hour lazy load；DEV 預設同源 proxy，local POC opt-in 時才可能 fail closed",
+      note: "預設同域 /global-maritime/gfw-hourly/v3-shadow/manifest.json（現行清單；舊的 gfw-hourly/manifest.json 停在 2026-08-20，只在關掉 VITE_GFW_HOURLY_V3_SHADOW_ENABLED 時才讀），dark_vessels.hours exact-hour lazy load；DEV 預設同源 proxy，local POC opt-in 時才可能 fail closed",
       staticAssets: [],
     },
     legend: "gfwDarkVessels",

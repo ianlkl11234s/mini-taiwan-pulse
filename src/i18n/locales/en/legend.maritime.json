@@ -78,7 +78,7 @@
   "legend.maritime.freshFuture": "{date} UTC (future date)",
   "legend.maritime.darkTitle": "GFW SAR detections unmatched to AIS",
   "legend.maritime.darkRow": "Dot size = SAR detections in the same cell",
-  "legend.maritime.darkNote": "Points are GFW HIGH grid cell centers. \"Unmatched to AIS\" does not mean illegal or a dark vessel, and cannot confirm that a vessel deliberately turned off AIS.",
+  "legend.maritime.darkNote": "Points are GFW HIGH grid cell centers. \"Unmatched to AIS\" does not mean illegal or a dark vessel, and cannot confirm that a vessel deliberately turned off AIS. Satellites do not pass every hour: most hours, and some whole days, have no detections. No points does not mean no ships.",
   "legend.maritime.moTitleCwa": "CWA marine observation stations",
   "legend.maritime.moTitleIsohe": "ISOHE port marine weather stations",
   "legend.maritime.moNoteCwa": "Central Weather Administration fixed stations | Updated about hourly; freshness uses CWA-specific thresholds",

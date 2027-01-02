@@ -78,7 +78,7 @@
   "legend.maritime.freshFuture": "{date} UTC（未來日期）",
   "legend.maritime.darkTitle": "GFW SAR 未匹配 AIS 偵測",
   "legend.maritime.darkRow": "圓點大小＝同格 SAR detections",
-  "legend.maritime.darkNote": "點位是 GFW HIGH 格網中心。「未與 AIS 匹配」不等於違法、暗船，也不能確認船舶刻意關閉 AIS。",
+  "legend.maritime.darkNote": "點位是 GFW HIGH 格網中心。「未與 AIS 匹配」不等於違法、暗船，也不能確認船舶刻意關閉 AIS。衛星不是每小時都經過，多數時段沒有偵測，有些日子整天都沒有；沒有點不代表沒有船。",
   "legend.maritime.moTitleCwa": "CWA 海洋觀測站",
   "legend.maritime.moTitleIsohe": "ISOHE 港區海氣象站",
   "legend.maritime.moNoteCwa": "中央氣象署固定站｜約每小時更新；freshness 使用 CWA 專屬門檻",
