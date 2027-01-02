@@ -327,23 +327,6 @@ export function PelyrVesselsLegend() {
   );
 }
 
-export function GfwVesselPresenceLegend() {
-  const t = useLegendTheme();
-  const i18n = useLocale();
-  return (
-    <div>
-      <LegendTitle zh={i18n.t("legend.maritime.presTitle")} en="Historical" />
-      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-        <SwatchDot color={"#f59e0b"} />
-        <span style={{ fontSize: FONT_SIZE.xs, color: t.textMuted }}>{i18n.t("legend.maritime.presRow")}</span>
-      </div>
-      <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textFaint, marginTop: 4 }}>
-        {i18n.t("legend.maritime.presNote")}
-      </div>
-    </div>
-  );
-}
-
 /** gfwFreshness 的 label 是寫死的中文，這裡依狀態重組成目前語系（中文輸出與原本逐字相同）。 */
 function freshnessText(date: string, i18n: ReturnType<typeof useLocale>): string {
   const f = gfwFreshness(date);

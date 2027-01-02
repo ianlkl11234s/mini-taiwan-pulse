@@ -5498,13 +5498,6 @@
   ]
  },
  {
-  "key": "gfwVesselPresence",
-  "country": "WORLD",
-  "datasets": [
-   "gfw_vessel_presence_daily"
-  ]
- },
- {
   "key": "gibsNightLights",
   "country": "WORLD",
   "datasets": []

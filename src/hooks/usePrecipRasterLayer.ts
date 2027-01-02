@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Map as MapboxMap } from "mapbox-gl";
-import { fetchPrecipRasterFrames, type PrecipRasterFrame } from "../data/precipRasterLoader";
+import { fetchPrecipLastFrameIso, fetchPrecipRasterFrames, type PrecipRasterFrame } from "../data/precipRasterLoader";
 import { createCwaImageryLayer, type CwaImageryLayerHandle } from "../map/cwaImageryLayer";
 import { timeStore } from "../state/timeStore";
 import { PRECIP_RASTER_ERROR, resolvePrecipRasterStatus, PRECIP_RASTER_START_DATE, setPrecipRasterStatus } from "../data/precipRasterStatus";
@@ -80,6 +80,8 @@ export function usePrecipRasterLayer(
     let stylePollPending = false;
     // 最近一次載入失敗後為 true：pick（5 秒節流／style 輪詢）不可把 error 蓋成 empty／ok，直到某次載入成功
     let loadFailed = false;
+    // 時間窗內沒有影格時才查：最後收到的影格時間，給圖例說明停更
+    let lastFrameIso: string | null = null;
     let refreshTimer: ReturnType<typeof setInterval> | null = null;
 
     const revokeFrames = (frames: PrecipRasterFrame[]) => {
@@ -145,6 +147,7 @@ export function usePrecipRasterLayer(
         latestFrameMs: frames.length > 0 ? frames[frames.length - 1]!.observedAtMs : null,
         chosenFrameMs: chosen?.observedAtMs ?? null,
         chosenFrameIso: chosen?.observedAtIso ?? null,
+        lastFrameIso,
       }));
     };
 
@@ -165,6 +168,9 @@ export function usePrecipRasterLayer(
           revokeFrames(frames);
           return;
         }
+        const last = frames.length === 0 ? await fetchPrecipLastFrameIso(cumulativeHours) : null;
+        if (cancelled || seq !== loadSeq) return;
+        lastFrameIso = last;
         revokeFrames(framesRef.current);
         framesRef.current = frames;
         loadFailed = false;

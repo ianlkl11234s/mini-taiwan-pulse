@@ -41,8 +41,6 @@
   "popup.globalClimate.destination": "Destination (self-reported)",
   "popup.globalClimate.speedCourse": "Speed / course",
   "popup.globalClimate.mmsiFlag": "MMSI / flag state",
-  "popup.globalClimate.hoursValue": "{value} h",
-  "popup.globalClimate.gfwDaily": "Global Fishing Watch (daily vessel presence; not real-time)",
   "popup.globalClimate.utcHour": "UTC hour",
   "popup.globalClimate.dominantHour": "Dominant hour at click",
   "popup.globalClimate.vesselsInCell": "Vessels in cell",

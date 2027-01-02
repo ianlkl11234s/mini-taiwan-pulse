@@ -23,14 +23,16 @@ export function precipStaleThresholdHours(cumulativeHours: number): number {
   }
 }
 
-export type PrecipRasterStatusKind = "idle" | "loading" | "ok" | "stale" | "empty" | "beforeStart" | "error";
+export type PrecipRasterStatusKind = "idle" | "loading" | "ok" | "stale" | "stopped" | "empty" | "beforeStart" | "error";
 
 export interface PrecipRasterStatus {
   kind: PrecipRasterStatusKind;
   /** 目前畫的影格觀測時間（ISO）；沒有畫影格時為 null */
   observedAtIso: string | null;
-  /** kind=stale 時：最新影格距今整小時數 */
+  /** kind=stale／stopped 時：最新影格距今整小時數 */
   staleHours: number | null;
+  /** kind=stopped 時：最後收到的影格時間（ISO）；這張不在時間窗內，地圖沒有畫 */
+  lastFrameIso?: string;
 }
 
 export interface ClassifyInput {
@@ -48,6 +50,12 @@ export interface ClassifyInput {
   /** 目前時間軸選中（畫出）的影格；沒有為 null */
   chosenFrameMs: number | null;
   chosenFrameIso: string | null;
+  /** 時間窗內沒有影格時，公開清單上最後一張影格的時間（ISO）；查不到為 null */
+  lastFrameIso?: string | null;
+}
+
+function taipeiDateKey(ms: number): string {
+  return new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
 }
 
 /**
@@ -56,6 +64,14 @@ export interface ClassifyInput {
  */
 export function classifyPrecipRaster(i: ClassifyInput): PrecipRasterStatus {
   if (i.dateKey < PRECIP_RASTER_START_DATE) return { kind: "beforeStart", observedAtIso: null, staleHours: null };
+  // 時間窗（含前 48 小時）一張都沒有，且最後一張比選到的日子還早：停更超過 48 小時，講出最後時間
+  if (i.frameCount === 0 && i.lastFrameIso) {
+    const lastMs = new Date(i.lastFrameIso).getTime();
+    const ageHours = (i.nowMs - lastMs) / 3_600_000;
+    if (taipeiDateKey(lastMs) < i.dateKey && ageHours > precipStaleThresholdHours(i.cumulativeHours)) {
+      return { kind: "stopped", observedAtIso: null, staleHours: Math.floor(ageHours), lastFrameIso: i.lastFrameIso };
+    }
+  }
   if (i.frameCount === 0 || i.chosenFrameMs == null || i.latestFrameMs == null) {
     return { kind: "empty", observedAtIso: null, staleHours: null };
   }
@@ -81,7 +97,7 @@ let current: PrecipRasterStatus = IDLE;
 const listeners = new Set<() => void>();
 
 export function setPrecipRasterStatus(next: PrecipRasterStatus): void {
-  if (next.kind === current.kind && next.observedAtIso === current.observedAtIso && next.staleHours === current.staleHours) return;
+  if (next.kind === current.kind && next.observedAtIso === current.observedAtIso && next.staleHours === current.staleHours && next.lastFrameIso === current.lastFrameIso) return;
   current = next;
   for (const l of listeners) l();
 }

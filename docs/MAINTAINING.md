@@ -149,11 +149,11 @@ mini-taiwan-pulse/
 
 | 項目 | 數量 | 來源 |
 |---|---:|---|
-| manifest 登記的 layer key | 3939（資料路徑 A 239／B 244／C 76／D 3380；含 29 個延後載入的國家包 1843 key） | `LAYER_MANIFEST` |
+| manifest 登記的 layer key | 3938（資料路徑 A 239／B 244／C 76／D 3379；含 29 個延後載入的國家包 1843 key） | `LAYER_MANIFEST` |
 | 側欄主題 | 684 個，分 6 大分類 | `THEMES` + `LAYER_MACRO_GROUPS` |
 | 側欄圖層開關（不重複 key） | 3933 | `THEMES` 內的圖層 |
 | 站主限定圖層 | 259 | `GATED_LAYERS` |
-| Agent 倉庫可分析（L2） | 1925／3939（分批核對至倉庫 20261202T142051Z） | [`layer-status-summary.md`](features/general-analysis/layer-status-summary.md)（腳本產生） |
+| Agent 倉庫可分析（L2） | 1925／3938（分批核對至倉庫 20261202T142051Z） | [`layer-status-summary.md`](features/general-analysis/layer-status-summary.md)（腳本產生） |
 
 六大分類（主題數／圖層開關數）：基準 34／156、移動與城市 123／1231、公共生活 197／698、安全與治理 109／476、環境與資源 216／1274、情報 5／98。
 

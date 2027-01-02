@@ -27,7 +27,7 @@ const POPUP_SOURCE_PENDING = new Set<string>([
   "aspectVector", "bridgeComparisonNewTaipei", "changhuaTrafficSignals", "chatHighlight", "civilDefenseShelter",
   "communityCenter", "contourDtm20", "coralReefDistribution", "courtJurisdiction", "eduDistrictK12",
   "erHospital", "factoryDensityGrid", "factoryLocations", "fireStation", "gfwDarkVessel", "gfwFishingEffort", "gfwHourlyGrid",
-  "gfwHourlyTrack", "gfwVesselPresence", "globalEvent", "harmReductionCondomOutlets", "harmReductionHivTesting", "harmReductionTreatment",
+  "gfwHourlyTrack", "globalEvent", "harmReductionCondomOutlets", "harmReductionHivTesting", "harmReductionTreatment",
   "historicalFlightTrails", "industrialParkBoundaries", "industrialParkComparison", "iotWraRiver",
   "jpAccommodationDensity", "jpCareCombined", "jpCareDayServices", "jpCareEquipment", "jpCareHomeVisit", "jpCarePlanning",
   "jpCareResidential", "jpHistoricalFlightTrails", "jpMedicalClinics", "jpMedicalDental", "jpMedicalHospitals", "jpMedicalMaternity",
