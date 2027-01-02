@@ -375,10 +375,11 @@ export function PrecipRasterLegend() {
   const t = useLegendTheme();
   const i18n = useLocale();
   const st = usePrecipRasterStatus();
-  const warn = st.kind === "beforeStart" || st.kind === "stale" || st.kind === "error"; // empty 可能只是沒下雨，不當警示
+  const warn = st.kind === "beforeStart" || st.kind === "stale" || st.kind === "stopped" || st.kind === "error"; // empty 可能只是沒下雨，不當警示
   const line = (() => {
     switch (st.kind) {
       case "beforeStart": return i18n.t("legend.water.precipBeforeStart");
+      case "stopped": return i18n.t("legend.water.precipStopped", { time: formatTaiwanTime(st.lastFrameIso!), hours: st.staleHours ?? 0 });
       case "empty": return i18n.t("legend.water.precipEmpty");
       case "error": return i18n.t("legend.water.precipError");
       case "idle":

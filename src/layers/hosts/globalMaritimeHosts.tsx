@@ -1,5 +1,4 @@
 import { bumpHostRender, type LayerHostComponent } from "../layerHostDeps";
-import { useGlobalMaritimeLayers } from "../../hooks/useGlobalMaritimeLayers";
 import { usePelyrVesselsLayer } from "../../hooks/usePelyrVesselsLayer";
 import { useGfwHourlyGridLayer } from "../../hooks/useGfwHourlyGridLayer";
 import { useGfwHourlyTracksLayer } from "../../hooks/useGfwHourlyTracksLayer";
@@ -8,18 +7,6 @@ import type { GfwV4TrackBucket } from "../../data/gfwV4SpatialTracksLoader";
 import { useGfwFishingEffortLayer } from "../../hooks/useGfwFishingEffortLayer";
 import { useGfwDarkVesselsLayer } from "../../hooks/useGfwDarkVesselsLayer";
 import { paramBool, paramNum, useLayerParams } from "../layerParamsAccess";
-
-export const GlobalMaritimeHost: LayerHostComponent = ({ deps }) => {
-  bumpHostRender("useGlobalMaritimeLayers");
-  const gfwValues = useLayerParams("gfwVesselPresence");
-  useGlobalMaritimeLayers(
-    deps.mapRef,
-    deps.layerVisibility.gfwVesselPresence,
-    paramNum(gfwValues, "gfwVesselPresence", "gfwVesselPresenceOpacity"),
-    deps.isDarkTheme,
-  );
-  return null;
-};
 
 /** 日本周邊即時船舶（站主限定，owner-only RPC） */
 export const PelyrVesselsHost: LayerHostComponent = ({ deps }) => {

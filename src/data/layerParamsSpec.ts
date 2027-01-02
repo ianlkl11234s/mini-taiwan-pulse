@@ -2190,9 +2190,6 @@ const STATIC_LAYER_PARAMS_SPEC = {
       default: 0.15, min: 0.05, max: 1, step: 0.05, out: null,
     },
   ],
-  gfwVesselPresence: [
-    { kind: "slider", name: "gfwVesselPresenceOpacity", labelPrefix: "透明度", digits: 2, default: 0.75, min: 0, max: 1, step: 0.05 },
-  ],
   gfwHourlyGrid: [
     { kind: "slider", name: "gfwHourlyGridOpacity", labelPrefix: "透明度", digits: 2, default: 0.8, min: 0, max: 1, step: 0.05 },
   ],

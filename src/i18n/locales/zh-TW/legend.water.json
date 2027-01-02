@@ -60,6 +60,7 @@
   "legend.water.precipBeforeStart": "這天無資料（雨量自 2026-06-05 起收）",
   "legend.water.precipEmpty": "這段時間沒有可顯示的影格（可能沒下雨，或尚未收到）",
   "legend.water.precipStale": "已 {hours} 小時未更新（最新影格距今）",
+  "legend.water.precipStopped": "最後一張影像是 {time}，已 {hours} 小時沒有新圖。地圖沒有畫雨量，不代表沒下雨。",
   "legend.water.precipLoading": "載入中…",
   "legend.water.precipError": "載入失敗，地圖未畫雨量",
   "legend.water.precipNote": "色階已燒進水利署影像，此處只顯示資料狀態。",
