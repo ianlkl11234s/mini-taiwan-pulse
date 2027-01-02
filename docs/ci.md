@@ -73,6 +73,7 @@ changes ──┬─ quick（lint → 樣式盤點 → coral → worker → 監�
 
 - public/ 的資料檔（GeoJSON、PMTiles、資料用 JSON／PNG）正本在 S3、由 R2 供應，清單是 `deploy/public-assets.lock.json`（路徑、bytes、sha256、供應方式）；git 只留網站素材。計畫與進度：[`docs/features/public-assets-r2/PLAN.md`](features/public-assets-r2/PLAN.md)。
 - **主套件不讀資料檔**：只檢查存在／大小／sha256 的測試查 lock（`src/test/publicAssets.ts`）。
+- **`src` 底下的測試檔**一律命名 `*.test.ts` 或 `*.test.tsx`（收集範圍是 `vitest.shared.ts` 的 `TEST_INCLUDE`）。設定收不到的測試檔會讓 `src/test/testFilesIncluded.test.ts` 失敗。
 - **讀資料內容的測試**列在 `vitest.shared.ts` 的 `ASSET_TESTS`，由 `npm run check:assets` 跑：先依 `deploy/asset-test-files.txt` 準備檔案（本機有且 sha256 相符就沿用，否則從 R2 下載到 `.asset-cache/`），再跑 `vitest.assets.config.ts`。新測試要讀資料內容 → 加進 `ASSET_TESTS` 與 `deploy/asset-test-files.txt`。
 - **不可靜默略過**：資產測試用 `assetAvailable()` 守門，lock 的 r2 檔缺了直接失敗。
 - **防回流**：新資料檔不准 commit 到 public/（deployContract 的 ratchet，基準 `deploy/public-git-baseline.txt` 只減不增）；改用 `python3 scripts/deploy/build-public-assets-lock.py add <路徑>`，再由 `upload-deploy-assets.sh` 上傳 S3。
