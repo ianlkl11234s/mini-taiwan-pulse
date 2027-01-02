@@ -148,6 +148,7 @@ export function AquacultureLegend({ visibility }: { visibility: LayerVisibility 
           </div>
         ))}
       </div>
+      {(visibility.aquaculturePonds || visibility.aquacultureWaterSatellite) && <DenseHeatmapLegendRow layers={["aquaculturePonds", "aquacultureWaterSatellite"]} />}
     </div>
   );
 }
@@ -171,6 +172,7 @@ export function AquacultureWaterSatelliteMoaLegend() {
           </div>
         ))}
       </div>
+      <DenseHeatmapLegendRow layers={["aquacultureWaterSatelliteMoa"]} />
     </div>
   );
 }
@@ -217,6 +219,7 @@ export function AquacultureIntegratedLegend() {
           </div>
         ))}
       </div>
+      <DenseHeatmapLegendRow layers={["aquacultureIntegrated"]} />
     </div>
   );
 }
@@ -361,6 +364,10 @@ export function GfwHourlyGridLegend() {
       <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textFaint, marginTop: 2 }}>
         {i18n.t("legend.maritime.gridNote2")}
       </div>
+      {/* 範圍同 data-collectors gfw_hourly_publish.py 的 DEFAULT_BBOX；擴大範圍時三語文字要一起改 */}
+      <LegendNote style={{ marginTop: 2 }}>
+        {i18n.t("legend.maritime.hourlyCoverage")}
+      </LegendNote>
       <LegendNote style={{ fontWeight: 600, marginTop: 2 }}>
         {i18n.t("legend.maritime.hourlyStopped")}
       </LegendNote>
@@ -417,6 +424,10 @@ export function GfwHourlyTracksLegend({ isDark }: { isDark: boolean }) {
       <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textFaint, marginTop: 4, lineHeight: 1.4 }}>
         {i18n.t("legend.maritime.tracksNote3")}
       </div>
+      {/* 範圍同 data-collectors gfw_hourly_publish.py 的 DEFAULT_BBOX；擴大範圍時三語文字要一起改 */}
+      <LegendNote style={{ marginTop: 2 }}>
+        {i18n.t("legend.maritime.hourlyCoverage")}
+      </LegendNote>
       <LegendNote style={{ fontWeight: 600, marginTop: 2 }}>
         {i18n.t("legend.maritime.hourlyStopped")}
       </LegendNote>
@@ -527,6 +538,9 @@ export function GfwDarkVesselsLegend() {
       <div style={{ fontSize: FONT_SIZE.xs, color: COLORS.textFaint, marginTop: 5, lineHeight: 1.4 }}>
         {i18n.t("legend.maritime.darkNote")}
       </div>
+      <LegendNote style={{ marginTop: 2 }}>
+        {i18n.t("legend.maritime.hourlyCoverage")}
+      </LegendNote>
       {latestDate && (
         <div style={{ fontSize: FONT_SIZE.xs, color: gfwFreshness(latestDate).status === "stale" ? "#f97316" : COLORS.textFaint, fontWeight: 600, marginTop: 4 }}>
           {i18n.t("legend.maritime.latestComplete", { label: freshnessText(latestDate, i18n) })}

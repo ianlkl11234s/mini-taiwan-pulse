@@ -9,6 +9,7 @@ import { TEMPERATURE_GRID_BANDS } from "../../data/temperatureGridTypes";
 import { resolveMicroSensorMode, MICRO_SENSOR_NO_DATA_COLOR } from "../../data/microSensorTypes";
 import { fetchMicroSensorSources, microSensorSourceLabelKey, microSensorSourceState, type MicroSensorSourceInfo } from "../../data/microSensorsLoader";
 import { resolveUrbanHeatMode, urbanHeatLegendGradient, urbanHeatStopPercent } from "../../data/urbanHeatTypes";
+import { WASTE_FACILITY_FLAT_KEYS } from "../../map/wasteMapboxLayers";
 import { WASTE_STATUS_COLORS, WASTE_FACILITY_COLORS, WASTE_FACILITY_LABELS } from "../../data/wasteLoader";
 import { h3RampGradient } from "../../map/demographicsLayerFactory";
 import { DIVERGING_STOPS } from "../../data/temperatureWavePalette";
@@ -505,7 +506,12 @@ const WASTE_FACILITY_LEGEND_ROWS: ReadonlyArray<{ key: keyof LayerVisibility; ty
   { key: "wfLandfillCoastal", type: "landfill_coastal" },
   { key: "wfTransfer", type: "transfer_station" },
   { key: "wfMedical", type: "medical_waste" },
+  { key: "wfRecycling", type: "recycling_plant" },
+  { key: "wfScrapYard", type: "scrap_yard" },
+  { key: "wfMonitoring", type: "monitoring_well" },
+  { key: "wfOther", type: "other" },
 ];
+const WASTE_3D_KEYS: ReadonlySet<string> = new Set(WASTE_FACILITY_FLAT_KEYS);
 
 export function WasteFacilityLegend({ visibility }: { visibility: LayerVisibility }) {
   const i18n = useLocale();
@@ -518,7 +524,7 @@ export function WasteFacilityLegend({ visibility }: { visibility: LayerVisibilit
           {enumLabel("wasteFacility", r.type, WASTE_FACILITY_LABELS[r.type] ?? r.type, i18n)}
         </LegendRow>
       ))}
-      <LegendNote>{i18n.t("legend.environment.wasteFacNote")}</LegendNote>
+      {rows.some((r) => WASTE_3D_KEYS.has(r.key)) && <LegendNote>{i18n.t("legend.environment.wasteFacNote")}</LegendNote>}
     </div>
   );
 }

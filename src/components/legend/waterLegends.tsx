@@ -193,6 +193,7 @@ export function LakesPondsLegend() {
     <div>
       <LegendTitle zh={layerTitle("lakesPondsOsm", i18n)} en="Lakes & Ponds" />
       <FireCatRows cats={LAKES_PONDS_CATS.map((c) => ({ color: c.color, label: enumLabel("lakesPondsType", c.code, c.label, i18n) }))} square />
+      <DenseHeatmapLegendRow layers={["lakesPondsOsm"]} />
       <LegendNote style={{ marginTop: 4, lineHeight: 1.3 }}>
         {i18n.t("legend.water.lakesNote")}
       </LegendNote>

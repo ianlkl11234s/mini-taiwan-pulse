@@ -4,6 +4,7 @@ import { LAYER_MANIFEST } from "../../data/layerManifest";
 import { enumLabel } from "../../i18n/dataText";
 import { localizeLayerName } from "../../i18n/layerText";
 import { LegendNote, LegendRow, LegendTitle, SwatchDot, SwatchLine, SwatchSquare } from "./legendKit";
+import { DenseHeatmapLegendRow } from "./legendShared";
 import {
   ANNUAL_V2_NOTE, DOD_RISK_OPTIONS, HIGHWAY_CATEGORY_GROUPS, LANDSLIDE_LAYER_COLORS,
 } from "../../data/landslideTypes";
@@ -42,6 +43,7 @@ export function LandslideAnnualLegend() {
   return <div>
     <LegendTitle zh={localizeLayerName("landslideAnnual", LAYER_MANIFEST.landslideAnnual.name, i18n).primary} en="Annual Landslide Inventory" />
     <LegendRow swatch={<SwatchSquare color={LANDSLIDE_LAYER_COLORS.landslideAnnual} />}>{i18n.t("legend.landslide.annualRow")}</LegendRow>
+    <DenseHeatmapLegendRow layers={["landslideAnnual"]} />
     <LegendNote>{i18n.t("legend.landslide.annualNote", {
       zoom: i18n.t("legend.landslide.annualZoom"),
       years: i18n.t("legend.landslide.annualYears"),

@@ -42,6 +42,7 @@
   "legend.maritime.gridTitle": "GFW hourly vessel grid",
   "legend.maritime.gridNote1": "Color scale = vessels per 0.1° grid cell; opacity varies continuously with vessel count",
   "legend.maritime.gridNote2": "Switches by UTC hour following the global timeline",
+  "legend.maritime.hourlyCoverage": "Covers only the sea from east of Taiwan to Kyushu (122.4–132.9°E, 23.2–34.4°N), not the Taiwan Strait. Blank areas outside this range do not mean there are no ships.",
   "legend.maritime.hourlyStopped": "Data through 2026-10-29 (UTC). Updates stopped because Global Fishing Watch has temporarily suspended fine-grid data by vessel since 2026-11-03; no resume date has been announced.",
   "legend.maritime.dataWindow": "Data window {range} (UTC)",
   "legend.maritime.latestComplete": "Latest complete day {label}",
