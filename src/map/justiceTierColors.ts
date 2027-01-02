@@ -27,6 +27,25 @@ export const PROSECUTOR_TIER_COLOR_KEYS = [
   ["district", 7],
 ] as const;
 
+/** 法院點半徑係數（階層越高越大）；檢察署外圈以同級法院為準，才圈得住。 */
+const COURT_RADIUS_FACTOR = { supreme: 1.7, high: 1.35, admin: 1.2, ipc: 1.15, juvenile_family: 1.15, district: 0.85 } as const;
+/** [縮放層級, 法院基準半徑, 間隙寬, 外圈寬]（px） */
+const JUSTICE_ZOOM_STOPS = [[6, 3, 1.2, 1.2], [10, 6, 1.6, 1.8], [14, 9, 2.5, 2.5]] as const;
+const byZoom = (value: (stop: (typeof JUSTICE_ZOOM_STOPS)[number]) => unknown): unknown[] =>
+  ["interpolate", ["linear"], ["zoom"], ...JUSTICE_ZOOM_STOPS.flatMap((stop) => [stop[0], value(stop)])];
+export const courtRadius = (scale: number): unknown[] => {
+  const factor = ["match", ["get", "court_type"], ...Object.entries(COURT_RADIUS_FACTOR).flat(), COURT_RADIUS_FACTOR.district];
+  return byZoom(([, base]) => ["*", scale * base, factor]);
+};
+/** 檢察署：間隙內緣＝同級法院半徑；外圈從間隙外緣開始。 */
+export const prosecutorRingRadius = (scale: number, outsideGap: boolean): unknown[] => {
+  const { supreme, high, district } = COURT_RADIUS_FACTOR;
+  const factor = ["match", ["get", "pros_type"], "supreme", supreme, "high", high, district];
+  return byZoom(([, base, gap]) => ["+", ["*", scale * base, factor], outsideGap ? gap : 0]);
+};
+export const PROSECUTOR_RING_GAP = byZoom(([, , gap]) => gap);
+export const PROSECUTOR_RING_WIDTH = byZoom(([, , , ring]) => ring);
+
 export const tierColorIndex = (keys: ReadonlyArray<readonly [string, number]>, value: string) => keys.find(([v]) => v === value)?.[1];
 
 /**

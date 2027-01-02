@@ -12,6 +12,7 @@ import {
 import { isAccessDenied } from "../lib/layerGates";
 import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import { ownerDataStatus } from "../lib/ownerData";
+import { useMapReadyTick } from "./useMapReadyTick";
 
 /**
  * 化石燃料圖層資料供應 hook（拆兩條路徑，coordinator owner-gated 契約）：
@@ -119,6 +120,8 @@ export function useFossilFuelLayers({ mapRef, visibility }: UseFossilFuelLayersO
 
   const anyGasVisible = GAS_STATION_FE_KEYS.some((k) => visibility[k]);
   const anyLockedVisible = FOSSIL_LOCKED_FE_KEYS.some((k) => visibility[k]);
+  // 連結開圖層時資料可能比地圖來源先到：map 就緒後 mapTick +1，effect 重跑補餵一次
+  const mapTick = useMapReadyTick(mapRef, anyGasVisible || anyLockedVisible);
 
   // 加油站：任一 visible 才拉（公開）
   useEffect(() => {
@@ -148,5 +151,5 @@ export function useFossilFuelLayers({ mapRef, visibility }: UseFossilFuelLayersO
     map.on("style.load", onStyleLoad);
     feedAll();
     return () => { map.off("style.load", onStyleLoad); };
-  }, [mapRef, anyGasVisible, anyLockedVisible, feedAll]);
+  }, [mapRef, anyGasVisible, anyLockedVisible, feedAll, mapTick]);
 }

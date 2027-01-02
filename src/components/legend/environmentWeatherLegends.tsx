@@ -17,7 +17,7 @@ import { useLoadingTasks } from "../../hooks/useLoadingTasks";
 import { WIND_FIELD_RAMP, WIND_SPEED_MAX, OCEAN_CURRENTS_RAMP, OCEAN_SPEED_MAX, DUST_BAKE_STOPS, rampToGradient } from "../../map/climateRamps";
 import { useClimateFrameStatus, type ClimateFrameStatusKey } from "../../state/climateFrameStore";
 import { LIGHTNING_TYPE_COLORS } from "../../data/lightningLoader";
-import { SEVERITY_BANDS, POLLUTION_MEDIUM_COLORS, POLLUTION_MEDIUM_LABELS, PENALTY_MEDIA, PENALTY_SEVERITY_COLORS, PENALTY_SEVERITY_LABELS, type PollutionMedium, type PollutionPenaltySeverity } from "../../data/pollutionTypes";
+import { SEVERITY_BANDS, pollutionMediumColor, POLLUTION_MEDIUM_LABELS, PENALTY_MEDIA, PENALTY_SEVERITY_COLORS, PENALTY_SEVERITY_LABELS, type PollutionMedium, type PollutionPenaltySeverity } from "../../data/pollutionTypes";
 import { OFFICIAL_NOISE_FRESHNESS, OFFICIAL_NOISE_COLOR_EXPR, NOISE_CONTROL_ZONE_META, AVIATION_NOISE_ZONE_META, SOUND_CAMERA_PRECISION_META } from "../../data/noiseTypes";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
@@ -62,6 +62,7 @@ export function PollutionSeverityLegend({ visibility }: { visibility: LayerVisib
 // ── 環境污染：裁處事件介質 ──
 export function PollutionPenaltyLegend({ visibility }: { visibility: LayerVisibility }) {
   const i18n = useLocale();
+  const { isDark } = useLegendTheme();
   const severityKeys: PollutionPenaltySeverity[] = [
     ...(visibility.pollutionPenaltyCritical ? ["critical" as const] : []),
     ...(visibility.pollutionPenaltyGeneral ? (["high", "normal"] as const) : []),
@@ -72,7 +73,7 @@ export function PollutionPenaltyLegend({ visibility }: { visibility: LayerVisibi
     label: enumLabel("pollutionPenaltySeverity", k, PENALTY_SEVERITY_LABELS[k], i18n),
   }));
   const mediumCats = PENALTY_MEDIA.map((m: PollutionMedium) => ({
-    color: POLLUTION_MEDIUM_COLORS[m],
+    color: pollutionMediumColor(m, isDark),
     label: enumLabel("pollutionMedium", m, POLLUTION_MEDIUM_LABELS[m], i18n),
   }));
   return (

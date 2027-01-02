@@ -8,12 +8,12 @@ import { placeName, placeTown } from "../../i18n/placeText";
 import { enumLabel } from "../../i18n/dataText";
 import type { I18nContext } from "../../i18n/layerText";
 import {
-  FACILITY_MEDIA, POLLUTION_MEDIUM_LABELS, POLLUTION_MEDIUM_COLORS,
+  FACILITY_MEDIA, POLLUTION_MEDIUM_LABELS, pollutionMediumColor,
   SEVERITY_BANDS, PENALTY_SEVERITY_LABELS, PENALTY_SEVERITY_COLORS,
   type PollutionMedium, type PollutionPenaltySeverity,
 } from "../../data/pollutionTypes";
 import { fetchToxicPermits, normalizeEmsno, type ToxicPermitInfo } from "../../data/toxicPermitsLoader";
-import { dataTextColor, useFeatureTheme } from "./featureTheme";
+import { dataTextColor, LIGHT_FEATURE, useFeatureTheme } from "./featureTheme";
 
 function sevLabel(sev: number, i18n: I18nContext): string {
   const b = SEVERITY_BANDS.find((x) => x.sev === sev);
@@ -21,7 +21,7 @@ function sevLabel(sev: number, i18n: I18nContext): string {
 }
 
 const PRECISION_LABELS: Record<string, string> = {
-  facility_join: "設施座標（ems_no join）",
+  facility_join: "設施座標（依管制編號對應）",
   address_exact: "地址精確定位",
   address_osm: "地址（OSM）",
   parcel: "地號補點",
@@ -42,6 +42,7 @@ const REASON_LABELS: Record<string, string> = {
 export function PollutionFacilityPanel({ props }: PanelProps) {
   const theme = useFeatureTheme();
   const i18n = useLocale();
+  const isDark = theme !== LIGHT_FEATURE;
   const { t } = i18n;
   const maxSev = Number(props.max_sev ?? 0);
   return (
@@ -56,7 +57,7 @@ export function PollutionFacilityPanel({ props }: PanelProps) {
           if (raw == null) return null;
           const sev = Number(raw);
           return (
-            <Badge key={m} label={`${enumLabel("pollutionMedium", m, POLLUTION_MEDIUM_LABELS[m], i18n)} S${sev}`} on={sev > 0} color={POLLUTION_MEDIUM_COLORS[m]} />
+            <Badge key={m} label={`${enumLabel("pollutionMedium", m, POLLUTION_MEDIUM_LABELS[m], i18n)} S${sev}`} on={sev > 0} color={pollutionMediumColor(m, isDark)} />
           );
         })}
       </div>
@@ -108,7 +109,7 @@ export function ToxicPermitsBlock({ emsno }: { emsno: unknown }) {
   const acts = info.activities.map((a) => enumLabel("toxicActivity", a, a, i18n)).join(t("popup.common.listSeparator"));
   return (
     <div style={{ marginTop: 8, paddingTop: 6, borderTop: `1px solid ${theme.borderSoft}` }}>
-      <div style={{ fontSize: 12, fontWeight: 700, color: dataTextColor(POLLUTION_MEDIUM_COLORS.toxic, theme), marginBottom: 2 }}>{t("popup.pollution.toxicTitle")}</div>
+      <div style={{ fontSize: 12, fontWeight: 700, color: dataTextColor(pollutionMediumColor("toxic", theme !== LIGHT_FEATURE), theme), marginBottom: 2 }}>{t("popup.pollution.toxicTitle")}</div>
       <Row label={t("popup.pollution.toxicChems")} value={chemText} />
       <Row label={t("popup.pollution.toxicActivities")} value={acts} />
       <Row label={t("popup.pollution.toxicPermits")} value={info.validPermits > 0 ? t("popup.pollution.toxicPermitCount", { n: formatNumber(info.validPermits) }) : t("popup.pollution.toxicPermitNone")} />
@@ -122,6 +123,7 @@ export function ToxicPermitsBlock({ emsno }: { emsno: unknown }) {
 export function PollutionPenaltyPanel({ props }: PanelProps) {
   const theme = useFeatureTheme();
   const i18n = useLocale();
+  const isDark = theme !== LIGHT_FEATURE;
   const { t, formatNumber } = i18n;
   const medium = String(props.event_medium ?? "other") as PollutionMedium;
   const severity = String(props.severity_event ?? "normal") as PollutionPenaltySeverity;
@@ -136,7 +138,7 @@ export function PollutionPenaltyPanel({ props }: PanelProps) {
     <div>
       <Row label={t("popup.pollution.penalized")} value={String(props.fac_name ?? "")} />
       <Row field="county" value={placeName(String(props.county ?? ""), i18n)} />
-      <Row label={t("popup.pollution.medium")} value={enumLabel("pollutionMedium", medium, POLLUTION_MEDIUM_LABELS[medium] ?? medium, i18n)} color={POLLUTION_MEDIUM_COLORS[medium]} />
+      <Row label={t("popup.pollution.medium")} value={enumLabel("pollutionMedium", medium, POLLUTION_MEDIUM_LABELS[medium] ?? medium, i18n)} color={pollutionMediumColor(medium, isDark)} />
       <Row label={t("popup.pollution.tier")} value={enumLabel("pollutionPenaltySeverity", severity, PENALTY_SEVERITY_LABELS[severity] ?? severity, i18n)} color={PENALTY_SEVERITY_COLORS[severity]} />
       {reason && <Row field="severityReason" value={reason} />}
       <Row field="penaltyType" value={String(props.transgress_type ?? "")} />

@@ -593,13 +593,13 @@ export function MedicalLegend({ visibility, isDark = true }: { visibility: Layer
 const tierColor = (keys: ReadonlyArray<readonly [string, number]>, value: string, isDark: boolean) => categoricalColor(tierColorIndex(keys, value) ?? 0, isDark);
 const PJ_THEMED_COLOR: Record<string, number> = { "@police": 0, "@court": 7, "@prosecutor": 7 };
 const pjColor = (color: string, isDark: boolean) => (color in PJ_THEMED_COLOR ? categoricalColor(PJ_THEMED_COLOR[color]!, isDark) : color);
-const POLICE_JUSTICE_LEGEND: { key: keyof LayerVisibility; color: string; labelKey: MessageKey; shape: "circle" | "line" | "square" }[] = [
+const POLICE_JUSTICE_LEGEND: { key: keyof LayerVisibility; color: string; labelKey: MessageKey; shape: "circle" | "ring" | "line" | "square" }[] = [
   { key: "policeStation", color: "@police", labelKey: "legend.civic.pjPoliceStation", shape: "circle" },
   { key: "womenChildWarning", color: "#ec4899", labelKey: "legend.civic.pjWomenChildWarning", shape: "circle" },
   { key: "speedCamera", color: "#dc2626", labelKey: "legend.civic.pjSpeedCamera", shape: "circle" },
   { key: "speedZoneSegment", color: "#b91c1c", labelKey: "legend.civic.pjSpeedZoneSegment", shape: "line" },
   { key: "court", color: "@court", labelKey: "legend.civic.pjCourt", shape: "circle" },
-  { key: "prosecutorsOffice", color: "@prosecutor", labelKey: "legend.civic.pjProsecutorsOffice", shape: "circle" },
+  { key: "prosecutorsOffice", color: "@prosecutor", labelKey: "legend.civic.pjProsecutorsOffice", shape: "ring" },
   { key: "correctionalFacility", color: "#374151", labelKey: "legend.civic.pjCorrectionalFacility", shape: "circle" },
   { key: "courtJurisdiction", color: "#c4b5fd", labelKey: "legend.civic.pjCourtJurisdiction", shape: "square" },
   { key: "theftTaoyuan", color: "#f59e0b", labelKey: "legend.civic.pjTheftTaoyuan", shape: "circle" },
@@ -659,9 +659,9 @@ export function PoliceJusticeLegend({ visibility }: { visibility: LayerVisibilit
               style={{
                 width: r.shape === "line" ? 18 : 10,
                 height: r.shape === "line" ? 3 : 10,
-                background: lift(pjColor(r.color, t.isDark)),
-                borderRadius: r.shape === "circle" ? RADIUS.full : r.shape === "square" ? RADIUS.sm : 0,
-                border: "1px solid rgba(255,255,255,0.4)",
+                background: r.shape === "ring" ? "transparent" : lift(pjColor(r.color, t.isDark)),
+                borderRadius: r.shape === "circle" || r.shape === "ring" ? RADIUS.full : r.shape === "square" ? RADIUS.sm : 0,
+                border: r.shape === "ring" ? `2px solid ${pjColor(r.color, t.isDark)}` : "1px solid rgba(255,255,255,0.4)",
                 boxSizing: "border-box",
                 flexShrink: 0,
               }}
@@ -796,17 +796,17 @@ export function PoliceJusticeLegend({ visibility }: { visibility: LayerVisibilit
         </div>
       )}
 
-      {/* 檢察署階層 */}
+      {/* 檢察署階層：外圈（法院是實心點） */}
       {visibility.prosecutorsOffice && (
         <div style={{ marginTop: 6, paddingTop: 4, borderTop: `1px solid ${t.border}` }}>
           <div style={{ fontSize: FONT_SIZE.xs, color: t.textDim, marginBottom: 3 }}>{i18n.t("legend.civic.pjProsTier")}</div>
           {[
-            { c: tierColor(PROSECUTOR_TIER_COLOR_KEYS, "supreme", t.isDark), s: 13, l: "legend.civic.pjProsSupreme" as const },
-            { c: tierColor(PROSECUTOR_TIER_COLOR_KEYS, "high", t.isDark), s: 10, l: "legend.civic.pjProsHigh" as const },
-            { c: tierColor(PROSECUTOR_TIER_COLOR_KEYS, "district", t.isDark), s: 7, l: "legend.civic.pjProsDistrict" as const },
+            { c: tierColor(PROSECUTOR_TIER_COLOR_KEYS, "supreme", t.isDark), s: 16, l: "legend.civic.pjProsSupreme" as const },
+            { c: tierColor(PROSECUTOR_TIER_COLOR_KEYS, "high", t.isDark), s: 13, l: "legend.civic.pjProsHigh" as const },
+            { c: tierColor(PROSECUTOR_TIER_COLOR_KEYS, "district", t.isDark), s: 10, l: "legend.civic.pjProsDistrict" as const },
           ].map((r) => (
             <div key={r.l} style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 1 }}>
-              <span style={{ width: r.s, height: r.s, borderRadius: RADIUS.full, background: r.c, border: "1px solid rgba(255,255,255,0.4)", flexShrink: 0 }} />
+              <span style={{ width: r.s, height: r.s, borderRadius: RADIUS.full, border: `2px solid ${r.c}`, boxSizing: "border-box", flexShrink: 0 }} />
               <span style={{ fontSize: FONT_SIZE.xs, color: t.textMuted }}>{i18n.t(r.l)}</span>
             </div>
           ))}

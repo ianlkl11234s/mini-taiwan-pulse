@@ -142,6 +142,8 @@ tester.run("map-ready-tick-deps", rule("map-ready-tick-deps"), {
   valid: [
     "useEffect(() => { build(); }, [visible, mapRef, mapTick]);",
     "useEffect(() => { build(); }, [visible, mapRef.current, mapRetry]);",
+    "useEffect(() => { build(); }, [visible, mapRef, tick]);",
+    "useEffect(() => { restyle(); }, [mapRef, mountRevision]);",
     "useEffect(() => { build(); }, [visible]);",
     "const cb = useCallback(() => { mapRef.current?.getLayer(id); }, [ensureLayers, mapRef]);",
   ],

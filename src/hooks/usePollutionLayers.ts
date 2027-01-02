@@ -3,7 +3,7 @@ import type { Map as MapboxMap, FilterSpecification } from "mapbox-gl";
 import {
   FACILITY_MEDIA,
   PENALTY_MEDIA,
-  PENALTY_CRITICAL_FILTER,
+  PENALTY_CRITICAL_FILTER, PENALTY_CRITICAL_FRAME_FILTER,
   PENALTY_GENERAL_FILTER,
   PENALTY_MOBILE_FILTER,
   type PollutionMedium,
@@ -27,6 +27,7 @@ import { useMapReadyTick } from "./useMapReadyTick";
 
 const FACILITY_LAYER = "pollution-facility-circle";
 const PENALTY_CRITICAL_LAYER = "pollution-penalty-critical-circle";
+const PENALTY_CRITICAL_FRAME = "pollution-penalty-critical-frame";
 const PENALTY_GENERAL_LAYER = "pollution-penalty-general-circle";
 const PENALTY_MOBILE_LAYER = "pollution-penalty-mobile-circle";
 const SITE_LAYER = "pollution-site-circle";
@@ -126,6 +127,7 @@ export function usePollutionLayers(
       setFilter([FACILITY_LAYER, FACILITY_HEATMAP], facilityFilter(facilityMedia, facilityMinSev));
       const penaltyDynamicFilter = penaltyFilter(penaltyMediumIdx, penaltyYear, penaltyMode);
       setFilter([PENALTY_CRITICAL_LAYER, PENALTY_CRITICAL_HEATMAP], combineFilters(PENALTY_CRITICAL_FILTER, penaltyDynamicFilter));
+      setFilter([PENALTY_CRITICAL_FRAME], combineFilters(PENALTY_CRITICAL_FRAME_FILTER, penaltyDynamicFilter));
       setFilter([PENALTY_GENERAL_LAYER, PENALTY_GENERAL_HEATMAP], combineFilters(PENALTY_GENERAL_FILTER, penaltyDynamicFilter));
       setFilter([PENALTY_MOBILE_LAYER, PENALTY_MOBILE_HEATMAP], combineFilters(PENALTY_MOBILE_FILTER, penaltyDynamicFilter));
       setFilter([SITE_LAYER], siteFilter(siteActiveOnly));

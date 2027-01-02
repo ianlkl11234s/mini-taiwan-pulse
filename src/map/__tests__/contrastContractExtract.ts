@@ -9,6 +9,7 @@
  *   - 只看主體子圖層：type ∈ circle／line／fill／fill-extrusion，suffix 不含 glow／halo／outline／label 等裝飾字。
  *   - 子圖層色＝color 表達式「輸出位置」的字面色（match／case／step／interpolate 的輸出；比較條件裡的不算）。
  *   - 子圖層透明度＝opacity 數字；是表達式時取輸出位置 0–1 的最大數值（可能高估可見度）。
+ *   - 空心圈（circle-opacity 恰為 0）看得見的是描邊，改量 circle-stroke-color × circle-stroke-opacity。
  *   - 子圖層代表對比＝各色（× 透明度 × 色本身 alpha）疊在暗陸 `#292828` 後 WCAG 對比的中位數。
  *   - 每個 key 取最顯眼的主體子圖層（代表對比最大者）。違規：< 3。
  * 統計規則（2026-11-10 使用者決定：暗底與淡底同方向，越深越多）：對比單調（序列）或兩端最深（雙向）；
@@ -105,7 +106,9 @@ export function registryKeyContrasts(golden = loadGoldenFixture() as unknown as 
       if (!MAIN_TYPES.has(layer.type)) continue;
       if (isDecorativeSuffix(layer.suffix)) continue;
       const paint = layer.paint?.dark ?? {};
-      for (const [colorProp, opacityProp] of Object.entries(COLOR_TO_OPACITY)) {
+      const hollow = layer.type === "circle" && paint["circle-opacity"] === 0 && "circle-stroke-color" in paint;
+      const colorToOpacity = hollow ? { "circle-stroke-color": "circle-stroke-opacity" } : COLOR_TO_OPACITY;
+      for (const [colorProp, opacityProp] of Object.entries(colorToOpacity)) {
         if (!(colorProp in paint)) continue;
         const colors: string[] = [];
         walkColors(paint[colorProp], colors);

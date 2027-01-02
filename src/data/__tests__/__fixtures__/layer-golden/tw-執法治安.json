@@ -1802,88 +1802,76 @@
                 6,
                 [
                   "*",
-                  1,
+                  3,
                   [
-                    "*",
-                    3,
+                    "match",
                     [
-                      "match",
-                      [
-                        "get",
-                        "court_type"
-                      ],
-                      "supreme",
-                      1.7,
-                      "high",
-                      1.35,
-                      "admin",
-                      1.2,
-                      "ipc",
-                      1.15,
-                      "juvenile_family",
-                      1.15,
-                      "district",
-                      0.85,
-                      0.85
-                    ]
+                      "get",
+                      "court_type"
+                    ],
+                    "supreme",
+                    1.7,
+                    "high",
+                    1.35,
+                    "admin",
+                    1.2,
+                    "ipc",
+                    1.15,
+                    "juvenile_family",
+                    1.15,
+                    "district",
+                    0.85,
+                    0.85
                   ]
                 ],
                 10,
                 [
                   "*",
-                  1,
+                  6,
                   [
-                    "*",
-                    6,
+                    "match",
                     [
-                      "match",
-                      [
-                        "get",
-                        "court_type"
-                      ],
-                      "supreme",
-                      1.7,
-                      "high",
-                      1.35,
-                      "admin",
-                      1.2,
-                      "ipc",
-                      1.15,
-                      "juvenile_family",
-                      1.15,
-                      "district",
-                      0.85,
-                      0.85
-                    ]
+                      "get",
+                      "court_type"
+                    ],
+                    "supreme",
+                    1.7,
+                    "high",
+                    1.35,
+                    "admin",
+                    1.2,
+                    "ipc",
+                    1.15,
+                    "juvenile_family",
+                    1.15,
+                    "district",
+                    0.85,
+                    0.85
                   ]
                 ],
                 14,
                 [
                   "*",
-                  1,
+                  9,
                   [
-                    "*",
-                    9,
+                    "match",
                     [
-                      "match",
-                      [
-                        "get",
-                        "court_type"
-                      ],
-                      "supreme",
-                      1.7,
-                      "high",
-                      1.35,
-                      "admin",
-                      1.2,
-                      "ipc",
-                      1.15,
-                      "juvenile_family",
-                      1.15,
-                      "district",
-                      0.85,
-                      0.85
-                    ]
+                      "get",
+                      "court_type"
+                    ],
+                    "supreme",
+                    1.7,
+                    "high",
+                    1.35,
+                    "admin",
+                    1.2,
+                    "ipc",
+                    1.15,
+                    "juvenile_family",
+                    1.15,
+                    "district",
+                    0.85,
+                    0.85
                   ]
                 ]
               ],
@@ -1935,88 +1923,76 @@
                 6,
                 [
                   "*",
-                  1,
+                  3,
                   [
-                    "*",
-                    3,
+                    "match",
                     [
-                      "match",
-                      [
-                        "get",
-                        "court_type"
-                      ],
-                      "supreme",
-                      1.7,
-                      "high",
-                      1.35,
-                      "admin",
-                      1.2,
-                      "ipc",
-                      1.15,
-                      "juvenile_family",
-                      1.15,
-                      "district",
-                      0.85,
-                      0.85
-                    ]
+                      "get",
+                      "court_type"
+                    ],
+                    "supreme",
+                    1.7,
+                    "high",
+                    1.35,
+                    "admin",
+                    1.2,
+                    "ipc",
+                    1.15,
+                    "juvenile_family",
+                    1.15,
+                    "district",
+                    0.85,
+                    0.85
                   ]
                 ],
                 10,
                 [
                   "*",
-                  1,
+                  6,
                   [
-                    "*",
-                    6,
+                    "match",
                     [
-                      "match",
-                      [
-                        "get",
-                        "court_type"
-                      ],
-                      "supreme",
-                      1.7,
-                      "high",
-                      1.35,
-                      "admin",
-                      1.2,
-                      "ipc",
-                      1.15,
-                      "juvenile_family",
-                      1.15,
-                      "district",
-                      0.85,
-                      0.85
-                    ]
+                      "get",
+                      "court_type"
+                    ],
+                    "supreme",
+                    1.7,
+                    "high",
+                    1.35,
+                    "admin",
+                    1.2,
+                    "ipc",
+                    1.15,
+                    "juvenile_family",
+                    1.15,
+                    "district",
+                    0.85,
+                    0.85
                   ]
                 ],
                 14,
                 [
                   "*",
-                  1,
+                  9,
                   [
-                    "*",
-                    9,
+                    "match",
                     [
-                      "match",
-                      [
-                        "get",
-                        "court_type"
-                      ],
-                      "supreme",
-                      1.7,
-                      "high",
-                      1.35,
-                      "admin",
-                      1.2,
-                      "ipc",
-                      1.15,
-                      "juvenile_family",
-                      1.15,
-                      "district",
-                      0.85,
-                      0.85
-                    ]
+                      "get",
+                      "court_type"
+                    ],
+                    "supreme",
+                    1.7,
+                    "high",
+                    1.35,
+                    "admin",
+                    1.2,
+                    "ipc",
+                    1.15,
+                    "juvenile_family",
+                    1.15,
+                    "district",
+                    0.85,
+                    0.85
                   ]
                 ]
               ],
@@ -4152,6 +4128,201 @@
           "minzoom": null,
           "paint": {
             "dark": {
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                [
+                  "+",
+                  [
+                    "*",
+                    3,
+                    [
+                      "match",
+                      [
+                        "get",
+                        "pros_type"
+                      ],
+                      "supreme",
+                      1.7,
+                      "high",
+                      1.35,
+                      0.85
+                    ]
+                  ],
+                  0
+                ],
+                10,
+                [
+                  "+",
+                  [
+                    "*",
+                    6,
+                    [
+                      "match",
+                      [
+                        "get",
+                        "pros_type"
+                      ],
+                      "supreme",
+                      1.7,
+                      "high",
+                      1.35,
+                      0.85
+                    ]
+                  ],
+                  0
+                ],
+                14,
+                [
+                  "+",
+                  [
+                    "*",
+                    9,
+                    [
+                      "match",
+                      [
+                        "get",
+                        "pros_type"
+                      ],
+                      "supreme",
+                      1.7,
+                      "high",
+                      1.35,
+                      0.85
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "circle-stroke-color": "#0a0a14",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                1.2,
+                10,
+                1.6,
+                14,
+                2.5
+              ]
+            },
+            "light": {
+              "circle-opacity": 0,
+              "circle-radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                [
+                  "+",
+                  [
+                    "*",
+                    3,
+                    [
+                      "match",
+                      [
+                        "get",
+                        "pros_type"
+                      ],
+                      "supreme",
+                      1.7,
+                      "high",
+                      1.35,
+                      0.85
+                    ]
+                  ],
+                  0
+                ],
+                10,
+                [
+                  "+",
+                  [
+                    "*",
+                    6,
+                    [
+                      "match",
+                      [
+                        "get",
+                        "pros_type"
+                      ],
+                      "supreme",
+                      1.7,
+                      "high",
+                      1.35,
+                      0.85
+                    ]
+                  ],
+                  0
+                ],
+                14,
+                [
+                  "+",
+                  [
+                    "*",
+                    9,
+                    [
+                      "match",
+                      [
+                        "get",
+                        "pros_type"
+                      ],
+                      "supreme",
+                      1.7,
+                      "high",
+                      1.35,
+                      0.85
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                1.2,
+                10,
+                1.6,
+                14,
+                2.5
+              ]
+            }
+          },
+          "suffix": "gap",
+          "type": "circle"
+        },
+        {
+          "filter": [
+            "all"
+          ],
+          "layout": null,
+          "minzoom": null,
+          "paint": {
+            "dark": {
               "circle-color": [
                 "match",
                 [
@@ -4166,7 +4337,7 @@
                 "#978fff",
                 "#978fff"
               ],
-              "circle-opacity": 0.9,
+              "circle-opacity": 0,
               "circle-radius": [
                 "interpolate",
                 [
@@ -4177,8 +4348,7 @@
                 ],
                 6,
                 [
-                  "*",
-                  1,
+                  "+",
                   [
                     "*",
                     3,
@@ -4191,20 +4361,18 @@
                       "supreme",
                       1.7,
                       "high",
-                      1.3,
-                      "district",
-                      0.9,
-                      0.9
+                      1.35,
+                      0.85
                     ]
-                  ]
+                  ],
+                  1.2
                 ],
                 10,
                 [
-                  "*",
-                  1,
+                  "+",
                   [
                     "*",
-                    5,
+                    6,
                     [
                       "match",
                       [
@@ -4214,20 +4382,18 @@
                       "supreme",
                       1.7,
                       "high",
-                      1.3,
-                      "district",
-                      0.9,
-                      0.9
+                      1.35,
+                      0.85
                     ]
-                  ]
+                  ],
+                  1.6
                 ],
                 14,
                 [
-                  "*",
-                  1,
+                  "+",
                   [
                     "*",
-                    8,
+                    9,
                     [
                       "match",
                       [
@@ -4237,27 +4403,42 @@
                       "supreme",
                       1.7,
                       "high",
-                      1.3,
-                      "district",
-                      0.9,
-                      0.9
+                      1.35,
+                      0.85
                     ]
-                  ]
+                  ],
+                  2.5
                 ]
               ],
-              "circle-stroke-color": "#e5e7eb",
-              "circle-stroke-opacity": 0.45,
-              "circle-stroke-width": [
+              "circle-stroke-color": [
                 "match",
                 [
                   "get",
                   "pros_type"
                 ],
                 "supreme",
-                1.4,
+                "#ffa41b",
                 "high",
-                1,
-                1
+                "#d749c7",
+                "district",
+                "#978fff",
+                "#978fff"
+              ],
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                1.2,
+                10,
+                1.8,
+                14,
+                2.5
               ]
             },
             "light": {
@@ -4275,7 +4456,7 @@
                 "#4840e0",
                 "#4840e0"
               ],
-              "circle-opacity": 0.9,
+              "circle-opacity": 0,
               "circle-radius": [
                 "interpolate",
                 [
@@ -4286,8 +4467,7 @@
                 ],
                 6,
                 [
-                  "*",
-                  1,
+                  "+",
                   [
                     "*",
                     3,
@@ -4300,20 +4480,18 @@
                       "supreme",
                       1.7,
                       "high",
-                      1.3,
-                      "district",
-                      0.9,
-                      0.9
+                      1.35,
+                      0.85
                     ]
-                  ]
+                  ],
+                  1.2
                 ],
                 10,
                 [
-                  "*",
-                  1,
+                  "+",
                   [
                     "*",
-                    5,
+                    6,
                     [
                       "match",
                       [
@@ -4323,20 +4501,18 @@
                       "supreme",
                       1.7,
                       "high",
-                      1.3,
-                      "district",
-                      0.9,
-                      0.9
+                      1.35,
+                      0.85
                     ]
-                  ]
+                  ],
+                  1.6
                 ],
                 14,
                 [
-                  "*",
-                  1,
+                  "+",
                   [
                     "*",
-                    8,
+                    9,
                     [
                       "match",
                       [
@@ -4346,27 +4522,42 @@
                       "supreme",
                       1.7,
                       "high",
-                      1.3,
-                      "district",
-                      0.9,
-                      0.9
+                      1.35,
+                      0.85
                     ]
-                  ]
+                  ],
+                  2.5
                 ]
               ],
-              "circle-stroke-color": "#ffffff",
-              "circle-stroke-opacity": 0.9,
-              "circle-stroke-width": [
+              "circle-stroke-color": [
                 "match",
                 [
                   "get",
                   "pros_type"
                 ],
                 "supreme",
-                1.4,
+                "#652800",
                 "high",
-                1,
-                1
+                "#c23fb4",
+                "district",
+                "#4840e0",
+                "#4840e0"
+              ],
+              "circle-stroke-opacity": 0.9,
+              "circle-stroke-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                6,
+                1.2,
+                10,
+                1.8,
+                14,
+                2.5
               ]
             }
           },
@@ -4378,6 +4569,7 @@
       "rebuildOnParamChange": [
         "prosecutorsOfficeOpacity",
         "prosecutorsOfficeScale",
+        "gap",
         "circle"
       ],
       "sourceId": "prosecutors-office",

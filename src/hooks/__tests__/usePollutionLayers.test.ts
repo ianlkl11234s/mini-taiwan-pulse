@@ -24,9 +24,10 @@ const readyTick = vi.hoisted(() => ({ value: 0 }));
 vi.mock("../useMapReadyTick", () => ({ useMapReadyTick: () => readyTick.value }));
 
 import { usePollutionLayers, type PollutionFilterState } from "../usePollutionLayers";
-import { FACILITY_MEDIA, type PollutionMedium } from "../../data/pollutionTypes";
+import { FACILITY_MEDIA, PENALTY_CRITICAL_FRAME_FILTER, type PollutionMedium } from "../../data/pollutionTypes";
 
 const POINT = "pollution-penalty-critical-circle";
+const FRAME = "pollution-penalty-critical-frame";
 const HEAT = "pollution-penalty-critical-heatmap";
 
 function createMap() {
@@ -68,6 +69,14 @@ describe("usePollutionLayers 預設年份篩選 (R5-2)", () => {
     const expected = ["all", BASE, ["all", ["==", ["coalesce", ["to-number", ["get", "penalty_year"]], 0], 2026]]];
     expect(filterOf(POINT)).toEqual(expected);
     expect(filterOf(HEAT)).toEqual(expected);
+  });
+
+  it("連續／停工外框跟著年份篩選，不會留下沒有點的空框", () => {
+    const { map, addLayer, filterOf } = createMap();
+    reactHarness.begin();
+    usePollutionLayers({ current: map } as RefObject<MapboxMap | null>, vis, state(2026));
+    addLayer(FRAME, PENALTY_CRITICAL_FRAME_FILTER);
+    expect(filterOf(FRAME)).toEqual(["all", PENALTY_CRITICAL_FRAME_FILTER, ["all", ["==", ["coalesce", ["to-number", ["get", "penalty_year"]], 0], 2026]]]);
   });
 
   it("加入時的 filter 與「先有 layer、之後改參數」結果相同", () => {

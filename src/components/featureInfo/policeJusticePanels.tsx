@@ -18,11 +18,12 @@ function useTierColor(keys: ReadonlyArray<readonly [string, number]>, value: str
   return index === null ? categoricalNeutral(isDark) : categoricalColor(index, isDark);
 }
 
-function Header({ color, name }: { color: string; name: string }) {
+/** `ring`：地圖上畫成空心圈的圖層（檢察署），標題圖示跟著畫圈。 */
+function Header({ color, name, ring = false }: { color: string; name: string; ring?: boolean }) {
   const t = useFeatureTheme();
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
-      <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: color, flexShrink: 0 }} />
+      <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, flexShrink: 0, ...(ring ? { border: `2px solid ${color}`, boxSizing: "border-box" } : { background: color }) }} />
       <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: t.textStrong, letterSpacing: 0.5, wordBreak: "break-word" }}>
         {name}
       </div>
@@ -180,7 +181,7 @@ export function ProsecutorsOfficePanel({ props }: PanelProps) {
   const color = useTierColor(PROSECUTOR_TIER_COLOR_KEYS, pt, 7);
   return (
     <>
-      <Header color={color} name={String(props.name ?? t("popup.policeJustice.prosecutorDefault"))} />
+      <Header ring color={color} name={String(props.name ?? t("popup.policeJustice.prosecutorDefault"))} />
       <Row field="type" value={PROS_TYPE_ZH[pt] ? enumLabel("prosecutorType", pt, PROS_TYPE_ZH[pt], i18n) : pt} />
       <Row field="address" value={String(props.address ?? "")} />
       <Row field="phone" value={String(props.phone ?? "")} />

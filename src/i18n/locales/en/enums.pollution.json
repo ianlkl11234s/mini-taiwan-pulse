@@ -1,5 +1,5 @@
 {
-  "enum.pollutionPrecision.facility_join": "Facility coordinates (ems_no join)",
+  "enum.pollutionPrecision.facility_join": "Facility coordinates (matched by EMS number)",
   "enum.pollutionPrecision.address_exact": "Exact address match",
   "enum.pollutionPrecision.address_osm": "Address (OSM)",
   "enum.pollutionPrecision.parcel": "Point from land parcel number",

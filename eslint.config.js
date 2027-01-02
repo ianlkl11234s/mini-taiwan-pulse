@@ -186,7 +186,7 @@ export default [
   { files: ["src/data/*Loader.ts", "src/data/*Loaders.ts", "src/countries/*/*Loader.ts", "src/countries/*/*Loaders.ts"], rules: { "pulse/loader-rpc-with-loading": ["error", { exempt: LOADER_RPC_EXEMPT }] } },
 
   // 圖層 hook：map-ready 競態
-  { files: ["src/hooks/use*Layer.ts", "src/hooks/factories/timelineSliceLayer.ts", "src/countries/*/use*Layer.ts"], rules: { "pulse/map-ready-tick-deps": "error" } },
+  { files: ["src/hooks/use*Layer.ts", "src/hooks/use*Layers.ts", "src/hooks/factories/timelineSliceLayer.ts", "src/countries/*/use*Layer.ts"], rules: { "pulse/map-ready-tick-deps": "error" } },
 
   // 點圖層 R2（docs/design-system/map-layers.md）
   { files: HOOKS_AND_MAP, ignores: ["src/map/overlayRegistry.ts", ...ZOOM_RADIUS_EXCEPTIONS], rules: { "pulse/no-zoom-circle-radius": "error" } },

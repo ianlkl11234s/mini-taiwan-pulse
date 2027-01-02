@@ -5,6 +5,7 @@ import { fetchLivestockFarms, fetchLivestockSlaughterhouses } from "../data/live
 import { isAccessDenied } from "../lib/layerGates";
 import { registerOwnerGateReset } from "../lib/ownerGateRevoke";
 import { ownerDataStatus } from "../lib/ownerData";
+import { useMapReadyTick } from "./useMapReadyTick";
 
 /**
  * 畜牧 owner-only 動態圖層資料供應 hook（見 docs/features/owner-gated-layers；資料走 owner-data 私人檔）。
@@ -133,6 +134,8 @@ export function useLivestockLayers({ mapRef, visibility }: UseLivestockLayersOpt
 
   const anyFarmVisible = FARM_KEYS.some((k) => visibility[k]);
   const slaughterVisible = visibility.livestockSlaughter;
+  // 連結開圖層時資料可能比地圖來源先到：map 就緒後 mapTick +1，effect 重跑補餵一次
+  const mapTick = useMapReadyTick(mapRef, anyFarmVisible || slaughterVisible);
 
   const feedAll = useCallback(() => {
     const map = mapRef.current;
@@ -171,5 +174,5 @@ export function useLivestockLayers({ mapRef, visibility }: UseLivestockLayersOpt
     map.on("style.load", onStyleLoad);
     feedAll();
     return () => { map.off("style.load", onStyleLoad); };
-  }, [mapRef, anyFarmVisible, slaughterVisible, feedAll]);
+  }, [mapRef, anyFarmVisible, slaughterVisible, feedAll, mapTick]);
 }
