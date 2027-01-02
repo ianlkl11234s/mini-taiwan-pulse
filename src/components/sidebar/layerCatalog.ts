@@ -3128,7 +3128,6 @@ const THEME_CATALOG: ThemeDef[] = [
         title: "船舶",
         layers: [
           fromManifest("pelyrVessels"),
-          fromManifest("gfwVesselPresence"),
           fromManifest("gfwHourlyGrid"),
           fromManifest("gfwHourlyTracks"),
           fromManifest("gfwFishingEffort"),

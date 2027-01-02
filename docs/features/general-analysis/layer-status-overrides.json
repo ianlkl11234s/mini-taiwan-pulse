@@ -44,11 +44,6 @@
     "class": "live_only",
     "note": "live_only: GFW schema-4 小時近似航跡，跟隨時間軸載入 H-1/H/H+1，本質是移動軌跡時間序列。"
   },
-  "gfwVesselPresence": {
-    "l2": "none",
-    "class": "live_only",
-    "note": "live_only: GFW 舊版每日 vessel presence 快照，本質是逐日變動的歷史時間序列（非最新 release 標準來源），適合按日期範圍匯出而非單一時點快照。"
-  },
   "globalEvents": {
     "l2": "none",
     "class": "live_only",

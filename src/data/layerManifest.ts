@@ -2749,31 +2749,6 @@ const STATIC_LAYER_MANIFEST = {
     topics: ["世界", "日本", "海事", "船舶", "即時", "OWNER_ONLY"],
   },
 
-  gfwVesselPresence: {
-    key: "gfwVesselPresence",
-    country: "WORLD", section: { theme: "全球海事 Global Maritime", group: "船舶" },
-    ...layerName({ zh: "GFW 舊版每日船舶", alt: "Historical Presence" }),
-    expandable: true,
-    color: "#f59e0b",
-    icon: Fish,
-    upstream: {
-      status: "verified",
-      datasets: [{ datasetId: "gfw_vessel_presence_daily", confidence: "HIGH" }],
-      processing: "Supabase RPC get_gfw_vessel_presence_current；每日快照/延遲資料依 viewport 查詢",
-      note: "舊版每日 presence collector（data-collectors gfw_vessel_presence）因授權 gate 刻意停用（GFW_VESSEL_PRESENCE_ENABLED=false），live.gfw_vessel_presence_* 自始 0 列，本層目前空白；最新 release 以小時 Grid／Tracks／SAR 的完整 UTC 日期為準",
-    },
-    dataClass: "D",
-    source: {
-      kind: "custom",
-      note: "useGlobalMaritimeLayers 自建 global-maritime-gfw-presence GeoJSON source/circle；每日／延遲資料",
-    },
-    legend: "gfwVesselPresence",
-    popup: "gfwVesselPresence",
-    params: { count: 1, kinds: ["slider"] },
-    description: "Global Fishing Watch 舊版每日 presence；收集器待授權尚未啟用，目前沒有資料（最新船舶看小時 Grid／Tracks／SAR）",
-    topics: ["世界", "海事", "船舶", "GFW"],
-  },
-
   gfwHourlyGrid: {
     key: "gfwHourlyGrid",
     dataTimeZone: "UTC", // release_id 是 UTC 日，小時從 T00:00Z 起算

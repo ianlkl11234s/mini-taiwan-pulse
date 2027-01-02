@@ -41,8 +41,6 @@
   "popup.globalClimate.destination": "目的地（自己申告）",
   "popup.globalClimate.speedCourse": "速力 / 針路",
   "popup.globalClimate.mmsiFlag": "MMSI / 旗国",
-  "popup.globalClimate.hoursValue": "{value}時間",
-  "popup.globalClimate.gfwDaily": "Global Fishing Watch（daily vessel presence；リアルタイムではない）",
   "popup.globalClimate.utcHour": "UTC時刻",
   "popup.globalClimate.dominantHour": "クリック位置で優勢な時間",
   "popup.globalClimate.vesselsInCell": "セル内の船舶数",

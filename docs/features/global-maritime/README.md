@@ -19,23 +19,17 @@ segment，均不得冒充原始 AIS 精確軌跡或官方格界。
 
 > **`aisstreamVessels` 已下架**（站主 2026-12-24 決定，pulse-board #218）：AISStream 於 2026-12-31（UTC）停止服務。
 > 下文的 AISStream 段落是歷史紀錄；資料表、RPC 與 S3 原始檔未刪。
+>
+> **`gfwVesselPresence` 已下架**（pulse-board #385）：資料表從來沒有資料，收集器用的查詢參數 GFW 2026-11-03 起也不再接受。
+> 資料表與 `public.get_gfw_vessel_presence_current` 未刪，前端不再呼叫。
 
 世界 tab 的獨立船舶視圖：
 
-- `gfwVesselPresence`：Global Fishing Watch 每日／延遲 vessel presence；不是即時 AIS，也不是暗船清單。現有 production layer 仍是 current circle contract，本次另作一個本機歷史路徑 POC。
 - gfwHourlyGrid：canonical v2 仍是目前路徑；v3 shadow 為 PMTiles polygon H/H+1 cross-fade 與 lazy 完整 member detail，full audit 已通過，仍待 deploy/browser gate。
 - gfwHourlyTracks：canonical v2 仍是目前路徑；v3 shadow 用 hourly frame 建構 0.5/1/2/3 小時真實裁切拖尾（預設 0.5 小時），不顯示整日 edge 當作 timeline trail，full audit 已通過，仍待 deploy/browser gate。
 - `gfwDarkVessels`：GFW SAR 偵測中未與 AIS 匹配的獨立時間軸圖層；位置是 HIGH grid cell center，不是精確 SAR 座標，也不是違法、暗船或刻意關 AIS 認定。
 
-四層預設關閉，避免訪客一進站即發 RPC 或下載 release assets。透明度、圖例、popup、點選與 loading 均分開；前端只讀 public RPC／已發佈 release artifact，不直接讀 live table；本機 POC 僅在明確 opt-in 時使用。
-
-## RPC contract
-
-| layer | RPC | freshness | query |
-|---|---|---|---|
-| GFW | `public.get_gfw_vessel_presence_current` | 最多 7 日（daily snapshot） | viewport bounds，limit 3000 |
-
-來源、`provider`、品質欄位與 attribution 保留在 GeoJSON properties。
+各層預設關閉，避免訪客一進站即下載 release assets。透明度、圖例、popup、點選與 loading 均分開；前端只讀 public RPC／已發佈 release artifact，不直接讀 live table；本機 POC 僅在明確 opt-in 時使用。
 
 ## 可信度與限制
 
