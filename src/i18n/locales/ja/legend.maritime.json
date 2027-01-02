@@ -42,6 +42,7 @@
   "legend.maritime.gridTitle": "GFW 時間別船舶グリッド",
   "legend.maritime.gridNote1": "色の階調＝0.1°グリッドごとの船舶数。不透明度は船舶数に応じて連続的に変化します",
   "legend.maritime.gridNote2": "全体のタイムラインに合わせてUTCの正時で切り替わります",
+  "legend.maritime.hourlyCoverage": "範囲は台湾東方から九州までの海域（東経122.4〜132.9°、北緯23.2〜34.4°）のみで、台湾海峡は含みません。範囲外の空白は船がいないという意味ではありません。",
   "legend.maritime.hourlyStopped": "データは 2026-10-29（UTC）まで。Global Fishing Watch が 2026-11-03 から船舶別の細密グリッドデータの提供を一時停止しているため更新が止まっています（再開日は未公表）。",
   "legend.maritime.dataWindow": "データ期間 {range}（UTC）",
   "legend.maritime.latestComplete": "最新の完全な日 {label}",

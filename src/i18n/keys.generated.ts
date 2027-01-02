@@ -2587,6 +2587,7 @@ export type GeneratedStaticKey =
   | "legend.maritime.gridOutOfWindow"
   | "legend.maritime.gridTitle"
   | "legend.maritime.hourUnavailable"
+  | "legend.maritime.hourlyCoverage"
   | "legend.maritime.hourlyStopped"
   | "legend.maritime.integratedPonds"
   | "legend.maritime.integratedProd"

@@ -42,6 +42,7 @@
   "legend.maritime.gridTitle": "GFW 小時船舶網格",
   "legend.maritime.gridNote1": "色階＝每個 0.1° 格網內的船舶數；透明度隨船舶數連續插值",
   "legend.maritime.gridNote2": "依全域時間軸切換 UTC 整點",
+  "legend.maritime.hourlyCoverage": "範圍只有臺灣以東到九州的海域（東經 122.4–132.9°、北緯 23.2–34.4°），不含臺灣海峽；範圍外空白不代表沒有船。",
   "legend.maritime.hourlyStopped": "資料到 2026-10-29（UTC）。之後停止更新：Global Fishing Watch 自 2026-11-03 起暫停提供逐船的細格資料，尚未公布恢復日期。",
   "legend.maritime.dataWindow": "資料窗 {range}（UTC）",
   "legend.maritime.latestComplete": "最新完整日 {label}",
