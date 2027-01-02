@@ -42,6 +42,21 @@ function gridCoordsToIndex(lat: number, lng: number): number {
   return row * GRID_COLS + col;
 }
 
+/**
+ * 把一個時刻的溫度值對齊到格子順序；對不上回 null（該時刻不畫，不能畫錯位的圖）。
+ *
+ * 來源表沒有擋重複：氣象署還沒更新時，收集器會把同一個觀測時間再寫一次，
+ * 於是每格的值連續出現 k 次（依 lat,lng 排序，同格相鄰）。這時每格取第一個。
+ * 2027-01-02 正式站實例：3,495 格全部兩兩重複，整張圖變成冷暖交錯的橫條。
+ */
+export function alignFrameValues(values: number[], cellCount: number): number[] | null {
+  if (cellCount <= 0) return null;
+  if (values.length === cellCount) return values;
+  const copies = values.length / cellCount;
+  if (!Number.isInteger(copies) || copies < 1) return null;
+  return Array.from({ length: cellCount }, (_, i) => values[i * copies]!);
+}
+
 /** 找最近有資料的日期。10min TTL 快取，toggle 不重打 get_temperature_dates */
 const resolveTargetDate = cachedOnce(async (): Promise<string> => {
   const { data: dates, error: datesErr } = await withLoading(
@@ -86,16 +101,22 @@ async function loadTemperatureGridForDateUncached(targetDate: string): Promise<T
   let tempMin = Infinity;
   let tempMax = -Infinity;
 
-  const frames = rawFrames.map((raw) => {
-    const time = Math.floor(new Date(raw.observed_at).getTime() / 1000);
-    const values = raw.temps.split(",").map((v) => {
-      const temp = parseFloat(v);
+  const frames = rawFrames.flatMap((raw) => {
+    const temps = alignFrameValues(raw.temps.split(",").map(parseFloat), landIndices.length);
+    if (!temps) {
+      console.warn(`[Temperature/Supabase] ${raw.observed_at}: 格數與座標對不上，略過這個時刻`);
+      return [];
+    }
+    for (const temp of temps) {
       if (temp < tempMin) tempMin = temp;
       if (temp > tempMax) tempMax = temp;
-      return Math.round(temp * 10);
-    });
-    return { time, values };
+    }
+    return [{
+      time: Math.floor(new Date(raw.observed_at).getTime() / 1000),
+      values: temps.map((temp) => Math.round(temp * 10)),
+    }];
   });
+  if (!frames.length) throw new Error(`No aligned temperature frames for ${targetDate}`);
 
   const elapsed = (performance.now() - t0).toFixed(0);
   console.log(
