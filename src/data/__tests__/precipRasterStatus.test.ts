@@ -42,6 +42,30 @@ describe("classifyPrecipRaster（FB-067／COL-PRECIP-1）", () => {
     expect(b.kind).toBe("empty");
   });
 
+  describe("停更超過時間窗：stopped（#204）", () => {
+    const none = { frameCount: 0, latestFrameMs: null, chosenFrameMs: null, chosenFrameIso: null };
+    const last = new Date(NOW - 76 * H).toISOString();
+
+    it("今天、時間窗沒有影格、最後一張 76 小時前：帶最後時間與時數，observedAt 仍為 null", () => {
+      expect(classifyPrecipRaster(input({ ...none, lastFrameIso: last }))).toEqual({ kind: "stopped", observedAtIso: null, staleHours: 76, lastFrameIso: last });
+    });
+
+    it("選停更之後的過去日子也是 stopped", () => {
+      const older = new Date(NOW - 240 * H).toISOString();
+      expect(classifyPrecipRaster(input({ ...none, dateKey: "2026-12-14", lastFrameIso: older })).kind).toBe("stopped");
+    });
+
+    it("最後一張比選到的日子晚（歷史空窗，後來有恢復）：仍是 empty", () => {
+      expect(classifyPrecipRaster(input({ ...none, dateKey: "2026-10-01", lastFrameIso: last })).kind).toBe("empty");
+    });
+
+    it("查不到最後時間：維持 empty；起始日前與載入失敗不受影響", () => {
+      expect(classifyPrecipRaster(input({ ...none, lastFrameIso: null })).kind).toBe("empty");
+      expect(classifyPrecipRaster(input({ ...none, dateKey: "2026-06-04", lastFrameIso: last })).kind).toBe("beforeStart");
+      expect(resolvePrecipRasterStatus(true, input({ ...none, lastFrameIso: last })).kind).toBe("error");
+    });
+  });
+
   it("即時模式最新影格超過 3 小時：stale，帶整小時數", () => {
     const t = NOW - 5.5 * H;
     const r = classifyPrecipRaster(input({ latestFrameMs: t, chosenFrameMs: t, chosenFrameIso: new Date(t).toISOString() }));

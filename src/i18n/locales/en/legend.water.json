@@ -60,6 +60,7 @@
   "legend.water.precipBeforeStart": "No data for this day (rainfall collected since 2026-06-05)",
   "legend.water.precipEmpty": "No frame to show for this time window (no rain, or not received yet)",
   "legend.water.precipStale": "Not updated for {hours} h (latest frame)",
+  "legend.water.precipStopped": "The last image is from {time}; no new image for {hours} h. No rainfall is drawn; this does not mean there is no rain.",
   "legend.water.precipLoading": "Loading…",
   "legend.water.precipError": "Load failed; no rainfall drawn",
   "legend.water.precipNote": "The colour scale is baked into the WRA image; this legend only shows data status.",
