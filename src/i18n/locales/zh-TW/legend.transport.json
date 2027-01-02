@@ -87,6 +87,7 @@
   "legend.transport.parkHalf": "半滿 50%",
   "legend.transport.parkNear": "略滿 15%",
   "legend.transport.parkFull": "滿 0%",
+  "legend.transport.parkNoRate": "沒有空位率",
   "legend.transport.parkOnstreet": "台北路邊：僅容量（深=多），無即時空位",
   "legend.transport.parkOffTitle": "場外分類（外環）",
   "legend.transport.parkOffNote": "圓越大 = 車位越多",
