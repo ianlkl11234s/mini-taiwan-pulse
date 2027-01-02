@@ -10,7 +10,7 @@ export type SatelliteCategory =
   | "china_shiyan"   // C — 實踐/試驗/餘
   // 台灣
   | "taiwan"
-  // 9 國 LEO 遙測偵察（依國家）
+  // 9 國軍事與地球觀測（依國家；含氣象、科學、通訊，不可整批稱為偵察）
   | "usa"
   | "japan"
   | "russia"
@@ -49,15 +49,15 @@ export const SATELLITE_LABELS: Record<SatelliteCategory, string> = {
   china_beidou: "Beidou 北斗",
   china_shiyan: "Shiyan 實踐 / 其他",
   taiwan: "台灣 (FORMOSAT/TRITON)",
-  usa: "🇺🇸 美國偵察",
-  japan: "🇯🇵 日本 IGS",
-  russia: "🇷🇺 俄羅斯偵察",
-  india: "🇮🇳 印度遙測",
-  korea: "🇰🇷 韓國 KOMPSAT",
-  france: "🇫🇷 法國 CSO/PLEIADES",
-  germany: "🇩🇪 德國 SAR-Lupe",
-  italy: "🇮🇹 義大利 COSMO-SkyMed",
-  israel: "🇮🇱 以色列 Ofeq",
+  usa: "🇺🇸 美國軍事與地球觀測",
+  japan: "🇯🇵 日本地球觀測",
+  russia: "🇷🇺 俄羅斯軍事與地球觀測",
+  india: "🇮🇳 印度軍事與地球觀測",
+  korea: "🇰🇷 南韓地球觀測",
+  france: "🇫🇷 法國軍事與地球觀測",
+  germany: "🇩🇪 德國軍事與地球觀測",
+  italy: "🇮🇹 義大利軍事與地球觀測",
+  israel: "🇮🇱 以色列軍事與地球觀測",
 };
 
 /** 國旗 emoji — UI chip 用 */
@@ -148,10 +148,10 @@ export const CN_TJS_RE = /^TJS/i;
 export const CN_BEIDOU_RE = /^(BEIDOU|BD-)/i;
 export const CN_SHIYAN_RE = /^(SHIYAN|SHIJIAN|TIANTUO|TANSUO|LING\b)/i;
 
-/** 台灣衛星名稱保底（UCS country=null 的新衛星） */
-export const TW_NAME_RE = /^(FORMOSAT|TRITON\b|YUSHAN\b|IRIS-)/i;
+/** 台灣衛星名稱保底（UCS country=null 的新衛星）。TRITON 只認獵風者本名：TRITON-1 是英國衛星 */
+export const TW_NAME_RE = /^(FORMOSAT|TRITON$|YUSHAN\b|IRIS-)/i;
 
-/** 9 國 LEO 遙測偵察 — 名稱 regex 保底 */
+/** 9 國軍事與地球觀測 — 名稱 regex 保底 */
 export const JP_NAME_RE = /^(IGS-OPTICAL|IGS-RADAR|IGS\b|ALOS)/i;
 export const RU_NAME_RE = /^(PERSONA|RESURS|KANOPUS|LOTOS|RAZBEG|BARS-)/i;
 export const IN_NAME_RE = /^(CARTOSAT|RISAT|EOS-|EMISAT|HYSIS|RESOURCESAT|INS-)/i;

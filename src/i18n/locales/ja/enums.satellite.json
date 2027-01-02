@@ -6,13 +6,13 @@
   "enum.satelliteCategory.china_beidou": "北斗 BeiDou",
   "enum.satelliteCategory.china_shiyan": "試験 Shiyan／その他",
   "enum.satelliteCategory.taiwan": "台湾（FORMOSAT/TRITON）",
-  "enum.satelliteCategory.usa": "米国の偵察衛星",
-  "enum.satelliteCategory.japan": "日本 情報収集衛星（IGS）",
-  "enum.satelliteCategory.russia": "ロシアの偵察衛星",
-  "enum.satelliteCategory.india": "インドのリモートセンシング",
-  "enum.satelliteCategory.korea": "韓国 KOMPSAT",
-  "enum.satelliteCategory.france": "フランス CSO/PLEIADES",
-  "enum.satelliteCategory.germany": "ドイツ SAR-Lupe",
-  "enum.satelliteCategory.italy": "イタリア COSMO-SkyMed",
-  "enum.satelliteCategory.israel": "イスラエル Ofeq"
+  "enum.satelliteCategory.usa": "米国の軍事・地球観測衛星",
+  "enum.satelliteCategory.japan": "日本の地球観測衛星",
+  "enum.satelliteCategory.russia": "ロシアの軍事・地球観測衛星",
+  "enum.satelliteCategory.india": "インドの軍事・地球観測衛星",
+  "enum.satelliteCategory.korea": "韓国の地球観測衛星",
+  "enum.satelliteCategory.france": "フランスの軍事・地球観測衛星",
+  "enum.satelliteCategory.germany": "ドイツの軍事・地球観測衛星",
+  "enum.satelliteCategory.italy": "イタリアの軍事・地球観測衛星",
+  "enum.satelliteCategory.israel": "イスラエルの軍事・地球観測衛星"
 }

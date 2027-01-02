@@ -6,6 +6,7 @@
  */
 import { supabase, supabaseConfigured } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
+import { isCorrectedOut } from "./satelliteCatalogCorrections";
 
 /** 對應 RPC 回傳欄位（snake_case 直接帶過來） */
 export type ManeuverType = "ALTITUDE_CHANGE" | "PLANE_CHANGE" | "SHAPE_CHANGE";
@@ -56,7 +57,8 @@ export async function fetchRecentManeuvers(hours = 24): Promise<ManeuversFetchRe
     console.warn("[satconsole] get_satellite_maneuvers_recent failed:", error.message);
     return { ok: false, reason: "rpc", message: error.message };
   }
-  const rows = (data ?? []) as ManeuverRow[];
+  // RPC 也用名稱與 UCS 國別分群，更正表上的衛星要一起移出（例：TRITON-1 會被算成台灣）
+  const rows = ((data ?? []) as ManeuverRow[]).filter((r) => !isCorrectedOut(r.norad_id));
   const fetchedAt = Date.now();
   cache = { fetchedAt, rows };
   return { ok: true, rows, fetchedAt };

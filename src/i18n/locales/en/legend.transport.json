@@ -60,6 +60,7 @@
   "legend.transport.freewayTitle": "Freeway congestion",
   "legend.transport.freewayNote": "TDX segment congestion levels, played along the timeline",
   "legend.transport.satTitle": "Satellites",
+  "legend.transport.satNoOrbit": "No satellite orbit data to show right now",
   "legend.transport.satNote1": "● Live point = directly below the satellite (sub-satellite point)",
   "legend.transport.satNote2": "● Inner circle: 50 km swath (indicative imaging footprint)",
   "legend.transport.satNote3": "● Dashed outer circle: 1,500 km (visibility cone at elevation ≥ 10°)",

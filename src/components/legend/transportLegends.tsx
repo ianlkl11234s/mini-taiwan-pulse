@@ -24,6 +24,7 @@ import { parkingAvailabilityColor, PARKING_NEUTRAL_STOPS, AVAILABILITY_NULL_COLO
 import { FireCatRows, FlatArrowRow } from "./legendShared";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
+import { useSatelliteRecords } from "../../hooks/useSatelliteRecords";
 import type { I18nContext } from "../../i18n/layerText";
 import { paramText } from "../../i18n/paramText";
 import {
@@ -455,14 +456,19 @@ export function SatelliteLegend({ visibility }: { visibility: LayerVisibility })
     { key: "satellitesIsrael", cat: "israel" },
   ];
   const active = items.filter((i) => visibility[i.key]);
+  const tle = useSatelliteRecords(active.length > 0);
   if (!active.length) return null;
+  // 讀完確定 0 顆才註明；讀取中或失敗不寫，避免把沒讀到說成沒有
+  const noOrbit = (cat: string) => tle.status === "ok" && !tle.records.some((r) => r.category === cat);
   return (
     <div>
       <LegendTitle zh={i18n.t("legend.transport.satTitle")} en="Satellites" />
       {active.map((i) => (
         <div key={i.key} style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 3 }}>
           <SwatchDot color={SATELLITE_COLORS[i.cat]} />
-          <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>{enumLabel("satelliteCategory", i.cat, SATELLITE_LABELS[i.cat], i18n)}</span>
+          <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>{enumLabel("satelliteCategory", i.cat, SATELLITE_LABELS[i.cat], i18n)}
+            {noOrbit(i.cat) && <span style={{ display: "block", fontSize: FONT_SIZE.xs, color: t.textMuted }}>{i18n.t("legend.transport.satNoOrbit")}</span>}
+          </span>
         </div>
       ))}
       <LegendNote style={{ marginTop: 6, lineHeight: 1.35 }}>

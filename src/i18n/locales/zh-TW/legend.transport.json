@@ -60,6 +60,7 @@
   "legend.transport.freewayTitle": "國道壅塞",
   "legend.transport.freewayNote": "TDX 路段壅塞等級，隨時間軸播放",
   "legend.transport.satTitle": "衛星",
+  "legend.transport.satNoOrbit": "目前沒有可顯示的衛星軌道資料",
   "legend.transport.satNote1": "● 即時點 = 子衛星正下方",
   "legend.transport.satNote2": "● 內圓 50 km swath（成像範圍示意）",
   "legend.transport.satNote3": "● 虛線外圓 1,500 km（仰角 ≥ 10° 可見 cone）",

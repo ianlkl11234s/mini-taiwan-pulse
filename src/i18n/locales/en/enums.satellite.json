@@ -6,13 +6,13 @@
   "enum.satelliteCategory.china_beidou": "BeiDou",
   "enum.satelliteCategory.china_shiyan": "Shiyan / other",
   "enum.satelliteCategory.taiwan": "Taiwan (FORMOSAT/TRITON)",
-  "enum.satelliteCategory.usa": "US reconnaissance",
-  "enum.satelliteCategory.japan": "Japan IGS",
-  "enum.satelliteCategory.russia": "Russian reconnaissance",
-  "enum.satelliteCategory.india": "Indian remote sensing",
-  "enum.satelliteCategory.korea": "South Korea KOMPSAT",
-  "enum.satelliteCategory.france": "France CSO/PLEIADES",
-  "enum.satelliteCategory.germany": "Germany SAR-Lupe",
-  "enum.satelliteCategory.italy": "Italy COSMO-SkyMed",
-  "enum.satelliteCategory.israel": "Israel Ofeq"
+  "enum.satelliteCategory.usa": "US military & Earth observation",
+  "enum.satelliteCategory.japan": "Japan Earth observation",
+  "enum.satelliteCategory.russia": "Russian military & Earth observation",
+  "enum.satelliteCategory.india": "Indian military & Earth observation",
+  "enum.satelliteCategory.korea": "South Korea Earth observation",
+  "enum.satelliteCategory.france": "French military & Earth observation",
+  "enum.satelliteCategory.germany": "German military & Earth observation",
+  "enum.satelliteCategory.italy": "Italian military & Earth observation",
+  "enum.satelliteCategory.israel": "Israeli military & Earth observation"
 }
