@@ -2,7 +2,7 @@
 // 來源與授權由 panel 自掛 SourceFooter（FOOTER_SELF_MANAGED）。空值列由 Row 自動隱藏，不寫 0。
 import { useEffect, useMemo, useState, type FC } from "react";
 import { Badge, Row, SourceFooter, Title } from "../../components/featureInfo/shared";
-import { useFeatureTheme } from "../../components/featureInfo/featureTheme";
+import { dataTextColor, useFeatureTheme } from "../../components/featureInfo/featureTheme";
 import { TimeseriesSparkline } from "../../components/TimeseriesSparkline";
 import { FONT_SIZE, RADIUS } from "../../styles/designTokens";
 import { microSensorPm25Color } from "../../data/microSensorTypes";
@@ -85,7 +85,7 @@ function PhOpenaqTrend({ locationId, pick }: { locationId: number; pick: (t: L3)
   }, [locationId]);
   // 時間軸固定給滿 7 天：資料從 2026-11-18 才開始收，前面的空白要看得見
   const domain = useMemo(() => { const to = Math.floor(Date.now() / 1000); return { from: to - 7 * 86_400, to }; }, [locationId]);
-  const note = (text: string, color: string) => <div style={{ padding: "6px 2px", color, fontSize: FONT_SIZE.sm }}>{text}</div>;
+  const note = (text: string, color: string) => <div style={{ padding: "6px 2px", color: dataTextColor(color, t), fontSize: FONT_SIZE.sm }}>{text}</div>;
   return <div style={{ marginTop: 8 }}>
     <div style={{ fontSize: FONT_SIZE.sm, color: t.textDim, marginBottom: 2 }}>{pick({ zh: "近 7 天 PM2.5（µg/m³）", en: "PM2.5, last 7 days (µg/m³)", ja: "直近 7 日の PM2.5（µg/m³）" })}</div>
     {points == null ? note(pick({ zh: "載入中…", en: "Loading…", ja: "読み込み中…" }), t.textDim)
@@ -128,7 +128,7 @@ export function PhOpenaqAirPanel({ props }: P) {
       {stale ? <Badge label={pick({ zh: "超過 3 小時未更新", en: "Not updated for 3+ hours", ja: "3 時間以上未更新" })} on color="#6b7280" /> : null}
     </div>
     <div style={{ display: "flex", alignItems: "baseline", gap: 8, padding: "6px 8px", background: t.bgSubtle, borderRadius: RADIUS.md }}>
-      <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: pm25 == null ? t.textDim : color }}>{pm25 != null ? pm25.toFixed(1) : noData}</span>
+      <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: pm25 == null ? t.textDim : dataTextColor(color, t) }}>{pm25 != null ? pm25.toFixed(1) : noData}</span>
       <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>PM2.5 µg/m³</span>
     </div>
     <Row label={pick({ zh: "PM2.5 量測時間", en: "PM2.5 measured", ja: "PM2.5 測定時刻" })} value={fmtTime(pm25At) || noData} />

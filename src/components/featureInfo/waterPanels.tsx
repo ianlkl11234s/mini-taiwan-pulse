@@ -14,7 +14,7 @@ import { Row, SourceFooter, formatTaiwanTime, formatTaiwanMinute } from "./share
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 import { placeName, placeTown } from "../../i18n/placeText";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { STORM_DATE_KIND, STORM_DRAIN_COLORS, STORM_SHAPE, STORM_SHAPE_SRC_2021 } from "../../map/stormDrainageStyle";
 import type { MessageKey } from "../../i18n/keys";
 import { RESERVOIR_ALERT_LEGEND, reservoirAlertCss, reservoirFlatAlert } from "../../map/r6FlatEncodings";
@@ -181,7 +181,7 @@ export function WaterDamPanel({ props }: { props: Record<string, unknown> }) {
       {/* R6 段 2：即時水情（平面圓點與 3D 水位計共用 reservoirFeatureProps；缺值不顯示該列） */}
       {kind === "reservoir" && <ReservoirLiveRows props={props} />}
       {isDam && (
-        <div style={{ marginTop: 8, fontSize: FONT_SIZE.sm, color: hintColor, lineHeight: 1.5 }}>
+        <div style={{ marginTop: 8, fontSize: FONT_SIZE.sm, color: dataTextColor(hintColor, t), lineHeight: 1.5 }}>
           {i18n.t("popup.water.damHint")}
         </div>
       )}
@@ -271,7 +271,7 @@ export function RiverLevelPanel({ props }: { props: Record<string, unknown> }) {
           borderRadius: RADIUS.md,
         }}
       >
-        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color }}>
+        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: dataTextColor(color, t, "rgba(34,211,238,0.08)") }}>
           {level.toFixed(2)}
         </span>
         <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>{i18n.t("popup.water.levelUnit")}</span>
@@ -290,7 +290,7 @@ export function RiverLevelPanel({ props }: { props: Record<string, unknown> }) {
         <TimeseriesSparkline data={series} unit="m" lineColor={color} height={120} />
       )}
 
-      <div style={{ marginTop: 8, fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5 }}>
+      <div style={{ marginTop: 8, fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", t), lineHeight: 1.5 }}>
         {i18n.t("popup.water.alertHint")}
       </div>
     </>
@@ -343,7 +343,7 @@ export function GroundwaterPanel({ props }: { props: Record<string, unknown> }) 
           borderRadius: RADIUS.md,
         }}
       >
-        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: "#38bdf8" }}>
+        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: dataTextColor("#38bdf8", t, "rgba(14,165,233,0.1)")}}>
           {level != null ? level.toFixed(2) : "—"}
         </span>
         <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>{i18n.t("popup.water.groundwaterUnit")}</span>
@@ -424,7 +424,7 @@ export function FloodSensorPanel({ props }: { props: Record<string, unknown> }) 
           padding: "6px 8px", background: `${color}1a`, borderRadius: RADIUS.md,
         }}
       >
-        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color }}>
+        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: dataTextColor(color, t, `${color}1a`) }}>
           {depthCm.toFixed(1)}
         </span>
         <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>{i18n.t("popup.water.floodUnit", { unit })}</span>
@@ -560,7 +560,7 @@ export function RainGaugePanel({ props }: { props: Record<string, unknown> }) {
           borderRadius: RADIUS.md,
         }}
       >
-        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: level.color }}>
+        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: dataTextColor(level.color, t, "rgba(59,130,246,0.08)")}}>
           {p10.toFixed(1)}
         </span>
         <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>mm / 10 min</span>
@@ -647,7 +647,7 @@ export function WaterReservoirContextPanel({ ctx }: { ctx: ReservoirContext }) {
             border: "1px solid rgba(34,211,238,0.2)",
           }}
         >
-          <span style={{ fontSize: 26, fontWeight: 700, color: accent, lineHeight: 1 }}>
+          <span style={{ fontSize: 26, fontWeight: 700, color: dataTextColor(accent, t, "rgba(34,211,238,0.08)"), lineHeight: 1 }}>
             {storageRatio.toFixed(1)}
           </span>
           <span style={{ fontSize: FONT_SIZE.base, color: t.textDefault }}>{i18n.t("popup.water.storageRatioUnit")}</span>
@@ -747,7 +747,7 @@ export function WaterReservoirPolyPanel({ props }: { props: Record<string, unkno
       </div>
       <Row field="category" value={i18n.t("popup.water.storageSurface")} color={accent} />
       <Row field="dataSource" value="WRA GIC reservoir_storage" />
-      <div style={{ marginTop: 8, fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5 }}>
+      <div style={{ marginTop: 8, fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", t), lineHeight: 1.5 }}>
         {i18n.t("popup.water.polyHint")}
       </div>
     </>
@@ -771,7 +771,7 @@ export function LakesPondsPanel({ props }: { props: Record<string, unknown> }) {
       </div>
       <Row field="category" value={enumLabel("lakesPondsType", type, meta.label, i18n)} color={meta.color} />
       <Row field="area" value={areaHa(props.area_ha, formatNumber)} />
-      <div style={{ marginTop: 8, fontSize: FONT_SIZE.sm, color: "rgba(150,200,255,0.6)", lineHeight: 1.5 }}>
+      <div style={{ marginTop: 8, fontSize: FONT_SIZE.sm, color: dataTextColor("rgba(150,200,255,0.6)", t), lineHeight: 1.5 }}>
         {i18n.t("popup.water.lakesHint")}
       </div>
     </>
@@ -843,7 +843,7 @@ function IotReadingBlock({
           padding: "6px 8px", background: `${color}1a`, borderRadius: RADIUS.md,
         }}
       >
-        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color, fontFamily: FONT_DATA }}>
+        <span style={{ fontSize: FONT_SIZE.xxl, fontWeight: 700, color: dataTextColor(color, t, `${color}1a`), fontFamily: FONT_DATA }}>
           {value != null && Number.isFinite(value) ? value.toFixed(2) : "—"}
         </span>
         <span style={{ fontSize: FONT_SIZE.sm, color: t.textDefault }}>{unit}</span>

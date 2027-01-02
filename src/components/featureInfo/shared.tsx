@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { PopupSourceMode } from "../../data/layerSourceInfo";
 import { RADIUS, FONT_SIZE, FONT_WEIGHT, FONT_DATA } from "../../styles/designTokens";
-import { rowValueColor, useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { LOCALES } from "../../i18n/locales";
 import type { StaticMessageKey } from "../../i18n/keys";
 import { localeStore, useLocale } from "../../state/localeStore";
@@ -107,7 +107,7 @@ export function Row({ label, field, value, color, mono, title }: { label?: strin
         title={title}
         lang={mono ? undefined : shown.lang}
         style={{
-          color: rowValueColor(color, t),
+          color: color ? dataTextColor(color, t) : t.textStrong,
           flex: "1 1 auto",
           minWidth: 0,
           wordBreak: "break-word",
