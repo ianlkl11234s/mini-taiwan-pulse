@@ -6,6 +6,7 @@
 //
 // 只處理中性 chrome — accent 藍、狀態色（綠橘紅黃）、各 layer 資料色兩主題共用，不進本 palette。
 import { createContext, useContext, type ReactNode } from "react";
+import { lightPanelTextColor } from "../../map/colorContrast";
 import { COLORS, LIGHT } from "../../styles/designTokens";
 
 export interface FeaturePalette {
@@ -58,6 +59,17 @@ export const LIGHT_FEATURE: FeaturePalette = {
   link: LIGHT.link,
   warn: LIGHT.statusWarn,
 };
+
+/** 已經為白底選過的文字色；不含面板底色等 token，否則資料色剛好是白色時會變成白底白字 */
+const LIGHT_TEXT_TOKENS = new Set<string>([
+  LIGHT.textStrong, LIGHT.textDefault, LIGHT.textMuted, LIGHT.textDim, LIGHT.link, LIGHT.accent, LIGHT.statusWarn, LIGHT.statusErr,
+]);
+
+/** Row 的值顏色：暗色原樣；淡色把資料色加深到對比 ≥ 4.5，已是淡色文字 token 的不動（pulse-board #405）。 */
+export function rowValueColor(color: string | undefined, palette: FeaturePalette): string {
+  if (!color) return palette.textStrong;
+  return palette !== LIGHT_FEATURE || LIGHT_TEXT_TOKENS.has(color) ? color : lightPanelTextColor(color);
+}
 
 const FeatureThemeContext = createContext<FeaturePalette>(DARK_FEATURE);
 
