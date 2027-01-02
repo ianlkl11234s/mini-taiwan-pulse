@@ -104,3 +104,64 @@ religionTop100,通過,2026-12-22,religionTop100.png,畫面上 20 個圖形，縮
 cemeteryZoning,通過,2026-12-22,cemeteryZoning.png,畫面上 11 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
 artsEvents,通過,2026-12-22,artsEvents.png,畫面上 2026 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
 fireStations,通過,2026-12-22,fireStations.png,畫面上 98 個圖形，縮放 12.5；另有 載入失敗 · 圖層資料索引
+disusedRailways,通過,2027-01-02,disusedRailways.png,畫面上 53 個圖形，縮放 12.5；點開資訊卡正常
+railStructures,通過,2027-01-02,railStructures.png,畫面上 82 個圖形，縮放 12.5；點開資訊卡正常
+stationExits,通過,2027-01-02,stationExits.png,畫面上 844 個圖形，縮放 12.5；點開資訊卡正常
+railYards,通過,2027-01-02,railYards.png,畫面上 146 個圖形，縮放 12.5；點開資訊卡正常
+railTrackPoints,通過,2027-01-02,railTrackPoints.png,畫面上 678 個圖形，縮放 12.5；點開資訊卡正常
+hsrLimitZone,通過,2027-01-02,hsrLimitZone.png,畫面上 16 個圖形，縮放 12.5；點開資訊卡正常
+portStructures,通過,2027-01-02,portStructures.png,畫面上 14 個圖形，縮放 12.5；點開資訊卡正常
+fishingPortAreas,通過,2027-01-02,fishingPortAreas.png,畫面上 406 個圖形，縮放 7；點開資訊卡正常
+wharfPoints,通過,2027-01-02,wharfPoints.png,畫面上 14 個圖形，縮放 12.5；點開資訊卡正常
+navAids,通過,2027-01-02,navAids.png,畫面上 444 個圖形，縮放 7；點開資訊卡正常
+ferryRoutes,通過,2027-01-02,ferryRoutes.png,畫面上 2 個圖形，縮放 12.5；點開資訊卡正常
+airfieldSurfaces,通過,2027-01-02,airfieldSurfaces.png,畫面上 78 個圖形，縮放 12.5；點開資訊卡正常
+helipads,通過,2027-01-02,helipads.png,畫面上 52 個圖形，縮放 12.5；點開資訊卡正常
+airportPoints,通過,2027-01-02,airportPoints.png,畫面上 30 個圖形，縮放 12.5；點開資訊卡正常
+sidewalks,通過,2027-01-02,sidewalks.png,畫面上 35971 個圖形，縮放 12.5；點開資訊卡正常
+pedestrianCrossings,通過,2027-01-02,pedestrianCrossings.png,畫面上 37634 個圖形，縮放 12.5；點開資訊卡正常
+footbridges,通過,2027-01-02,footbridges.png,畫面上 1293 個圖形，縮放 12.5；點開資訊卡正常
+curbRamps,通過,2027-01-02,curbRamps.png,畫面上 63367 個圖形，縮放 12.5；點開資訊卡正常
+highwayBridges,通過,2027-01-02,highwayBridges.png,畫面上 7 個圖形，縮放 12.5；點開資訊卡正常
+cityTrafficDevices,通過,2027-01-02,cityTrafficDevices.png,畫面上 1473 個圖形，縮放 12.5；點開資訊卡正常
+busTerminals,通過,2027-01-02,busTerminals.png,畫面上 24 個圖形，縮放 12.5；點開資訊卡正常
+busLanes,通過,2027-01-02,busLanes.png,畫面上 36 個圖形，縮放 12.5；點開資訊卡正常
+ropeways,通過,2027-01-02,ropeways.png,畫面上 6 個圖形，縮放 12.5；點開資訊卡正常
+curbRampDensity,通過,2027-01-02,curbRampDensity.png,畫面上 118 個圖形，縮放 12.5；點開資訊卡正常
+crosswalkJunctionsTnn,通過,2027-01-02,crosswalkJunctionsTnn.png,畫面上 774 個圖形，縮放 9.5；點開資訊卡正常
+tunnelSystem,通過,2027-01-02,tunnelSystem.png,畫面上 54 個圖形，縮放 12.5；點開資訊卡正常
+tunnelVents,通過,2027-01-02,tunnelVents.png,畫面上 106 個圖形，縮放 12.5；點開資訊卡正常
+aisNetMarkers,通過,2027-01-02,aisNetMarkers.png,畫面上 5007 個圖形，縮放 7；點開資訊卡正常
+aisUnknownSignals,通過,2027-01-02,aisUnknownSignals.png,畫面上 124 個圖形，縮放 7；點開資訊卡正常
+solarDetected,通過,2027-01-02,solarDetected.png,畫面上 2192 個圖形，縮放 7.8；點開資訊卡正常
+statsTelecomTownshipWeekdayNight,通過,2027-01-02,statsTelecomTownshipWeekdayNight.png,畫面上 807 個圖形，縮放 7；點開資訊卡正常
+krCatchments,通過,2027-01-02,krCatchments.png,畫面上 394 個圖形，縮放 6.3；點開資訊卡正常
+lightning,未測,2027-01-02,lightning.png,12 小時內查不到落雷紀錄，分不出沒打雷或來源停更；圖例正常
+jmaLightning,通過,2027-01-02,jmaLightning.png,畫面上 10 個圖形，縮放 4.7；點開資訊卡正常
+nuscGammaRadiation,通過,2027-01-02,nuscGammaRadiation.png,畫面上 1 個圖形，縮放 12.5；點開資訊卡正常
+waterEffluentLive,不通過,2027-01-02,waterEffluentLive.png,圖形正常；圖例最新觀測顯示 2027/12/31（一家工廠回傳未來時間），#1784 已修、等發版
+parkingOnstreet,不通過,2027-01-02,parkingOnstreet.png,"圖形正常；資訊卡「剩餘空位」整層空白，且寫「台北無即時空位」但 2,331 段中約 1,690 段有空位率；#1800、#1803 已修、等合併"
+weatherStations,通過,2027-01-02,weatherStations.png,畫面上 13 個圖形，縮放 12.5；點開資訊卡正常
+wraDisasterCctv,通過,2027-01-02,wraDisasterCctv.png,畫面上 16 個圖形，縮放 12.5；點開資訊卡正常
+firingNoticeAreas,通過,2027-01-02,firingNoticeAreas.png,畫面上 312 個圖形，縮放 7；點開資訊卡正常
+usWildfirePerimeters,通過,2027-01-02,usWildfirePerimeters.png,畫面上 4890 個圖形，縮放 3；點開資訊卡正常
+usDams,通過,2027-01-02,usDams.png,畫面上 32598 個圖形，縮放 3；點開資訊卡正常
+usSchools,通過,2027-01-02,usSchools.png,畫面上 43290 個圖形，縮放 3.4；點開資訊卡正常
+usProtectedAreas,通過,2027-01-02,usProtectedAreas.png,畫面上 31876 個圖形，縮放 3.4；點開資訊卡正常
+prHurricaneTracks,通過,2027-01-02,prHurricaneTracks.png,畫面上 140 個圖形，縮放 8.2；點開資訊卡正常
+prDroughtMonitor,通過,2027-01-02,prDroughtMonitor.png,畫面上 25 個圖形，縮放 8.2；點開資訊卡正常
+prLodging,通過,2027-01-02,prLodging.png,畫面上 826 個圖形，縮放 8.2；點開資訊卡正常
+prWetlands,通過,2027-01-02,prWetlands.png,畫面上 3381 個圖形，縮放 6.2；點開資訊卡正常
+guZoning,通過,2027-01-02,guZoning.png,畫面上 226 個圖形，縮放 7.6；點開資訊卡正常
+guMilitaryAreas,通過,2027-01-02,guMilitaryAreas.png,畫面上 23 個圖形，縮放 9.6；點開資訊卡正常
+guHistoricPlaces,通過,2027-01-02,guHistoricPlaces.png,畫面上 68 個圖形，縮放 9.6；點開資訊卡正常
+guLiquefaction,通過,2027-01-02,guLiquefaction.png,畫面上 5 個圖形，縮放 9.6；點開資訊卡正常
+inDrought,通過,2027-01-02,inDrought.png,畫面上 1274 個圖形，縮放 3；點開資訊卡正常
+inPopulation,通過,2027-01-02,inPopulation.png,畫面上 12900 個圖形，縮放 3.8；點開資訊卡正常
+inRailways,通過,2027-01-02,inRailways.png,畫面上 26997 個圖形，縮放 3；點開資訊卡正常
+inProtectedAreas,通過,2027-01-02,inProtectedAreas.png,畫面上 621 個圖形，縮放 3；點開資訊卡正常
+laFlood,通過,2027-01-02,laFlood.png,畫面上 183 個圖形，縮放 5.6；點開資訊卡正常
+laPopulation,通過,2027-01-02,laPopulation.png,畫面上 148 個圖形，縮放 5.6；點開資訊卡正常
+laMining,通過,2027-01-02,laMining.png,畫面上 168 個圖形，縮放 5.6；點開資訊卡正常
+laSpeciesGrid,通過,2027-01-02,laSpeciesGrid.png,畫面上 941 個圖形，縮放 5.6；點開資訊卡正常
+parkingOffstreet,不通過,2027-01-02,LQ-2_停車_修前.png,沒有空位資料的 39 場畫成紅色「滿」；#1800 已修、等合併
