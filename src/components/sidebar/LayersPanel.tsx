@@ -19,8 +19,8 @@ import { getMedicalStatisticsGroup, resolveMedicalStatisticsGroupKey } from "../
 import { ExpandedControls } from "./ExpandedControls";
 import { LayerRow, ListRow, RailToggle } from "./LayerRow";
 import { setGlobeOverviewOn, useGlobeOverviewToggle } from "../../map/globeOverviewToggle";
-import { PinnedOpenLayers } from "./PinnedOpenLayers";
-import { groupPinnedOpenLayers } from "./pinnedOpenGroups";
+import { OtherCountryOpenLayers } from "./OtherCountryOpenLayers";
+import { groupOtherCountryOpenLayers } from "./otherCountryOpenGroups";
 import { MacroGroupLabel, SubGroupLabel, ThemeBanner } from "./ThemeBanner";
 import { useRailTheme } from "./railTheme";
 import { CountryPackGate } from "./CountryPackGate";
@@ -179,10 +179,10 @@ export function LayersPanel({
   // 其他入口（同一國家；統計不涵蓋目前國家時算台灣的統計）＋其他國家的「圖層」入口（顯示國名）
   // 跨國命中只列看得到的國家（站主限定的中國不對非站主列出）
   const visibleCountryCodes = new Set(useVisibleCountries().map((c) => c.code));
-  // G1-b：釘選、非目前國家、開著的圖層（只在圖層入口；搜尋中不畫）
+  // G1-b：非目前國家、仍開著的圖層（只在圖層入口；搜尋中不畫）
   const pinnedCountries = usePinnedCountries();
-  const pinnedOpenGroups = useMemo(
-    () => (panelId === "layers" && onCountrySelect && covered ? groupPinnedOpenLayers(pinnedCountries, country, visibleCountryCodes, visibility) : []),
+  const otherCountryOpenGroups = useMemo(
+    () => (panelId === "layers" && onCountrySelect && covered ? groupOtherCountryOpenLayers(pinnedCountries, country, visibleCountryCodes, visibility) : []),
     // visibleCountryCodes 每次 render 重建；用國碼字串當穩定依賴
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [panelId, onCountrySelect, covered, pinnedCountries, country, [...visibleCountryCodes].join(","), visibility],
@@ -499,8 +499,8 @@ export function LayersPanel({
         })}</CountryPackGate>)}
       </div>
       {!q && onCountrySelect && (
-        <PinnedOpenLayers
-          groups={pinnedOpenGroups}
+        <OtherCountryOpenLayers
+          groups={otherCountryOpenGroups}
           visibility={visibility}
           lockedKeys={lockedKeys}
           getCount={getCount}
