@@ -22,25 +22,25 @@ await loadAllPacks();
 /** 圖層側還補不到機關＋授權（多為目錄無條目或缺欄），popup 仍掛一行「機關 · 授權 · 來源」。補上來源表後從這裡移除。 */
 const POPUP_SOURCE_PENDING = new Set<string>([
   "publicGathering", // 多來源、逐場列連結（panel 自管），授權未逐一明示
-  "accidentTaipei", "agricultureField", "airport", "aisstreamVessel", "allenCoralAtlas", "analysisResult", "animalShelterPressure",
-  "animalWelfarePoints", "antiCorruptionOffice", "aquacultureWaterSatellite", "aquacultureWaterSatelliteMoa", "aquacultureWaterUnion",
-  "aspectVector", "bridgeComparisonNewTaipei", "changhuaTrafficSignals", "chatHighlight", "civilDefenseShelter", "coastGuardStation",
-  "communityCenter", "contourDtm20", "coralReefDistribution", "correctionalFacility", "court", "courtJurisdiction", "eduDistrictK12",
+  "agricultureField", "airport", "aisstreamVessel", "allenCoralAtlas", "analysisResult", "animalShelterPressure",
+  "animalWelfarePoints", "aquacultureWaterSatellite", "aquacultureWaterSatelliteMoa", "aquacultureWaterUnion",
+  "aspectVector", "bridgeComparisonNewTaipei", "changhuaTrafficSignals", "chatHighlight", "civilDefenseShelter",
+  "communityCenter", "contourDtm20", "coralReefDistribution", "courtJurisdiction", "eduDistrictK12",
   "erHospital", "factoryDensityGrid", "factoryLocations", "fireStation", "gfwDarkVessel", "gfwFishingEffort", "gfwHourlyGrid",
   "gfwHourlyTrack", "gfwVesselPresence", "globalEvent", "harmReductionCondomOutlets", "harmReductionHivTesting", "harmReductionTreatment",
-  "historicalFlightTrails", "industrialParkBoundaries", "industrialParkComparison", "investigationBureau", "iotWraRiver",
+  "historicalFlightTrails", "industrialParkBoundaries", "industrialParkComparison", "iotWraRiver",
   "jpAccommodationDensity", "jpCareCombined", "jpCareDayServices", "jpCareEquipment", "jpCareHomeVisit", "jpCarePlanning",
   "jpCareResidential", "jpHistoricalFlightTrails", "jpMedicalClinics", "jpMedicalDental", "jpMedicalHospitals", "jpMedicalMaternity",
   "jpMedicalPharmacies", "jpPoliceFacilities", "jpRamsarSites", "jpWaterAgriculturalPonds", "jpWaterDams", "jpWaterGroundwaterSites",
   "jpWaterLakes", "jpWaterLevelStations", "jpWaterLocalFacilities", "jpWaterNilimDams", "jpWaterQualityStations", "jpWaterRivers",
   "jpWaterSewerFacilities", "jpWaterSupplyAreas", "jpWaterSupplyFacilities", "jpWildlifeProtectionNational",
   "jpWildlifeSpecialProtectionDesignatedArea", "jpWildlifeSpecialProtectionDistrict", "librarySeats", "manufacturingCompanyDensityGrid",
-  "manufacturingCompanyPoints", "medicalIsochrone", "newsEvent", "officialBridgesHsinchu", "officialBridgesNewTaipei", "prosecutorsOffice",
+  "manufacturingCompanyPoints", "medicalIsochrone", "newsEvent", "officialBridgesHsinchu", "officialBridgesNewTaipei",
   "regionalStatistic", "regulatedFacilities", "regulatedFacilityDensityGrid", "ripeAtlasProbe", "slopeVector", "socioeconomic",
   "spatialEconomy", "speedCamera", "speedZoneSegment", "tainanBridgeInspections", "taipeiEvacuate", "taipeiPumb", "taipeiSewer",
-  "theftTaoyuan", "trafficAccidentYearly", "waterDetentionBasin", "welfareChildServices", "welfareChildcare", "welfareDisability",
+  "waterDetentionBasin", "welfareChildServices", "welfareChildcare", "welfareDisability",
   "welfareElderlyHomes", "welfareGovOffices", "welfareLtcInstitutions", "welfareMentalHealth", "welfareNursingHomes",
-  "welfareSocialWorkOrgs", "womenChildWarning",
+  "welfareSocialWorkOrgs",
 ]);
 
 /** popup 原本就沒有授權的來源（研究推估、即時快照、站內模擬等）：圖層側顯示「授權未明示」。 */
@@ -55,6 +55,8 @@ const LICENSE_UNSTATED = new Set<string>([
   "gibsSnowCover", "globalEvents", "historicalFlightTrails", "jpHistoricalFlightTrails", "jpRamsarSites", "jpWildlifeProtectionNational",
   "jpWildlifeSpecialProtectionDesignatedArea", "jpWildlifeSpecialProtectionDistrict", "medDesert", "medIsochrone", "taipeiSewer",
   "publicGatherings",
+  // 司法院、法務部未把院檢通訊錄釋出成開放資料集，官網沒有標示授權
+  "court", "prosecutorsOffice",
 ]);
 
 const LOCALES = join(__dirname, "..", "..", "i18n", "locales");

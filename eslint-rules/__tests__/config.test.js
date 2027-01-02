@@ -24,6 +24,7 @@ describe("eslint.config.js 套用範圍", () => {
     ["src/components/Other.tsx", 'const c = { labelPrefix: "Opacity" };', "pulse/design-english-control-label", false],
     ["src/x.ts", "const a = { fontFamily: FONT_DATA };", "pulse/design-font-data-on-cjk", false],
     ["src/hooks/useFooLayer.ts", "useEffect(() => {}, [mapRef]);", "pulse/map-ready-tick-deps", true],
+    ["src/hooks/useFooLayers.ts", "useEffect(() => {}, [mapRef]);", "pulse/map-ready-tick-deps", true],
     ["src/hooks/factories/timelineSliceLayer.ts", "useEffect(() => {}, [mapRef]);", "pulse/map-ready-tick-deps", true],
     ["src/hooks/useMapReadyTick.ts", "useEffect(() => {}, [mapRef]);", "pulse/map-ready-tick-deps", false],
     ["src/hooks/useFooLayer.ts", 'const p = { "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 2] };', "pulse/no-zoom-circle-radius", true],
