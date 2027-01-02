@@ -75,7 +75,7 @@ import { RESERVOIR_WATER_COLOR, powerOutputRadiusExpr, reservoirAlertColorExpr, 
 import { withDarkContrast } from "./darkContrast";
 import { withLineFillSpec } from "./lineFillSpec";
 import { withRepPoints } from "./repPointOverlays";
-import { COURT_TIER_COLOR_KEYS, POLICE_ISO_OVERLAP_BREAKS, POLICE_ISO_OVERLAP_COLORS, POLICE_TIER_COLOR_KEYS, PROSECUTOR_TIER_COLOR_KEYS } from "./justiceTierColors";
+import { COURT_TIER_COLOR_KEYS, courtRadius, prosecutorRingRadius, PROSECUTOR_RING_GAP, PROSECUTOR_RING_WIDTH, POLICE_ISO_OVERLAP_BREAKS, POLICE_ISO_OVERLAP_COLORS, POLICE_TIER_COLOR_KEYS, PROSECUTOR_TIER_COLOR_KEYS } from "./justiceTierColors";
 import { categoricalColor, categoricalNeutral, BOUNDARY_GRAY, GRADED_SEAM, POINT_ICON_PX, SUBSTATION_ICON_DIAGONAL_PX, RASTER, EXTRUSION, LABEL, poiLabelLayout, labelHaloPaint, badgeLabelLayout, mapSeamColor, TRANSFER_STATION, transferRingColor, POINT_STROKE, pointStrokePaint, pointRadius, densePointOpacity, densePointsFromZoom, heatmapMaxzoom, heatmapPaint, POINT_OPACITY, propertyValueGridHeightScale, hatchImageId, lineWidthExpr } from "./mapStyleScale";
 
 /** 消防栓 196,094 點（20 縣市）：P-4 依點數為 10，但保留原本點 minzoom 12。 */
@@ -222,7 +222,7 @@ import { FOREST_RESERVE_PMTILES_URL, FOREST_RESERVE_TYPE_MATCH } from "../data/f
 import { NEWS_CATEGORY_COLOR_EXPR } from "../data/newsEventTypes";
 import {
   SEVERITY_COLOR_EXPR,
-  PENALTY_MEDIUM_COLOR_EXPR, PENALTY_REPEAT_OR_STOP,
+  penaltyMediumColorExpr, PENALTY_REPEAT_OR_STOP,
   PENALTY_SEVERITY_COLORS,
   PENALTY_CRITICAL_FILTER,
   PENALTY_GENERAL_FILTER,
@@ -9640,23 +9640,8 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       paint: (isDark, p) => {
         const s = p?.courtScale ?? 1;
         const op = p?.courtOpacity ?? 0.9;
-        const radiusFactor: unknown[] = [
-          "match", ["get", "court_type"],
-          "supreme", 1.7,
-          "high", 1.35,
-          "admin", 1.2,
-          "ipc", 1.15,
-          "juvenile_family", 1.15,
-          "district", 0.85,
-          0.85,
-        ];
         return {
-          "circle-radius": [
-            "interpolate", ["linear"], ["zoom"],
-            6, ["*", s, ["*", 3, radiusFactor]],
-            10, ["*", s, ["*", 6, radiusFactor]],
-            14, ["*", s, ["*", 9, radiusFactor]],
-          ] as unknown as number,
+          "circle-radius": courtRadius(s) as unknown as number,
           // C-5 類別色盤（2026-11-10）：原本 6 階紫在暗底撞在一起，改色相分明；地方法院（量最多）維持紫
           "circle-color": [
             "match", ["get", "court_type"],
@@ -9675,35 +9660,32 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
     sourceUrl: "./police_justice/prosecutors_offices/prosecutors_offices_20260626.geojson",
     sourceId: "prosecutors-office",
     rebuildOnParamChange: ["prosecutorsOfficeOpacity", "prosecutorsOfficeScale"],
-    // 按 pros_type 3 階：supreme 最深紫 / high 中 / district 淺
+    // 外圈＋深色間隙（2027-01-02 使用者選 A2）：階層顏色與法院一致，圈比同級法院大，兩者在同一處也分得出來。
+    // 兩個子圖層的描邊就是圖形本身，不套標準點描邊（pointSpec POINT_SPEC_EXEMPT）。
     layers: [{
+      suffix: "gap", type: "circle",
+      paint: (isDark, p) => ({
+        "circle-radius": prosecutorRingRadius(p?.prosecutorsOfficeScale ?? 1, false) as unknown as number,
+        "circle-opacity": 0,
+        "circle-stroke-color": mapSeamColor(isDark),
+        "circle-stroke-width": PROSECUTOR_RING_GAP as unknown as number,
+        "circle-stroke-opacity": p?.prosecutorsOfficeOpacity ?? 0.9,
+      }),
+    }, {
       suffix: "circle", type: "circle",
       paint: (isDark, p) => {
-        const s = p?.prosecutorsOfficeScale ?? 1;
-        const op = p?.prosecutorsOfficeOpacity ?? 0.9;
-        const radiusFactor: unknown[] = [
+        const color = [
           "match", ["get", "pros_type"],
-          "supreme", 1.7,
-          "high", 1.3,
-          "district", 0.9,
-          0.9,
-        ];
+          ...PROSECUTOR_TIER_COLOR_KEYS.flatMap(([value, index]) => [value, categoricalColor(index, isDark)]),
+          categoricalColor(7, isDark),
+        ] as unknown as string;
         return {
-          "circle-radius": [
-            "interpolate", ["linear"], ["zoom"],
-            6, ["*", s, ["*", 3, radiusFactor]],
-            10, ["*", s, ["*", 5, radiusFactor]],
-            14, ["*", s, ["*", 8, radiusFactor]],
-          ] as unknown as number,
-          // C-5 類別色盤（2026-11-10）：地方檢察署（量最多）維持紫
-          "circle-color": [
-            "match", ["get", "pros_type"],
-            ...PROSECUTOR_TIER_COLOR_KEYS.flatMap(([value, index]) => [value, categoricalColor(index, isDark)]),
-            categoricalColor(7, isDark),
-          ] as unknown as string,
-          "circle-stroke-color": "#fff",
-          "circle-stroke-width": ["match", ["get", "pros_type"], "supreme", 1.4, "high", 1.0, 0.7] as unknown as number,
-          "circle-opacity": op,
+          "circle-radius": prosecutorRingRadius(p?.prosecutorsOfficeScale ?? 1, true) as unknown as number,
+          "circle-color": color,
+          "circle-opacity": 0,
+          "circle-stroke-color": color,
+          "circle-stroke-width": PROSECUTOR_RING_WIDTH as unknown as number,
+          "circle-stroke-opacity": p?.prosecutorsOfficeOpacity ?? 0.9,
         };
       },
     }],
@@ -10673,7 +10655,7 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
         const s = p?.pollutionPenaltyScale ?? 1;
         const op = p?.pollutionPenaltyOpacity ?? 0.6;
         return {
-          "circle-color": PENALTY_MEDIUM_COLOR_EXPR as unknown as string,
+          "circle-color": penaltyMediumColorExpr(isDark) as unknown as string,
           // 大小 ∝ 罰鍰：以 log10(penalty_money) 為主軸，**全 zoom（含拉到全台 z5）都反映金額**。
           // moneyR = 依 log10 罰鍰映射基礎半徑（1萬→~2px．．．4億→~11px），再乘 zoom 微幅放大 + 使用者 scale。
           //   moneyLog: 4(1萬)→3(3萬)→…→8.65(4.4億)；clamp 於 [3,9] 對應 [2,11]px。
@@ -10697,11 +10679,10 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
               14, ["*", s, 1.6, moneyR],
             ] as unknown as number;
           })(),
-          "circle-opacity": op,
+          "circle-opacity": Math.min(1, op * 1.4),
           // 外框＝連續處罰／停工。顏色也要依資料變化，共用點樣式（pointSpec）才當成編碼保留，只變寬度會被標準細環蓋掉
           "circle-stroke-width": ["case", PENALTY_REPEAT_OR_STOP, 2, POINT_STROKE.width] as unknown as number,
           "circle-stroke-color": ["case", PENALTY_REPEAT_OR_STOP, isDark ? "#ffffff" : "#111827", mapSeamColor(isDark)] as unknown as string,
-          "circle-blur": 0.08,
         };
       },
     }],
@@ -10719,11 +10700,11 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
       type: "circle",
       minzoom: DENSE_FROM.pollutionPenaltyGeneral,
       filter: PENALTY_GENERAL_FILTER,
-      paint: (_isDark, p) => {
+      paint: (isDark, p) => {
         const s = p?.pollutionPenaltyScale ?? 1;
         const op = p?.pollutionPenaltyOpacity ?? 0.6;
         return {
-          "circle-color": PENALTY_MEDIUM_COLOR_EXPR as unknown as string,
+          "circle-color": penaltyMediumColorExpr(isDark) as unknown as string,
           "circle-radius": [
             "interpolate", ["linear"], ["zoom"],
             5, ["*", s, ["case", ["==", ["get", "severity_event"], "high"], 1.8, 0.9]],
@@ -10732,11 +10713,11 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
           ] as unknown as number,
           "circle-opacity": [
             "case",
-            ["==", ["get", "severity_event"], "high"], op * 0.45,
-            op * 0.28,
+            ["==", ["get", "severity_event"], "high"], Math.min(1, op * 1.5),
+            op,
           ] as unknown as number,
-          "circle-stroke-width": 0,
-          "circle-blur": 0.25,
+          "circle-stroke-width": ["case", PENALTY_REPEAT_OR_STOP, 2, POINT_STROKE.width] as unknown as number,
+          "circle-stroke-color": ["case", PENALTY_REPEAT_OR_STOP, isDark ? "#ffffff" : "#111827", mapSeamColor(isDark)] as unknown as string,
         };
       },
     }],

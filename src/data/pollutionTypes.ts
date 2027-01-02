@@ -6,20 +6,23 @@
 //   - 污染裁處事件（P_46 開罰事件，分重大 / 一般 / 移動污染，可歷史時間軸播放）
 //   - 污染場址（EMS_S_07 確認污染場址 = S4）
 
+import { MAP_CATEGORICAL } from "../map/categoricalPalette";
+
 /** 介質 key（設施 5 介質；事件另有 noise / other） */
 export type PollutionMedium = "air" | "water" | "waste" | "toxic" | "soil" | "noise" | "other";
 export type PollutionPenaltySeverity = "critical" | "high" | "normal" | "mobile";
 
-/** 介質色（對應法規領域，與研究文件 schema-and-layers.md §1a 對齊） */
-export const POLLUTION_MEDIUM_COLORS: Record<PollutionMedium, string> = {
-  air: "#9ca3af",    // 灰 — 空氣污染防制法
-  water: "#3b82f6",  // 藍 — 水污染防治法
-  waste: "#a16207",  // 棕 — 廢棄物清理法
-  toxic: "#a855f7",  // 紫 — 毒性及關注化學物質管理法
-  soil: "#ca8a04",   // 土黃 — 土壤及地下水污染整治法
-  noise: "#f97316",  // 橘 — 噪音管制法（事件層專有）
-  other: "#64748b",  // 灰藍 — 其他自治條例
+/**
+ * 介質色（2027-01-02 使用者選定「換亮一階」；原本的棕、土黃、橘在暗底太暗且互相撞色）。
+ * 六色取自 C-5 類別色盤，暗／淡底各一套；空污用中性灰，兩種底圖都比「其他」醒目。
+ */
+export const pollutionMediumColor = (medium: PollutionMedium, isDark: boolean): string => {
+  if (medium === "air") return isDark ? "#cbd5e1" : "#334155";
+  const index = MEDIUM_CATEGORY_INDEX[medium];
+  return index === undefined ? MAP_CATEGORICAL.neutral[isDark ? "dark" : "light"] : MAP_CATEGORICAL[isDark ? "dark" : "light"][index]!;
 };
+/** 介質 → C-5 類別色盤編號：水污藍、廢棄物琥珀、毒化物洋紅、土污綠、噪音朱紅（其他＝中性色）。 */
+const MEDIUM_CATEGORY_INDEX: Partial<Record<PollutionMedium, number>> = { water: 0, waste: 3, toxic: 4, soil: 6, noise: 1 };
 
 export const POLLUTION_MEDIUM_LABELS: Record<PollutionMedium, string> = {
   air: "空污 Air",
@@ -63,15 +66,10 @@ export const SEVERITY_COLOR_EXPR: unknown[] = [
 ];
 
 /** 裁處事件 event_medium → 色 */
-export const PENALTY_MEDIUM_COLOR_EXPR: unknown[] = [
+export const penaltyMediumColorExpr = (isDark: boolean): unknown[] => [
   "match", ["get", "event_medium"],
-  "air", POLLUTION_MEDIUM_COLORS.air,
-  "water", POLLUTION_MEDIUM_COLORS.water,
-  "waste", POLLUTION_MEDIUM_COLORS.waste,
-  "toxic", POLLUTION_MEDIUM_COLORS.toxic,
-  "soil", POLLUTION_MEDIUM_COLORS.soil,
-  "noise", POLLUTION_MEDIUM_COLORS.noise,
-  POLLUTION_MEDIUM_COLORS.other,
+  ...PENALTY_MEDIA.filter((m) => m !== "other").flatMap((m) => [m, pollutionMediumColor(m, isDark)]),
+  pollutionMediumColor("other", isDark),
 ];
 
 export const PENALTY_SEVERITY_LABELS: Record<PollutionPenaltySeverity, string> = {

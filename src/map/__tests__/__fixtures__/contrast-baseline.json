@@ -63,10 +63,6 @@
    "contrast": 2.37,
    "type": "fill"
   },
-  "pollutionPenaltyGeneral": {
-   "contrast": 1.42,
-   "type": "circle"
-  },
   "pollutionPenaltyMobile": {
    "contrast": 1.87,
    "type": "circle"

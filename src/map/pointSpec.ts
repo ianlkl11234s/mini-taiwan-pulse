@@ -46,6 +46,8 @@ export const LIVE_DECORATION_LAYERS: ReadonlySet<string> = new Set([
  */
 export const POINT_SPEC_EXEMPT: Readonly<Record<string, RegExp>> = {
   stationsMetro: /^metro-pt-/,
+  // 檢察署外圈＋深色間隙：描邊就是圖形本身（2027-01-02 使用者選 A2；map-layers.md §3.9 C-5）
+  prosecutorsOffice: /^(gap|circle)$/,
   // 30 天地圖挑戰 Day 5 海景發光（靜態線光暈，2026-11-05 使用者選設計稿 G5；map-layers.md §3.1 P-6 例外）
   mapchallengeDay05SeaView: /^glow-/,
   // 30 天地圖挑戰 Day 17「衛星看不到光的路段」前 10 長路段光暈（靜態線光暈，比照 Day 5；map-layers.md §3.1 P-6 例外，使用者 2026-11-17 確認）

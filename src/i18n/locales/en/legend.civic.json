@@ -115,7 +115,7 @@
   "legend.civic.pjCourtAdmin": "High Administrative Courts (3)",
   "legend.civic.pjCourtIpc": "IP & commercial / juvenile & family",
   "legend.civic.pjCourtDistrict": "District Courts (22)",
-  "legend.civic.pjProsTier": "Prosecutors' office tiers",
+  "legend.civic.pjProsTier": "Prosecutors' office tiers (rings; courts are solid dots)",
   "legend.civic.pjProsSupreme": "Supreme Prosecutors' Office (1)",
   "legend.civic.pjProsHigh": "High Prosecutors' Offices (6)",
   "legend.civic.pjProsDistrict": "District Prosecutors' Offices (22)",

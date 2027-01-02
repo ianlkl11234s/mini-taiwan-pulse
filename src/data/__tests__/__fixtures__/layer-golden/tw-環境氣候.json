@@ -5126,7 +5126,6 @@
           "minzoom": 10,
           "paint": {
             "dark": {
-              "circle-blur": 0.08,
               "circle-color": [
                 "match",
                 [
@@ -5134,20 +5133,20 @@
                   "event_medium"
                 ],
                 "air",
-                "#9ca3af",
+                "#cbd5e1",
                 "water",
-                "#73a8ff",
+                "#2d82ff",
                 "waste",
-                "#dd9a50",
+                "#ffa41b",
                 "toxic",
-                "#c390ff",
+                "#d749c7",
                 "soil",
-                "#f7b54a",
+                "#0c9743",
                 "noise",
-                "#ffbb9a",
-                "#adbed7"
+                "#ef4614",
+                "#94a3b8"
               ],
-              "circle-opacity": 0.6,
+              "circle-opacity": 0.84,
               "circle-radius": [
                 "interpolate",
                 [
@@ -5362,7 +5361,6 @@
               ]
             },
             "light": {
-              "circle-blur": 0.08,
               "circle-color": [
                 "match",
                 [
@@ -5370,20 +5368,20 @@
                   "event_medium"
                 ],
                 "air",
-                "#9ca3af",
+                "#334155",
                 "water",
-                "#3b82f6",
+                "#216bff",
                 "waste",
-                "#a16207",
+                "#652800",
                 "toxic",
-                "#a855f7",
+                "#c23fb4",
                 "soil",
-                "#ca8a04",
+                "#07873a",
                 "noise",
-                "#f97316",
+                "#d93c0f",
                 "#64748b"
               ],
-              "circle-opacity": 0.6,
+              "circle-opacity": 0.84,
               "circle-radius": [
                 "interpolate",
                 [
@@ -5784,7 +5782,6 @@
           "minzoom": 12,
           "paint": {
             "dark": {
-              "circle-blur": 0.25,
               "circle-color": [
                 "match",
                 [
@@ -5792,18 +5789,18 @@
                   "event_medium"
                 ],
                 "air",
-                "#9ca3af",
+                "#cbd5e1",
                 "water",
-                "#3b82f6",
+                "#2d82ff",
                 "waste",
-                "#a16207",
+                "#ffa41b",
                 "toxic",
-                "#a855f7",
+                "#d749c7",
                 "soil",
-                "#ca8a04",
+                "#0c9743",
                 "noise",
-                "#f97316",
-                "#64748b"
+                "#ef4614",
+                "#94a3b8"
               ],
               "circle-opacity": [
                 "case",
@@ -5815,8 +5812,8 @@
                   ],
                   "high"
                 ],
-                0.27,
-                0.168
+                0.8999999999999999,
+                0.6
               ],
               "circle-radius": [
                 "interpolate",
@@ -5881,12 +5878,85 @@
                   ]
                 ]
               ],
-              "circle-stroke-color": "#e5e7eb",
-              "circle-stroke-opacity": 0.45,
-              "circle-stroke-width": 1
+              "circle-stroke-color": [
+                "case",
+                [
+                  "any",
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_continuous"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ],
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_stop_order"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ]
+                ],
+                "#ffffff",
+                "#0a0a14"
+              ],
+              "circle-stroke-opacity": 0.8,
+              "circle-stroke-width": [
+                "case",
+                [
+                  "any",
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_continuous"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ],
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_stop_order"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ]
+                ],
+                2,
+                1
+              ]
             },
             "light": {
-              "circle-blur": 0.25,
               "circle-color": [
                 "match",
                 [
@@ -5894,17 +5964,17 @@
                   "event_medium"
                 ],
                 "air",
-                "#9ca3af",
+                "#334155",
                 "water",
-                "#3b82f6",
+                "#216bff",
                 "waste",
-                "#a16207",
+                "#652800",
                 "toxic",
-                "#a855f7",
+                "#c23fb4",
                 "soil",
-                "#ca8a04",
+                "#07873a",
                 "noise",
-                "#f97316",
+                "#d93c0f",
                 "#64748b"
               ],
               "circle-opacity": [
@@ -5917,8 +5987,8 @@
                   ],
                   "high"
                 ],
-                0.27,
-                0.168
+                0.8999999999999999,
+                0.6
               ],
               "circle-radius": [
                 "interpolate",
@@ -5983,9 +6053,83 @@
                   ]
                 ]
               ],
-              "circle-stroke-color": "#ffffff",
+              "circle-stroke-color": [
+                "case",
+                [
+                  "any",
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_continuous"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ],
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_stop_order"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ]
+                ],
+                "#111827",
+                "#ffffff"
+              ],
               "circle-stroke-opacity": 0.9,
-              "circle-stroke-width": 1
+              "circle-stroke-width": [
+                "case",
+                [
+                  "any",
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_continuous"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ],
+                  [
+                    "==",
+                    [
+                      "coalesce",
+                      [
+                        "to-number",
+                        [
+                          "get",
+                          "is_stop_order"
+                        ]
+                      ],
+                      0
+                    ],
+                    1
+                  ]
+                ],
+                2,
+                1
+              ]
             }
           },
           "suffix": "general-circle",

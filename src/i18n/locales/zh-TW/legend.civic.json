@@ -115,7 +115,7 @@
   "legend.civic.pjCourtAdmin": "高等行政 (3)",
   "legend.civic.pjCourtIpc": "智財商業 / 少家事",
   "legend.civic.pjCourtDistrict": "地方法院 (22)",
-  "legend.civic.pjProsTier": "檢察署階層",
+  "legend.civic.pjProsTier": "檢察署階層（外圈；法院為實心點）",
   "legend.civic.pjProsSupreme": "最高檢察署 (1)",
   "legend.civic.pjProsHigh": "高等檢察署 (6)",
   "legend.civic.pjProsDistrict": "地方檢察署 (22)",

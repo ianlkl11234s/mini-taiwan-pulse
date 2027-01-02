@@ -115,7 +115,7 @@
   "legend.civic.pjCourtAdmin": "高等行政裁判所 (3)",
   "legend.civic.pjCourtIpc": "知的財産・商事／少年家事",
   "legend.civic.pjCourtDistrict": "地方裁判所 (22)",
-  "legend.civic.pjProsTier": "検察署の階層",
+  "legend.civic.pjProsTier": "検察署の階層（輪。裁判所は塗りつぶしの点）",
   "legend.civic.pjProsSupreme": "最高検察署 (1)",
   "legend.civic.pjProsHigh": "高等検察署 (6)",
   "legend.civic.pjProsDistrict": "地方検察署 (22)",

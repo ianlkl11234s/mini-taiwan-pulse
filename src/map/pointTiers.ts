@@ -104,7 +104,6 @@ export const POINT_TIERS: Partial<Record<keyof LayerVisibility, PointTierOrBubbl
   pollutionPenaltyGeneral: "B", // 資料驅動半徑（severity_event），2026-09-29 拍板改泡泡 · 一般裁處 General Penalty
   powerGenerationUnit: "B", // 資料驅動半徑（即時出力 MW），R6 段 2 平面版 · 機組即時出力 Live Output
   powerPlants: "B", // 資料驅動半徑（radius），2026-09-29 拍板改泡泡 · 發電廠 Power Plants
-  prosecutorsOffice: "B", // 檢察署 Prosecutors
   protectedTreesNational: "B", // 受保護樹木 Protected Trees
   speedCamera: "B", // 測速照相 Speed Camera
   speedZoneSegment: "B", // 區間測速設備位置（點；線由 lineFillTiers 管）
