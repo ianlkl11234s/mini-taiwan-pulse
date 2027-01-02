@@ -142,23 +142,26 @@ const lightTextCache = new Map<string, string>();
 /**
  * 資料色當淡色面板上的文字：色相不變、明度壓到對比 ≥ 4.5。
  * 整段明度一起壓而不是只壓不合格的，深淺順序才會保留（只壓不合格的會讓 #ef4444 撞上 #b91c1c）。
- * 半透明先疊白；解析不了（CSS 變數等）回原字串。
+ * 半透明先疊白；解析不了（CSS 變數等）回原字串。`tint`＝文字底下那塊半透明底色。
  */
-export function lightPanelTextColor(color: string): string {
-  const cached = lightTextCache.get(color);
+export function lightPanelTextColor(color: string, tint?: string): string {
+  const key = `${color}|${tint ?? ""}`;
+  const cached = lightTextCache.get(key);
   if (cached !== undefined) return cached;
   const parsed = parseColor(color);
   if (!parsed) return color;
+  const layer = tint ? parseColor(tint) : null;
+  const background = layer ? compositeOver(layer.rgb, LIGHT_PANEL_WORST, layer.alpha) : LIGHT_PANEL_WORST;
   const [L, C, h] = oklch(compositeOver(parsed.rgb, [1, 1, 1], parsed.alpha));
   let max = 0;
   let over = 1;
   for (let i = 0; i < 20; i += 1) {
     const mid = (max + over) / 2;
     // 多留 0.06，吸收轉成 8 位元色碼的捨入
-    if (contrastRatio(fromOklch(mid, C, h), LIGHT_PANEL_WORST) >= TEXT_CONTRAST + 0.06) max = mid; else over = mid;
+    if (contrastRatio(fromOklch(mid, C, h), background) >= TEXT_CONTRAST + 0.06) max = mid; else over = mid;
   }
   const knee = TEXT_KNEE * max;
   const out = L <= knee ? color : toHex(fromOklch(knee + ((L - knee) * (max - knee)) / (1 - knee), C, h));
-  lightTextCache.set(color, out);
+  lightTextCache.set(key, out);
   return out;
 }

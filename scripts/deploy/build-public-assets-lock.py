@@ -34,6 +34,8 @@ KEEP_PATTERNS = [
     "public/blog/*",
     "public/screenshots/*",
     "public/showcase/*",
+    "public/apple-touch-icon.png",
+    "public/favicon.svg",
     "public/llms.txt",
     "public/public_life/README.md",  # 資料夾說明文件
     "public/robots.txt",

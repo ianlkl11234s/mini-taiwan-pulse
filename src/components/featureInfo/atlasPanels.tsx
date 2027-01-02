@@ -2,7 +2,7 @@ import { useEffect, useState, type FC } from "react";
 import { CctvStreamView } from "../CctvStreamView";
 import { dredgingSiblingImages, fetchWraCctvList, resolveDisasterImage, safeWraImageUrl, WRA_CCTV_OFFICIAL_URL } from "../../data/wraDisasterCctv";
 import { Row, SourceFooter, Title } from "./shared";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale, type LocaleSnapshot } from "../../state/localeStore";
 import { displayRocYear, enumLabel } from "../../i18n/dataText";
 import { placeName, placeNameList, placeTown } from "../../i18n/placeText";
@@ -2148,7 +2148,7 @@ function WraDisasterCctvBody({ props }: Props) {
         {images.urls.map((_, i) => (
           <button key={i} type="button" aria-pressed={i === images.index} onClick={() => setIndex(i)} style={{
             padding: `${SPACING.xxs}px ${SPACING.sm}px`, border: `1px solid ${i === images.index ? color : theme.border}`, borderRadius: RADIUS.sm,
-            background: i === images.index ? `${color}22` : "transparent", color: i === images.index ? color : theme.textMuted, cursor: "pointer", fontSize: FONT_SIZE.xs,
+            background: i === images.index ? `${color}22` : "transparent", color: i === images.index ? dataTextColor(color, theme, `${color}22`) : theme.textMuted, cursor: "pointer", fontSize: FONT_SIZE.xs,
           }}>{i + 1}</button>
         ))}
       </div>
