@@ -1,7 +1,7 @@
 import { supabase } from "../lib/supabase";
 import { withLoading } from "../lib/loadingRegistry";
 import { base64ToObjectUrl } from "./cwaImageryLoader";
-import { loadImageryManifestFrames } from "./imageryManifestLoader";
+import { IMAGERY_CDN_BASE, loadImageryManifestFrames } from "./imageryManifestLoader";
 
 /**
  * 水利署 IoT 累積雨量柵格 PNG
@@ -112,4 +112,21 @@ export async function fetchPrecipRasterFrames(
   if (error) throw new Error(`get_precipitation_raster_frames(${cumulativeHours}): ${error.message}`);
   const rows = (data ?? []) as RawRow[];
   return rows.map(rowToFrame).sort((a, b) => a.observedAtMs - b.observedAtMs);
+}
+
+/**
+ * 公開清單上該時距最後一張影格的時間（ISO）。只給圖例說明停更用；
+ * 讀不到或格式不符回 null，圖例退回原本的「沒有可顯示的影格」。
+ */
+export async function fetchPrecipLastFrameIso(cumulativeHours: 1 | 3 | 6 | 24): Promise<string | null> {
+  try {
+    const res = await fetch(`${IMAGERY_CDN_BASE}/imagery/precip/latest.json`, { cache: "no-cache" });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { products?: Record<string, { observed_at?: string }> };
+    const iso = json.products?.[`ch${cumulativeHours}`]?.observed_at;
+    return iso && Number.isFinite(new Date(iso).getTime()) ? iso : null;
+  } catch (err) {
+    console.warn("[PrecipRaster] latest.json 讀取失敗:", err);
+    return null;
+  }
 }
