@@ -33,6 +33,7 @@
   "enum.educationOwnership.私立": "私立",
   "enum.educationGeocode.exact": "住所の完全一致",
   "enum.educationGeocode.cached": "公式座標（キャッシュ）",
+  "enum.educationGeocode.approximate": "⚠️ おおよその位置（街路または行政区の中心）",
   "enum.educationGeocode.tgos": "TGOS一括ジオコーディング",
   "enum.educationGeocode.interpolated": "⚠️ 道路区間内の補間（位置は推定値）",
   "enum.educationCramGroup.academic": "学科",

@@ -896,14 +896,17 @@ export async function hydrateOverlayIfNeeded(
   );
   const baseLabel = LAYER_LABELS[config.id] ?? config.sourceId;
   // 已遷移的圖層拿不到索引時，沿用右上載入狀態條提示正在顯示部署時版本
-  const label = resolved.source === "fallback" ? `${baseLabel}（顯示部署時版本）` : baseLabel;
+  const labelFor = (source: ResolvedAsset["source"]) => (source === "fallback" ? `${baseLabel}（顯示部署時版本）` : baseLabel);
   if (resolved.source === "fallback") {
     console.warn(`[overlay] ${config.sourceId} 使用部署時版本：${resolved.reason}`);
   }
-  loadingRegistry.start(taskId, label);
+  loadingRegistry.start(taskId, labelFor(resolved.source));
   let failed = false;
+  // 結束時的說明依實際結果：部署版沒抓到（失敗或改用 CDN）就不可再寫「顯示部署時版本」
+  let finalLabel = baseLabel;
   try {
     const { data: raw, used } = await fetchOverlayGeojson(config, resolved);
+    finalLabel = labelFor(used.source);
     const json = config.geojsonTransform === "centroid"
       ? polygonFeaturesToCentroids(raw)
       : config.geojsonTransform === "interior"
@@ -937,7 +940,7 @@ export async function hydrateOverlayIfNeeded(
     console.warn(`[overlay] hydrate ${config.sourceId} failed:`, e);
   } finally {
     // 以失敗結束 → 右上載入狀態條顯示「載入失敗 · 圖層名」，不再靜默空圖
-    loadingRegistry.end(taskId, failed);
+    loadingRegistry.end(taskId, failed, failed ? baseLabel : finalLabel);
   }
 }
 

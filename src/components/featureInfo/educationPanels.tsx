@@ -68,8 +68,8 @@ function licenseDateLabel(v: unknown): string {
   return `${y}-${md.slice(0, 2)}-${md.slice(2)}`;
 }
 
-/** 四份中文欄位資料共用的 geocode 精度列（`interpolated` 那句本身已含 ⚠️） */
-function GeocodeRow({ precision }: { precision: unknown }) {
+/** 共用的 geocode 精度列（教育四份、工廠登記、觀光工廠；`interpolated` 那句本身已含 ⚠️） */
+export function GeocodeRow({ precision }: { precision: unknown }) {
   const i18n = useLocale();
   const p = str(precision);
   return <Row field="positionAccuracy" value={p ? enumLabel("educationGeocode", p, GEOCODE_PRECISION_LABELS[p] ?? p, i18n) : ""} />;

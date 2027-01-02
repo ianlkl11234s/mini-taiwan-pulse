@@ -8300,6 +8300,7 @@ export type GeneratedStaticKey =
   | "popup.regionalStatistics.interpretation"
   | "popup.regionalStatistics.locationBasis"
   | "popup.regionalStatistics.methodVersion"
+  | "popup.regionalStatistics.methodVersionN"
   | "popup.regionalStatistics.missingData"
   | "popup.regionalStatistics.missingReason"
   | "popup.regionalStatistics.notComputable"

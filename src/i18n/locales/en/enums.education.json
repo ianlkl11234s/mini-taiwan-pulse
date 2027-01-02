@@ -33,6 +33,7 @@
   "enum.educationOwnership.私立": "Private",
   "enum.educationGeocode.exact": "Exact address match",
   "enum.educationGeocode.cached": "Official coordinates (cached)",
+  "enum.educationGeocode.approximate": "⚠️ Approximate (street or district center)",
   "enum.educationGeocode.tgos": "TGOS batch geocoding",
   "enum.educationGeocode.interpolated": "⚠️ Interpolated along the road segment (position is an estimate)",
   "enum.educationCramGroup.academic": "Academic",

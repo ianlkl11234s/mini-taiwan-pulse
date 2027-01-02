@@ -349,7 +349,7 @@
 ### 5.2 停靠 popup（B 版「細線緊湊」）
 
 - **用途**：點地圖圖徵／Agent 分析結果後的資訊面板。**全部停靠右下**，不用 `mapboxgl.Popup` 錨定、無尖角；點擊處另畫選取圈（§5.4）。
-- **結構**：eyebrow「主題 · 圖層」→ Title（色點＋名稱）→ Row 列表 →（必要時）一行來源（§5.3）。
+- **結構**：eyebrow「主題 · 圖層」（右側留 20px 給關閉鈕，折行也不壓到）→ Title（色點＋名稱）→ Row 列表 →（必要時）一行來源（§5.3）。
 - **只放這一筆的資料**（2026-11-23 站主決定）：資料來源、授權、每筆都一樣的備註／方法說明／資料時點放在圖層「說明・來源」（§5.22，`src/data/layerSourceInfo.ts`），popup 不重複。逐筆不同的時間（觀測時間、發生時間）、隨 feature 變的警語、只對部分 feature 成立的條件備註留在 popup。
 - **容器**：寬 280px（CCTV 460px）、`maxWidth 92vw`、`maxHeight 80vh`；底 `SURFACE.strong`、`backdrop-filter: blur(14px)`、框 `rgba(100,170,255,0.25)`（淡 `LIGHT.border`）、`RADIUS.xl`、padding `12px 14px`、`FONT_CJK`；右上關閉鈕 `<X size={14}/>`。
 - **Eyebrow**：9px `textDim`、letterSpacing 1.2、下距 6；文字「主題中文名 · 圖層名」（例「宗教 · 寺廟」），對不到主題時只顯示圖層名；中文、不轉大寫。
@@ -405,7 +405,7 @@
 - **結構**：chevron（`ChevronRight`／`ChevronDown` 14px，`--text-dim`）→ 中文 → 副標小字 → 右側計數 `開啟數/總數` → 總開關（迷你開關，§5.10）。
 - **字**：中文 13px（`FONT_SIZE.lg`）semibold `--text-strong`、`FONT_CJK`；英文 10px（`FONT_SIZE.sm`）`--text-dim`、`FONT_CJK`、letterSpacing 0.3、**不轉大寫**；中英 baseline 對齊、gap 6。
 - **空間不足**（2026-10-03 收尾修正）：中文主名與計數 `white-space: nowrap`、不縮；**只省略副標**（`text-overflow: ellipsis`），同圖層列 `LayerNameLine`。中文字可在任意字間斷行，不設 nowrap 會先被擠成兩行（例「人口與教 / 育」）。
-- **外文介面的圖層主名**（2026-10-12 i18n）：英文、日文名稱通常比中文長，主名**最多換兩行**，超過以 `…` 收尾、`title` 顯示全名；中文原名小字放在主名後、單行省略。中文介面維持上一條不變。
+- **外文介面的圖層主名**（2026-10-12 i18n）：英文、日文名稱通常比中文長，主名**最多換兩行**，超過以 `…` 收尾、`title` 顯示全名；中文原名小字放在主名後，**放不進同一行就整個不顯示**（2027-01-02 使用者決定；原本單行省略會留下「人…」這種殘字，還把主名擠成兩行）。中文介面維持上一條不變。
 - **計數**：固定 `FONT_DATA` 10px `--text-dim`，**不再依開啟狀態變色**（舊版有開啟時變亮已拿掉）。
 - **容器**：sticky 置頂（滾動時黏住直到下一個主題列推走）、上下 `1px` 分隔線、`backdrop-filter: blur(8px)`；padding `8px 4px 8px 12px`。
 - **禁止**：整列 `FONT_DATA`；`uppercase`；英文與中文同字級；渲染時自己拆 `theme.title`。
@@ -1263,6 +1263,7 @@
 ### 6.3 不印內部識別碼
 
 - `datasetId`、倉庫代號（`warehouse:wh-8`）、layer key、indicator id 不直接顯示。
+- 資訊卡的處理版本只寫版次（「第 1 版」），完整代碼放 `title`；定位精度共用 `GeocodeRow`（2027-01-02 起各面板不再直接印 `exact` 等值）。
 - 顯示前先過映射：資料集 → `describeDataset(datasetId).label`（`research/MainMapConnection.tsx`）；圖層 → `HEADER_LABELS`／`layerCatalog` 中文名；統計 → `statisticsDataSources` 定義；統計參考邊界代碼（`COUNTY_MOI_1140318` 等）→ `data/statisticsLabels.ts` `boundaryVersionLabel()`／說明文字裡夾帶的用 `humanizeStatisticsText()`（代碼仍留在資料集欄位）。
 - 映射查不到時顯示中性文字（例「未命名資料集」），不 fallback 成代號。
 - 除錯需要看代號時放在 `title` tooltip 或開發者面板，不放在主要文字。

@@ -29,6 +29,12 @@ const GB_NATION_KEYS = {
   Wales: 'popup.baseMap.gbNationWales',
   'Northern Ireland': 'popup.baseMap.gbNationNorthernIreland',
 } as const;
+/** 處理版本代碼（例 `crime-stats-annual-v1`）只給人看版次；完整代碼放 title */
+function methodVersionText(code: string, t: LocaleSnapshot["t"]): string {
+  const version = /-v(\d+)(?:-|$)/.exec(code)?.[1];
+  return version ? t('popup.regionalStatistics.methodVersionN', { version }) : code;
+}
+
 function inputValue(value: unknown, i18n: LocaleSnapshot): string {
   const { t, formatNumber } = i18n;
   if (typeof value === 'number') return formatNumber(value, {maximumFractionDigits: 4});
@@ -115,7 +121,7 @@ export function RegionalStatisticsPanel({ props }: { props: Record<string, unkno
     {props.availability != null && <Row label={t('popup.regionalStatistics.availability')} value={statisticsAvailabilityLabel(String(props.availability), i18n)} />}
     {props.coverage_status != null && <Row label={t('popup.regionalStatistics.coverageStatus')} value={statisticsCoverageStatusText(String(props.coverage_status), i18n, typeof props.area_level === 'string' ? statisticsLevelLabel(props.area_level as StatisticsLevel, i18n) : undefined, props.coverage_numerator != null && props.coverage_numerator === props.coverage_denominator)} />}
     {props.coverage_numerator != null && props.coverage_denominator != null && <Row label={t('popup.regionalStatistics.coverageCount')} value={`${String(props.coverage_numerator)}／${String(props.coverage_denominator)}`} />}
-    {props.method_version != null && <Row label={t('popup.regionalStatistics.methodVersion')} value={String(props.method_version)} />}
+    {props.method_version != null && <Row label={t('popup.regionalStatistics.methodVersion')} value={methodVersionText(String(props.method_version), t)} title={String(props.method_version)} />}
     {typeof props.attribution === 'string' && <Row label={t('popup.regionalStatistics.attribution')} value={props.attribution} />}
     {/* 來源卡：feature 帶 R2 來源紀錄的 publisher／license／source_url，機關與授權依語系翻（查不到退回原文）；
         FeatureInfoPanel 把 regionalStatistic 列為 FOOTER_SELF_MANAGED，不再疊中央「來源資訊待補」。 */}

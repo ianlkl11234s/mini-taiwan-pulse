@@ -2,6 +2,7 @@ import { placeName, placeTown } from "../../i18n/placeText";
 import { useLocale } from "../../state/localeStore";
 import { FONT_SIZE } from "../../styles/designTokens";
 import { Row, Title } from "./shared";
+import { GeocodeRow } from "./educationPanels";
 import { useFeatureTheme } from "./featureTheme";
 import type { LocaleSnapshot } from "../../state/localeStore";
 
@@ -160,7 +161,7 @@ export function FactoriesPanel({ props }: { props: Record<string, unknown> }) {
       <Row field="city" value={placeName(String(props.city ?? ""), i18n)} />
       <Row field="address" value={String(props.address ?? "")} />
       <Row field="phone" value={String(props.phone ?? "")} />
-      <Row field="positionAccuracy" value={String(props.geocode_precision ?? "")} />
+      <GeocodeRow precision={props.geocode_precision} />
       {website && website !== "null" && (
         <div style={{ marginTop: 4, fontSize: FONT_SIZE.base }}>
           <a href={website} target="_blank" rel="noreferrer" style={{ color: t.link, textDecoration: "none" }}>

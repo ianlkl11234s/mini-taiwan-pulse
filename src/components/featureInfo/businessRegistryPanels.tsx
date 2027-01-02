@@ -1,4 +1,5 @@
 import { Row } from "./shared";
+import { GeocodeRow } from "./educationPanels";
 import { useLocale } from "../../state/localeStore";
 import { placeName, placeTown } from "../../i18n/placeText";
 import { COMPANY_INDUSTRY_MID_OPTIONS, companyGridAreaKm2, COMPANY_GRID_SCALES } from "../../data/businessRegistryTypes";
@@ -250,7 +251,7 @@ export function FactoryLocationsPanel({ props }: { props: Record<string, unknown
       <Row label={t("popup.businessRegistry.registeredDate")} value={String(props.registered_date ?? "")} />
       <Row label={t("popup.businessRegistry.industryCategories")} value={String(props.industry_categories ?? "")} />
       <Row label={t("popup.businessRegistry.mainProducts")} value={String(props.main_products ?? "")} />
-      <Row field="positionAccuracy" value={String(props.geocode_precision ?? "")} />
+      <GeocodeRow precision={props.geocode_precision} />
     </>
   );
 }
