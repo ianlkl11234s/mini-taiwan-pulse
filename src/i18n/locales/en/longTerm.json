@@ -48,6 +48,7 @@
   "longTerm.chip.bar": "{layer} · long-term bar",
   "longTerm.chip.live": "{layer} · live timeline",
   "longTerm.chip.liveGeneric": "Live timeline",
+  "longTerm.phoneLatestOnly": "On phones this shows the latest day. Use a computer to pick a date or play it back.",
   "longTerm.intraday.play": "Play this day ({minutes}-minute steps)",
   "longTerm.intraday.playNeedsDay": "Click a day to open it before playing",
   "longTerm.intraday.speedTitle": "{minutes} minutes per second",

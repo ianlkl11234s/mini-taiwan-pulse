@@ -3516,6 +3516,7 @@ export type GeneratedStaticKey =
   | "longTerm.intraday.speedTitle"
   | "longTerm.intraday.trackLabel"
   | "longTerm.period.rocYear"
+  | "longTerm.phoneLatestOnly"
   | "macro.交通"
   | "macro.交通與旅宿"
   | "macro.人口與社會"
