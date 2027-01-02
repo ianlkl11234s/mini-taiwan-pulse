@@ -10,13 +10,15 @@ import { ER_LEVEL_COLORS } from "../../../data/erCongestionTypes";
 import { JP_STATION_PAX_BUCKETS } from "../../../data/jpStationTypes";
 import { JP_ZONING_CLASSES } from "../../../data/jpZoningUseDistrictTypes";
 import { TYPHOON_AGENCY_COLORS, TYPHOON_GALE_COLOR, TYPHOON_STORM_COLOR } from "../../../data/typhoonTypes";
-import { contrastRatio, deltaE, oklch, parseColor, toHex, type Rgb } from "../../../map/colorContrast";
+import { compositeOver, contrastRatio, deltaE, oklch, parseColor, toHex, type Rgb } from "../../../map/colorContrast";
 import { LIGHT } from "../../../styles/designTokens";
-import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, rowValueColor } from "../featureTheme";
+import { DARK_FEATURE, FeatureThemeProvider, LIGHT_FEATURE, dataTextColor } from "../featureTheme";
+import { ParkingOffstreetPanel, ParkingOnstreetPanel } from "../parkingPanels";
+import { CyclingRoutePanel, FreewayCongestionPanel, HighwayPanel, RoadCongestionPanel } from "../roadPanels";
 import { Row, Title } from "../shared";
 
 const rgb = (color: string): Rgb => parseColor(color)!.rgb;
-const light = (color: string) => rowValueColor(color, LIGHT_FEATURE);
+const light = (color: string) => dataTextColor(color, LIGHT_FEATURE);
 /** 95% 白的面板疊在黑色底圖上，是淡色資訊卡最暗的底 */
 const WORST: Rgb = [0.95, 0.95, 0.95];
 /** 資料色剛好等於淡色文字 token（如 #6b7280）時不動，token 以白底量 */
@@ -80,9 +82,30 @@ describe("資訊卡共用列的文字顏色（pulse-board #405）", () => {
   });
 
   it("暗色原樣；淡色 token 與解析不了的值不動；沒給顏色用主題文字色", () => {
-    for (const color of Object.values(GROUPS).flat()) expect(rowValueColor(color, DARK_FEATURE)).toBe(color);
+    for (const color of Object.values(GROUPS).flat()) expect(dataTextColor(color, DARK_FEATURE)).toBe(color);
     for (const token of [LIGHT.textDim, LIGHT.statusWarn, "var(--x)"]) expect(light(token)).toBe(token);
-    expect(rowValueColor(undefined, LIGHT_FEATURE)).toBe(LIGHT_FEATURE.textStrong);
+  });
+
+  it("放在半透明底塊上的文字，以疊上底塊後的底色計算", () => {
+    const tints = ["rgba(0,0,0,0.04)", "rgba(239,68,68,0.12)", "rgba(46,125,50,0.22)", "rgba(34,211,238,0.08)", "#facc1522", "#dc26261a"];
+    for (const tint of tints) {
+      const layer = parseColor(tint)!;
+      const background = compositeOver(layer.rgb, WORST, layer.alpha);
+      for (const color of ["#fca5a5", "#ffffff", "#facc15", "#38bdf8", "#7cc47f"]) {
+        expect(contrastRatio(rgb(dataTextColor(color, LIGHT_FEATURE, tint)), background), `${color} ${tint}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    expect(dataTextColor("#fca5a5", DARK_FEATURE, tints[1])).toBe("#fca5a5");
+  });
+
+  it("道路與停車場的標題用主題文字色，淡色不是白字", () => {
+    const panels = [RoadCongestionPanel, FreewayCongestionPanel, HighwayPanel, CyclingRoutePanel, ParkingOnstreetPanel, ParkingOffstreetPanel];
+    for (const panel of panels) {
+      const html = renderToStaticMarkup(createElement(FeatureThemeProvider, { palette: LIGHT_FEATURE, children: createElement(panel, { props: { name: "測試", level: 1 } }) }));
+      const white = [...html.matchAll(/style="([^"]*[^-]color:#fff[^"]*)"/g)].filter((m) => !/background:#/.test(m[1]!));
+      expect(white, panel.name).toEqual([]);
+      expect(html, panel.name).toContain(`color:${LIGHT.textStrong}`);
+    }
   });
 
   it("Row 的文字加深，標題圓點維持地圖顏色", () => {

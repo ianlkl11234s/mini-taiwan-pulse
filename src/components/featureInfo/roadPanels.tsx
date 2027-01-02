@@ -1,6 +1,7 @@
 import { enumLabel } from "../../i18n/dataText";
 import { placeName, placeTown } from "../../i18n/placeText";
 import { Row, formatTaiwanTime } from "./shared";
+import { useFeatureTheme } from "./featureTheme";
 import { COLORS, RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { ROAD_CONGESTION_COLORS, ROAD_CONGESTION_LABELS } from "../../data/roadCongestionLoader";
 import { CONGESTION_COLORS, CONGESTION_LABELS } from "../../data/freewayLoader";
@@ -13,6 +14,7 @@ type I18n = Pick<LocaleSnapshot, "t">;
  * 併入 properties）。速度不在 timeline，v1 不顯示。
  */
 export function RoadCongestionPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const { t: tr } = useLocale();
   const level = Number(props.level ?? 0);
   const color = ROAD_CONGESTION_COLORS[level] ?? ROAD_CONGESTION_COLORS[0]!;
@@ -22,7 +24,7 @@ export function RoadCongestionPanel({ props }: { props: Record<string, unknown> 
     <>
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
         <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: color, flexShrink: 0 }} />
-        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: "#fff", letterSpacing: 0.5 }}>
+        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: theme.textStrong, letterSpacing: 0.5 }}>
           {tr("popup.road.provincialSection")}
         </div>
         <div style={{
@@ -53,6 +55,7 @@ export function RoadCongestionPanel({ props }: { props: Record<string, unknown> 
  * `speed` 是該 snapshot 的路段平均時速（km/h），上游可能給 null → 不顯示該列。
  */
 export function FreewayCongestionPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const { t: tr } = useLocale();
   const level = Number(props.level ?? 0);
   const color = CONGESTION_COLORS[level] ?? CONGESTION_COLORS[0]!;
@@ -68,7 +71,7 @@ export function FreewayCongestionPanel({ props }: { props: Record<string, unknow
     <>
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
         <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: color, flexShrink: 0 }} />
-        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: "#fff", letterSpacing: 0.5 }}>
+        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: theme.textStrong, letterSpacing: 0.5 }}>
           {roadName || tr("popup.road.freewaySection")}
         </div>
         <div style={{
@@ -156,6 +159,7 @@ function str(props: Record<string, unknown>, key: string): string {
 }
 
 function MoiRoadBody({ props, isHighway }: { props: Record<string, unknown>; isHighway: boolean }) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t: tr } = i18n;
   const roadNum = str(props, "ROADNUM");
@@ -174,7 +178,7 @@ function MoiRoadBody({ props, isHighway }: { props: Record<string, unknown>; isH
 
   return (
     <>
-      <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: "#fff", letterSpacing: 0.5, marginBottom: 6 }}>
+      <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: theme.textStrong, letterSpacing: 0.5, marginBottom: 6 }}>
         {roadNum || alias || fullName || (isHighway ? tr("popup.road.freeway") : tr("popup.road.provincialHighway"))}
       </div>
       {/* 國道：ROADALIAS 0% 空（中山高／福爾摩沙…）是最穩定的可讀名稱；
@@ -225,6 +229,7 @@ function validFinishedDate(raw: unknown): string {
 }
 
 export function CyclingRoutePanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t: tr } = i18n;
   // 空值在這層是 `""` 或字串 "NULL"（GeoJSON 保留 key），與 PMTiles 的「key 消失」不同
@@ -247,7 +252,7 @@ export function CyclingRoutePanel({ props }: { props: Record<string, unknown> })
 
   return (
     <>
-      <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: "#fff", letterSpacing: 0.5, marginBottom: 6 }}>
+      <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: theme.textStrong, letterSpacing: 0.5, marginBottom: 6 }}>
         {routeName || tr("popup.road.cyclingRoute")}
       </div>
       {(city || town) && <Row field="district" value={[placeName(city, i18n), placeTown(city, town, i18n)].filter(Boolean).join(" ")} />}

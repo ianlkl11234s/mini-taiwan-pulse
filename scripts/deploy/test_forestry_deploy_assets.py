@@ -2,22 +2,23 @@
 """Regression checks for the PMTiles-only forest reserve deployment."""
 from __future__ import annotations
 
-import hashlib
+import json
 import unittest
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-RESERVE_GEOJSON = ROOT / "public/forestry/forest_reserve.geojson"
-RESERVE_PMTILES = ROOT / "public/forestry/forest_reserve.pmtiles"
+# 資料檔不在 git（CI-4），存在／大小／sha256 一律查 lock
+LOCK = {entry["path"]: entry for entry in json.loads((ROOT / "deploy/public-assets.lock.json").read_text(encoding="utf-8"))["entries"]}
 
 
 class ForestryDeployAssetsTest(unittest.TestCase):
     def test_reserve_geojson_removed_but_pmtiles_are_unchanged(self):
-        self.assertFalse(RESERVE_GEOJSON.exists())
-        self.assertEqual(RESERVE_PMTILES.stat().st_size, 2_030_870)
+        self.assertNotIn("public/forestry/forest_reserve.geojson", LOCK)
+        reserve = LOCK["public/forestry/forest_reserve.pmtiles"]
+        self.assertEqual(reserve["bytes"], 2_030_870)
         self.assertEqual(
-            hashlib.sha256(RESERVE_PMTILES.read_bytes()).hexdigest(),
+            reserve["sha256"],
             "1f22e80b5e5e4dea9eef36f3e251d287f49d28966424d817729fbc2f251c77dc",
         )
 

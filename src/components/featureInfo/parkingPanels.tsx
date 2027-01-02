@@ -3,6 +3,7 @@ import {
   parkingAvailabilityColor, AVAILABILITY_NULL_COLOR, SOURCE_CATEGORY_META,
 } from "../../data/parkingLoader";
 import { Row } from "./shared";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 
@@ -55,6 +56,7 @@ function SpaceTypeRows({ rows }: { rows: SpaceRow[] }) {
 
 /** 路邊停車 popup — 台北 polygon（僅容量）/ 新北台中 點（空位率） */
 export function ParkingOnstreetPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const { t, formatNumber } = useLocale();
   const title = String(props.segment_name || props.segment_id || t("popup.parking.onstreetFallback"));
   const rate = props.availability_rate == null ? null : Number(props.availability_rate);
@@ -68,12 +70,12 @@ export function ParkingOnstreetPanel({ props }: { props: Record<string, unknown>
     <>
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
         <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: color, flexShrink: 0 }} />
-        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: "#fff", letterSpacing: 0.5 }}>{title}</div>
+        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: theme.textStrong, letterSpacing: 0.5 }}>{title}</div>
       </div>
       <Row field="type" value={t("popup.parking.onstreetType")} />
       <Row label={t("popup.parking.totalSpaces")} value={fmt(total, formatNumber)} />
       {taipeiCapacityOnly ? (
-        <div style={{ fontSize: FONT_SIZE.xs, color: "rgba(255,180,80,0.75)", marginTop: 6, lineHeight: 1.4 }}>
+        <div style={{ fontSize: FONT_SIZE.xs, color: dataTextColor("rgba(255,180,80,0.75)", theme), marginTop: 6, lineHeight: 1.4 }}>
           {t("popup.parking.taipeiCapacityOnly")}
         </div>
       ) : (
@@ -89,6 +91,7 @@ export function ParkingOnstreetPanel({ props }: { props: Record<string, unknown>
 
 /** 場外停車場 popup — 空位率 + 容量 + 類型 / 地址 / 充電 */
 export function ParkingOffstreetPanel({ props }: { props: Record<string, unknown> }) {
+  const theme = useFeatureTheme();
   const i18n = useLocale();
   const { t, formatNumber } = i18n;
   const title = String(props.car_park_name || props.car_park_uid || t("popup.parking.lotFallback"));
@@ -108,13 +111,13 @@ export function ParkingOffstreetPanel({ props }: { props: Record<string, unknown
     <>
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
         <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: color, flexShrink: 0 }} />
-        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: "#fff", letterSpacing: 0.5 }}>{title}</div>
+        <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: theme.textStrong, letterSpacing: 0.5 }}>{title}</div>
       </div>
       <Row field="classification" value={subCat && subCat !== catLabel ? t("popup.parking.categoryWithSub", { category: catLabel, sub: subCat }) : catLabel} />
       {rate == null ? (
         <>
           <Row label={t("popup.parking.totalLotSpaces")} value={fmt(total, formatNumber)} />
-          <div style={{ fontSize: FONT_SIZE.xs, color: "rgba(255,180,80,0.75)", marginTop: 6, lineHeight: 1.4 }}>
+          <div style={{ fontSize: FONT_SIZE.xs, color: dataTextColor("rgba(255,180,80,0.75)", theme), marginTop: 6, lineHeight: 1.4 }}>
             {t("popup.parking.noRealtime")}
           </div>
         </>

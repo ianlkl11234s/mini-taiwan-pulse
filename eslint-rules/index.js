@@ -15,6 +15,7 @@ export default {
     "design-font-data-on-cjk": design.fontDataOnCjk,
     "design-raw-z-index": design.rawZIndex,
     "design-internal-id-display": design.internalIdDisplay,
+    "design-popup-text-color": design.popupTextColor,
     "design-css-web-font": css.webFont,
     "design-css-hex-literal": css.hexLiteral,
     "design-css-triangle-chevron": css.triangleChevron,
