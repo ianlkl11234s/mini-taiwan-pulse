@@ -11,8 +11,6 @@ const TEST_FILE = /\.(?:test|spec)\.[cm]?[jt]sx?$|(?:^|\/)test[-_][^/]*\.(?:py|s
 
 /** 刻意不跑的測試檔與原因；修好或移除後要從這裡刪掉 */
 const NOT_RUN: Record<string, string> = {
-  "scripts/statistics/test_a2_statistics.py": "程式寫死的本機來源資料夾已不存在，跑不起來",
-  "scripts/statistics/test_area_comparisons.py": "程式寫死的本機來源資料夾已不存在，跑不起來",
 };
 
 /** 指令裡提到的檔案（含萬用字元） */
