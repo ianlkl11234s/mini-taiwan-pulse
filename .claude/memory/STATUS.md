@@ -1,9 +1,15 @@
 # Status
 
-**最後更新**：2026-12-31 v2.85.0（前一版 v2.84.0 於同日）。
+**最後更新**：2027-01-01 v2.86.0（前一版 v2.85.0 於 2026-12-31）。
 
 > 本檔只留**最近一次發版**的 checkpoint；發下一版時整段換掉，舊段移到 `docs/archive/<日期>/STATUS-history.md`。最近的歷史：[`docs/archive/2026-12-22/STATUS-history.md`](../../docs/archive/2026-12-22/STATUS-history.md)（v2.80.0 以前）、[`docs/archive/2026-11-30/STATUS-history.md`](../../docs/archive/2026-11-30/STATUS-history.md)（11-17～11-29，v2.38.0～v2.49.0）、[`docs/archive/2026-11-08/STATUS-history.md`](../../docs/archive/2026-11-08/STATUS-history.md)（10-28～11-16，含 v2.37.1）、[`docs/archive/2026-10-27/STATUS-history.md`](../../docs/archive/2026-10-27/STATUS-history.md)。
 > 現況入口是 [`docs/PROJECTS.md`](../../docs/PROJECTS.md)；單一任務看 [`BACKLOG.md`](./BACKLOG.md) 對應主題群。
+
+## 2027-01-01：v2.86.0
+
+- 大面積光電加入嘉義縣市、高雄、屏東，七縣市 2,239 處約 4,224 公頃；臺南移除 4 處無法用公開影像核對的地點。站主看過截圖後同意上傳、合併、發版與刪除舊檔。
+- 一起上線：AI 助手模型選單更新、「更新紀錄」自動列出最近版本。
+- 接下來：其餘縣市分批給站主看截圖（BACKLOG TWL-29）。
 
 ## 2026-12-31：v2.85.0
 
