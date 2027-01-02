@@ -102,6 +102,9 @@ public/geo/fire_hydrants.geojson
 # 消防等時圈 API raw 快取
 scripts/fetch/.fire_isochrone_cache/
 
+# 比較統計的來源與重產結果（來源登記在 scripts/statistics/comparison_inputs.py）
+scripts/statistics/.cache/
+
 # 等時圈 PMTiles 中介產物
 /build/
 

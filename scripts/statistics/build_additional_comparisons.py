@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
 """Other approved transport/environment comparisons, only verified year matches."""
-import json
+import argparse,json
 from pathlib import Path
 from statistics_artifacts import Writer,read_verified,observed_map
-from build_area_comparisons import areas,ROOT
-from build_population_comparisons import population_maps,read_artifact,sha,ROOT as DEMOGRAPHICS
+from build_area_comparisons import areas
+from comparison_inputs import add_arguments,artifact_path,require,source
+from build_population_comparisons import population_maps,sha,ROOT as DEMOGRAPHICS
 
 def main():
- manifest=json.load(open('/Users/migu/Desktop/資料庫/gen_ai_try/ichef_工作用/GIS/mini-taiwan-pulse/recovery/data/statistics-audit-live-manifest.json'));cache=Path('/Users/migu/Desktop/資料庫/gen_ai_try/ichef_工作用/GIS/mini-taiwan-pulse/recovery/data/statistics-comparison-cache')
+ p=argparse.ArgumentParser();add_arguments(p);p.add_argument('--output',type=Path,help='預設 <data-root>/additional');a=p.parse_args();root=a.data_root
+ manifest=json.loads(source('manifest',root).read_text())
  pop,_,_,geo=population_maps();parents={f['properties']['TOWNCODE']:f['properties']['COUNTYCODE'] for f in geo['features']};county_pop={}
  for (month,code),value in pop.items():
   if month in ('2024-12','2025-12'):
    county_pop.setdefault(month,{})[parents[code]]=county_pop.setdefault(month,{}).get(parents[code],0)+value
- _,county_area,area_metadata=areas();w=Writer(ROOT/'additional')
- a2=json.load(open(ROOT/'a2/manifest-delta.json'))
+ _,county_area,area_metadata=areas(a.crosswalk,root);w=Writer(a.output or root/'additional')
+ a2=json.loads(require(root/'a2/manifest-delta.json','A2 產出（先跑 build_a2_statistics.py）').read_text())
  candidates=[(s,False) for s in manifest['selectors'] if (s['dataset_id']=='dgbas_county_transport_supply_10935' and s['dimensions'].get('roc_year')=='113') or s['dataset_id']=='npa_a1_accident_county_177136' or (s['dataset_id']=='waste_vehicles_county' and any(r['release_id']==s['release_id'] and r['period_start']=='2025-01-01' for i in manifest['indicators'] for r in i['releases']))]+[(s,True) for s in a2['selectors']]
  for s,is_a2 in candidates:
-  b=read_verified(ROOT/'a2'/s['artifact']['path'],s['artifact']) if is_a2 else read_artifact(s,'https://data.itsmigu.com/statistics/v1/',cache)[0]
+  b=read_verified(root/'a2'/s['artifact']['path'],s['artifact']) if is_a2 else read_verified(artifact_path(s,root),s['artifact'])
   release=b['values']['release'];year=release['period_start'][:4]
   if release['period_start']!=year+'-01-01' or release['period_end']!=year+'-12-31':raise ValueError('Not a matched calendar year')
   catalog=next(c for c in (a2 if is_a2 else manifest)['catalog']['indicators'] if c['dataset_id']==s['dataset_id'] and c['indicator_id']==s['indicator_id'])

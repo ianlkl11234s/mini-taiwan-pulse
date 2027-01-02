@@ -1,5 +1,6 @@
 import csv,io,zipfile,json
-from build_a2_statistics import build
+from build_a2_statistics import COUNTIES,build
+from comparison_inputs import SOURCES
 
 def test_party_rows_count_once_and_duplicate_anchors_are_excluded(tmp_path):
  fields=['發生日期','發生時間','發生地點','經度','緯度','當事者順位','死亡受傷人數']
@@ -7,7 +8,9 @@ def test_party_rows_count_once_and_duplicate_anchors_are_excluded(tmp_path):
  buffer=io.StringIO();writer=csv.writer(buffer);writer.writerow(fields);writer.writerows(rows)
  archive=tmp_path/'fixture.zip'
  with zipfile.ZipFile(archive,'w') as z:z.writestr('114A2.csv',buffer.getvalue().encode('utf-8-sig'))
- receipt=build(archive,tmp_path/'out')
+ boundary=tmp_path/'boundary.geojson';boundary.write_text(json.dumps({'features':[{'properties':{'COUNTYNAME':n,'COUNTYCODE':c}} for n,c in COUNTIES.items()]},ensure_ascii=False))
+ public={'geometries':[{'boundary_version':'COUNTY_MOI_1140318','level':'county'}]}
+ receipt=build(archive,tmp_path/'out',boundary,public)
  assert receipt['coverage']['accepted_incidents']=={'A2':1}
  assert receipt['unassigned']['ambiguous_groups']==1 and receipt['unassigned']['ambiguous_rows']==2
  observations=json.loads((tmp_path/'out/a2-statistics-values.json').read_text())['observations']
@@ -17,3 +20,5 @@ def test_party_rows_count_once_and_duplicate_anchors_are_excluded(tmp_path):
  for selector in delta['selectors']:
   body=json.loads((tmp_path/'out'/selector['artifact']['path']).read_text())
   assert body['health']['coverage_status']=='PARTIAL'
+  assert body['sources']['source']['uri']==SOURCES['accidents']['url'] # 對外檔案不寫本機路徑
+  assert str(tmp_path) not in json.dumps(body)

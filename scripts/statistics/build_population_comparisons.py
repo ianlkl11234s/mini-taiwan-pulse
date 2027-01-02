@@ -3,21 +3,16 @@
 from __future__ import annotations
 import argparse, hashlib, json
 from pathlib import Path
-from urllib.request import urlopen
 import pyarrow.parquet as pq
-from statistics_artifacts import observed_map
+from comparison_inputs import ANALYTICS_ROOT,DATA_ROOT,artifact_path,source as registered_source
+from statistics_artifacts import observed_map,read_verified
 
-BASE='https://data.itsmigu.com/statistics/v1/'
 MEDICAL='medical_resource_statistics'
-ROOT=Path('/Users/migu/Desktop/資料庫/gen_ai_try/ichef_工作用/GIS/taipei-gis-analytics/data/processed/demographics')
+ROOT=ANALYTICS_ROOT/'data/processed/demographics'
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def read_artifact(sel, base, cache):
- p=cache/sel['artifact']['path']; p.parent.mkdir(parents=True,exist_ok=True)
- if not p.exists(): p.write_bytes(urlopen(base+sel['artifact']['path']).read())
- raw=p.read_bytes(); got=hashlib.sha256(raw).hexdigest()
- if got!=sel['artifact']['sha256'] or len(raw)!=sel['artifact']['bytes']: raise ValueError('immutable artifact SHA mismatch')
- return json.loads(raw),got
+def read_artifact(sel, cache):
+ return read_verified(artifact_path(sel,cache),sel['artifact']),sel['artifact']['sha256']
 
 def write(out, body):
  raw=json.dumps(body,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode(); h=hashlib.sha256(raw).hexdigest(); (out/f'{h}.json').write_bytes(raw); return h,len(raw)
@@ -96,14 +91,14 @@ def emit(out,key,name,level,geometry,base_source,upstream_health,rows,formula,in
  body={'schema_version':'regional-statistics-cdn-v1','values':{'status':'OK','release':release,'area_level':level,'total':len(rows),'returned':len(rows),'truncated':False,'next_offset':None,'observations':rows},'sources':{'status':'OK','source':{**base_source,'dataset_id':'comparison_statistics','indicator_id':key,'publisher':base_source.get('publisher','來源機關未提供'),'license':base_source.get('license'),'boundary_version':base_source['boundary_version'],'period_start':base_source['period_start'],'period_end':base_source['period_end'],'unit':unit,'processing_summary':{'formula':formula,'description':description,'input_sha256':inputs},'upstream_source':base_source}},'health':health,'geometry':geometry,'derivation':{'formula':formula,'inputs':inputs,'dimensions':dimensions}}
  h,n=write(out,body); return {'key':key,'name':name,'artifact':{'path':f'{h}.json','sha256':h,'bytes':n},'release':release,'level':level,'unit':unit,'dimensions':dimensions,'geometry':geometry}
 def main():
- ap=argparse.ArgumentParser(); ap.add_argument('--manifest',required=True);ap.add_argument('--out',required=True,type=Path);ap.add_argument('--artifact-cache',required=True,type=Path);ap.add_argument('--base-url',default=BASE);args=ap.parse_args();args.out.mkdir(parents=True,exist_ok=True)
- m=json.load(open(args.manifest)); catalog={(x['dataset_id'],x['indicator_id']):x for x in m.get('catalog',{}).get('indicators',[])}; names={k:x.get('name',k[1]) for k,x in catalog.items()}; pop,aged,births,geo=population_maps(); popsha=sha(ROOT/'population_by_township_monthly/population_by_township_20260530.parquet'); agesha=sha(ROOT/'population_by_age_sex/population_by_age_sex_20260530.parquet'); birthsha=sha(ROOT/'national_basics/county_basics_yearly_20260604.parquet')
+ ap=argparse.ArgumentParser(); ap.add_argument('--manifest',type=Path,help='預設用登記的公開清單');ap.add_argument('--out',required=True,type=Path);ap.add_argument('--artifact-cache',default=DATA_ROOT,type=Path,help='分子檔快取，缺檔從公開網址補');args=ap.parse_args();args.out.mkdir(parents=True,exist_ok=True)
+ m=json.loads((args.manifest or registered_source('manifest',args.artifact_cache)).read_text()); catalog={(x['dataset_id'],x['indicator_id']):x for x in m.get('catalog',{}).get('indicators',[])}; names={k:x.get('name',k[1]) for k,x in catalog.items()}; pop,aged,births,geo=population_maps(); popsha=sha(ROOT/'population_by_township_monthly/population_by_township_20260530.parquet'); agesha=sha(ROOT/'population_by_age_sex/population_by_age_sex_20260530.parquet'); birthsha=sha(ROOT/'national_basics/county_basics_yearly_20260604.parquet')
  geometry_town={'status':'OK','resource':'geometries/80749d605be86044650d6d73e0cf36fe48feb9f71ef4192702ced39a29432afd.geojson','boundary_version':'TOWN_MOI_1140318'}
  geometry_county={'status':'OK','resource':'geometries/3feeca872210d6072c975e5e160c81926972337224b36a1573fb4b74f1a48f6c.geojson','boundary_version':'COUNTY_MOI_1140318'}
  records=[];blocked=[]
  # Medical source counts per 10,000 residents at matching calendar-year end population.
  for sel in [x for x in m['selectors'] if x['dataset_id']==MEDICAL]:
-  year=int(sel['dimensions']['roc_year'])+1911; raw,h=read_artifact(sel,args.base_url,args.artifact_cache); rows=[]
+  year=int(sel['dimensions']['roc_year'])+1911; raw,h=read_artifact(sel,args.artifact_cache); rows=[]
   for r in raw['values']['observations']:
    den=pop.get((f'{year}-12',r['area_code']))
    if not observed(r):
@@ -119,7 +114,7 @@ def main():
  county_id={f['properties']['COUNTYCODE']:f['properties']['COUNTYNAME'] for f in geo['features']}
  for ind,ds,kind in proxy:
   for sel in [x for x in m['selectors'] if x['dataset_id']==ds and x['indicator_id']==ind and (x['dimensions'].get('sex') in (None,'total'))]:
-   year=int(sel['dimensions']['roc_year'])+1911; raw,h=read_artifact(sel,args.base_url,args.artifact_cache); native_rows=native_county_map(raw)
+   year=int(sel['dimensions']['roc_year'])+1911; raw,h=read_artifact(sel,args.artifact_cache); native_rows=native_county_map(raw)
    rows=[]
    for code,name in county_id.items():
     den=aged.get((year,name)) if kind=='65plus_per_1000' else births.get((year,name)); denominator_type='population_age_65plus' if kind=='65plus_per_1000' else 'annual_births'; denominator_sha=agesha if kind=='65plus_per_1000' else birthsha

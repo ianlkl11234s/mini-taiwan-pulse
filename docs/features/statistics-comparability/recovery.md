@@ -1,5 +1,29 @@
 # 統計比較復原操作
 
+> **2027-01-02 更新（pulse-board #414）**：下面提到的 `recovery/` 資料夾已不存在，改用本段重跑；其餘內容是 2026-09-17 的歷史紀錄。
+
+## 現在怎麼重跑
+
+來源的網址與 SHA-256 登記在 `scripts/statistics/comparison_inputs.py`。缺檔會自動從登記的網址補，內容不同就停。
+
+```sh
+python3 scripts/statistics/build_a2_statistics.py
+python3 scripts/statistics/build_area_comparisons.py
+python3 scripts/statistics/build_additional_comparisons.py   # 要先跑完 A2
+python3 scripts/statistics/build_education_transport_comparisons.py
+```
+
+- 產出在 `scripts/statistics/.cache/`（不進版控），`--data-root` 可換位置；只寫本機，不會上傳。
+- 行政區邊界與人口檔在 taipei-gis-analytics，位置用環境變數 `GIS_ANALYTICS_ROOT` 指定；邊界檔也可用 `--crosswalk`。
+- 另外幾支（土地、一級產業、住宅）用 `--manifest` 與 cache 參數，清單與分子檔可共用同一個 `.cache/`。
+- 人口比較：`python3 scripts/statistics/build_population_comparisons.py --out <產出資料夾>`，清單與分子檔缺了會自己從公開網址補（pulse-board #420）。
+
+2027-01-02 重產結果：全部 244 組、33,172 列的數值與狀態和線上相同，其中 221 組整檔位元相同。其餘 23 組只有附帶欄位不同：
+- A2 事故 3 組與由它算出的 6 組：線上的來源欄寫著本機路徑，現在改寫官方網址；後 6 組的 release_id 因此不同。
+- 醫療與長照人口比 14 組：程式在 2026-09-18 之後多帶了分子的維度標籤。
+
+線上資料沒有更換。日後要重新發布，release_id 有變的組要一併更新前端登記。
+
 ## 範圍與資料位置
 
 本輪從 `a9d522f4` 後的 forensics replay 重建本地程式與資料。使用下列持久位置：

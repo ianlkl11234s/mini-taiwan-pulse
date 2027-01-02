@@ -3,29 +3,28 @@
 
 Education uses whole resident population, NOT a fabricated school-age population.
 """
-import argparse,csv,json,subprocess
+import argparse,csv,json
 from pathlib import Path
 from statistics_artifacts import Writer,read_verified,observed_map
-from build_area_comparisons import areas,ROOT
+from build_area_comparisons import areas
+from comparison_inputs import add_arguments,artifact_path,source
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'education-transport');a=p.parse_args()
- manifest=json.load(open('/Users/migu/Desktop/資料庫/gen_ai_try/ichef_工作用/GIS/mini-taiwan-pulse/recovery/data/statistics-audit-live-manifest.json'));cache=Path('/Users/migu/Desktop/資料庫/gen_ai_try/ichef_工作用/GIS/mini-taiwan-pulse/recovery/data/statistics-comparison-cache');_,county_area,metadata=areas()
- cross=json.load(open('/Users/migu/Desktop/資料庫/gen_ai_try/ichef_工作用/GIS/taipei-gis-analytics/data/processed/demographics/township_boundary/township_boundary_20260626.geojson'))['features']
+ p=argparse.ArgumentParser();add_arguments(p);p.add_argument('--output',type=Path,help='預設 <data-root>/education-transport');a=p.parse_args()
+ manifest=json.loads(source('manifest',a.data_root).read_text());_,county_area,metadata=areas(a.crosswalk,a.data_root)
+ cross=json.loads(a.crosswalk.read_text())['features']
  codes={f['properties']['COUNTYNAME']+f['properties']['TOWNNAME']:f['properties']['COUNTYCODE'] for f in cross};population={}
- with (ROOT/'denominators/township_density_114.csv').open(encoding='utf-8-sig',newline='') as file:
+ with source('density',a.data_root).open(encoding='utf-8-sig',newline='') as file:
   for r in csv.DictReader(file):
    if r['site_id'] in codes:
     c=codes[r['site_id']];population[c]=population.get(c,0)+int(r['people_total'])
  if set(population)!=set(county_area):raise ValueError('Denominator scope mismatch')
- w=Writer(a.output)
+ w=Writer(a.output or a.data_root/'education-transport')
  for s in manifest['selectors']:
   education=s['dataset_id']=='education_county_statistics' and s['dimensions'].get('academic_year_roc')=='114' and s['indicator_id'] in ('institution_count','teacher_count','staff_count','student_count','class_count')
   bus=s['dataset_id']=='segis_bus_operation_county_315fh_1d3' and s['dimensions'].get('roc_year')=='114'
   if not education and not bus:continue
-  path=cache/s['artifact']['path'];path.parent.mkdir(parents=True,exist_ok=True)
-  if not path.exists():subprocess.run(['curl','-fsSL','--retry','2','https://data.itsmigu.com/statistics/v1/'+s['artifact']['path'],'-o',str(path)],check=True)
-  artifact=read_verified(path,s['artifact']);catalog=next(c for c in manifest['catalog']['indicators'] if c['indicator_id']==s['indicator_id'] and c['dataset_id']==s['dataset_id'])
+  artifact=read_verified(artifact_path(s,a.data_root),s['artifact']);catalog=next(c for c in manifest['catalog']['indicators'] if c['indicator_id']==s['indicator_id'] and c['dataset_id']==s['dataset_id'])
   for suffix,den,scale,unit,title in [('per_10000_residents',population,10000,catalog['unit']+'／萬名居民','每萬名居民'),('per_km2',county_area,1,catalog['unit']+'／平方公里','每平方公里')]:
    rows=[]
    for code,r in observed_map(artifact['values']['observations']).items():
