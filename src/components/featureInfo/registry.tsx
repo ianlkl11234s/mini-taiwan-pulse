@@ -125,7 +125,7 @@ import { PowerPlantPanel, OsmSubstationPanel, OsmPowerLinePanel, OsmPowerTowerPa
 import { LightningStrikePanel, NuclearStationPanel, EarthquakePanel, EarthquakeReplayStationPanel, EarthquakeReplayTownPanel, MountainRescuePanel } from "./hazardPanels";
 import {
   EarthquakeGlobalPanel, TyphoonTrackPanel, TyphoonAgencyForecastPanel, ClimateFieldPanel, WorldTrashDebrisPanel, GlobalEventPanel,
-  AisstreamVesselPanel, PelyrVesselPanel, GfwVesselPresencePanel, GfwHourlyGridPanel, GfwHourlyTrackPanel, GfwFishingEffortPanel, GfwDarkVesselPanel,
+  PelyrVesselPanel, GfwVesselPresencePanel, GfwHourlyGridPanel, GfwHourlyTrackPanel, GfwFishingEffortPanel, GfwDarkVesselPanel,
 } from "./globalClimatePanels";
 import {
   CountyBoundaryPanel, TownshipBoundaryPanel, VillageBoundaryPanel,
@@ -271,7 +271,6 @@ export const PANEL_REGISTRY: Partial<Record<FeatureInfo["layerType"], FC<PanelPr
   disasterAlert: DisasterAlertPanel,
   plaActivity: PlaActivityPanel,
   vesselWatch: VesselWatchPanel,
-  aisstreamVessel: AisstreamVesselPanel,
   pelyrVessel: PelyrVesselPanel,
   gfwVesselPresence: GfwVesselPresencePanel,
   gfwHourlyGrid: GfwHourlyGridPanel,
@@ -957,7 +956,6 @@ export const HEADER_LABELS = extensibleRecord("featureHeaderLabels", {
   coralReefDistribution: "珊瑚礁歷史分布 Historical Coral Reefs",
   ...WORLD_SKI_HEADER_LABELS,
   allenCoralAtlas: "珊瑚礁棲地分類 Allen Coral Atlas（私人研究）",
-  aisstreamVessel: "AISStream 船舶",
   pelyrVessel: "日本周邊即時船舶",
   gfwVesselPresence: "GFW 舊版每日船舶（歷史）",
   gfwHourlyGrid: "GFW 小時船舶網格",

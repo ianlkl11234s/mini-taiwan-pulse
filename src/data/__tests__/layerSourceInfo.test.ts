@@ -22,7 +22,7 @@ await loadAllPacks();
 /** 圖層側還補不到機關＋授權（多為目錄無條目或缺欄），popup 仍掛一行「機關 · 授權 · 來源」。補上來源表後從這裡移除。 */
 const POPUP_SOURCE_PENDING = new Set<string>([
   "publicGathering", // 多來源、逐場列連結（panel 自管），授權未逐一明示
-  "accidentTaipei", "agricultureField", "airport", "aisstreamVessel", "allenCoralAtlas", "analysisResult", "animalShelterPressure",
+  "accidentTaipei", "agricultureField", "airport", "allenCoralAtlas", "analysisResult", "animalShelterPressure",
   "animalWelfarePoints", "antiCorruptionOffice", "aquacultureWaterSatellite", "aquacultureWaterSatelliteMoa", "aquacultureWaterUnion",
   "aspectVector", "bridgeComparisonNewTaipei", "changhuaTrafficSignals", "chatHighlight", "civilDefenseShelter", "coastGuardStation",
   "communityCenter", "contourDtm20", "coralReefDistribution", "correctionalFacility", "court", "courtJurisdiction", "eduDistrictK12",

@@ -40,8 +40,6 @@
   "popup.globalClimate.loc.default": "Event location",
   "popup.globalClimate.destination": "Destination (self-reported)",
   "popup.globalClimate.speedCourse": "Speed / course",
-  "popup.globalClimate.messageAge": "Message age",
-  "popup.globalClimate.secondsValue": "{value} s",
   "popup.globalClimate.mmsiFlag": "MMSI / flag state",
   "popup.globalClimate.hoursValue": "{value} h",
   "popup.globalClimate.gfwDaily": "Global Fishing Watch (daily vessel presence; not real-time)",

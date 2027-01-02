@@ -409,23 +409,6 @@ function GfwMemberDetails({ vessel }: { vessel: GfwHourlyGridVessel }) {
   );
 }
 
-export function AisstreamVesselPanel({ props }: { props: Record<string, unknown> }) {
-  const i18n = useLocale();
-  const { t } = i18n;
-  return (
-    <div>
-      <Row field="vesselName" value={String(props.ship_name ?? "—")} />
-      <Row label="MMSI" value={String(props.mmsi ?? "—")} />
-      <Row label={t("popup.transport.vesselType")} value={String(props.ship_type ?? "—")} />
-      <Row label={t("popup.globalClimate.speedCourse")} value={`${props.speed_knots ?? "—"} kt / ${props.course_over_ground ?? "—"}°`} />
-      <Row label={t("popup.globalClimate.destination")} value={String(props.destination ?? "—")} />
-      <Row field="observedAt" value={fmtMaritimeTime(props.observed_at, i18n)} />
-      <Row label={t("popup.globalClimate.messageAge")} value={props.age_seconds == null ? "—" : t("popup.globalClimate.secondsValue", { value: Number(props.age_seconds).toFixed(0) })} />
-      <Row field="dataSource" value="AISStream（AIS message feed）" />
-    </div>
-  );
-}
-
 /** 日本周邊即時船舶：缺值顯示「—」，停船（0 節）照樣顯示 0 */
 export function PelyrVesselPanel({ props }: { props: Record<string, unknown> }) {
   const i18n = useLocale();

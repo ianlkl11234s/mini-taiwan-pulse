@@ -325,7 +325,7 @@ export const LAYER_HOOK_REGISTRY: readonly LayerHookEntry[] = slottedList<LayerH
   { id: "useVesselWatchLayer", keys: ["vesselWatch"], Host: VesselWatchHost },
   {
     id: "useGlobalMaritimeLayers",
-    keys: ["aisstreamVessels", "gfwVesselPresence"],
+    keys: ["gfwVesselPresence"],
     Host: GlobalMaritimeHost,
   },
   { id: "usePelyrVesselsLayer", keys: ["pelyrVessels"], Host: PelyrVesselsHost },
