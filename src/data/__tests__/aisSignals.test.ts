@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseGearName, positionAt, rowsToSignals, signalsAt, type AisSignalRow } from "../aisSignals";
+import { AIS_HOLD_SEC, parseGearName, positionAt, rowsToSignals, signalsAt, type AisSignalRow } from "../aisSignals";
 
 describe("parseGearName", () => {
   it.each([
@@ -35,5 +35,23 @@ describe("位置", () => {
   it("推定的漁網標標記 inferred，直接寫明的不標", () => {
     const fc = signalsAt(rowsToSignals([row({}), row({ mmsi: "2", reason: "battery" })]), "gear", 2000);
     expect(fc.features.map((f) => f.properties!.inferred)).toEqual([1, 0]);
+  });
+  it("歷史回放（holdSec=0）：最後一筆之後不畫", () => {
+    const [s] = rowsToSignals([row({})]);
+    expect(positionAt(s!.path, 4601)).toBeNull();
+    expect(signalsAt([s!], "gear", 4601).features).toHaveLength(0);
+  });
+  it("今天（live）：最後一筆之後 60 分鐘內停在最後位置，時間是實際觀測時間；超過即消失", () => {
+    const [s] = rowsToSignals([row({})]);
+    expect(positionAt(s!.path, 4600 + 600, AIS_HOLD_SEC)).toEqual([120.02, 24.01]);
+    const fc = signalsAt([s!], "gear", 4600 + 600, AIS_HOLD_SEC);
+    expect(fc.features).toHaveLength(1);
+    expect(fc.features[0]!.properties!.timestamp).toBe(4600);
+    expect(fc.features[0]!.geometry.coordinates).toEqual([120.02, 24.01]);
+    expect(positionAt(s!.path, 4600 + AIS_HOLD_SEC, AIS_HOLD_SEC)).not.toBeNull();
+    expect(positionAt(s!.path, 4600 + AIS_HOLD_SEC + 1, AIS_HOLD_SEC)).toBeNull();
+    expect(positionAt(s!.path, 999, AIS_HOLD_SEC)).toBeNull();
+    // 區間內仍內插、時間為查詢時刻
+    expect(signalsAt([s!], "gear", 2000, AIS_HOLD_SEC).features[0]!.properties!.timestamp).toBe(2000);
   });
 });

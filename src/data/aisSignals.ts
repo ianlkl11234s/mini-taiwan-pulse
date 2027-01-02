@@ -74,10 +74,27 @@ export function rowsToSignals(rows: readonly AisSignalRow[]): AisSignal[] {
   }));
 }
 
-/** 某一刻的位置（兩筆之間直線內插）；不在首末筆之間＝當時沒有收到，回 null */
-export function positionAt(path: readonly TrailPoint[], t: number): [number, number] | null {
+/** 與船舶圖層同一口徑（PELYR_HOLD_SEC）：今天的資料，最後一筆之後最多停 60 分鐘 */
+export const AIS_HOLD_SEC = 60 * 60;
+
+/**
+ * 某一刻的位置（兩筆之間直線內插）；不在首末筆之間＝當時沒有收到，回 null。
+ * holdSec > 0 只給「今天」用：時間軸在最後一筆之後 holdSec 內，停在最後位置不外推（observedAt 回最後一筆的真實時間）；
+ * 超過就回 null。歷史回放不傳 holdSec。
+ */
+export function positionAt(path: readonly TrailPoint[], t: number, holdSec = 0): [number, number] | null {
+  return positionWithTime(path, t, holdSec)?.pos ?? null;
+}
+
+export function positionWithTime(
+  path: readonly TrailPoint[], t: number, holdSec = 0,
+): { pos: [number, number]; observedAt: number | null } | null {
   let hi = path.length - 1;
-  if (hi < 0 || t < path[0]![3] || t > path[hi]![3]) return null;
+  if (hi < 0 || t < path[0]![3]) return null;
+  const last = path[hi]!;
+  if (t > last[3]) {
+    return holdSec > 0 && t - last[3] <= holdSec ? { pos: [last[1], last[0]], observedAt: last[3] } : null;
+  }
   let lo = 0;
   while (hi - lo > 1) {
     const mid = (lo + hi) >> 1;
@@ -85,18 +102,18 @@ export function positionAt(path: readonly TrailPoint[], t: number): [number, num
   }
   const a = path[lo]!, b = path[hi]!;
   const f = b[3] > a[3] ? (t - a[3]) / (b[3] - a[3]) : 0;
-  return [a[1] + (b[1] - a[1]) * f, a[0] + (b[0] - a[0]) * f];
+  return { pos: [a[1] + (b[1] - a[1]) * f, a[0] + (b[0] - a[0]) * f], observedAt: null };
 }
 
-export function signalsAt(signals: readonly AisSignal[], kind: AisSignalKind, t: number): GeoJSON.FeatureCollection<GeoJSON.Point> {
+export function signalsAt(signals: readonly AisSignal[], kind: AisSignalKind, t: number, holdSec = 0): GeoJSON.FeatureCollection<GeoJSON.Point> {
   const features: GeoJSON.Feature<GeoJSON.Point>[] = [];
   for (const s of signals) {
-    const p = positionAt(s.path, t);
+    const p = positionWithTime(s.path, t, holdSec);
     if (!p) continue;
     features.push({
       type: "Feature",
-      geometry: { type: "Point", coordinates: p },
-      properties: { kind, mmsi: s.mmsi, name: s.name, reason: s.reason, inferred: isInferredGear(s.reason) ? 1 : 0, timestamp: Math.round(t) },
+      geometry: { type: "Point", coordinates: p.pos },
+      properties: { kind, mmsi: s.mmsi, name: s.name, reason: s.reason, inferred: isInferredGear(s.reason) ? 1 : 0, timestamp: Math.round(p.observedAt ?? t) },
     });
   }
   return { type: "FeatureCollection", features };
