@@ -17,6 +17,7 @@
   "popup.medical.erHospital": "Emergency hospital",
   "popup.medical.erCongestion": "ER congestion",
   "popup.medical.erCongestionValue": "{level} (waiting for a general bed: {count})",
+  "popup.medical.erStale": "This is old data from {hours} h ago, not the current situation.",
   "popup.medical.waitSee": "Waiting to be seen",
   "popup.medical.waitBed": "Waiting for admission",
   "popup.medical.waitIcu": "Waiting for ICU",
