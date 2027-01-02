@@ -1,4 +1,10 @@
 /**
+ * 主套件收哪些測試檔（vitest.config.ts）。src 底下出現這裡收不到的測試檔時，
+ * src/test/testFilesIncluded.test.ts 會失敗（pulse-board #404：.test.tsx 曾因此從來沒被執行）。
+ */
+export const TEST_INCLUDE = ["src/**/*.test.{ts,tsx}", "eslint-rules/**/*.test.js", "scripts/monitor-brief/**/*.test.ts"];
+
+/**
  * 資產測試清單（CI-4）：要讀 public/ 資料檔「內容」的測試。
  *
  * 主套件（vitest.config.ts，CI 的 test job）排除這些檔，test job 因此不需要 public/ 資料檔；
