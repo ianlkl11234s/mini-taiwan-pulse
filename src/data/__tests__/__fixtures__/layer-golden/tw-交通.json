@@ -7716,14 +7716,22 @@
               "circle-color": [
                 "case",
                 [
-                  "<",
+                  "!=",
                   [
-                    "to-number",
+                    "typeof",
                     [
                       "get",
                       "availability_rate"
-                    ],
-                    -1
+                    ]
+                  ],
+                  "number"
+                ],
+                "#9ca3af",
+                [
+                  "<",
+                  [
+                    "get",
+                    "availability_rate"
                   ],
                   0
                 ],
@@ -7834,14 +7842,22 @@
               "circle-color": [
                 "case",
                 [
-                  "<",
+                  "!=",
                   [
-                    "to-number",
+                    "typeof",
                     [
                       "get",
                       "availability_rate"
-                    ],
-                    -1
+                    ]
+                  ],
+                  "number"
+                ],
+                "#9ca3af",
+                [
+                  "<",
+                  [
+                    "get",
+                    "availability_rate"
                   ],
                   0
                 ],
@@ -8062,14 +8078,22 @@
               "circle-color": [
                 "case",
                 [
-                  "<",
+                  "!=",
                   [
-                    "to-number",
+                    "typeof",
                     [
                       "get",
                       "availability_rate"
-                    ],
-                    -1
+                    ]
+                  ],
+                  "number"
+                ],
+                "#9ca3af",
+                [
+                  "<",
+                  [
+                    "get",
+                    "availability_rate"
                   ],
                   0
                 ],
@@ -8109,14 +8133,22 @@
               "circle-color": [
                 "case",
                 [
-                  "<",
+                  "!=",
                   [
-                    "to-number",
+                    "typeof",
                     [
                       "get",
                       "availability_rate"
-                    ],
-                    -1
+                    ]
+                  ],
+                  "number"
+                ],
+                "#9ca3af",
+                [
+                  "<",
+                  [
+                    "get",
+                    "availability_rate"
                   ],
                   0
                 ],
