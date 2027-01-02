@@ -9,7 +9,7 @@
 - 即時可用性：`realtime.parking_segments_current`（路邊）+ `realtime.parking_lots_current`（場外）— **無座標**
 - 靜態座標 ref：`spatial.parking_segments_ref`（台北有 POLYGON geom）+ `spatial.parking_lots_ref`（點）
 - RPC（public，anon，SECURITY DEFINER 讀 realtime+spatial）：
-  - `get_parking_segments_current()` → segment_id/city/segment_name/lon/lat/**geom(台北 POLYGON GeoJSON, 其餘 null)**/total_spaces/available_spaces/**availability_rate(台北 null)**/full_status/charge_status/space_types
+  - `get_parking_segments_current()` → segment_id/city/segment_name/lon/lat/**geom(台北 POLYGON GeoJSON, 其餘 null)**/total_spaces/available_spaces/**availability_rate（來源給 -1 時為 null）**/full_status/charge_status/space_types
   - `get_parking_lots_current()` → car_park_uid/car_park_name/source_category/sub_category/lon/lat/address/car_park_type/ev_charging/total_spaces/available_spaces/availability_rate/full_status/charge_status/space_types
 
 ## 前端接線位置
@@ -24,7 +24,7 @@
 
 - `segment_id` / `car_park_uid` — join ref 表鍵（座標來源）；car_park_uid = `authority_code_car_park_id`
 - `geom`（台北路邊）/ `lon`,`lat`（其餘）— 前端 geometry-type 分流依據
-- `availability_rate` null（台北路邊）→ 中性色分流訊號；guard 即時 available=-1
+- 台北路邊以 `geom` 分流成面並用容量色，和有沒有空位率無關；`availability_rate` null＝來源該時間給 -1
 
 ## 上游改動 → 下游要跟改
 
@@ -37,4 +37,8 @@
 ## 已知不對稱
 
 - **座標覆蓋率天生 <100%**：TDX 即時 vs 靜態是兩套獨立資料集、母體不一致。inner join 只回有座標的段/場，無座標者不渲染。
-- 台北路邊 available 全 -1（僅容量無即時空位）→ 中性色；其餘城市走空位率綠紅。
+- **台北路邊的空位是「時段性缺值」，不是沒有**（2027-01-02 查公開查詢，每日表留 2026-12-26 起 8 天）：2,331 段中 2,306 段曾有空位，25 段（119 格）八天都沒有。平日約 2,070～2,230 段有值；12-27（週日）07:00 到隔天 07:00 只剩約 60 段；01-01 約 02:00 起降到約 1,690 段。
+  - 缺值時來源給 `AvailableSpaces=-1`、`FullStatus=-1`，不是我們漏收。來源為何不給沒有公開說明；和假日有關只是推測（只看到一個週日）。
+  - 收費狀態不是原因：17:00 後多數路段轉為 `charge_status=3`，空位仍照給。
+  - 2026-07-10 上線時台北全部是 -1；哪天開始有值，每日表已無紀錄，要查 S3 原始檔。
+- 地圖上台北仍用容量深淺（中性藍灰），空位看資訊卡；新北、台中走空位率綠紅。

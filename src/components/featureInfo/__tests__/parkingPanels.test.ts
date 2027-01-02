@@ -42,6 +42,12 @@ describe("停車場車位數", () => {
     expect(text(ParkingOnstreetPanel, { segment_name: "安和路1段B", ...counts(17, -6) })).toContain("來源數值異常");
   });
 
+  it("台北路邊有空位就照常顯示，來源該時間沒給才說明（pulse-board #419）", () => {
+    const taipei = (total: number, available: number, rate: number | null) => text(ParkingOnstreetPanel, { city: "Taipei", segment_name: "北安路400巷1弄", ...counts(total, available, rate) });
+    expect(taipei(15, 7, 0.467)).toMatch(/總車格\|15\|剩餘空位\|7\|空位率\|47%/);
+    expect(taipei(1, -1, null)).toMatch(/總車格\|1\|⚠️ 來源在這個時間沒有提供空位資料/);
+  });
+
   it("剩餘比總車位多：兩個原始數字都留，不算空位率", () => {
     const html = lot(8, 999, 124.875);
     expect(html).toMatch(/總車位\|8\|剩餘空位\|999\|⚠️ 來源的剩餘數比總數還多/);

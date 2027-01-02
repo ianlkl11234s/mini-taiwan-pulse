@@ -88,7 +88,7 @@
   "legend.transport.parkNear": "Nearly full 15%",
   "legend.transport.parkFull": "Full 0%",
   "legend.transport.parkNoRate": "No availability rate",
-  "legend.transport.parkOnstreet": "Taipei on-street: capacity only (darker = more), no live vacancy",
+  "legend.transport.parkOnstreet": "Taipei on-street: shade = number of spaces, not vacancy. Click a segment for vacancy",
   "legend.transport.parkOffTitle": "Off-street category (outer ring)",
   "legend.transport.parkOffNote": "Larger circle = more spaces",
   "legend.transport.busSimTitle": "Share of overloaded trips ({version})",

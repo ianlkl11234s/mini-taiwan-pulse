@@ -2,7 +2,7 @@
   "popup.parking.onstreetFallback": "路上駐車",
   "popup.parking.onstreetType": "路上駐車スペース",
   "popup.parking.totalSpaces": "総駐車枠数",
-  "popup.parking.taipeiCapacityOnly": "⚠️ 台北の路上駐車は容量のみで、リアルタイムの空き情報はありません",
+  "popup.parking.onstreetNoRealtime": "⚠️ この時刻の空き情報はデータ元から提供されていません",
   "popup.parking.available": "空き台数",
   "popup.parking.availabilityRate": "空き率",
   "popup.parking.lotFallback": "駐車場",

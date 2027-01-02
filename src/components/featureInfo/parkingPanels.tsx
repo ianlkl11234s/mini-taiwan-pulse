@@ -84,7 +84,7 @@ function CountRows({ props, totalLabel, noRealtime, color }: { props: Record<str
   );
 }
 
-/** 路邊停車 popup — 台北 polygon（僅容量）/ 新北台中 點（空位率） */
+/** 路邊停車 popup — 三市都可能有空位率；來源有些時段整批不給（台北尤其在假日），缺值只說這個時間沒有 */
 export function ParkingOnstreetPanel({ props }: { props: Record<string, unknown> }) {
   const theme = useFeatureTheme();
   const { t } = useLocale();
@@ -99,7 +99,7 @@ export function ParkingOnstreetPanel({ props }: { props: Record<string, unknown>
         <div style={{ fontSize: FONT_SIZE.lg, fontWeight: 700, color: theme.textStrong, letterSpacing: 0.5 }}>{title}</div>
       </div>
       <Row field="type" value={t("popup.parking.onstreetType")} />
-      <CountRows props={props} totalLabel={t("popup.parking.totalSpaces")} noRealtime={t("popup.parking.taipeiCapacityOnly")} color={color} />
+      <CountRows props={props} totalLabel={t("popup.parking.totalSpaces")} noRealtime={t("popup.parking.onstreetNoRealtime")} color={color} />
       <SpaceTypeRows rows={spaceRows} />
     </>
   );

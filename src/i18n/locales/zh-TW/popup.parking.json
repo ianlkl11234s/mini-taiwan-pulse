@@ -2,7 +2,7 @@
   "popup.parking.onstreetFallback": "路邊停車",
   "popup.parking.onstreetType": "路邊停車格",
   "popup.parking.totalSpaces": "總車格",
-  "popup.parking.taipeiCapacityOnly": "⚠️ 台北路邊僅提供容量，無即時空位",
+  "popup.parking.onstreetNoRealtime": "⚠️ 來源在這個時間沒有提供空位資料",
   "popup.parking.available": "剩餘空位",
   "popup.parking.availabilityRate": "空位率",
   "popup.parking.lotFallback": "停車場",

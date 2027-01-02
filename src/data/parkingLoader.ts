@@ -30,10 +30,10 @@ export const AVAILABILITY_COLOR_STOPS: [number, string][] = [
   [0.6, "#91cf60"],
   [1.0, "#1a9850"],  // 空位多，綠
 ];
-/** 無即時空位資料（含台北路邊）→ 中性灰 */
+/** 沒有空位率 → 中性灰 */
 export const AVAILABILITY_NULL_COLOR = "#9ca3af";
 
-// ── 台北路邊：無即時空位 → 依 total_spaces 深淺表容量（中性藍灰）──────────
+// ── 台北路邊 polygon：依 total_spaces 深淺表容量（中性藍灰），空位看資訊卡──────────
 export const PARKING_NEUTRAL_STOPS: [number, string][] = [
   [5, "#cbd5e1"],   // 容量少，淺藍灰
   [100, "#475569"], // 容量多，深藍灰
