@@ -134,6 +134,13 @@ jobs:
       - name: Monitor script tests
         run: npm run check:monitor
 
+      # 發布、前處理、統計與研究腳本的測試（pulse-board #410）。這些 Python 套件只有這一步要用，裝在獨立環境
+      - name: Script tests (deploy／preprocess／statistics／research)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/script-tests"
+          "$RUNNER_TEMP/script-tests/bin/pip" install --quiet --disable-pip-version-check pytest==9.1.1 boto3==1.43.123 pyarrow==27.0.0
+          PATH="$RUNNER_TEMP/script-tests/bin:$PATH" npm run check:scripts
+
       # 入倉守門（AG-13）：layer-status.csv 的 missing（沒入倉也沒標 DISPLAY_ONLY）只准比 base 少。
       # 和 PR base（push 時和 before）比；只動文件的 PR 不會動到 CSV，自然通過。
       - name: Warehouse gate (layer-status missing only shrinks)

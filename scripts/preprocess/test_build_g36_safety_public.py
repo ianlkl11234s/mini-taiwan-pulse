@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+FIRING_AREAS = ROOT / "public/marine/firing_notice_areas.geojson"
 
 
 def load(name: str, rel: str):
@@ -32,8 +33,10 @@ class FiringRingTest(unittest.TestCase):
         concave = [[0, 0], [4, 0], [4, 4], [2, 1], [0, 4]]
         self.assertEqual(G36.order_ring(concave), concave)
 
-    def test_committed_asset_has_no_bow_tie(self):
-        data = json.loads((ROOT / "public/marine/firing_notice_areas.geojson").read_text(encoding="utf-8"))
+    # 資料檔不在 git（CI-4）：CI 沒有這個檔會略過，本機有檔時才跑
+    @unittest.skipUnless(FIRING_AREAS.exists(), "本機沒有 public/marine/firing_notice_areas.geojson")
+    def test_published_asset_has_no_bow_tie(self):
+        data = json.loads(FIRING_AREAS.read_text(encoding="utf-8"))
         for f in data["features"]:
             if f["properties"]["agency"] == "coast_guard":
                 self.assertFalse(G36.ring_self_intersects(f["geometry"]["coordinates"][0][:-1]), f["properties"]["title"])
