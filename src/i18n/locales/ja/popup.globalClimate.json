@@ -40,8 +40,6 @@
   "popup.globalClimate.loc.default": "出来事の位置",
   "popup.globalClimate.destination": "目的地（自己申告）",
   "popup.globalClimate.speedCourse": "速力 / 針路",
-  "popup.globalClimate.messageAge": "メッセージの経過時間",
-  "popup.globalClimate.secondsValue": "{value}秒",
   "popup.globalClimate.mmsiFlag": "MMSI / 旗国",
   "popup.globalClimate.hoursValue": "{value}時間",
   "popup.globalClimate.gfwDaily": "Global Fishing Watch（daily vessel presence；リアルタイムではない）",

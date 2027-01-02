@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02 — 下架 AISStream 船舶圖層
+
+- 來源 2026-12-31（UTC）停止服務，站主 2026-12-24 決定下架。前端移除 `aisstreamVessels`；GFW、日本周邊船舶與航港局船舶不變。
+- 資料表、RPC 與 S3 原始檔保留，是否刪除另問站主（pulse-board #218）。
+
 ## 2026-09-18 — Safe GFW serving repair (local, not deployed)
 
 - Fixed-candidate asset download and SHA/bytes verification before atomic root replacement.

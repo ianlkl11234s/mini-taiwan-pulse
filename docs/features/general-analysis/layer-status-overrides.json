@@ -1,9 +1,4 @@
 {
-  "aisstreamVessels": {
-    "l2": "none",
-    "class": "live_only",
-    "note": "live_only: AISStream 最近 30 分鐘船位，依目前 viewport 查詢，價值在即時位置更新，需時間窗匯出（例如每小時抓一次做軌跡）而非單次快照。"
-  },
   "aviationRestrictedGlow": {
     "l2": "display_only",
     "class": "display_only",

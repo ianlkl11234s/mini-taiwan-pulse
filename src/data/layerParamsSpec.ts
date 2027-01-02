@@ -2179,9 +2179,6 @@ const STATIC_LAYER_PARAMS_SPEC = {
     // 站主 12-01（GNEWS-10）：只畫「同一故事」圈，沒歸到故事的零散點藏起來；縮放門檻照舊。
     { kind: "toggle", name: "globalEventsStoriesOnly", label: "只看同一故事", default: false },
   ],
-  aisstreamVessels: [
-    { kind: "slider", name: "aisstreamVesselsOpacity", labelPrefix: "透明度", digits: 2, default: 0.9, min: 0, max: 1, step: 0.05 },
-  ],
   pelyrVessels: [
     // 與台灣船舶（ships）同一組控制項與預設值
     {

@@ -161,13 +161,6 @@
   ]
  },
  {
-  "key": "aisstreamVessels",
-  "country": "WORLD",
-  "datasets": [
-   "aisstream_vessels_current"
-  ]
- },
- {
   "key": "allenCoralAtlas",
   "country": "WORLD",
   "datasets": [

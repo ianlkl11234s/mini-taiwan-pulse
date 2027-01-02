@@ -17,10 +17,12 @@
 每小時格網中心；grid polygon 是推定 footprint，trail 的線性內插僅限同一有效相鄰
 segment，均不得冒充原始 AIS 精確軌跡或官方格界。
 
-世界 tab 的五個獨立船舶視圖：
+> **`aisstreamVessels` 已下架**（站主 2026-12-24 決定，pulse-board #218）：AISStream 於 2026-12-31（UTC）停止服務。
+> 下文的 AISStream 段落是歷史紀錄；資料表、RPC 與 S3 原始檔未刪。
 
-- `aisstreamVessels`：AISStream 最近 30 分鐘船位，視 viewport 查詢；適合觀察目前可見的 AIS 回報。
-- `gfwVesselPresence`：Global Fishing Watch 每日／延遲 vessel presence，與 AISStream 分開呈現；不是即時 AIS，也不是暗船清單。現有 production layer 仍是 current circle contract，本次另作一個本機歷史路徑 POC。
+世界 tab 的獨立船舶視圖：
+
+- `gfwVesselPresence`：Global Fishing Watch 每日／延遲 vessel presence；不是即時 AIS，也不是暗船清單。現有 production layer 仍是 current circle contract，本次另作一個本機歷史路徑 POC。
 - gfwHourlyGrid：canonical v2 仍是目前路徑；v3 shadow 為 PMTiles polygon H/H+1 cross-fade 與 lazy 完整 member detail，full audit 已通過，仍待 deploy/browser gate。
 - gfwHourlyTracks：canonical v2 仍是目前路徑；v3 shadow 用 hourly frame 建構 0.5/1/2/3 小時真實裁切拖尾（預設 0.5 小時），不顯示整日 edge 當作 timeline trail，full audit 已通過，仍待 deploy/browser gate。
 - `gfwDarkVessels`：GFW SAR 偵測中未與 AIS 匹配的獨立時間軸圖層；位置是 HIGH grid cell center，不是精確 SAR 座標，也不是違法、暗船或刻意關 AIS 認定。
@@ -31,19 +33,16 @@ segment，均不得冒充原始 AIS 精確軌跡或官方格界。
 
 | layer | RPC | freshness | query |
 |---|---|---|---|
-| AISStream | `public.get_aisstream_vessels_current` | 30 分鐘內（contract cap） | viewport bounds，limit 3000 |
 | GFW | `public.get_gfw_vessel_presence_current` | 最多 7 日（daily snapshot） | viewport bounds，limit 3000 |
 
-來源、`provider`、品質欄位與 attribution 保留在 GeoJSON properties；不得把兩源 union 成一個「總船數」。
+來源、`provider`、品質欄位與 attribution 保留在 GeoJSON properties。
 
 ## 可信度與限制
 
-- AISStream 的點代表可收到的 AIS 訊息，不代表海上所有船；目的地是船方自報。
 - GFW presence 是延遲產品。`HOURLY` / `HIGH` 只能表示每船每小時所在的高解析格網中心，可連成大尺度近似路徑，但不是原始 AIS 經緯度、分鐘級航跡或真實航道。
 - `gfwHourlyGrid` 生產環境依 UTC exact hour 只 lazy-load 一檔，不在兩個小時間插值。
 - `gfwHourlyTracks` 生產環境依 UTC 日只 lazy-load 一檔；目前 exporter 仍為 cap 抽樣，不是框內全部船。每個頂點的 `observed_times` 必須和座標一對一、明確 UTC、嚴格遞增，否則整份 fail closed。
 - `gfwDarkVessels` 使用 SAR `matched=false` 資料；同框七日可能是 0 detections，空圖層只代表 GFW 未回傳 unmatched detection，不代表海上沒有未開 AIS 的船。
-- AISStream trail 需要逐船呼叫 trail RPC 與額外的選取／採樣策略，尚未接入，避免把點連成不具資料支持的連續航跡。
 
 ## GFW 歷史路徑 POC（2026-08-25）
 
