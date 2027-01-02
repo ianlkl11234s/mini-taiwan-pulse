@@ -29,7 +29,7 @@
   "enum.satelliteGroup.italy": "イタリア",
   "enum.satelliteGroup.israel": "イスラエル",
   "enum.satelliteGroup.india": "インド",
-  "enum.satelliteGroupAlt.japan": "IGS",
+  "enum.satelliteGroupAlt.japan": "ALOS / GRUS",
   "enum.satelliteRegion.tw": "台湾本島",
   "enum.satelliteRegion.okinawa": "日本・沖縄",
   "enum.satelliteRegion.kyushu": "日本・九州",

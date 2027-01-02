@@ -77,7 +77,7 @@ async function fetchAll(): Promise<SatelliteRecord[]> {
     // 台灣
     fetchView("country_operator=eq.Taiwan"),
     fetchView("or=(name.ilike.FORMOSAT*,name.ilike.TRITON*,name.ilike.YUSHAN*,name.ilike.IRIS-*)&category=neq.debris"),
-    // 9 國 LEO 遙測偵察（UCS earth_obs/military，由 country_operator 區分）
+    // 9 國軍事與地球觀測（UCS earth_obs/military，由 country_operator 區分）
     fetchView("country_operator=in.(USA,Japan,Russia,India,\"South Korea\",France,Germany,Italy,Israel)&category=in.(military,earth_obs)"),
     // 名稱保底（catalog country 缺失的）
     fetchView("or=(name.ilike.IGS-*,name.ilike.ALOS*,name.ilike.PERSONA*,name.ilike.CARTOSAT*,name.ilike.RISAT*,name.ilike.CSO*,name.ilike.PLEIADES*,name.ilike.SAR-LUPE*,name.ilike.SARAH*,name.ilike.TERRASAR*,name.ilike.OFEQ*,name.ilike.KOMPSAT*,name.ilike.COSMO-SKYMED*)&category=neq.debris"),

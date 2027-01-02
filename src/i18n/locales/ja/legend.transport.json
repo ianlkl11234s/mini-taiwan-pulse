@@ -60,6 +60,7 @@
   "legend.transport.freewayTitle": "国道渋滞",
   "legend.transport.freewayNote": "TDX の区間別渋滞レベル。タイムラインに合わせて再生されます",
   "legend.transport.satTitle": "衛星",
+  "legend.transport.satNoOrbit": "現在表示できる衛星軌道データはありません",
   "legend.transport.satNote1": "● リアルタイムの点 = 衛星直下点",
   "legend.transport.satNote2": "● 内側の円：50 km swath（撮像範囲の目安）",
   "legend.transport.satNote3": "● 破線の外円：1,500 km（仰角10°以上で見える cone）",

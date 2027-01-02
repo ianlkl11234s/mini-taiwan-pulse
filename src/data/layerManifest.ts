@@ -8937,7 +8937,7 @@ const STATIC_LAYER_MANIFEST = {
   satellitesTaiwan: {
     key: "satellitesTaiwan",
     country: "TW", section: { theme: "太空 Space", group: "台灣" },
-    ...layerName({ zh: "台灣", alt: "FORMOSAT / TRITON / IRIS-C" }),
+    ...layerName({ zh: "台灣", alt: "FORMOSAT / TRITON / IRIS-F" }),
     expandable: true,
     color: "#4fc3f7",
     icon: Satellite,
@@ -8950,7 +8950,7 @@ const STATIC_LAYER_MANIFEST = {
     legend: "satellitesYaogan",
     popup: "satellite",
     params: { count: 1, kinds: ["slider"] },
-    description: "台灣自主衛星（福衛系列光學/雷達、獵風者 GNSS-R、IRIS-C 立方衛星）",
+    description: "台灣自主衛星（福衛系列光學/雷達、獵風者 GNSS-R、IRIS-F 立方衛星）",
     topics: ["太空", "台灣", "遙測"],
   },
 
@@ -9076,8 +9076,8 @@ const STATIC_LAYER_MANIFEST = {
 
   satellitesUSA: {
     key: "satellitesUSA",
-    country: "TW", section: { theme: "太空 Space", group: "國際偵察" },
-    ...layerName({ zh: "美國", alt: "KH / BlackSky / Planet" }),
+    country: "TW", section: { theme: "太空 Space", group: "各國軍事與地球觀測" },
+    ...layerName({ zh: "美國", alt: "SkySat / HawkEye 360 / Landsat" }),
     expandable: true,
     color: "#93c5fd",
     icon: Satellite,
@@ -9090,14 +9090,14 @@ const STATIC_LAYER_MANIFEST = {
     legend: "satellitesYaogan",
     popup: "satellite",
     params: { count: 1, kinds: ["slider"] },
-    description: "美國偵察與商業遙感（KH 鎖眼系列 + BlackSky / Planet 高重訪）",
-    topics: ["太空", "美國", "偵察"],
+    description: "美國軍事與地球觀測衛星：商業遙感（SkySat、BlackSky、WorldView）、訊號偵測（HawkEye 360）、飛彈預警（SBIRS），以及氣象與科學（NOAA、GOES、Landsat、OCO-2 等）",
+    topics: ["太空", "美國", "軍事", "地球觀測"],
   },
 
   satellitesJapan: {
     key: "satellitesJapan",
-    country: "TW", section: { theme: "太空 Space", group: "國際偵察" },
-    ...layerName({ zh: "日本", alt: "IGS / ALOS" }),
+    country: "TW", section: { theme: "太空 Space", group: "各國軍事與地球觀測" },
+    ...layerName({ zh: "日本", alt: "ALOS / GRUS / Himawari" }),
     expandable: true,
     color: "#fb7185",
     icon: Satellite,
@@ -9110,14 +9110,14 @@ const STATIC_LAYER_MANIFEST = {
     legend: "satellitesYaogan",
     popup: "satellite",
     params: { count: 1, kinds: ["slider"] },
-    description: "日本情報收集衛星 IGS 與陸域觀測 ALOS 系列",
-    topics: ["太空", "日本", "偵察"],
+    description: "日本地球觀測衛星：陸域（ALOS、GRUS、ASNARO）、氣象（向日葵）與溫室氣體（GOSAT）",
+    topics: ["太空", "日本", "地球觀測"],
   },
 
   satellitesRussia: {
     key: "satellitesRussia",
-    country: "TW", section: { theme: "太空 Space", group: "國際偵察" },
-    ...layerName({ zh: "俄羅斯", alt: "PERSONA / RESURS / COSMOS" }),
+    country: "TW", section: { theme: "太空 Space", group: "各國軍事與地球觀測" },
+    ...layerName({ zh: "俄羅斯", alt: "KANOPUS / METEOR / MERIDIAN" }),
     expandable: true,
     color: "#a8a29e",
     icon: Satellite,
@@ -9130,13 +9130,13 @@ const STATIC_LAYER_MANIFEST = {
     legend: "satellitesYaogan",
     popup: "satellite",
     params: { count: 1, kinds: ["slider"] },
-    description: "俄羅斯偵察與資源觀測（PERSONA 光學、RESURS、COSMOS 軍用編號）",
-    topics: ["太空", "俄羅斯", "偵察"],
+    description: "俄羅斯軍事與地球觀測衛星：陸域觀測（KANOPUS）、氣象（ELEKTRO-L、METEOR、ARKTIKA）與軍用通訊（MERIDIAN）",
+    topics: ["太空", "俄羅斯", "軍事", "地球觀測"],
   },
 
   satellitesIndia: {
     key: "satellitesIndia",
-    country: "TW", section: { theme: "太空 Space", group: "國際偵察" },
+    country: "TW", section: { theme: "太空 Space", group: "各國軍事與地球觀測" },
     ...layerName({ zh: "印度", alt: "CARTOSAT / RISAT / EOS" }),
     expandable: true,
     color: "#f59e0b",
@@ -9156,7 +9156,7 @@ const STATIC_LAYER_MANIFEST = {
 
   satellitesKorea: {
     key: "satellitesKorea",
-    country: "TW", section: { theme: "太空 Space", group: "國際偵察" },
+    country: "TW", section: { theme: "太空 Space", group: "各國軍事與地球觀測" },
     ...layerName({ zh: "韓國", alt: "KOMPSAT" }),
     expandable: true,
     color: "#2dd4bf",
@@ -9176,8 +9176,8 @@ const STATIC_LAYER_MANIFEST = {
 
   satellitesFrance: {
     key: "satellitesFrance",
-    country: "TW", section: { theme: "太空 Space", group: "國際偵察" },
-    ...layerName({ zh: "法國", alt: "CSO / PLEIADES / ELISA" }),
+    country: "TW", section: { theme: "太空 Space", group: "各國軍事與地球觀測" },
+    ...layerName({ zh: "法國", alt: "PLEIADES / ELISA" }),
     expandable: true,
     color: "#3b82f6",
     icon: Satellite,
@@ -9190,14 +9190,14 @@ const STATIC_LAYER_MANIFEST = {
     legend: "satellitesYaogan",
     popup: "satellite",
     params: { count: 1, kinds: ["slider"] },
-    description: "法國軍用光學 CSO、商業 PLEIADES 與電子情報 ELISA",
-    topics: ["太空", "法國", "偵察"],
+    description: "法國軍事與地球觀測衛星：商業光學 PLEIADES、電子情報 ELISA 與船舶訊號 BRO",
+    topics: ["太空", "法國", "軍事", "地球觀測"],
   },
 
   satellitesGermany: {
     key: "satellitesGermany",
-    country: "TW", section: { theme: "太空 Space", group: "國際偵察" },
-    ...layerName({ zh: "德國", alt: "SAR-Lupe / SARah" }),
+    country: "TW", section: { theme: "太空 Space", group: "各國軍事與地球觀測" },
+    ...layerName({ zh: "德國", alt: "SAR-Lupe / TerraSAR-X / EnMAP" }),
     expandable: true,
     color: "#fde047",
     icon: Satellite,
@@ -9210,13 +9210,13 @@ const STATIC_LAYER_MANIFEST = {
     legend: "satellitesYaogan",
     popup: "satellite",
     params: { count: 1, kinds: ["slider"] },
-    description: "德國軍用雷達偵察星座 SAR-Lupe 與後繼 SARah",
+    description: "德國軍事與地球觀測衛星：軍用雷達 SAR-Lupe、民用雷達 TerraSAR-X／TanDEM-X 與高光譜 EnMAP",
     topics: ["太空", "德國", "SAR"],
   },
 
   satellitesItaly: {
     key: "satellitesItaly",
-    country: "TW", section: { theme: "太空 Space", group: "國際偵察" },
+    country: "TW", section: { theme: "太空 Space", group: "各國軍事與地球觀測" },
     ...layerName({ zh: "義大利", alt: "COSMO-SkyMed" }),
     expandable: true,
     color: "#34d399",
@@ -9230,14 +9230,14 @@ const STATIC_LAYER_MANIFEST = {
     legend: "satellitesYaogan",
     popup: "satellite",
     params: { count: 1, kinds: ["slider"] },
-    description: "義大利 COSMO-SkyMed X 波段 SAR 星座（軍民兩用）",
+    description: "義大利軍事與地球觀測衛星：X 波段雷達 COSMO-SkyMed（軍民兩用）與高光譜 PRISMA",
     topics: ["太空", "義大利", "SAR"],
   },
 
   satellitesIsrael: {
     key: "satellitesIsrael",
-    country: "TW", section: { theme: "太空 Space", group: "國際偵察" },
-    ...layerName({ zh: "以色列", alt: "Ofeq / EROS" }),
+    country: "TW", section: { theme: "太空 Space", group: "各國軍事與地球觀測" },
+    ...layerName({ zh: "以色列" }),
     expandable: true,
     color: "#c4b5fd",
     icon: Satellite,
@@ -9250,8 +9250,8 @@ const STATIC_LAYER_MANIFEST = {
     legend: "satellitesYaogan",
     popup: "satellite",
     params: { count: 1, kinds: ["slider"] },
-    description: "以色列偵察衛星 Ofeq 與商業遙感 EROS",
-    topics: ["太空", "以色列", "偵察"],
+    description: "以色列軍事與地球觀測衛星。沒有可用的軌道資料時地圖不畫點，圖例會註明",
+    topics: ["太空", "以色列", "軍事", "地球觀測"],
   },
 
   // ══════════════════════════════════════════════════════════════════

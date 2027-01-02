@@ -3087,6 +3087,7 @@ export type GeneratedStaticKey =
   | "legend.transport.roadEvNote"
   | "legend.transport.roadEvPulse"
   | "legend.transport.roadEventsTitle"
+  | "legend.transport.satNoOrbit"
   | "legend.transport.satNote1"
   | "legend.transport.satNote2"
   | "legend.transport.satNote3"
