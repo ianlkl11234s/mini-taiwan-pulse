@@ -7992,7 +7992,8 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
               "interpolate", ["linear"], ["zoom"],
               5, 6 * scale, 12, 11 * scale,
             ],
-            "circle-color": [
+            // stale=1（超過 90 分鐘沒有新觀測）→ 灰色空心，不用壅塞色，避免舊資料看起來像現況
+            "circle-color": ["case", ["==", ["get", "stale"], 1], "#6b7280", [
               "match", ["get", "level"],
               "smooth", "#22c55e",
               "light", "#facc15",
@@ -8000,16 +8001,16 @@ export const OVERLAY_REGISTRY: OverlayConfig[] = [
               "severe", "#ef4444",
               "nodata", "#6b7280",
               "#6b7280",
-            ],
-            "circle-opacity": o,
-            "circle-stroke-width": [
+            ]],
+            "circle-opacity": ["case", ["==", ["get", "stale"], 1], o * 0.12, o],
+            "circle-stroke-width": ["case", ["==", ["get", "stale"], 1], 1.5, [
               "match", ["get", "has_icu"], 1, 2.2, 0.8,
-            ],
-            "circle-stroke-color": [
+            ]],
+            "circle-stroke-color": ["case", ["==", ["get", "stale"], 1], isDark ? "#9ca3af" : "#4b5563", [
               "match", ["get", "has_icu"],
               1, "#ffffff",
               isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.3)",
-            ],
+            ]],
           };
         },
       },
