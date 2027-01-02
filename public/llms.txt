@@ -1,6 +1,6 @@
 # Mini Taiwan Pulse
 
-> 用開放資料，把台灣畫成一張會呼吸的地圖。Mini Taiwan Pulse 是一個免費的 3D 互動地圖網站：把航班、船舶、列車、公車等會動的運具，與能源、農業、水資源、廢棄物、社福長照、衛星、區域統計等開放資料，疊在同一張地圖與同一條時間軸上。Taiwan as a living map drawn from open data: flights, ships, trains, buses and many statistical layers on one 3D map and timeline.
+> 用開放資料，把台灣畫成一張會呼吸的地圖。Mini Taiwan Pulse 是一個免費的 3D 互動地圖網站：把航班、船舶、列車、公車等會動的運具，與能源、農業、水資源、廢棄物、社福長照、衛星、區域統計等開放資料，疊在同一張地圖與同一條時間軸上。也能看其他國家的開放資料。Taiwan as a living map drawn from open data: flights, ships, trains, buses and many statistical layers on one 3D map and timeline. Open data from other countries is included too.
 
 網站是純前端的互動地圖（需要 JavaScript 與 WebGL），頁面本身沒有逐筆資料的文字版；要引用內容請以下列說明與 GitHub 文件為準。作者：Migu（個人專案）。
 

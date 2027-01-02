@@ -2,7 +2,7 @@ import { RADIUS, FONT_SIZE } from "../../styles/designTokens";
 import { fireStationColor, fireHydrantColor, fireIsochroneColor, fireIsochroneLabel } from "../../data/fireTypes";
 import { Row, SourceFooter } from "./shared";
 import { FIRE_HYDRANT_SOURCES } from "../../data/safetyG36Types";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
 import { placeName, placeTown } from "../../i18n/placeText";
 import { enumLabel } from "../../i18n/dataText";
@@ -112,7 +112,7 @@ export function FireIsochronePanel({ props }: { props: Record<string, unknown> }
       <Row label={tr("popup.fire.reachTime")} value={tr("popup.fire.withinMinutes", { minutes })} color={accentColor} />
       <Row label={tr("popup.fire.cumulativeArea")} value={cumulative} />
       <Row label={tr("popup.fire.ringArea")} value={ring} />
-      <div style={{ fontSize: FONT_SIZE.xs, color: "rgba(255,180,80,0.7)", marginTop: 6, lineHeight: 1.4 }}>
+      <div style={{ fontSize: FONT_SIZE.xs, color: dataTextColor("rgba(255,180,80,0.7)", t), marginTop: 6, lineHeight: 1.4 }}>
         {tr("popup.fire.isochroneNote")}
       </div>
       {/* 出處：scripts/fetch/fetch-fire-isochrones.py、pulse-data registry/fire_isochrone.yaml（授權為衍生＋Mapbox 條款，不簡化成單一 license） */}

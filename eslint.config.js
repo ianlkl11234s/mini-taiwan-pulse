@@ -120,6 +120,7 @@ export default [
   { files: ["src/**/*.{ts,tsx}"], ignores: ["src/styles/**"], rules: { "pulse/design-raw-z-index": "error" } },
   { files: ["src/**/*.tsx"], rules: { "pulse/design-font-data-on-cjk": "error" } },
   { files: ["src/data/layerParamsSpec.ts"], rules: { "pulse/design-english-control-label": "error" } },
+  { files: ["src/components/featureInfo/*.tsx", "src/countries/**/*Panel.tsx", "src/countries/**/*Panels.tsx"], ignores: ["src/components/featureInfo/freewayCmsLed.tsx"], rules: { "pulse/design-popup-text-color": "error" } },
 
   // Design system guard（spec.md §9）：CSS（@eslint/css；不開 css 的 recommended）
   {
