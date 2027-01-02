@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { fetchMarineObservationHistory } from "../../data/marineObservationLoader";
 import { TimeseriesSparkline, type SparklinePoint } from "../TimeseriesSparkline";
 import { FONT_SIZE, RADIUS } from "../../styles/designTokens";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme, type FeaturePalette } from "./featureTheme";
 import { Row, SourceFooter, formatTaiwanMinute } from "./shared";
 import { localeStore, useLocale, type LocaleSnapshot } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
@@ -307,7 +307,7 @@ function MetricCard({
     <div style={{ marginTop: 7, padding: "7px 8px", borderRadius: RADIUS.md, background: t.bgSubtle, border: `1px solid ${selected ? accent : t.border}` }}>
       <div style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
         <span style={{ color: t.textStrong, fontSize: FONT_SIZE.base, fontWeight: 700 }}>{metricLabel(metric.metricCode, i18n)}</span>
-        <span style={{ marginLeft: "auto", color: metric.isMissing || !metric.isValid ? statusColor : accent, fontSize: FONT_SIZE.lg, fontWeight: 700 }}>
+        <span style={{ marginLeft: "auto", color: dataTextColor(metric.isMissing || !metric.isValid ? statusColor : accent, t, t.bgSubtle), fontSize: FONT_SIZE.lg, fontWeight: 700 }}>
           {formatValue(metric, i18n)}
         </span>
         {unit && !metric.isMissing && metric.isValid && <span style={{ color: t.textMuted, fontSize: FONT_SIZE.xs }}>{unit}</span>}
@@ -320,7 +320,7 @@ function MetricCard({
           <span> · {tr("popup.marine.sourceUnit", { unit: metric.unitSource })}</span>
         )}
       </div>
-      <div style={{ marginTop: 2, color: statusColor, fontSize: FONT_SIZE.xs }}>{qualitySummary(metric, i18n)}</div>
+      <div style={{ marginTop: 2, color: dataTextColor(statusColor, t, t.bgSubtle), fontSize: FONT_SIZE.xs }}>{qualitySummary(metric, i18n)}</div>
       {metric.observedAt && <div style={{ marginTop: 2, color: t.textDim, fontSize: FONT_SIZE.xs }}>{tr("popup.marine.observed", { time: formatTaiwanMinute(metric.observedAt) })}</div>}
       <button
         type="button"
@@ -332,7 +332,7 @@ function MetricCard({
           border: `1px solid ${selected ? accent : t.border}`,
           borderRadius: RADIUS.sm,
           background: selected ? `${accent}22` : "transparent",
-          color: selected ? accent : t.textMuted,
+          color: selected ? dataTextColor(accent, t, `${accent}22`) : t.textMuted,
           cursor: "pointer",
           fontSize: FONT_SIZE.xs,
         }}
@@ -343,12 +343,12 @@ function MetricCard({
   );
 }
 
-const rangeButton = (active: boolean, accent: string, border: string, textMuted: string): CSSProperties => ({
+const rangeButton = (active: boolean, accent: string, t: FeaturePalette): CSSProperties => ({
   padding: "3px 8px",
-  border: `1px solid ${active ? accent : border}`,
+  border: `1px solid ${active ? accent : t.border}`,
   borderRadius: RADIUS.sm,
   background: active ? `${accent}22` : "transparent",
-  color: active ? accent : textMuted,
+  color: active ? dataTextColor(accent, t, `${accent}22`) : t.textMuted,
   cursor: "pointer",
   fontSize: FONT_SIZE.xs,
 });
@@ -416,7 +416,7 @@ export function MarineObservationPanel({ props }: { props: UnknownRecord }) {
       <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 6 }}>
         <div style={{ width: 10, height: 10, borderRadius: RADIUS.full, background: network.color, flexShrink: 0 }} />
         <div style={{ color: t.textStrong, fontSize: FONT_SIZE.lg, fontWeight: 700, lineHeight: 1.25 }}>{name}</div>
-        <span style={{ marginLeft: "auto", color: network.color, fontSize: FONT_SIZE.xs, fontWeight: 700 }}>{network.label}</span>
+        <span style={{ marginLeft: "auto", color: dataTextColor(network.color, t), fontSize: FONT_SIZE.xs, fontWeight: 700 }}>{network.label}</span>
       </div>
       <Row label={tr("popup.marine.sourceNetwork")} value={sourceNetwork || network.label.toLowerCase()} color={network.color} />
       <Row label={tr("popup.marine.originOrg")} value={field(props, "originOrg", "origin_org")} />
@@ -458,7 +458,7 @@ export function MarineObservationPanel({ props }: { props: UnknownRecord }) {
       })}
 
       {hasTideMetric && (
-        <div style={{ marginTop: 8, color: "#f59e0b", fontSize: FONT_SIZE.xs, lineHeight: 1.45 }}>
+        <div style={{ marginTop: 8, color: dataTextColor("#f59e0b", t), fontSize: FONT_SIZE.xs, lineHeight: 1.45 }}>
           {tr("popup.marine.datumWarning")}
         </div>
       )}
@@ -469,21 +469,21 @@ export function MarineObservationPanel({ props }: { props: UnknownRecord }) {
             <span style={{ color: t.textMuted, fontSize: FONT_SIZE.xs }}>{tr("popup.marine.trendTitle", { metric: metricLabel(selection.metricCode, i18n) })}</span>
             <span style={{ color: t.textDim, fontSize: FONT_SIZE.xs }}>depth {selection.depthKey}</span>
             {marineMetricDatumLabel(selection.metricCode, selection.verticalDatum, i18n) && (
-              <span style={{ color: "#f59e0b", fontSize: FONT_SIZE.xs }}>
+              <span style={{ color: dataTextColor("#f59e0b", t), fontSize: FONT_SIZE.xs }}>
                 datum {marineMetricDatumLabel(selection.metricCode, selection.verticalDatum, i18n)}
               </span>
             )}
             <div style={{ marginLeft: "auto", display: "flex", gap: 4 }}>
-              <button type="button" onClick={() => setRange("24h")} style={rangeButton(range === "24h", network.color, t.border, t.textMuted)}>24h</button>
-              <button type="button" onClick={() => setRange("7d")} style={rangeButton(range === "7d", network.color, t.border, t.textMuted)}>{tr("popup.marine.days7")}</button>
+              <button type="button" onClick={() => setRange("24h")} style={rangeButton(range === "24h", network.color, t)}>24h</button>
+              <button type="button" onClick={() => setRange("7d")} style={rangeButton(range === "7d", network.color, t)}>{tr("popup.marine.days7")}</button>
             </div>
           </div>
           {history == null ? (
             <div style={{ padding: "10px 4px", textAlign: "center", color: t.textDim, fontSize: FONT_SIZE.sm }}>{tr("popup.marine.historyLoading")}</div>
           ) : historyError ? (
-            <div style={{ padding: "10px 4px", color: "#f97316", fontSize: FONT_SIZE.sm }}>{tr("popup.marine.historyError")}</div>
+            <div style={{ padding: "10px 4px", color: dataTextColor("#f97316", t), fontSize: FONT_SIZE.sm }}>{tr("popup.marine.historyError")}</div>
           ) : historyView.datumConflict ? (
-            <div style={{ padding: "10px 4px", color: "#f97316", fontSize: FONT_SIZE.sm }}>
+            <div style={{ padding: "10px 4px", color: dataTextColor("#f97316", t), fontSize: FONT_SIZE.sm }}>
               {tr("popup.marine.datumConflict", { datums: historyView.datums.join(tr("popup.common.listSeparator")) })}
             </div>
           ) : historyView.points.length === 0 ? (

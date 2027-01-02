@@ -8,7 +8,7 @@ import {
   fetchTaipeiEvacuateTimeseries,
 } from "../../data/wicTaipeiLoader";
 import { Row, Badge, formatTaiwanMinute, formatTaiwanShort } from "./shared";
-import { useFeatureTheme } from "./featureTheme";
+import { dataTextColor, useFeatureTheme } from "./featureTheme";
 import { useLocale } from "../../state/localeStore";
 import { enumLabel } from "../../i18n/dataText";
 
@@ -69,7 +69,7 @@ export function TaipeiSewerPanel({ props }: { props: Record<string, unknown> }) 
       <div style={{ display: "flex", gap: 6, marginTop: 4 }}>
         <div style={{ flex: 1, padding: "6px 8px", background: `${color}1a`, borderRadius: RADIUS.md }}>
           <div style={{ fontSize: FONT_SIZE.xs, color: t.textMuted }}>{tr("popup.taipeiWic.groundFar")}</div>
-          <div style={{ fontSize: FONT_SIZE.xl, fontWeight: 700, color }}>
+          <div style={{ fontSize: FONT_SIZE.xl, fontWeight: 700, color: dataTextColor(color, t, `${color}1a`) }}>
             {groundFar != null ? groundFar.toFixed(2) : "—"}
             <span style={{ fontSize: FONT_SIZE.sm, opacity: 0.7, marginLeft: 4 }}>m</span>
           </div>
@@ -151,7 +151,7 @@ export function TaipeiPumbPanel({ props }: { props: Record<string, unknown> }) {
       <div style={{ display: "flex", gap: 6, marginTop: 4 }}>
         <div style={{ flex: 1, padding: "6px 8px", background: `${color}1a`, borderRadius: RADIUS.md }}>
           <div style={{ fontSize: FONT_SIZE.xs, color: t.textMuted }}>{tr("popup.taipeiWic.inner")}</div>
-          <div style={{ fontSize: FONT_SIZE.xl, fontWeight: 700, color }}>
+          <div style={{ fontSize: FONT_SIZE.xl, fontWeight: 700, color: dataTextColor(color, t, `${color}1a`) }}>
             {inner != null ? inner.toFixed(2) : "—"}
             <span style={{ fontSize: FONT_SIZE.sm, opacity: 0.7, marginLeft: 4 }}>m</span>
           </div>

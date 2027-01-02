@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- 網站分享預覽圖（1200×630）的版型。底圖用同資料夾外的原圖，網址帶 ?bg=<圖檔網址>；重做方法見 docs/design-system/brand.md §5。 -->
+<html lang="zh-Hant-TW"><meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #0a0a14; color: #fff; }
+  #bg { position: absolute; left: 0; top: -120px; width: 1405.2px; }
+  #shade { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 52%, rgba(10, 10, 20, 0.62) 76%, rgba(10, 10, 20, 0.9)); }
+  h1 { position: absolute; left: 56px; bottom: 92px; font: 700 62px/1.1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  p { position: absolute; left: 56px; bottom: 44px; font: 400 24px/1.3 -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; color: rgba(255, 255, 255, 0.78); white-space: nowrap; }
+  b { font-size: 30px; font-weight: 600; color: #fff; margin-right: 22px; }
+  small { position: absolute; right: 16px; bottom: 6px; font: 400 14px/1.4 -apple-system, sans-serif; color: rgba(255, 255, 255, 0.6); }
+</style>
+<img id="bg" alt="" /><div id="shade"></div>
+<h1>Mini Taiwan Pulse</h1>
+<p><b>台灣即時脈動地圖</b>用開放資料，把台灣畫成一張會呼吸的地圖。</p>
+<small>© Mapbox © OpenStreetMap</small>
+<script>document.getElementById("bg").src = new URLSearchParams(location.search).get("bg");</script>
+</html>
