@@ -499,7 +499,7 @@ export function FeatureInfoPanel({ feature, onClose, reservoirContext, isDarkThe
       </button>
 
       {/* Header eyebrow：圖層群組 · 圖層名（對不到群組時 fallback 回單純標籤） */}
-      <div style={{ fontSize: FONT_SIZE.xs, color: c.textDim, letterSpacing: 1.2, marginBottom: 6, flexShrink: 0 }}>
+      <div style={{ fontSize: FONT_SIZE.xs, color: c.textDim, letterSpacing: 1.2, marginBottom: 6, paddingRight: 20, flexShrink: 0 }}>
         {groupTitle ? `${groupTitle} · ${headerLabel}` : headerLabel}
       </div>
 

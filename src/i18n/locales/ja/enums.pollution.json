@@ -1,5 +1,5 @@
 {
-  "enum.pollutionPrecision.facility_join": "施設座標（ems_no 結合）",
+  "enum.pollutionPrecision.facility_join": "施設座標（管理番号で照合）",
   "enum.pollutionPrecision.address_exact": "住所による正確な特定",
   "enum.pollutionPrecision.address_osm": "住所（OSM）",
   "enum.pollutionPrecision.parcel": "地番による補完ポイント",

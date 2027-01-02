@@ -235,7 +235,19 @@ describe("hydrateOverlayIfNeeded × layerAssetIndex", () => {
     expect(setData).toHaveBeenCalledTimes(1);
     const mine = events.filter((e) => e.id === `overlay-hydrate:${config.sourceId}`);
     expect(mine.map((e) => e.type)).toEqual(["start", "end"]);
-    expect(mine[0]?.label).toContain("顯示部署時版本");
+    expect(mine.map((e) => e.label.includes("顯示部署時版本"))).toEqual([true, true]);
+  });
+
+  it("索引未載入且部署時版本也抓不到 → 失敗訊息不可寫「顯示部署時版本」", async () => {
+    stubCdn({});
+    const { map, setData } = mockMap();
+    const { events, off } = captureEvents();
+    await hydrateOverlayIfNeeded(map, config);
+    off();
+    expect(setData).not.toHaveBeenCalled();
+    const fail = events.find((e) => e.id === `overlay-hydrate:${config.sourceId}` && e.type === "fail");
+    expect(fail?.label).toBeTruthy();
+    expect(fail?.label).not.toContain("顯示部署時版本");
   });
 
   it("走 CDN：bytes／sha256 相符 → setData；不符 → fail", async () => {

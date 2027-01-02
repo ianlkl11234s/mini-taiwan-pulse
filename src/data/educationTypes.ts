@@ -421,6 +421,7 @@ export const GEOCODE_PRECISION_LABELS: Record<string, string> = {
   cached: "官方座標（快取）",
   tgos: "TGOS 批次解析",
   interpolated: "⚠️ 同路段內插（位置是估計值）",
+  approximate: "⚠️ 概略位置（街道或行政區中心）",
 };
 
 // ─────────────────────────────────────────────────────────────

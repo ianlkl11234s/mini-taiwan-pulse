@@ -493,10 +493,14 @@ export function NonUrbanZoningPanel({ props }: { props: Record<string, unknown> 
   );
 }
 
+/** 都計圖資的計畫層級代碼（analytics urban_zoning `source_specs`） */
+const PLAN_LEVEL_LABELS: Record<string, string> = { detail: "細部計畫", master: "主要計畫" };
+
 export function UrbanZoningPanel({ props }: { props: Record<string, unknown> }) {
   const i18n = useLocale();
   const { t } = i18n;
   const category = String(props.zone_category ?? "");
+  const planLevel = zoneText(props.plan_level);
   const color = urbanZoningCategoryColor(category);
   const categoryLabel = category ? enumLabel("urbanZoningCategory", category, urbanZoningCategoryLabel(category), i18n) : urbanZoningCategoryLabel(category);
   const title =
@@ -508,7 +512,7 @@ export function UrbanZoningPanel({ props }: { props: Record<string, unknown> }) 
       <Row field="classification" value={categoryLabel} color={color} />
       <Row label={t("popup.urban.shortName")} value={zoneText(props.zone_short)} />
       <Row field="city" value={placeName(zoneText(props.city), i18n)} />
-      <Row label={t("popup.urban.planLevel")} value={zoneText(props.plan_level)} />
+      <Row label={t("popup.urban.planLevel")} value={planLevel && enumLabel("urbanPlanLevel", planLevel, PLAN_LEVEL_LABELS[planLevel] ?? planLevel, i18n)} />
     </>
   );
 }

@@ -55,9 +55,12 @@ export const loadingRegistry = {
     emit();
     emitEvent({ type: "start", id, label });
   },
-  /** @param failed 這次呼叫失敗（reject，或 Supabase 回傳 `{ error }`）。 */
-  end(id: string, failed = false): void {
-    const label = labels.get(id) ?? id;
+  /**
+   * @param failed 這次呼叫失敗（reject，或 Supabase 回傳 `{ error }`）。
+   * @param finalLabel 結果與開始時的說明不同時覆寫（例：開始寫「顯示部署時版本」，結果沒抓到）。
+   */
+  end(id: string, failed = false, finalLabel?: string): void {
+    const label = finalLabel ?? labels.get(id) ?? id;
     const n = (active.get(id) ?? 0) - 1;
     if (n <= 0) {
       active.delete(id);

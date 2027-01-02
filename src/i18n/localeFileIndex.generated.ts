@@ -494,6 +494,7 @@ export const LOCALE_FILE_INDEX: Readonly<Record<string, readonly string[]>> = {
   "enum.typhoonAgencyOrg": ["enums.globalClimate"],
   "enum.typhoonSourceOrg": ["enums.globalClimate"],
   "enum.urbanPitType": ["enums.urban"],
+  "enum.urbanPlanLevel": ["enums.urban"],
   "enum.urbanTreeDiff": ["enums.urban"],
   "enum.urbanTreeEpoch": ["enums.urban"],
   "enum.urbanTreeTraj": ["enums.urban"],

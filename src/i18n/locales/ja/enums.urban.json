@@ -13,6 +13,8 @@
   "enum.urbanTreeTraj.011": "2024年に新規",
   "enum.urbanTreeTraj.010": "一時的に存在",
   "enum.urbanTreeTraj.001": "2026年に新規",
+  "enum.urbanPlanLevel.detail": "細部計画",
+  "enum.urbanPlanLevel.master": "主要計画",
   "enum.urbanZoningCategory.residential": "住宅",
   "enum.urbanZoningCategory.commercial": "商業",
   "enum.urbanZoningCategory.industrial": "工業",
